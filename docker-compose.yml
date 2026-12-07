@@ -176,7 +176,7 @@ services:
   # PostgreSQL Database
   # ===========================================================================
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: scrumooth-postgres
     env_file:
       - ./packages/backend/.env.production
@@ -271,7 +271,7 @@ services:
   # Creates SQL dumps of the database daily at 2 AM
   # ===========================================================================
   backup:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: scrumooth-backup
     volumes:
       - ./backups:/backups

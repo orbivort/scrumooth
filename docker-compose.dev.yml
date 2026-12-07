@@ -136,7 +136,7 @@ services:
   # PostgreSQL Database (Development)
   # ===========================================================================
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: scrumooth-postgres-dev
     environment:
       - POSTGRES_USER=postgres
