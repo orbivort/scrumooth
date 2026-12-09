@@ -5,6 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Remediate the remaining dependency advisories in the tooling tree, so `pnpm audit` reports no
+  known vulnerabilities (9 findings: 1 critical, 3 high, 4 moderate, 1 low):
+  - `cross-spawn` 7.0.6 → 7.1.2 — **transitive development dependency**, pulled by `cross-env`,
+    `dotenv-cli`, `eslint`, and `foreground-child` (through `@prisma/dev`). The consumers pin the
+    7.0.x line, so the fix is applied through the `cross-spawn` override in `pnpm-workspace.yaml`.
+    Fixes **critical** severity command injection on Windows when spawning batch files
+    ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)), plus two **high**
+    severity Windows issues: argument injection via backslashes before a double quote
+    ([GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh)) and command injection
+    when the command is not a plain program name or path
+    ([GHSA-w3gc-668g-rf8f](https://github.com/advisories/GHSA-w3gc-668g-rf8f)). The package is
+    absent from the backend runtime tree and the shipped frontend bundle; it only spawns
+    repository-defined tooling from lint, test, and i18n scripts
+  - `glob` 14.0.4 → 14.0.8 — **transitive development dependency**, pulled by `rimraf` and
+    `i18next-cli`. Fixes **moderate** severity issues where `ignore` patterns lack the
+    `braceExpandMax` limit applied to `pattern`
+    ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c)) and an absolute
+    `ignore` pattern is silently bypassed when the `root`/`cwd` path contains braces
+    ([GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g)). `pnpm clean`
+    (rimraf glob mode) and `pnpm i18n:check` were re-run against 14.0.8 to confirm both consumers
+    still work
+  - `minimatch` 11.0.5 / 11.0.9 → 11.0.11 — **transitive development dependency**, pulled by
+    `eslint` (`@eslint/config-array`), `eslint-plugin-import-x`, `typescript-eslint`, and `glob`.
+    The new scoped `minimatch@^11.0.0` override lifts only the 11.x copies, because the 3.x/10.x
+    copies are pinned by consumers using APIs removed upstream and remain covered by the documented
+    `GHSA-g3hv-75wg-m249` suppression. Fixes **high** severity quadratic compile time for long
+    wildcard patterns, a regression in the 11.0.0 `mergeRows` rewrite
+    ([GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw)), plus **moderate**
+    severity `escape()` output matching more or fewer paths than the literal input
+    ([GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)) and the global
+    pattern cache retaining large expansions until memory is exhausted
+    ([GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75)), and a **low**
+    severity proto key bypassing cache-key weighting
+    ([GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w))
+
 ## [3.1.4] - 2026-11-24
 
 ### Security
