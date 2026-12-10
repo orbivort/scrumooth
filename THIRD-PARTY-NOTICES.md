@@ -4,7 +4,7 @@ This document contains the license information for third-party packages used in 
 
 **Project:** Scrumooth — The self-hosted Scrum Guide enforcement layer
 **License:** Apache-2.0
-**Last Updated:** November 15, 2026
+**Last Updated:** December 10, 2026
 
 ---
 
@@ -34,11 +34,11 @@ This document contains the license information for third-party packages used in 
 | compression               | 1.8.2   | MIT          | Jonathan Ong                  | https://github.com/expressjs/compression                           |
 | cookie-parser             | 1.4.7   | MIT          | TJ Holowaychuk                | https://github.com/expressjs/cookie-parser                         |
 | cors                      | 2.8.6   | MIT          | Troy Goode                    | https://github.com/expressjs/cors                                  |
-| dotenv                    | 17.4.2  | BSD-2-Clause | Scott Motte                   | https://github.com/motdotla/dotenv                                 |
+| dotenv                    | 18.0.10 | BSD-2-Clause | Scott Motte                   | https://github.com/motdotla/dotenv                                 |
 | express                   | 5.3.0   | MIT          | TJ Holowaychuk                | https://github.com/expressjs/express                               |
 | express-rate-limit        | 8.7.3   | MIT          | Nathan Friedly                | https://github.com/express-rate-limit/express-rate-limit           |
 | helmet                    | 8.3.0   | MIT          | Evan Hahn                     | https://github.com/helmetjs/helmet                                 |
-| i18next                   | 26.4.2  | MIT          | i18next                       | https://github.com/i18next/i18next                                 |
+| i18next                   | 26.7.2  | MIT          | i18next                       | https://github.com/i18next/i18next                                 |
 | intl-pluralrules          | 2.0.1   | ISC          | Eemeli Aro                    | https://github.com/eemeli/intl-pluralrules                         |
 | jsonwebtoken              | 9.0.3   | MIT          | Auth0, Inc.                   | https://github.com/auth0/node-jsonwebtoken                         |
 | node-cron                 | 4.6.0   | MIT          | Lucas Merencia                | https://github.com/merencia/node-cron                              |
@@ -64,7 +64,7 @@ This document contains the license information for third-party packages used in 
 | @types/cors            | 2.8.19  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/express         | 5.0.6   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/jsonwebtoken    | 9.0.10  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/node            | 24.13.3 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| @types/node            | 24.19.2 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/node-cron       | 3.0.11  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/sanitize-html   | 2.16.2  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/supertest       | 7.2.1   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
@@ -92,7 +92,7 @@ This document contains the license information for third-party packages used in 
 | axios                            | 1.21.0  | MIT          | Matt Zabriskie         | https://github.com/axios/axios                              |
 | chart.js                         | 4.6.1   | MIT          | Chart.js Contributors  | https://github.com/chartjs/Chart.js                         |
 | date-fns                         | 4.4.0   | MIT          | Sasha Koss, Lesha Koss | https://github.com/date-fns/date-fns                        |
-| i18next                          | 26.4.2  | MIT          | i18next                | https://github.com/i18next/i18next                          |
+| i18next                          | 26.7.2  | MIT          | i18next                | https://github.com/i18next/i18next                          |
 | i18next-browser-languagedetector | 8.3.0   | MIT          | i18next                | https://github.com/i18next/i18next-browser-languageDetector |
 | i18next-http-backend             | 4.0.10  | MIT          | i18next                | https://github.com/i18next/i18next-http-backend             |
 | intl-pluralrules                 | 2.0.1   | ISC          | Eemeli Aro             | https://github.com/eemeli/intl-pluralrules                  |
@@ -118,7 +118,7 @@ This document contains the license information for third-party packages used in 
 | @testing-library/jest-dom   | 6.10.0  | MIT           | Testing Library       | https://github.com/testing-library/jest-dom              |
 | @testing-library/react      | 16.3.3  | MIT           | Testing Library       | https://github.com/testing-library/react-testing-library |
 | @testing-library/user-event | 14.6.8  | MIT           | Testing Library       | https://github.com/testing-library/user-event            |
-| @types/node                 | 24.13.3 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
+| @types/node                 | 24.19.2 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
 | @types/react                | 19.3.0  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
 | @types/react-dom            | 19.3.0  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
 | @vitejs/plugin-react        | 6.2.1   | MIT           | Vite                  | https://github.com/vitejs/vite-plugin-react              |
@@ -130,11 +130,11 @@ This document contains the license information for third-party packages used in 
 | eslint-plugin-react         | 7.37.5  | MIT           | Yannick Croissant     | https://github.com/jsx-eslint/eslint-plugin-react        |
 | globals                     | 17.14.0 | MIT           | Sindre Sorhus         | https://github.com/sindresorhus/globals                  |
 | i18next-cli                 | 1.87.0  | MIT           | i18next               | https://github.com/i18next/i18next-cli                   |
-| jsdom                       | 30.1.2  | MIT           | Elijah Insua          | https://github.com/jsdom/jsdom                           |
+| jsdom                       | 30.1.3  | MIT           | Elijah Insua          | https://github.com/jsdom/jsdom                           |
 | msw                         | 3.0.5   | MIT           | Artem Zakharchenko    | https://github.com/mswjs/msw                             |
 | prettier                    | 3.10.1  | MIT           | Prettier              | https://github.com/prettier/prettier                     |
 | rimraf                      | 6.1.4   | BlueOak-1.0.0 | Isaac Z. Schlueter    | https://github.com/isaacs/rimraf                         |
-| rollup-plugin-visualizer    | 7.1.2   | MIT           | Denis Bardadym        | https://github.com/btd/rollup-plugin-visualizer          |
+| rollup-plugin-visualizer    | 7.1.3   | MIT           | Denis Bardadym        | https://github.com/btd/rollup-plugin-visualizer          |
 | stylelint                   | 18.0.0  | MIT           | stylelint             | https://github.com/stylelint/stylelint                   |
 | stylelint-config-standard   | 41.0.0  | MIT           | stylelint             | https://github.com/stylelint/stylelint-config-standard   |
 | tsx                         | 4.23.15 | MIT           | Hiroki Osame          | https://github.com/privatenumber/tsx                     |
@@ -161,7 +161,7 @@ This document contains the license information for third-party packages used in 
 | eslint-plugin-react                       | 7.37.5  | MIT           | Yannick Croissant      | https://github.com/jsx-eslint/eslint-plugin-react                     |
 | eslint-plugin-react-hooks                 | 7.1.1   | MIT           | Meta Platforms, Inc.   | https://github.com/facebook/react                                     |
 | eslint-plugin-react-refresh               | 0.5.7   | MIT           | Arnaud Barré           | https://github.com/ArnaudBarre/eslint-plugin-react-refresh            |
-| eslint-plugin-unicorn                     | 76.0.0  | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/eslint-plugin-unicorn                 |
+| eslint-plugin-unicorn                     | 79.0.0  | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/eslint-plugin-unicorn                 |
 | globals                                   | 17.14.0 | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/globals                               |
 | husky                                     | 9.1.7   | MIT           | Typicode               | https://github.com/typicode/husky                                     |
 | lint-staged                               | 17.6.0  | MIT           | Andrey Okonetchnikov   | https://github.com/lint-staged/lint-staged                            |
@@ -181,7 +181,7 @@ This document contains the license information for third-party packages used in 
 | Dependency Name        | Version | License Type  | Copyright Holder       | Source/Repository URL                              |
 | ---------------------- | ------- | ------------- | ---------------------- | -------------------------------------------------- |
 | @eslint/js             | 10.0.1  | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                   |
-| @types/node            | 24.13.3 | MIT           | DefinitelyTyped        | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| @types/node            | 24.19.2 | MIT           | DefinitelyTyped        | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @vitest/coverage-v8    | 5.1.0   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest               |
 | date-fns               | 4.4.0   | MIT           | Sasha Koss, Lesha Koss | https://github.com/date-fns/date-fns               |
 | eslint                 | 10.14.0 | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                   |
@@ -943,5 +943,5 @@ This document should be updated whenever:
 
 ---
 
-**Document Version:** 3.8  
-**Generated:** November 15, 2026
+**Document Version:** 3.9  
+**Generated:** December 10, 2026
