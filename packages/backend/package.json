@@ -76,7 +76,7 @@
     "intl-pluralrules": "catalog:",
     "jsonwebtoken": "^9.0.3",
     "node-cron": "^4.2.1",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.3",
     "resolve-accept-language": "^3.2.2",
     "sanitize-html": "^2.18.2",
     "uuid": "^14.0.3",
