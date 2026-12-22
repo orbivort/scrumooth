@@ -10,26 +10,26 @@ publicHoistPattern:
 
 catalog:
   '@eslint/js': ^10.0.1
-  '@types/node': ^24.19.4
+  '@types/node': ^24.19.5
   '@vitest/coverage-v8': ^5.1.2
   '@vitest/ui': ^5.1.2
   cross-env: ^10.1.0
   date-fns: ^4.4.0
-  eslint: ^10.16.0
-  eslint-config-prettier: ^10.1.9
+  eslint: ^10.17.0
+  eslint-config-prettier: ^10.2.0
   eslint-plugin-react: ^7.37.5
   eslint-plugin-react-hooks: ^7.1.1
   eslint-plugin-react-refresh: ^0.5.8
   globals: ^17.15.0
   i18next: ^26.7.2
   intl-pluralrules: ^2.0.1
-  prettier: ^3.10.2
-  rimraf: ^6.1.4
+  prettier: ^3.10.3
+  rimraf: ^6.1.5
   stylelint: ^18.2.0
   stylelint-config-standard: ^41.1.0
-  tsx: ^4.23.15
+  tsx: ^4.23.16
   typescript: ^6.0.3
-  typescript-eslint: ^8.74.0
+  typescript-eslint: ^8.75.0
   vitest: ^5.1.2
 
 # Build configuration for pnpm v11
@@ -74,7 +74,7 @@ overrides:
   valibot: ^1.4.2 # Fixed: GHSA-5qjj-4xww-7phc moderate severity record() issue vulnerability
   deepmerge-ts: ^8.0.0 # Fixed: GHSA-ggr8-5vv4-36mx high severity stack exhaustion when merging recursive object graphs
   browserslist: ^4.28.7 # Fixed: GHSA-c83g-rgw3-j3cx and GHSA-73wf-gq98-2v4g high severity unbounded memory growth and prototype write vulnerabilities
-  mysql2: ^3.23.1 # Fixed: GHSA-3f6p-5ww8-9rcr high (auth downgrade) and GHSA-rgwj-5xj2-c3m3 moderate (decompression-bomb DoS); unused optional transitive dep of prisma (project uses PostgreSQL)
+  mysql2: ^3.25.0 # Fixed: GHSA-3f6p-5ww8-9rcr high (auth downgrade), GHSA-rgwj-5xj2-c3m3 moderate (decompression-bomb DoS), and GHSA-f763-mv98-7rv9 high (SQL injection under NO_BACKSLASH_ESCAPES SQL mode; 3.24.7 stable was never published, so 3.25.0 is the first patched release); unused optional transitive dep of prisma (project uses PostgreSQL)
   moment: ^2.31.0 # Fixed: moment.locale() path traversal (CVE-2022-24785 bypass), patched in 2.31.0; transitive dep of file-stream-rotator (via winston-daily-rotate-file), which only uses moment()/.format(), never moment.locale()
   proxy-addr: ^2.0.8 # Fixed: GHSA-jqcg-44mw-7w3h critical severity IP spoofing via IPv4-mapped IPv6 trust subnet; transitive runtime dep of express and express-rate-limit (Express pins ~2.0.7)
   source-map-js: ^1.2.2 # Fixed: GHSA-68fv-2mgg-jv7q high severity event-loop DoS via indexed source-map section offsets; transitive dep of postcss, css-tree, vite, and jsdom (build/test tooling only)
@@ -88,6 +88,9 @@ overrides:
   # Only the already-11.x copies are raised here, in place, to clear the newer patch-level advisories.
   'minimatch@^11.0.0': ^11.0.11 # Fixed: GHSA-cf2h-pxjq-68xw high (quadratic compile time for long wildcard patterns), GHSA-c859-jr93-m5j4 moderate (escape() output matches more or less than the literal input), GHSA-hqmv-qgp3-jx75 moderate (global pattern cache retains large expansions, enabling memory exhaustion), and GHSA-3924-r96c-gp9w low (proto key bypasses cache-key weighting); dev tooling only (eslint, eslint-plugin-import-x, glob), not in the app's runtime tree
   zod: ^4.6.6 # Fixed: GHSA-mrhx-c7xc-m3w5 high severity memory exhaustion while validating oversized constrained collections; covers the backend runtime dep and the eslint-plugin-react-hooks tooling copy
+  parse5: ^8.1.1 # Fixed: GHSA-wp8c-jm64-5g84 high severity DoS through incorrect low-surrogate pairing; transitive dep of jsdom (test tooling) and eslint-plugin-unicorn (lint tooling), absent from the shipped runtime
+  'semver@^6.0.0': ^6.3.2 # Fixed: GHSA-rfgr-cjwv-66j6 moderate ReDoS in range parsing; 6.x line used by eslint-plugin-react (dev tooling only)
+  'semver@^7.0.0': ^7.8.6 # Fixed: GHSA-rfgr-cjwv-66j6 moderate ReDoS in range parsing; 7.x line used by jsonwebtoken (backend runtime) and eslint-plugin-unicorn (dev tooling)
 
 # Peer dependency rules (migrated from package.json)
 peerDependencyRules:

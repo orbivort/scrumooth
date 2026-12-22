@@ -1,4 +1,5 @@
-import React, { useState, useRef, useCallback } from 'react';
+import type React from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 

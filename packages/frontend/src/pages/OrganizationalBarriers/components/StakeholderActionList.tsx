@@ -4,7 +4,8 @@
 // is recorded as its own entry with an owner and a due date. That is what makes "removing barriers
 // between stakeholders and Scrum Teams" inspectable instead of asserted: the register shows who
 // agreed to do what, and whether it was done.
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StakeholderActionStatus, type BarrierStakeholderAction } from '@scrumooth/shared';
 

@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Context, provider, hooks, and utilities are co-located */
 
-import React, {
+import type React from 'react';
+import {
   createContext,
   useContext,
   useState,

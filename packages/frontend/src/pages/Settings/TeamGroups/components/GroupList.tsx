@@ -4,7 +4,7 @@
 // It is deliberately thin. The roster and the commitment belong to the group that is selected, so
 // this stays a list of choices rather than a second, competing detail view -- the same reason the
 // API's directory read returns neither.
-import React from 'react';
+import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { TeamGroupSummary } from '@scrumooth/shared';
 

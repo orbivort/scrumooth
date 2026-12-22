@@ -7,7 +7,8 @@
 
 /* eslint-disable react-refresh/only-export-components -- Context, provider, and hooks are co-located */
 
-import React, { createContext, useContext, useEffect, useRef, useCallback, useMemo } from 'react';
+import type React from 'react';
+import { createContext, useContext, useEffect, useRef, useCallback, useMemo } from 'react';
 
 import {
   type ScreenReaderAnnouncer,

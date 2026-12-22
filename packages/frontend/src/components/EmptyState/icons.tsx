@@ -4,7 +4,7 @@
  * Re-exports shared icon components with default size of 64 for EmptyState
  */
 
-import React from 'react';
+import type React from 'react';
 
 import {
   ArrowRightIcon as SharedArrowRightIcon,

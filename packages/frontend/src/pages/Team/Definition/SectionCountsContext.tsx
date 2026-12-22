@@ -9,7 +9,8 @@
 // Reading the agreements again inside the navigation would have been the obvious shortcut and the wrong
 // one -- it would put three domain reads in a component whose only job is to draw three links, and it
 // would make the navigation's count come from a second derivation of the same fact.
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import type React from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import type { DefinitionSectionId } from './hooks/useSectionDeepLink';
 

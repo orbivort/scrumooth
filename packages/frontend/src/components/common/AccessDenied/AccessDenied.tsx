@@ -4,7 +4,7 @@
 // destination from the sidebar is not the same as making it unreachable, and a stale bookmark should
 // not look like a broken link. So the reader keeps the navigation and is told, in one sentence, who
 // the page belongs to and where they can act instead -- a silent redirect would take both away.
-import React from 'react';
+import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 

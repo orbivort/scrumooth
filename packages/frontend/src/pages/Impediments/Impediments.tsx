@@ -5,7 +5,8 @@
 // Master's to carry to the people outside the team who have to act. They share one module, one
 // header and one URL -- `?tab=barriers` opens the register so a link can point straight at it, and
 // the old `/organizational-barriers` route redirects here.
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 

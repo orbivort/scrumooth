@@ -8,7 +8,8 @@
  * @module pages/Backlog/components/MoscowCard
  */
 
-import React, { memo, useState, useCallback, useRef, useEffect } from 'react';
+import type React from 'react';
+import { memo, useState, useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { type ProductBacklogItem, MoSCoWPriority } from '../../../../types';

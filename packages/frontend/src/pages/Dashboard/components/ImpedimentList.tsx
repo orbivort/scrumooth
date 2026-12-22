@@ -1,4 +1,5 @@
-import React, { memo, useCallback, useEffect, useState, useRef } from 'react';
+import type React from 'react';
+import { memo, useCallback, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_IMPEDIMENT_PRIORITY, IMPEDIMENT_PRIORITIES } from '@scrumooth/shared';
 

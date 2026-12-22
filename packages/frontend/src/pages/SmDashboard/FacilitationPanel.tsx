@@ -6,7 +6,8 @@
 // carries no landmark and no heading of its own -- the module shell owns the `main` region, the
 // header and the rail. What is genuinely the Scrum Master's alone stays here and stays gated: the
 // coaching log and the private Sprint notes.
-import React, { useCallback, useEffect, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';

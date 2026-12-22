@@ -18,7 +18,8 @@
 // refused, falls back to the open shared-Definition-of-Done read. That is not error handling: a
 // commitment a team may not read before agreeing to it is not one the teams "mutually defined", so
 // the refusal is a documented state the screen renders rather than a failure it reports.
-import React, { useCallback, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { GATE_CODES } from '@scrumooth/shared';

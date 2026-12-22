@@ -13,7 +13,7 @@
 // It renders in the `agreements` namespace because that is the feature the copy belongs to
 // (cross-functionality is a facilitation record), and it is the namespace that already carries the
 // translated strings for it.
-import React from 'react';
+import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import type {
   SkillCoverage,

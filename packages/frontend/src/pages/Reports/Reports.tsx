@@ -1,4 +1,5 @@
-import React, { lazy, Suspense, useMemo } from 'react';
+import type React from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';

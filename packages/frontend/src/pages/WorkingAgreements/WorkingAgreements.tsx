@@ -16,7 +16,8 @@
 // is what renders this section. And the retired agreements, which used to always take up room below the
 // live ones, now sit behind a disclosure: keeping a retired agreement rather than deleting it is the
 // point, but the list of what the team no longer holds itself to should not be the tallest thing here.
-import React, { useCallback, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { WorkingAgreementStatus, type WorkingAgreement } from '@scrumooth/shared';

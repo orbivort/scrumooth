@@ -12,7 +12,8 @@
 // The state is persisted server-side and shared across participants; this
 // component polls it (refetchInterval) and interpolates locally between polls
 // for a smooth second-by-second countdown.
-import React, { useEffect, useMemo, useState, useCallback, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { type ScrumEvent } from '@scrumooth/shared';

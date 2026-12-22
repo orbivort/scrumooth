@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import type React from 'react';
+import { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import { isToday, isYesterday, isThisWeek } from 'date-fns';
 import { useTranslation } from 'react-i18next';

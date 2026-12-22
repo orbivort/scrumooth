@@ -4,7 +4,8 @@
 // whole rather than paged through -- search, a role filter and a sort are enough at this size. The
 // two acts are gated by role: a Product Owner or Scrum Master invites and removes, and nobody
 // removes themselves (leaving a team is a different act with a different consequence).
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AxiosError } from 'axios';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';

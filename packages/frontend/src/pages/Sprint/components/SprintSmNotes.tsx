@@ -4,7 +4,8 @@
 // the Scrum Master lives in day to day -- had none, so `PATCH /sprints/:id/sm-notes` existed with no
 // way to reach it. This panel is that surface: the same notes component, wired to the Sprint and to
 // its revision history.
-import React, { useCallback } from 'react';
+import type React from 'react';
+import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 

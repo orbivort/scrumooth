@@ -3,7 +3,8 @@
 // It is a panel of the module rather than a page of its own, so it carries no landmark and no
 // heading of its own -- the module shell owns the `main` region, the header and the tab rail. Only
 // the selected panel is mounted, so none of the queries below runs while another tab is open.
-import React, { useCallback, useEffect, useMemo, lazy, Suspense } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, lazy, Suspense } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';

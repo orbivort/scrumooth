@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- Context, provider, and hooks are co-located */
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import type React from 'react';
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 

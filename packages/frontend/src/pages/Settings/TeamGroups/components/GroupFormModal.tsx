@@ -5,7 +5,8 @@
 // The length limits mirror `createTeamGroupSchema` / `updateTeamGroupSchema` (name 1-100,
 // description up to 500), so a name the server would refuse is refused here first, in the user's own
 // language, before the request is made.
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '../../../../components/common/Button/Button';

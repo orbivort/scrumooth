@@ -11,7 +11,8 @@
 // administrative object: it is the Increment's commitment, authored by the Scrum Team, in the place
 // where the criteria and the Sprint they gate are both on screen. Keeping a second editor here is
 // what made "where do I change our Definition of Done?" answerable only by a page about groups.
-import React, { useId } from 'react';
+import type React from 'react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { formatLocaleDate } from '@scrumooth/shared';

@@ -12,7 +12,7 @@
 // Deliberately quieter than the module rail: text only, no icons, and a bare 2px indicator with no track
 // rule under it. Two strips of equal weight on one screen would leave the reader unsure which one they
 // had just changed.
-import React from 'react';
+import type React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useSectionCounts } from '../SectionCountsContext';

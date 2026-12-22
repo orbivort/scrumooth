@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Remediate the four remaining dependency advisories reported by `pnpm audit` (2 high, 2 moderate),
+  so the audit reports no known vulnerabilities:
+  - `mysql2` 3.24.6 → 3.27.0 — **transitive tooling dependency**, pulled by `prisma` (which pins
+    3.24.4) through the existing `mysql2` override in `pnpm-workspace.yaml`. Fixes **high** severity
+    SQL injection under the server's `NO_BACKSLASH_ESCAPES` SQL mode
+    ([GHSA-f763-mv98-7rv9](https://github.com/advisories/GHSA-f763-mv98-7rv9)); 3.24.7 stable was
+    never published, so 3.25.0 is the first patched release. The package is an unused optional
+    dependency of Prisma — the project uses PostgreSQL — and is absent from the backend runtime tree
+  - `parse5` 8.0.1 → 8.1.1 — **transitive development dependency**, pulled by `jsdom` (Vitest) and
+    `eslint-plugin-unicorn`. Fixes **high** severity denial of service through incorrect low-surrogate
+    pairing ([GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84)); used only by
+    test and lint tooling, absent from the shipped runtime
+  - `semver` 7.8.5 / 7.8.2 → 7.8.6 — **transitive dependency**, pulled by `jsonwebtoken` (backend
+    runtime) and `eslint-plugin-unicorn` (dev tooling). Fixes **moderate** severity ReDoS in range
+    parsing ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)); lifted via a
+    scoped `semver@^7.0.0` override
+  - `semver` 6.3.1 → 6.3.2 — **transitive development dependency**, pulled by `eslint-plugin-react`.
+    Fixes the same **moderate** ReDoS advisory on the 6.x line
+    ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)); lifted via a scoped
+    `semver@^6.0.0` override so the 6.x and 7.x consumers keep their major versions
+
 ## [3.1.5] - 2026-12-10
 
 ### Security

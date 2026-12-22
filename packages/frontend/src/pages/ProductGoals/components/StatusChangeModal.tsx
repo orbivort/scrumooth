@@ -7,7 +7,8 @@
  * @module pages/ProductGoals/components/StatusChangeModal
  */
 
-import React, { useState, useEffect } from 'react';
+import type React from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './StatusChangeModal.module.css';
