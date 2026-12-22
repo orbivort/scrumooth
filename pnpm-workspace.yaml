@@ -45,6 +45,9 @@ allowBuilds:
   # packages/frontend sets it, so this only re-runs `msw init` to keep
   # public/mockServiceWorker.js in sync with the installed MSW version.
   msw: true
+  # cloudflare/wrangler-action@v4 installs `wrangler@4` with `pnpm add` at deploy
+  # time; workerd's postinstall provides the native runtime Wrangler needs.
+  workerd: true
 
 strictPeerDependencies: false
 
