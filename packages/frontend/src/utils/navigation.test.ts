@@ -199,7 +199,7 @@ describe('navigation utilities', () => {
   });
 
   describe('integration scenarios', () => {
-    it('GitHub Pages deployment scenario', async () => {
+    it('sub-path deployment scenario', async () => {
       vi.stubEnv('VITE_BASE_PATH', '/scrumooth/');
       const { getFullPath, getCurrentPath, getRouterBasename, navigateTo } =
         await import('./navigation');

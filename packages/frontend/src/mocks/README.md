@@ -39,8 +39,8 @@ touches that domain's handler only.
 
 Never hardcode an origin. Build every path with `support/http.ts` `apiUrl()`,
 which resolves `VITE_API_URL` against the running origin. That keeps a single
-handler set matching in jsdom, on `localhost:5173` and on GitHub Pages under a
-sub-path.
+handler set matching in jsdom, on `localhost:5173`, on the Pages demo
+and under a sub-path.
 
 ## Flags
 

@@ -125,9 +125,9 @@ export default defineConfig(({ mode }) => {
     },
   });
 
-  // Base path for GitHub Pages deployment
-  // For username.github.io, base is '/'
-  // For username.github.io/repo-name, set VITE_BASE_PATH='/repo-name/'
+  // Base path for deployments served from a sub-path (default '/' for root domains
+  // such as the Pages demo). For sub-directory hosting, set
+  // VITE_BASE_PATH='/repo-name/'.
   const base = env.VITE_BASE_PATH || '/';
 
   // Bundle analysis is opt-in via `vite build --mode analyze` (see build:analyze).

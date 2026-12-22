@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/orbivort/scrumooth/tree/main/docs
     about: Browse the user guide, API reference, architecture, and deployment documentation before opening an issue.
   - name: Live demo
-    url: https://orbivort.github.io/scrumooth/
+    url: https://demo.scrumooth.orbivort.com/
     about: Try Scrumooth instantly with mock data before opening an issue.

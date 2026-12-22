@@ -1,0 +1,76 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/frontend/**'
+      - 'packages/shared/**'
+      - 'pnpm-lock.yaml'
+      - 'wrangler.toml'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: 'cloudflare-pages'
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24.19.0'
+  PNPM_VERSION: '11.21.0'
+
+jobs:
+  deploy:
+    name: Build and deploy demo to Cloudflare Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm + Node + install
+        uses: ./.github/actions/setup-node-pnpm
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          pnpm-version: ${{ env.PNPM_VERSION }}
+          build-shared: 'true'
+
+      # The demo build reads its flags from the committed `packages/frontend/.env.demo`.
+      # It is the only supported way to ship a build with mocks enabled: a production
+      # build refuses to run with VITE_USE_MOCK_API=true (guard in vite.config.ts), so
+      # this workflow never hand-writes a production env file.
+      - name: Build frontend (demo mode)
+        run: pnpm --filter=@scrumooth/frontend run build:demo
+
+      # Security and cache headers live in `packages/frontend/public/_headers` (Cloudflare
+      # Pages format) and are copied into `dist/` by Vite. Cloudflare Pages serves static
+      # assets before falling back to root `index.html` for client-side routes, so no
+      # `_redirects` catch-all is needed.
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: pnpm
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: >-
+            pages deploy ./packages/frontend/dist
+            --project-name=scrumooth
+            --branch=main
+            --commit-hash=${{ github.sha }}
+
+      - name: Summary
+        run: |
+          echo "### Cloudflare Pages Deployment Complete" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**URL:** https://demo.scrumooth.orbivort.com" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Configuration:**" >> $GITHUB_STEP_SUMMARY
+          echo "- Mock API: Enabled" >> $GITHUB_STEP_SUMMARY
+          echo "- Backend: Not required (using mock data)" >> $GITHUB_STEP_SUMMARY
+          echo "- SPA Routing: Cloudflare Pages built-in fallback (no root 404.html)" >> $GITHUB_STEP_SUMMARY
+          echo "- Security Headers: Applied via public/_headers" >> $GITHUB_STEP_SUMMARY

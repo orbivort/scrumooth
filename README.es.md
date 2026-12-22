@@ -31,8 +31,8 @@ Ejecutar una segunda herramienta tiene un coste real — algo más que desplegar
 Pruebe Scrumooth al instante en su navegador, sin necesidad de instalación. La demo se ejecuta con datos simulados (no requiere backend), de modo que puede explorar el ciclo de vida completo de Scrum de inmediato.
 
 <p align="center">
-  <a href="https://orbivort.github.io/scrumooth/" target="_blank" rel="noopener noreferrer">
-    <strong>👉 Abrir la demo en vivo en GitHub Pages</strong>
+  <a href="https://demo.scrumooth.orbivort.com/" target="_blank" rel="noopener noreferrer">
+    <strong>👉 Abrir la demo en vivo</strong>
   </a>
 </p>
 
@@ -318,7 +318,7 @@ scrumooth/
 ├── k6/                       # Escenarios de pruebas de carga (k6)
 │   └── scripts/scenarios/    # escenarios de pruebas de carga predefinidos
 ├── scripts/                  # Scripts de build y utilidades
-├── .github/workflows/        # CI, Release y despliegue en GitHub Pages
+├── .github/workflows/        # CI, Release y despliegue en Pages
 ├── docker-compose.yml        # Docker Compose de producción
 ├── docker-compose.dev.yml    # Docker Compose de desarrollo
 ├── CHANGELOG.md              # Historial de versiones
@@ -554,9 +554,9 @@ docker build --build-arg NPM_REGISTRY=https://your_mirror_url --build-arg APT_MI
 
 Consulte [`docs/deployment/DEPLOYMENT.md`](docs/deployment/DEPLOYMENT.md) para obtener una guía completa de despliegue en producción, que cubre la configuración del entorno, la migración de la base de datos, la configuración del proxy inverso y las buenas prácticas operativas.
 
-### Despliegue de la demo en GitHub Pages
+### Despliegue de la demo en Pages
 
-La rama `main` se despliega automáticamente en GitHub Pages mediante el workflow [`Deploy to GitHub Pages`](.github/workflows/deploy-github-pages.yml), utilizando una **Mock API** en memoria (no requiere backend ni base de datos). Consulte la [Demo en vivo](#live-demo) más arriba para probarla.
+La rama `main` se despliega automáticamente en Pages (`demo.scrumooth.orbivort.com`) mediante el workflow [`Deploy to Pages`](.github/workflows/deploy-pages.yml), utilizando una **Mock API** en memoria (no requiere backend ni base de datos). Consulte la [Demo en vivo](#live-demo) más arriba para probarla.
 
 <a id="documentation"></a>
 

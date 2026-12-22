@@ -13,7 +13,7 @@ interface ImportMetaEnv {
   readonly VITE_API_URL?: string;
   /** API request timeout in milliseconds. */
   readonly VITE_API_TIMEOUT?: string;
-  /** Deployment base path (`/` locally, `/scrumooth/` on GitHub Pages). */
+  /** Deployment base path (`/` locally and on the Pages demo, `/scrumooth/` for sub-directory hosting). */
   readonly VITE_BASE_PATH?: string;
   /** Vite dev server port. */
   readonly VITE_DEV_PORT?: string;
