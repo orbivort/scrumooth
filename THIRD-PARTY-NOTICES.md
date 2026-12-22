@@ -4,7 +4,7 @@ This document contains the license information for third-party packages used in 
 
 **Project:** Scrumooth — The self-hosted Scrum Guide enforcement layer
 **License:** Apache-2.0
-**Last Updated:** December 10, 2026
+**Last Updated:** December 22, 2026
 
 ---
 
@@ -36,15 +36,15 @@ This document contains the license information for third-party packages used in 
 | cors                      | 2.8.6   | MIT          | Troy Goode                    | https://github.com/expressjs/cors                                  |
 | dotenv                    | 18.0.10 | BSD-2-Clause | Scott Motte                   | https://github.com/motdotla/dotenv                                 |
 | express                   | 5.3.0   | MIT          | TJ Holowaychuk                | https://github.com/expressjs/express                               |
-| express-rate-limit        | 8.7.3   | MIT          | Nathan Friedly                | https://github.com/express-rate-limit/express-rate-limit           |
-| helmet                    | 8.3.0   | MIT          | Evan Hahn                     | https://github.com/helmetjs/helmet                                 |
+| express-rate-limit        | 8.7.6   | MIT          | Nathan Friedly                | https://github.com/express-rate-limit/express-rate-limit           |
+| helmet                    | 8.3.1   | MIT          | Evan Hahn                     | https://github.com/helmetjs/helmet                                 |
 | i18next                   | 26.7.2  | MIT          | i18next                       | https://github.com/i18next/i18next                                 |
 | intl-pluralrules          | 2.0.1   | ISC          | Eemeli Aro                    | https://github.com/eemeli/intl-pluralrules                         |
 | jsonwebtoken              | 9.0.3   | MIT          | Auth0, Inc.                   | https://github.com/auth0/node-jsonwebtoken                         |
 | node-cron                 | 4.6.0   | MIT          | Lucas Merencia                | https://github.com/merencia/node-cron                              |
-| nodemailer                | 10.4.0  | MIT-0        | Andris Reinman                | https://github.com/nodemailer/nodemailer                           |
+| nodemailer                | 10.6.7  | MIT-0        | Andris Reinman                | https://github.com/nodemailer/nodemailer                           |
 | resolve-accept-language   | 3.2.2   | MIT          | Nicolas Bouvrette             | https://github.com/resolve-accept-language/resolve-accept-language |
-| sanitize-html             | 2.18.1  | MIT          | Apostrophe Technologies, Inc. | https://github.com/apostrophecms/sanitize-html                     |
+| sanitize-html             | 2.18.2  | MIT          | Apostrophe Technologies, Inc. | https://github.com/apostrophecms/sanitize-html                     |
 | uuid                      | 14.0.3  | MIT          | uuidjs                        | https://github.com/uuidjs/uuid                                     |
 | winston                   | 3.19.0  | MIT          | Charlie Robbins               | https://github.com/winstonjs/winston                               |
 | winston-daily-rotate-file | 5.0.0   | MIT          | Matt Hamann                   | https://github.com/winstonjs/winston-daily-rotate-file             |
@@ -64,22 +64,22 @@ This document contains the license information for third-party packages used in 
 | @types/cors            | 2.8.19  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/express         | 5.0.6   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/jsonwebtoken    | 9.0.10  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/node            | 24.19.2 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| @types/node            | 24.19.5 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/node-cron       | 3.0.11  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/sanitize-html   | 2.16.2  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/supertest       | 7.2.1   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @vitest/coverage-v8    | 5.1.0   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
+| @vitest/coverage-v8    | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
 | cross-env              | 10.1.0  | MIT           | Kent C. Dodds         | https://github.com/kentcdodds/cross-env            |
-| eslint                 | 10.14.0 | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                   |
-| eslint-config-prettier | 10.1.8  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier |
-| globals                | 17.14.0 | MIT           | Sindre Sorhus         | https://github.com/sindresorhus/globals            |
-| prettier               | 3.10.1  | MIT           | Prettier              | https://github.com/prettier/prettier               |
+| eslint                 | 10.17.0 | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                   |
+| eslint-config-prettier | 10.2.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier |
+| globals                | 17.15.0 | MIT           | Sindre Sorhus         | https://github.com/sindresorhus/globals            |
+| prettier               | 3.10.3  | MIT           | Prettier              | https://github.com/prettier/prettier               |
 | prisma                 | 7.10.1  | Apache-2.0    | Prisma Data, Inc.     | https://github.com/prisma/prisma                   |
-| rimraf                 | 6.1.4   | BlueOak-1.0.0 | Isaac Z. Schlueter    | https://github.com/isaacs/rimraf                   |
+| rimraf                 | 6.1.5   | BlueOak-1.0.0 | Isaac Z. Schlueter    | https://github.com/isaacs/rimraf                   |
 | supertest              | 7.3.2   | MIT           | TJ Holowaychuk        | https://github.com/ladjs/supertest                 |
-| tsx                    | 4.23.15 | MIT           | Hiroki Osame          | https://github.com/privatenumber/tsx               |
+| tsx                    | 4.23.16 | MIT           | Hiroki Osame          | https://github.com/privatenumber/tsx               |
 | typescript             | 6.0.3   | Apache-2.0    | Microsoft Corporation | https://github.com/microsoft/TypeScript            |
-| vitest                 | 5.1.0   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
+| vitest                 | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
 
 ---
 
@@ -87,21 +87,21 @@ This document contains the license information for third-party packages used in 
 
 | Dependency Name                  | Version | License Type | Copyright Holder       | Source/Repository URL                                       |
 | -------------------------------- | ------- | ------------ | ---------------------- | ----------------------------------------------------------- |
-| @tanstack/react-query            | 5.107.1 | MIT          | Tanner Linsley         | https://github.com/TanStack/query                           |
-| @tanstack/react-virtual          | 3.14.26 | MIT          | Tanner Linsley         | https://github.com/TanStack/virtual                         |
-| axios                            | 1.21.0  | MIT          | Matt Zabriskie         | https://github.com/axios/axios                              |
-| chart.js                         | 4.6.1   | MIT          | Chart.js Contributors  | https://github.com/chartjs/Chart.js                         |
+| @tanstack/react-query            | 5.108.7 | MIT          | Tanner Linsley         | https://github.com/TanStack/query                           |
+| @tanstack/react-virtual          | 3.14.34 | MIT          | Tanner Linsley         | https://github.com/TanStack/virtual                         |
+| axios                            | 1.22.0  | MIT          | Matt Zabriskie         | https://github.com/axios/axios                              |
+| chart.js                         | 4.6.3   | MIT          | Chart.js Contributors  | https://github.com/chartjs/Chart.js                         |
 | date-fns                         | 4.4.0   | MIT          | Sasha Koss, Lesha Koss | https://github.com/date-fns/date-fns                        |
 | i18next                          | 26.7.2  | MIT          | i18next                | https://github.com/i18next/i18next                          |
-| i18next-browser-languagedetector | 8.3.0   | MIT          | i18next                | https://github.com/i18next/i18next-browser-languageDetector |
-| i18next-http-backend             | 4.0.10  | MIT          | i18next                | https://github.com/i18next/i18next-http-backend             |
+| i18next-browser-languagedetector | 8.3.1   | MIT          | i18next                | https://github.com/i18next/i18next-browser-languageDetector |
+| i18next-http-backend             | 4.1.3   | MIT          | i18next                | https://github.com/i18next/i18next-http-backend             |
 | intl-pluralrules                 | 2.0.1   | ISC          | Eemeli Aro             | https://github.com/eemeli/intl-pluralrules                  |
 | react                            | 19.3.1  | MIT          | Meta Platforms, Inc.   | https://github.com/facebook/react                           |
 | react-chartjs-2                  | 5.3.1   | MIT          | Jeremy Ayerst          | https://github.com/reactchartjs/react-chartjs-2             |
 | react-dom                        | 19.3.1  | MIT          | Meta Platforms, Inc.   | https://github.com/facebook/react                           |
-| react-i18next                    | 17.1.13 | MIT          | i18next                | https://github.com/i18next/react-i18next                    |
+| react-i18next                    | 18.0.3  | MIT          | i18next                | https://github.com/i18next/react-i18next                    |
 | react-markdown                   | 10.1.0  | MIT          | Titus Wormer           | https://github.com/remarkjs/react-markdown                  |
-| react-router                     | 8.5.1   | MIT          | Remix Software, Inc.   | https://github.com/remix-run/react-router                   |
+| react-router                     | 8.5.4   | MIT          | Remix Software, Inc.   | https://github.com/remix-run/react-router                   |
 | rehype-sanitize                  | 6.0.0   | MIT          | Titus Wormer           | https://github.com/rehypejs/rehype-sanitize                 |
 | remark-gfm                       | 4.0.1   | MIT          | Titus Wormer           | https://github.com/remarkjs/remark-gfm                      |
 | zustand                          | 5.1.0   | MIT          | Paul Henschel          | https://github.com/pmndrs/zustand                           |
@@ -112,37 +112,37 @@ This document contains the license information for third-party packages used in 
 
 | Dependency Name             | Version | License Type  | Copyright Holder      | Source/Repository URL                                    |
 | --------------------------- | ------- | ------------- | --------------------- | -------------------------------------------------------- |
-| @axe-core/playwright        | 4.14.0  | MPL-2.0       | Deque Systems, Inc.   | https://github.com/dequelabs/axe-core-npm                |
+| @axe-core/playwright        | 4.14.1  | MPL-2.0       | Deque Systems, Inc.   | https://github.com/dequelabs/axe-core-npm                |
 | @eslint/js                  | 10.0.1  | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                         |
-| @playwright/test            | 1.65.0  | Apache-2.0    | Microsoft Corporation | https://github.com/microsoft/playwright                  |
-| @testing-library/jest-dom   | 6.10.0  | MIT           | Testing Library       | https://github.com/testing-library/jest-dom              |
+| @playwright/test            | 1.66.0  | Apache-2.0    | Microsoft Corporation | https://github.com/microsoft/playwright                  |
+| @testing-library/jest-dom   | 8.0.0   | MIT           | Testing Library       | https://github.com/testing-library/jest-dom              |
 | @testing-library/react      | 16.3.3  | MIT           | Testing Library       | https://github.com/testing-library/react-testing-library |
-| @testing-library/user-event | 14.6.8  | MIT           | Testing Library       | https://github.com/testing-library/user-event            |
-| @types/node                 | 24.19.2 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
-| @types/react                | 19.3.0  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
+| @testing-library/user-event | 14.6.15 | MIT           | Testing Library       | https://github.com/testing-library/user-event            |
+| @types/node                 | 24.19.5 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
+| @types/react                | 19.3.3  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
 | @types/react-dom            | 19.3.0  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped       |
-| @vitejs/plugin-react        | 6.2.1   | MIT           | Vite                  | https://github.com/vitejs/vite-plugin-react              |
-| @vitest/coverage-v8         | 5.1.0   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest                     |
-| @vitest/ui                  | 5.1.0   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest                     |
+| @vitejs/plugin-react        | 6.3.1   | MIT           | Vite                  | https://github.com/vitejs/vite-plugin-react              |
+| @vitest/coverage-v8         | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest                     |
+| @vitest/ui                  | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest                     |
 | cross-env                   | 10.1.0  | MIT           | Kent C. Dodds         | https://github.com/kentcdodds/cross-env                  |
-| eslint                      | 10.14.0 | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                         |
-| eslint-config-prettier      | 10.1.8  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier       |
+| eslint                      | 10.17.0 | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                         |
+| eslint-config-prettier      | 10.2.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier       |
 | eslint-plugin-react         | 7.37.5  | MIT           | Yannick Croissant     | https://github.com/jsx-eslint/eslint-plugin-react        |
-| globals                     | 17.14.0 | MIT           | Sindre Sorhus         | https://github.com/sindresorhus/globals                  |
-| i18next-cli                 | 1.87.0  | MIT           | i18next               | https://github.com/i18next/i18next-cli                   |
+| globals                     | 17.15.0 | MIT           | Sindre Sorhus         | https://github.com/sindresorhus/globals                  |
+| i18next-cli                 | 1.98.0  | MIT           | i18next               | https://github.com/i18next/i18next-cli                   |
 | jsdom                       | 30.1.3  | MIT           | Elijah Insua          | https://github.com/jsdom/jsdom                           |
-| msw                         | 3.0.5   | MIT           | Artem Zakharchenko    | https://github.com/mswjs/msw                             |
-| prettier                    | 3.10.1  | MIT           | Prettier              | https://github.com/prettier/prettier                     |
-| rimraf                      | 6.1.4   | BlueOak-1.0.0 | Isaac Z. Schlueter    | https://github.com/isaacs/rimraf                         |
-| rollup-plugin-visualizer    | 7.1.3   | MIT           | Denis Bardadym        | https://github.com/btd/rollup-plugin-visualizer          |
-| stylelint                   | 18.0.0  | MIT           | stylelint             | https://github.com/stylelint/stylelint                   |
-| stylelint-config-standard   | 41.0.0  | MIT           | stylelint             | https://github.com/stylelint/stylelint-config-standard   |
-| tsx                         | 4.23.15 | MIT           | Hiroki Osame          | https://github.com/privatenumber/tsx                     |
+| msw                         | 3.0.10  | MIT           | Artem Zakharchenko    | https://github.com/mswjs/msw                             |
+| prettier                    | 3.10.3  | MIT           | Prettier              | https://github.com/prettier/prettier                     |
+| rimraf                      | 6.1.5   | BlueOak-1.0.0 | Isaac Z. Schlueter    | https://github.com/isaacs/rimraf                         |
+| rollup-plugin-visualizer    | 7.3.0   | MIT           | Denis Bardadym        | https://github.com/btd/rollup-plugin-visualizer          |
+| stylelint                   | 18.2.0  | MIT           | stylelint             | https://github.com/stylelint/stylelint                   |
+| stylelint-config-standard   | 41.1.0  | MIT           | stylelint             | https://github.com/stylelint/stylelint-config-standard   |
+| tsx                         | 4.23.16 | MIT           | Hiroki Osame          | https://github.com/privatenumber/tsx                     |
 | typescript                  | 6.0.3   | Apache-2.0    | Microsoft Corporation | https://github.com/microsoft/TypeScript                  |
-| typescript-eslint           | 8.72.2  | MIT           | TypeScript ESLint     | https://github.com/typescript-eslint/typescript-eslint   |
+| typescript-eslint           | 8.75.0  | MIT           | TypeScript ESLint     | https://github.com/typescript-eslint/typescript-eslint   |
 | vi-axe                      | 1.2.1   | MIT           | Darshan Shah          | https://github.com/dhshah/vi-axe                         |
-| vite                        | 8.3.6   | MIT           | Vite                  | https://github.com/vitejs/vite                           |
-| vitest                      | 5.1.0   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest                     |
+| vite                        | 8.4.2   | MIT           | Vite                  | https://github.com/vitejs/vite                           |
+| vitest                      | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest                     |
 
 ---
 
@@ -150,29 +150,29 @@ This document contains the license information for third-party packages used in 
 
 | Dependency Name                           | Version | License Type  | Copyright Holder       | Source/Repository URL                                                 |
 | ----------------------------------------- | ------- | ------------- | ---------------------- | --------------------------------------------------------------------- |
-| @commitlint/cli                           | 21.2.4  | MIT           | conventional-changelog | https://github.com/conventional-changelog/commitlint                  |
-| @commitlint/config-conventional           | 21.2.4  | MIT           | conventional-changelog | https://github.com/conventional-changelog/commitlint                  |
+| @commitlint/cli                           | 21.3.0  | MIT           | conventional-changelog | https://github.com/conventional-changelog/commitlint                  |
+| @commitlint/config-conventional           | 21.3.0  | MIT           | conventional-changelog | https://github.com/conventional-changelog/commitlint                  |
 | @eslint/js                                | 10.0.1  | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                                      |
-| concurrently                              | 10.0.7  | MIT           | Kimmo Brunfeldt        | https://github.com/open-cli-tools/concurrently                        |
+| concurrently                              | 10.1.0  | MIT           | Kimmo Brunfeldt        | https://github.com/open-cli-tools/concurrently                        |
 | dotenv-cli                                | 11.1.0  | MIT           | Scott Donaldson        | https://github.com/entropitor/dotenv-cli                              |
-| eslint                                    | 10.14.0 | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                                      |
-| eslint-config-prettier                    | 10.1.8  | MIT           | Simon Lydell           | https://github.com/prettier/eslint-config-prettier                    |
-| eslint-plugin-import-x                    | 4.18.1  | MIT           | un-ts                  | https://github.com/un-ts/eslint-plugin-import-x                       |
+| eslint                                    | 10.17.0 | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                                      |
+| eslint-config-prettier                    | 10.2.0  | MIT           | Simon Lydell           | https://github.com/prettier/eslint-config-prettier                    |
+| eslint-plugin-import-x                    | 4.20.1  | MIT           | un-ts                  | https://github.com/un-ts/eslint-plugin-import-x                       |
 | eslint-plugin-react                       | 7.37.5  | MIT           | Yannick Croissant      | https://github.com/jsx-eslint/eslint-plugin-react                     |
 | eslint-plugin-react-hooks                 | 7.1.1   | MIT           | Meta Platforms, Inc.   | https://github.com/facebook/react                                     |
-| eslint-plugin-react-refresh               | 0.5.7   | MIT           | Arnaud Barré           | https://github.com/ArnaudBarre/eslint-plugin-react-refresh            |
+| eslint-plugin-react-refresh               | 0.5.8   | MIT           | Arnaud Barré           | https://github.com/ArnaudBarre/eslint-plugin-react-refresh            |
 | eslint-plugin-unicorn                     | 79.0.0  | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/eslint-plugin-unicorn                 |
-| globals                                   | 17.14.0 | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/globals                               |
+| globals                                   | 17.15.0 | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/globals                               |
 | husky                                     | 9.1.7   | MIT           | Typicode               | https://github.com/typicode/husky                                     |
-| lint-staged                               | 17.6.0  | MIT           | Andrey Okonetchnikov   | https://github.com/lint-staged/lint-staged                            |
-| prettier                                  | 3.10.1  | MIT           | Prettier               | https://github.com/prettier/prettier                                  |
-| rimraf                                    | 6.1.4   | BlueOak-1.0.0 | Isaac Z. Schlueter     | https://github.com/isaacs/rimraf                                      |
-| stylelint                                 | 18.0.0  | MIT           | stylelint              | https://github.com/stylelint/stylelint                                |
-| stylelint-config-standard                 | 41.0.0  | MIT           | stylelint              | https://github.com/stylelint/stylelint-config-standard                |
+| lint-staged                               | 17.7.0  | MIT           | Andrey Okonetchnikov   | https://github.com/lint-staged/lint-staged                            |
+| prettier                                  | 3.10.3  | MIT           | Prettier               | https://github.com/prettier/prettier                                  |
+| rimraf                                    | 6.1.5   | BlueOak-1.0.0 | Isaac Z. Schlueter     | https://github.com/isaacs/rimraf                                      |
+| stylelint                                 | 18.2.0  | MIT           | stylelint              | https://github.com/stylelint/stylelint                                |
+| stylelint-config-standard                 | 41.1.0  | MIT           | stylelint              | https://github.com/stylelint/stylelint-config-standard                |
 | stylelint-no-unsupported-browser-features | 8.1.2   | MIT           | Cédric Delpoux         | https://github.com/RJWadley/stylelint-no-unsupported-browser-features |
 | typescript                                | 6.0.3   | Apache-2.0    | Microsoft Corporation  | https://github.com/microsoft/TypeScript                               |
-| typescript-eslint                         | 8.72.2  | MIT           | TypeScript ESLint      | https://github.com/typescript-eslint/typescript-eslint                |
-| vitest                                    | 5.1.0   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest                                  |
+| typescript-eslint                         | 8.75.0  | MIT           | TypeScript ESLint      | https://github.com/typescript-eslint/typescript-eslint                |
+| vitest                                    | 5.1.2   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest                                  |
 
 ---
 
@@ -181,16 +181,16 @@ This document contains the license information for third-party packages used in 
 | Dependency Name        | Version | License Type  | Copyright Holder       | Source/Repository URL                              |
 | ---------------------- | ------- | ------------- | ---------------------- | -------------------------------------------------- |
 | @eslint/js             | 10.0.1  | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                   |
-| @types/node            | 24.19.2 | MIT           | DefinitelyTyped        | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @vitest/coverage-v8    | 5.1.0   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest               |
+| @types/node            | 24.19.5 | MIT           | DefinitelyTyped        | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| @vitest/coverage-v8    | 5.1.2   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest               |
 | date-fns               | 4.4.0   | MIT           | Sasha Koss, Lesha Koss | https://github.com/date-fns/date-fns               |
-| eslint                 | 10.14.0 | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                   |
-| eslint-config-prettier | 10.1.8  | MIT           | Simon Lydell           | https://github.com/prettier/eslint-config-prettier |
-| globals                | 17.14.0 | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/globals            |
-| prettier               | 3.10.1  | MIT           | Prettier               | https://github.com/prettier/prettier               |
-| rimraf                 | 6.1.4   | BlueOak-1.0.0 | Isaac Z. Schlueter     | https://github.com/isaacs/rimraf                   |
+| eslint                 | 10.17.0 | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                   |
+| eslint-config-prettier | 10.2.0  | MIT           | Simon Lydell           | https://github.com/prettier/eslint-config-prettier |
+| globals                | 17.15.0 | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/globals            |
+| prettier               | 3.10.3  | MIT           | Prettier               | https://github.com/prettier/prettier               |
+| rimraf                 | 6.1.5   | BlueOak-1.0.0 | Isaac Z. Schlueter     | https://github.com/isaacs/rimraf                   |
 | typescript             | 6.0.3   | Apache-2.0    | Microsoft Corporation  | https://github.com/microsoft/TypeScript            |
-| vitest                 | 5.1.0   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest               |
+| vitest                 | 5.1.2   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest               |
 
 ---
 
@@ -924,6 +924,8 @@ This document covers direct dependencies only. For a complete list of all transi
 pnpm licenses list --json
 ```
 
+This branch also raises three transitive packages through `pnpm-workspace.yaml` overrides: `mysql2` 3.27.0 (MIT, an unused optional dependency of Prisma), `parse5` 8.1.1 (MIT, used only by test and lint tooling), and `semver` 6.3.2 / 7.8.6 (ISC, used by dev tooling and by `jsonwebtoken` at runtime). These are not part of the direct-dependency tables or the license summary counts above, and their licenses remain compatible with Apache-2.0.
+
 ### Runtime & Toolchain Rationale
 
 Node.js, pnpm, nginx, PostgreSQL, and Caddy are third-party software consumed by Scrumooth at build time and/or runtime. Best practice for accurate and complete third-party notices is to acknowledge them in addition to npm dependencies, because:
@@ -943,5 +945,6 @@ This document should be updated whenever:
 
 ---
 
-**Document Version:** 3.9  
-**Generated:** December 10, 2026
+**Document Version:** 3.10
+
+**Generated:** December 22, 2026
