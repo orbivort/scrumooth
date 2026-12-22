@@ -31,8 +31,8 @@ Gestire un secondo strumento ha un costo reale — qualcos'altro da distribuire,
 Prova subito Scrumooth nel tuo browser, senza alcuna installazione. La demo viene eseguita con dati simulati (nessun backend necessario), così puoi esplorare immediatamente l'intero ciclo di vita di Scrum.
 
 <p align="center">
-  <a href="https://orbivort.github.io/scrumooth/" target="_blank" rel="noopener noreferrer">
-    <strong>👉 Avvia la demo dal vivo su GitHub Pages</strong>
+  <a href="https://demo.scrumooth.orbivort.com/" target="_blank" rel="noopener noreferrer">
+    <strong>👉 Avvia la demo dal vivo su Cloudflare Pages</strong>
   </a>
 </p>
 
@@ -318,7 +318,7 @@ scrumooth/
 ├── k6/                       # Scenari di test di carico (k6)
 │   └── scripts/scenarios/    # scenari di test di carico predefiniti
 ├── scripts/                  # Script di build e di utilità
-├── .github/workflows/        # CI, Release e distribuzione GitHub Pages
+├── .github/workflows/        # CI, Release e distribuzione Cloudflare Pages
 ├── docker-compose.yml        # Docker Compose di produzione
 ├── docker-compose.dev.yml    # Docker Compose di sviluppo
 ├── CHANGELOG.md              # Cronologia delle versioni
@@ -559,9 +559,9 @@ docker build --build-arg NPM_REGISTRY=https://your_mirror_url --build-arg APT_MI
 
 Consulta [`docs/deployment/DEPLOYMENT.md`](docs/deployment/DEPLOYMENT.md) per la guida completa alla distribuzione in produzione, che copre la configurazione dell'ambiente, la migrazione del database, la configurazione del reverse proxy e le migliori pratiche operative.
 
-### Distribuzione della demo su GitHub Pages
+### Distribuzione della demo su Cloudflare Pages
 
-Il branch `main` viene distribuito automaticamente su GitHub Pages tramite il workflow [`Deploy to GitHub Pages`](.github/workflows/deploy-github-pages.yml), utilizzando una **Mock API** in memoria (nessun backend o database richiesto). Consulta la [Demo dal vivo](#live-demo) qui sopra per provarla.
+Il branch `main` viene distribuito automaticamente su Cloudflare Pages (`demo.scrumooth.orbivort.com`) tramite il workflow [`Deploy to Cloudflare Pages`](.github/workflows/deploy-pages.yml), utilizzando una **Mock API** in memoria (nessun backend o database richiesto). Consulta la [Demo dal vivo](#live-demo) qui sopra per provarla.
 
 <a id="documentation"></a>
 

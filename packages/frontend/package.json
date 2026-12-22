@@ -62,9 +62,9 @@
     "test:e2e:ci": "cross-env E2E_BROWSERS=desktop playwright test",
     "generate:icon-types": "tsx ../../scripts/utility/generate-icon-types.ts",
     "generate:icon-types:watch": "tsx ../../scripts/utility/generate-icon-types.ts --watch",
-    "build:github-pages": "tsc -b && vite build --mode demo",
-    "preview:github-pages": "vite preview --mode demo",
-    "serve:github-pages": "vite preview --mode demo --host",
+    "build:pages": "tsc -b && vite build --mode demo",
+    "preview:pages": "vite preview --mode demo",
+    "serve:pages": "vite preview --mode demo --host",
     "i18n:extract:ast": "i18next-cli extract --config i18next.config.ts"
   },
   "dependencies": {

@@ -1,0 +1,7 @@
+# Cloudflare Pages project for the backend-free demo build.
+# Deployments are run by .github/workflows/deploy-pages.yml via
+# `wrangler pages deploy`
+# to this project in the Cloudflare dashboard.
+name = "scrumooth"
+pages_build_output_dir = "./packages/frontend/dist"
+compatibility_date = "2026-12-22"

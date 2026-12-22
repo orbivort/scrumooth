@@ -31,8 +31,8 @@ Ein zweites Werkzeug zu betreiben, kostet wirklich etwas — etwas, das bereitge
 Probieren Sie Scrumooth sofort in Ihrem Browser aus — keine Installation erforderlich. Die Demo läuft mit Mock-Daten (kein Backend erforderlich), sodass Sie den gesamten Scrum-Lebenszyklus sofort erkunden können.
 
 <p align="center">
-  <a href="https://orbivort.github.io/scrumooth/" target="_blank" rel="noopener noreferrer">
-    <strong>👉 Live-Demo auf GitHub Pages starten</strong>
+  <a href="https://demo.scrumooth.orbivort.com/" target="_blank" rel="noopener noreferrer">
+    <strong>👉 Live-Demo auf Cloudflare Pages starten</strong>
   </a>
 </p>
 
@@ -559,9 +559,9 @@ docker build --build-arg NPM_REGISTRY=https://your_mirror_url --build-arg APT_MI
 
 Vollständige Anleitung zum Produktions-Deployment mit Umgebungskonfiguration, Datenbankmigration, Reverse-Proxy-Einrichtung und operativen Best Practices finden Sie in [`docs/deployment/DEPLOYMENT.md`](docs/deployment/DEPLOYMENT.md).
 
-### Demo-Deployment auf GitHub Pages
+### Demo-Deployment auf Cloudflare Pages
 
-Der `main`-Branch wird über den Workflow [`Deploy to GitHub Pages`](.github/workflows/deploy-github-pages.yml) automatisch auf GitHub Pages bereitgestellt, unter Verwendung einer In-Memory-**Mock-API** (kein Backend oder keine Datenbank erforderlich). Probieren Sie es über die [Live-Demo](#live-demo) oben aus.
+Der `main`-Branch wird über den Workflow [`Deploy to Cloudflare Pages`](.github/workflows/deploy-pages.yml) automatisch auf Cloudflare Pages (`demo.scrumooth.orbivort.com`) bereitgestellt, unter Verwendung einer In-Memory-**Mock-API** (kein Backend oder keine Datenbank erforderlich). Probieren Sie es über die [Live-Demo](#live-demo) oben aus.
 
 <a id="documentation"></a>
 
