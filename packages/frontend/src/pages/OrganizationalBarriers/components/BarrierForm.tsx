@@ -3,7 +3,8 @@
 // Controlled local state with manual validation, matching how forms are built in this codebase
 // (there is no react-hook-form/zod on the frontend). The one rule the form mirrors from the API is
 // the one the API refuses: a barrier cannot reach RESOLVED or CLOSED without a written resolution.
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   BARRIER_PRIORITIES,

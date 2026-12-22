@@ -4,7 +4,8 @@
 // panel owns everything the list itself needs: queries, the create/detail/delete dialogs, the
 // resolution collection and the escalation entry point. It renders only while its tab is active,
 // so the register's queries never compete with the list's on first paint.
-import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import type React from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';

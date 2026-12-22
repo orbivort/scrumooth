@@ -1,4 +1,5 @@
-import React, { useRef, useCallback } from 'react';
+import type React from 'react';
+import { useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatLocaleDate } from '@scrumooth/shared';
 

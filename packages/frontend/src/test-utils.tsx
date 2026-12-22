@@ -3,7 +3,7 @@
    (AllProviders) and helper functions (createTestQueryClient, renderWithProviders,
    createMockUser, etc.) for use in tests. Separating these would reduce cohesion
    and make the testing API less ergonomic. */
-import React from 'react';
+import type React from 'react';
 import { render, type RenderOptions, type RenderResult } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { I18nextProvider } from 'react-i18next';

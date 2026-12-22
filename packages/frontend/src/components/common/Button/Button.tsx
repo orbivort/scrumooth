@@ -1,5 +1,6 @@
 /* eslint-disable icon-rules/no-inline-svg -- Loading spinner animation, not a static icon */
-import React, { forwardRef } from 'react';
+import type React from 'react';
+import { forwardRef } from 'react';
 
 import styles from './Button.module.css';
 

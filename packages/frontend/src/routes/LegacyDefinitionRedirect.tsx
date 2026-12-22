@@ -5,7 +5,7 @@
 //
 // A retired address that named a tab names the section that replaced it, so a bookmark lands on the
 // agreement it meant rather than at the top of a page it has to search.
-import React from 'react';
+import type React from 'react';
 import { Navigate, useLocation } from 'react-router';
 
 /** The retired `?tab=` values, mapped to the section of the Definition tab each one meant. */

@@ -18,7 +18,8 @@
  * />
  */
 
-import React, { memo } from 'react';
+import type React from 'react';
+import { memo } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';

@@ -9,7 +9,8 @@
 //
 // Controlled and uncontrolled use are both supported. A caller that has to open the block for its own
 // reason -- a drift notice the team has to see -- supplies `open` and owns the state.
-import React, { useCallback, useId, useState } from 'react';
+import type React from 'react';
+import { useCallback, useId, useState } from 'react';
 
 import { ChevronDownIcon } from '../Icons';
 

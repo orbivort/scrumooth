@@ -1,6 +1,7 @@
 ﻿// Main Application Component
 
-import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import type React from 'react';
+import { useState, useEffect, useCallback, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';

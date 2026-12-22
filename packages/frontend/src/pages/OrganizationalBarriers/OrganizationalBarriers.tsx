@@ -8,7 +8,8 @@
 //
 // The module shell (`pages/Impediments/Impediments.tsx`) owns the page header and the tab strip,
 // so this panel renders its content and its own toolbar, never a page title.
-import React, { useCallback, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import {

@@ -1,6 +1,7 @@
 // Data Export Button Component
 
-import React, { useCallback, useRef, useEffect } from 'react';
+import type React from 'react';
+import { useCallback, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useDataExport } from '../../../../hooks/useDataExport';

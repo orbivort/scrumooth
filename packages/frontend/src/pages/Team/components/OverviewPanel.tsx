@@ -5,7 +5,7 @@
 // history read back: completed Sprints, the points they carried, the average velocity trend and the
 // share of each Sprint Backlog that was finished. Both come from reads the page already made; the
 // panel owns them so switching to another tab does no work here.
-import React from 'react';
+import type React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { formatLocaleDate } from '@scrumooth/shared';

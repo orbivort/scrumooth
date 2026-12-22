@@ -1,6 +1,6 @@
 // Page Header Component
 
-import React from 'react';
+import type React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ArrowLeftIcon } from '../Icons';

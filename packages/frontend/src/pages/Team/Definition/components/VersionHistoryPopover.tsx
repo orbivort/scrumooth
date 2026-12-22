@@ -10,7 +10,8 @@
 // page behind it.
 //
 // Nothing is fetched until the panel is opened, so no page load pays for a history nobody asked for.
-import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatLocaleDate } from '@scrumooth/shared';
 import type { DefinitionType } from '@scrumooth/shared';

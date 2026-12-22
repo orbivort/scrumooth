@@ -1,6 +1,6 @@
 // Nav Tooltip Component
 
-import React from 'react';
+import type React from 'react';
 import { createPortal } from 'react-dom';
 
 import styles from './NavTooltip.module.css';

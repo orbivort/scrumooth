@@ -9,7 +9,8 @@
 // shown beside the member list and the one shown here are the same signal, and one component keeps
 // them from disagreeing about what the team covers. What this panel adds is the recording, which is
 // the Scrum Master's act and belongs where the assessment is written.
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   SKILL_COVERAGES,

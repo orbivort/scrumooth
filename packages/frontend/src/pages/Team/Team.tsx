@@ -9,7 +9,8 @@
 // The Definition tab is where the Scrum Guide's own artifact is authored: the Definition of Done is
 // the commitment of the Increment, so it is read and changed where the team is, by any team member --
 // not in a settings screen and not by one role.
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';

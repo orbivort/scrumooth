@@ -7,7 +7,8 @@
 //
 // It renders in the section that provoked the refusal rather than in a toast, so the reason stays
 // next to what it is about and does not vanish before it has been read.
-import React, { useId } from 'react';
+import type React from 'react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { GateRefusalView } from './useGateRefusal';

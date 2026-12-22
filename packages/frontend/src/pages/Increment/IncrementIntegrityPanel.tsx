@@ -1,7 +1,8 @@
 // IncrementIntegrityPanel
 // Displays the Increment integration verification status, the list of
 // integration tests, a form to add a new test, and the dependency chain.
-import React, { useMemo, useState } from 'react';
+import type React from 'react';
+import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 

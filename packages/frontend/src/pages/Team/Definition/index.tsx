@@ -16,7 +16,8 @@
 // while a translation namespace is fetched. Each section owns its own read, its own states and its own
 // edit affordance, so no section can render another's refusal as its own content -- and the count the
 // navigation shows is published by the section that read it, never derived a second time here.
-import React, { Suspense } from 'react';
+import type React from 'react';
+import { Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { EmptyState } from '../../../components/EmptyState';

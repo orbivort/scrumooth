@@ -2,7 +2,8 @@
 // Records and displays the written attestation that an Increment is "in usable condition" —
 // the evidence a "usable" label cannot carry by itself. Required before the Increment can be
 // verified or delivered, so it is the team's record of what they checked and when.
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { formatLocaleDate } from '@scrumooth/shared';

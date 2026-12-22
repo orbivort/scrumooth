@@ -1,4 +1,5 @@
-import React, { Component, type ErrorInfo } from 'react';
+import type React from 'react';
+import { Component, type ErrorInfo } from 'react';
 import { withTranslation, type WithTranslation } from 'react-i18next';
 
 import { logger } from '../../../utils/logger';

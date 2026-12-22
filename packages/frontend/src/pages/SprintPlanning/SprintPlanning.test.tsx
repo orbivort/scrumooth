@@ -1541,8 +1541,8 @@ describe('SprintPlanning Integration Tests', () => {
         status: 'COMPLETED',
       });
       const futureSprint = createMockGeneratedSprint({
-        startDate: '2026-12-01',
-        endDate: '2026-12-14',
+        startDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        endDate: new Date(Date.now() + 44 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         status: 'PLANNED',
       });
 

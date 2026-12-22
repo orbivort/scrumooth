@@ -5,7 +5,8 @@
 // Provides two distinct modes:
 //  - View mode: read-only, formatted display of the saved notes with an "Edit" action.
 //  - Edit mode: editable textarea with validation, dirty-state tracking and save/cancel.
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime, normalizeLocale, type SmNotesRevision } from '@scrumooth/shared';
 

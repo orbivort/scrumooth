@@ -1,5 +1,6 @@
 /* eslint-disable icon-rules/no-inline-svg -- Dynamic icons from config and loading spinner */
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import type React from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './StatusSelector.module.css';

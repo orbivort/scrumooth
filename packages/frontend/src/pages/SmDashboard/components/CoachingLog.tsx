@@ -4,7 +4,8 @@
 // cross-functionality -- leave no trace in any artifact, which is why they were invisible on this
 // dashboard. This section is that surface: a composer and the log itself. The server serializes it
 // only for the team's Scrum Master, so the page never has to decide who may read it.
-import React, { useCallback, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { COACHING_TOPICS, CoachingTopic } from '@scrumooth/shared';

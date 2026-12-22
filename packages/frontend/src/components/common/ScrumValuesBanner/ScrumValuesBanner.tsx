@@ -1,7 +1,8 @@
 // ScrumValuesBanner
 // Subtle rotating banner that highlights one of the five Scrum Values with
 // its definition to keep the team's attention on the values.
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import styles from './ScrumValuesBanner.module.css';

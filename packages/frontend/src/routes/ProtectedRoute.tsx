@@ -7,7 +7,8 @@
 //
 // A refusal is rendered, not redirected: a stale bookmark should show why the page is not for the
 // reader and leave them a way onward, rather than silently landing them somewhere else.
-import React, { useEffect, useState } from 'react';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 

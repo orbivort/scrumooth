@@ -1,7 +1,8 @@
 // HealthCheckSurvey
 // Lets a team member submit their 1-5 rating for each of the five Scrum Values,
 // with an optional anonymous flag.
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 

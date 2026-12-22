@@ -19,7 +19,8 @@
 // It reads nothing itself except the two things only it needs -- the directory it may adopt from and
 // the shared agreement it reviews -- and reports every refusal through the shared gate renderer, so a
 // refusal arrives with its rule and its remedy rather than as a sentence to interpret.
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { formatLocaleDate, GATE_CODES } from '@scrumooth/shared';

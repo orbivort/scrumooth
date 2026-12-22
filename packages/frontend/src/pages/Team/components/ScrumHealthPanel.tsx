@@ -9,7 +9,8 @@
 // Which Definition of Done governs the team used to live here, as a third panel. It is a governance
 // fact about a commitment rather than a reading of the team's health, so it moved to the Definition
 // tab, beside the commitment it decides -- where the criteria it applies to are on screen.
-import React, { useCallback, useState } from 'react';
+import type React from 'react';
+import { useCallback, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { UserRole } from '@scrumooth/shared';

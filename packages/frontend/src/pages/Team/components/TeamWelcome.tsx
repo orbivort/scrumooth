@@ -3,7 +3,7 @@
 // It is a starting point, not an error: the two ways into a team (create one, or be invited to one)
 // are the only actions, and the capabilities below explain what the team surface will hold once one
 // exists. It lives apart from the module shell because it shares none of the module's data or tabs.
-import React from 'react';
+import type React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { NavigateFunction } from 'react-router';
 

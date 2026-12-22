@@ -4,7 +4,8 @@
 // do nothing about it. The dialog prefills the barrier from the impediment, links the two records,
 // and refuses a second escalation of the same impediment (the server refuses it too, with a gate
 // code, so a stale page cannot record the same problem twice).
-import React, { useCallback, useEffect, useState } from 'react';
+import type React from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   BARRIER_PRIORITIES,

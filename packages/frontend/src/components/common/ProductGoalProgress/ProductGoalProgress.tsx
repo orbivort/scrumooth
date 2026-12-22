@@ -1,7 +1,7 @@
 // ProductGoalProgress
 // Displays a Product Goal with its success metrics and progress bars for
 // completed backlog items and story points.
-import React from 'react';
+import type React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ProgressBar } from '../Page/ProgressBar';

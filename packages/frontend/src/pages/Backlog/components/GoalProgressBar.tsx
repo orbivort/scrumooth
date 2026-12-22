@@ -7,7 +7,7 @@
  * @module pages/Backlog/components/GoalProgressBar
  */
 
-import React from 'react';
+import type React from 'react';
 
 import { ItemStatus, type ProductBacklogItem, type ProductGoal } from '../../../types';
 
