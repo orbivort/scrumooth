@@ -32,7 +32,7 @@ Try Scrumooth instantly in your browser — no installation required. The demo r
 
 <p align="center">
   <a href="https://demo.scrumooth.orbivort.com/" target="_blank" rel="noopener noreferrer">
-    <strong>👉 Launch the Live Demo on Cloudflare Pages</strong>
+    <strong>👉 Launch the Live Demo</strong>
   </a>
 </p>
 
@@ -318,7 +318,7 @@ scrumooth/
 ├── k6/                       # Load testing scenarios (k6)
 │   └── scripts/scenarios/    # pre-built load test scenarios
 ├── scripts/                  # Build and utility scripts
-├── .github/workflows/        # CI, Release, and Cloudflare Pages deployment
+├── .github/workflows/        # CI, Release, and Pages deployment
 ├── docker-compose.yml        # Production Docker Compose
 ├── docker-compose.dev.yml    # Development Docker Compose
 ├── CHANGELOG.md              # Version history
@@ -559,9 +559,9 @@ docker build --build-arg NPM_REGISTRY=https://your_mirror_url --build-arg APT_MI
 
 See [`docs/deployment/DEPLOYMENT.md`](docs/deployment/DEPLOYMENT.md) for full production deployment guidance covering environment configuration, database migration, reverse-proxy setup, and operational best practices.
 
-### Demo Deployment on Cloudflare Pages
+### Demo Deployment on Pages
 
-The `main` branch is automatically deployed to Cloudflare Pages (`demo.scrumooth.orbivort.com`) via the [`Deploy to Cloudflare Pages`](.github/workflows/deploy-pages.yml) workflow, using an in-memory **mock API** (no backend or database required). See the [Live Demo](#live-demo) above to try it.
+The `main` branch is automatically deployed to Pages (`demo.scrumooth.orbivort.com`) via the [`Deploy to Pages`](.github/workflows/deploy-pages.yml) workflow, using an in-memory **mock API** (no backend or database required). See the [Live Demo](#live-demo) above to try it.
 
 <a id="documentation"></a>
 

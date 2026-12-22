@@ -26,7 +26,7 @@ export function startMockWorker(): Promise<void> {
     .start({
       serviceWorker: {
         // The script lives in `public/`, so it is served from the app's base path:
-        // `/` in development and on the Cloudflare Pages demo, `/scrumooth/` when
+        // `/` in development and on the Pages demo, `/scrumooth/` when
         // self-hosted under a sub-directory.
         url: `${import.meta.env.BASE_URL}mockServiceWorker.js`,
       },

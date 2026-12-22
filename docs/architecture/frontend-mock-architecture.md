@@ -90,7 +90,7 @@ Three guarantees keep mock mode out of a real deployment:
    served to users.
 3. **A dedicated demo mode.** `--mode demo`, backed by the committed
    `packages/frontend/.env.demo`, is the only supported way to ship a build with
-   mocks enabled. The Cloudflare Pages workflow uses it.
+   mocks enabled. The Pages workflow uses it.
 
 ## Identity: the session, not a singleton
 

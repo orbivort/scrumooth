@@ -126,7 +126,7 @@ export default defineConfig(({ mode }) => {
   });
 
   // Base path for deployments served from a sub-path (default '/' for root domains
-  // such as the Cloudflare Pages demo). For sub-directory hosting, set
+  // such as the Pages demo). For sub-directory hosting, set
   // VITE_BASE_PATH='/repo-name/'.
   const base = env.VITE_BASE_PATH || '/';
 
