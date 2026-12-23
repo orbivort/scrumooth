@@ -5,12 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.1.6] - 2026-12-23
 
 ### Security
 
-- Remediate the four remaining dependency advisories reported by `pnpm audit` (2 high, 2 moderate),
-  so the audit reports no known vulnerabilities:
+- Remediate all eleven dependency advisories reported by `pnpm audit` (4 high, 7 moderate), so
+  the audit reports no known vulnerabilities:
   - `mysql2` 3.24.6 → 3.27.0 — **transitive tooling dependency**, pulled by `prisma` (which pins
     3.24.4) through the existing `mysql2` override in `pnpm-workspace.yaml`. Fixes **high** severity
     SQL injection under the server's `NO_BACKSLASH_ESCAPES` SQL mode
@@ -29,6 +29,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     Fixes the same **moderate** ReDoS advisory on the 6.x line
     ([GHSA-rfgr-cjwv-66j6](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)); lifted via a scoped
     `semver@^6.0.0` override so the 6.x and 7.x consumers keep their major versions
+  - `domutils` 4.0.2 → 4.1.2 — **transitive production dependency**, pulled by `htmlparser2` through
+    `sanitize-html` and `@types/sanitize-html` (backend runtime). Fixes **high** severity excessive
+    CPU use in `removeSubsets()` on deeply nested or wide documents
+    ([GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf)) and in `getFeed()`
+    when nested feed items multiply media objects
+    ([GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr)), plus **moderate**
+    severity quadratic-time `find()`/`findAll()`
+    ([GHSA-qx47-vpjg-465w](https://github.com/advisories/GHSA-qx47-vpjg-465w)), call stack overflow
+    during text extraction ([GHSA-f3vc-4w2g-4762](https://github.com/advisories/GHSA-f3vc-4w2g-4762)),
+    call stack overflow in `findOne()`/`existsOne()`/`getElementById()`
+    ([GHSA-5pwf-qwq7-cwxj](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj)), and quadratic-time
+    node position comparison ([GHSA-pvqx-4ghw-x6gp](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp));
+    applied via a new `domutils` override in `pnpm-workspace.yaml` (4.0.3 was never published, so
+    4.1.0 is the first patched release)
+  - `postcss-selector-parser` 7.1.6 → 7.2.1 — **transitive development dependency**, pulled by
+    `stylelint` and its `@csstools/*` helpers through the existing `postcss-selector-parser` override
+    in `pnpm-workspace.yaml`. Fixes **moderate** severity quadratic complexity in selector parsing
+    allowing CPU exhaustion ([GHSA-67xj-gfww-g738](https://github.com/advisories/GHSA-67xj-gfww-g738));
+    used only by lint tooling, absent from the backend runtime tree and the shipped frontend bundle
 
 ## [3.1.5] - 2026-12-10
 
