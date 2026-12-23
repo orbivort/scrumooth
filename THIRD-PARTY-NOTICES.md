@@ -4,7 +4,7 @@ This document contains the license information for third-party packages used in 
 
 **Project:** Scrumooth — The self-hosted Scrum Guide enforcement layer
 **License:** Apache-2.0
-**Last Updated:** December 10, 2026
+**Last Updated:** December 23, 2026
 
 ---
 
@@ -41,7 +41,7 @@ This document contains the license information for third-party packages used in 
 | i18next                   | 26.7.2  | MIT          | i18next                       | https://github.com/i18next/i18next                                 |
 | intl-pluralrules          | 2.0.1   | ISC          | Eemeli Aro                    | https://github.com/eemeli/intl-pluralrules                         |
 | jsonwebtoken              | 9.0.3   | MIT          | Auth0, Inc.                   | https://github.com/auth0/node-jsonwebtoken                         |
-| node-cron                 | 4.6.0   | MIT          | Lucas Merencia                | https://github.com/merencia/node-cron                              |
+| node-cron                 | 4.6.0   | ISC          | Lucas Merencia                | https://github.com/node-cron/node-cron                             |
 | nodemailer                | 10.4.0  | MIT-0        | Andris Reinman                | https://github.com/nodemailer/nodemailer                           |
 | resolve-accept-language   | 3.2.2   | MIT          | Nicolas Bouvrette             | https://github.com/resolve-accept-language/resolve-accept-language |
 | sanitize-html             | 2.18.1  | MIT          | Apostrophe Technologies, Inc. | https://github.com/apostrophecms/sanitize-html                     |
@@ -65,7 +65,7 @@ This document contains the license information for third-party packages used in 
 | @types/express         | 5.0.6   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/jsonwebtoken    | 9.0.10  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/node            | 24.19.2 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/node-cron       | 3.0.11  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
+| @types/node-cron       | 4.6.0   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/sanitize-html   | 2.16.2  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/supertest       | 7.2.1   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @vitest/coverage-v8    | 5.1.0   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
@@ -80,6 +80,8 @@ This document contains the license information for third-party packages used in 
 | tsx                    | 4.23.15 | MIT           | Hiroki Osame          | https://github.com/privatenumber/tsx               |
 | typescript             | 6.0.3   | Apache-2.0    | Microsoft Corporation | https://github.com/microsoft/TypeScript            |
 | vitest                 | 5.1.0   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
+
+> **Note:** `@types/node-cron` 4.6.0 is a deprecated stub types definition: `node-cron` 4.6.0 ships its own TypeScript declarations, and the stub simply depends on `node-cron` to re-export them. Its MIT license is retained here for completeness.
 
 ---
 
@@ -898,10 +900,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 | License Type       | Package Count | Percentage |
 | ------------------ | ------------- | ---------- |
-| MIT                | 113           | 84.3%      |
+| MIT                | 112           | 83.6%      |
 | Apache-2.0         | 9             | 6.7%       |
 | BlueOak-1.0.0      | 4             | 3.0%       |
-| ISC                | 2             | 1.5%       |
+| ISC                | 3             | 2.2%       |
 | BSD-2-Clause       | 2             | 1.5%       |
 | MPL-2.0            | 1             | 0.7%       |
 | MIT-0              | 1             | 0.7%       |
@@ -914,7 +916,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Compliance Statement
 
-All dependencies listed in this document use open-source licenses that are compatible with the Apache-2.0 license under which Scrumooth is distributed. No GPL, LGPL, or AGPL licenses are present in the direct dependency tree. `MIT-0` (MIT No Attribution), used by `nodemailer`, is the permissive MIT license with the attribution clause removed; it adds no obligations beyond those of MIT. `MPL-2.0`, used by `@axe-core/playwright`, is a file-level (weak) copyleft license: it only requires that modifications to the MPL-covered files themselves be published under MPL-2.0, and it is compatible with Apache-2.0 for unmodified use. The package is a development-only dependency used by the Playwright end-to-end accessibility tests and is not part of the shipped backend runtime or frontend bundle, so no MPL-covered code is distributed in production artifacts. `BlueOak-1.0.0`, used by `rimraf`, is a permissive license from the Blue Oak Council whose only condition is that recipients receive the license text or a link to it; it is used by development/build tooling only. The bundled Inter font is distributed under the SIL Open Font License 1.1, which permits bundling and redistribution with software and is compatible with Apache-2.0. The PostgreSQL server is distributed under the permissive PostgreSQL License, and nginx under the BSD-2-Clause license, both compatible with Apache-2.0.
+All dependencies listed in this document use open-source licenses that are compatible with the Apache-2.0 license under which Scrumooth is distributed. No GPL, LGPL, or AGPL licenses are present in the direct dependency tree. `ISC`, used by `node-cron` and `intl-pluralrules`, is a permissive license compatible with Apache-2.0 that requires retention of the copyright and permission notices. `MIT-0` (MIT No Attribution), used by `nodemailer`, is the permissive MIT license with the attribution clause removed; it adds no obligations beyond those of MIT. `MPL-2.0`, used by `@axe-core/playwright`, is a file-level (weak) copyleft license: it only requires that modifications to the MPL-covered files themselves be published under MPL-2.0, and it is compatible with Apache-2.0 for unmodified use. The package is a development-only dependency used by the Playwright end-to-end accessibility tests and is not part of the shipped backend runtime or frontend bundle, so no MPL-covered code is distributed in production artifacts. `BlueOak-1.0.0`, used by `rimraf`, is a permissive license from the Blue Oak Council whose only condition is that recipients receive the license text or a link to it; it is used by development/build tooling only. The bundled Inter font is distributed under the SIL Open Font License 1.1, which permits bundling and redistribution with software and is compatible with Apache-2.0. The PostgreSQL server is distributed under the permissive PostgreSQL License, and nginx under the BSD-2-Clause license, both compatible with Apache-2.0.
 
 ### Transitive Dependencies
 
@@ -943,5 +945,5 @@ This document should be updated whenever:
 
 ---
 
-**Document Version:** 3.9  
-**Generated:** December 10, 2026
+**Document Version:** 3.10  
+**Generated:** December 23, 2026
