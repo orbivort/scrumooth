@@ -81,7 +81,8 @@ overrides:
   moment: ^2.31.0 # Fixed: moment.locale() path traversal (CVE-2022-24785 bypass), patched in 2.31.0; transitive dep of file-stream-rotator (via winston-daily-rotate-file), which only uses moment()/.format(), never moment.locale()
   proxy-addr: ^2.0.8 # Fixed: GHSA-jqcg-44mw-7w3h critical severity IP spoofing via IPv4-mapped IPv6 trust subnet; transitive runtime dep of express and express-rate-limit (Express pins ~2.0.7)
   source-map-js: ^1.2.2 # Fixed: GHSA-68fv-2mgg-jv7q high severity event-loop DoS via indexed source-map section offsets; transitive dep of postcss, css-tree, vite, and jsdom (build/test tooling only)
-  postcss-selector-parser: ^7.1.6 # Fixed: GHSA-rj75-hqrm-r3gf moderate severity quadratic complexity in flat selector parsing (CPU exhaustion); transitive dep of stylelint (dev tooling only)
+  postcss-selector-parser: ^7.1.8 # Fixed: GHSA-rj75-hqrm-r3gf moderate severity quadratic complexity in flat selector parsing (CPU exhaustion), plus GHSA-67xj-gfww-g738 moderate (quadratic complexity in selector parsing allows CPU exhaustion); transitive dep of stylelint (dev tooling only)
+  domutils: ^4.1.2 # Fixed: GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr high (excessive CPU in removeSubsets() and getFeed()), plus GHSA-5pwf-qwq7-cwxj and GHSA-f3vc-4w2g-4762 moderate (call stack overflow in findOne()/existsOne()/getElementById() and text extraction) and GHSA-qx47-vpjg-465w and GHSA-pvqx-4ghw-x6gp moderate (quadratic time in find()/findAll() and node position comparison); transitive dep of htmlparser2 via sanitize-html and @types/sanitize-html (backend runtime); 4.0.3 was never published, so 4.1.0 is the first patched release
   # minimatch is deliberately NOT overridden wholesale (GHSA-g3hv-75wg-m249): the eslint and
   # stylelint toolchain still pins consumers to APIs that were removed upstream - multimatch@5 (via
   # doiuse) calls `minimatch.match` (gone in v10), and the 3.x/10.x copies pulled by
