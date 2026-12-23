@@ -1536,13 +1536,13 @@ describe('SprintPlanning Integration Tests', () => {
   describe('Past sprints filtering', () => {
     it('should not show past sprints in dropdown', async () => {
       const pastSprint = createMockGeneratedSprint({
-        startDate: '2025-01-01',
-        endDate: '2025-01-14',
+        startDate: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        endDate: new Date(Date.now() - 77 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         status: 'COMPLETED',
       });
       const futureSprint = createMockGeneratedSprint({
-        startDate: '2026-12-01',
-        endDate: '2026-12-14',
+        startDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        endDate: new Date(Date.now() + 43 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         status: 'PLANNED',
       });
 
