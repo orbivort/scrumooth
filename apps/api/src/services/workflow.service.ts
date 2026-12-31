@@ -872,8 +872,8 @@ class WorkflowService {
   /**
    * Get workflow states for entity type
    */
-  async getWorkflowStates(entityType: string): Promise<WorkflowState[]> {
-    const workflow = await this.getWorkflowByEntityType(entityType);
+  async getWorkflowStates(entityType: string, userId?: string): Promise<WorkflowState[]> {
+    const workflow = await this.getWorkflowByEntityType(entityType, userId);
     if (!workflow) {
       throw new NotFoundError(`Workflow for entity type ${entityType}`);
     }
@@ -883,8 +883,8 @@ class WorkflowService {
   /**
    * Get workflow transitions for entity type
    */
-  async getWorkflowTransitions(entityType: string): Promise<WorkflowTransition[]> {
-    const workflow = await this.getWorkflowByEntityType(entityType);
+  async getWorkflowTransitions(entityType: string, userId?: string): Promise<WorkflowTransition[]> {
+    const workflow = await this.getWorkflowByEntityType(entityType, userId);
     if (!workflow) {
       throw new NotFoundError(`Workflow for entity type ${entityType}`);
     }
@@ -1152,7 +1152,7 @@ class WorkflowService {
     userId: string | undefined,
     userRoles: string[],
   ): Promise<WorkflowTransition[]> {
-    const workflow = await this.getWorkflowByEntityType(entityType);
+    const workflow = await this.getWorkflowByEntityType(entityType, userId);
     if (!workflow) {
       return [];
     }

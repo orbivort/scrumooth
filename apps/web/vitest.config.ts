@@ -19,6 +19,7 @@ export default defineConfig({
     globalSetup: ['./src/globalSetup.ts'],
     setupFiles: ['./src/setupTests.ts'],
     env: {
+      NODE_ENV: 'test',
       VITE_LOG_LEVEL: 'debug',
       // Mock mode is what answers the HTTP layer in tests (see src/setupTests.ts).
       // Set here rather than left to a developer's `.env`, so a run is the same in
@@ -95,6 +96,11 @@ export default defineConfig({
         // explicitly rather than by a `*.types.ts` glob — `src/types/notification.types.ts` shares
         // the suffix but holds runtime constants and is covered, and must stay in the report.
         'src/pages/Backlog/types/backlog.types.ts',
+        // Static assets served as-is, including the i18n locale JSON bundles under
+        // `public/locales/**`. They are data, not executable code: v8 loads them when
+        // tests import translations and then reports 0/0/0/0 as a meaningless "0%".
+        // They contain no behaviour to assert, so excluding them only removes noise.
+        'public/**',
       ],
       // NOTE: `all` was removed in Vitest 4, so it no longer has any effect (it also fails
       // type checking). Coverage therefore only reports modules loaded by the tests. To also

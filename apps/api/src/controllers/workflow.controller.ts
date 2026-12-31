@@ -55,7 +55,7 @@ export const getWorkflowStates = async (req: Request, res: Response): Promise<vo
       });
       return;
     }
-    const states = await workflowService.getWorkflowStates(entityType);
+    const states = await workflowService.getWorkflowStates(entityType, req.user?.id);
 
     res.json({
       success: true,
@@ -90,7 +90,7 @@ export const getWorkflowTransitions = async (req: Request, res: Response): Promi
       });
       return;
     }
-    const transitions = await workflowService.getWorkflowTransitions(entityType);
+    const transitions = await workflowService.getWorkflowTransitions(entityType, req.user?.id);
 
     res.json({
       success: true,

@@ -8,7 +8,7 @@
  * decision points are what is under test - delete rights, deep links, the optional card and detail
  * sections, form validation, the unsaved-changes guard and the mutation error fallbacks.
  */
-import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
+import { vi, beforeAll, beforeEach, describe, it, expect, type MockInstance } from 'vitest';
 
 import {
   screen,
@@ -25,15 +25,15 @@ import { ImpedimentStatus, SprintStatus, type Team, type User } from '../../type
 
 import { ImpedimentsPanel } from './ImpedimentsPanel';
 
-const getActiveSprintSpy = vi.spyOn(apiService, 'getActiveSprint');
-const getImpedimentsSpy = vi.spyOn(apiService, 'getImpediments');
-const createImpedimentSpy = vi.spyOn(apiService, 'createImpediment');
-const updateImpedimentSpy = vi.spyOn(apiService, 'updateImpediment');
-const deleteImpedimentSpy = vi.spyOn(apiService, 'deleteImpediment');
+let getActiveSprintSpy: MockInstance<typeof apiService.getActiveSprint>;
+let getImpedimentsSpy: MockInstance<typeof apiService.getImpediments>;
+let createImpedimentSpy: MockInstance<typeof apiService.createImpediment>;
+let updateImpedimentSpy: MockInstance<typeof apiService.updateImpediment>;
+let deleteImpedimentSpy: MockInstance<typeof apiService.deleteImpediment>;
 
 // The panel logs every mutation failure; a test that asserts the fallback toast does not need the
 // logger's console noise.
-const loggerErrorSpy = vi.spyOn(logger, 'error').mockImplementation(() => {});
+let loggerErrorSpy: MockInstance<typeof logger.error>;
 
 const onShowBarriers = vi.fn();
 
@@ -143,6 +143,12 @@ describe('ImpedimentsPanel branch coverage', () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    getActiveSprintSpy = vi.spyOn(apiService, 'getActiveSprint');
+    getImpedimentsSpy = vi.spyOn(apiService, 'getImpediments');
+    createImpedimentSpy = vi.spyOn(apiService, 'createImpediment');
+    updateImpedimentSpy = vi.spyOn(apiService, 'updateImpediment');
+    deleteImpedimentSpy = vi.spyOn(apiService, 'deleteImpediment');
+    loggerErrorSpy = vi.spyOn(logger, 'error').mockImplementation(() => {});
     seedViewer('SCRUM_MASTER', 'user-1');
 
     getActiveSprintSpy.mockResolvedValue({ success: true, data: mockActiveSprint } as never);

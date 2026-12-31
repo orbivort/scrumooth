@@ -1,9 +1,25 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import dotenv from 'dotenv';
 import { defineConfig, configDefaults } from 'vitest/config';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Resolve the test database URL once in the main process so it reaches every
+// worker. Without this, workers load apps/api/.env (the dev database) when no
+// .env.test exists, and mutations from globalSetup are not inherited by v5
+// workers. Precedence: shell/CI env > apps/api/.env.test > localhost default.
+dotenv.config({ path: path.resolve(__dirname, '.env.test') });
+
+const testDatabaseUrl =
+  process.env.DATABASE_URL || 'postgresql://test:test@localhost:5432/scrumooth_test';
+
+// Pin the resolved test values in the main process as well. `test.env` only
+// reaches workers, so without this the global setup/teardown modules load
+// apps/api/.env (the dev database) when they import app config.
+process.env.NODE_ENV = 'test';
+process.env.DATABASE_URL = testDatabaseUrl;
 
 export default defineConfig({
   root: __dirname,
@@ -19,6 +35,7 @@ export default defineConfig({
     ],
     env: {
       NODE_ENV: 'test',
+      DATABASE_URL: testDatabaseUrl,
     },
     coverage: {
       provider: 'v8',

@@ -290,6 +290,10 @@ describe('SprintReview coverage', () => {
     });
 
     it('shows validation errors when feedback is submitted empty', async () => {
+      const addFeedbackSpy = vi
+        .spyOn(apiServiceModule.apiService, 'addStakeholderFeedback')
+        .mockResolvedValue({ success: true, data: {} });
+
       renderComponent();
       await waitForReady();
       await openTab('Feedback');
@@ -305,7 +309,7 @@ describe('SprintReview coverage', () => {
       await waitFor(() =>
         expect(within(dialog).getAllByRole('alert').length).toBeGreaterThanOrEqual(2),
       );
-      expect(apiServiceModule.apiService.addStakeholderFeedback).not.toHaveBeenCalled();
+      expect(addFeedbackSpy).not.toHaveBeenCalled();
     });
 
     it('surfaces an error when adding feedback is refused', async () => {
@@ -411,6 +415,10 @@ describe('SprintReview coverage', () => {
     });
 
     it('shows validation errors when an adjustment is submitted empty', async () => {
+      const updateReviewSpy = vi
+        .spyOn(apiServiceModule.apiService, 'updateSprintReview')
+        .mockResolvedValue({ success: true, data: { status: 'in_progress' } });
+
       renderComponent();
       await waitForReady();
       await openTab('Backlog Adjustments');
@@ -422,7 +430,7 @@ describe('SprintReview coverage', () => {
       await waitFor(() =>
         expect(within(dialog).getAllByRole('alert').length).toBeGreaterThanOrEqual(2),
       );
-      expect(apiServiceModule.apiService.updateSprintReview).not.toHaveBeenCalled();
+      expect(updateReviewSpy).not.toHaveBeenCalled();
     });
   });
 

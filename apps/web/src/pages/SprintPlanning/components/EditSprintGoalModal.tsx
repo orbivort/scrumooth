@@ -45,8 +45,9 @@ export const EditSprintGoalModal: React.FC<EditSprintGoalModalProps> = ({
   // Reset form when modal opens
   useEffect(() => {
     if (isOpen) {
-      setGoal(initialGoal);
-      setOriginalGoal(initialGoal);
+      const safeInitialGoal = initialGoal ?? '';
+      setGoal(safeInitialGoal);
+      setOriginalGoal(safeInitialGoal);
       setGoalError('');
       previousActiveElement.current = document.activeElement as HTMLElement;
 

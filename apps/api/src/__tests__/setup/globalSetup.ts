@@ -3,6 +3,8 @@ import path from 'node:path';
 
 import dotenv from 'dotenv';
 
+import { ensureTestDatabase } from './testDatabase.js';
+
 // Load environment variables from .env.test file first for test environment
 // This ensures test database is used instead of dev database
 dotenv.config({ path: path.resolve(process.cwd(), '.env.test') });
@@ -13,6 +15,10 @@ export default async function setup() {
   // Force test database URL if not set by .env.test
   process.env.DATABASE_URL =
     process.env.DATABASE_URL || 'postgresql://test:test@localhost:5432/scrumooth_test';
+
+  if (process.env.TEST_DB_AUTO_PROVISION === 'true') {
+    await ensureTestDatabase(process.env.DATABASE_URL);
+  }
   process.env.JWT_SECRET =
     process.env.JWT_SECRET || 'test-jwt-secret-key-for-testing-purposes-only';
   process.env.JWT_EXPIRES_IN = '15m';

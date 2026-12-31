@@ -84,6 +84,9 @@ services:
     env_file:
       - ./apps/api/.env.production
     environment:
+      # Explicit runtime mode; overrides any NODE_ENV in env_file and makes the
+      # effective value visible when reading this Compose file.
+      - NODE_ENV=production
       # Derive DATABASE_URL from the same root .env values that initialize
       # PostgreSQL, so the two cannot diverge.
       - DATABASE_URL=postgresql://${DB_USER:?DB_USER must be set in .env}:${DB_PASSWORD:?DB_PASSWORD must be set in .env}@postgres:5432/${DB_NAME:?DB_NAME must be set in .env}

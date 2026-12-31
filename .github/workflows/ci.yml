@@ -359,6 +359,8 @@ jobs:
     timeout-minutes: 15
     needs: [lint-and-typecheck, detect-changes]
     if: needs.detect-changes.outputs.backend == 'true' || needs.detect-changes.outputs.shared == 'true'
+    env:
+      NODE_ENV: test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
