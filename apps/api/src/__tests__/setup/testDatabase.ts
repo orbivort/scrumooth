@@ -309,9 +309,7 @@ async function isContainerRunning(containerName: string): Promise<boolean | null
   }
 }
 
-async function provisionWithDocker(
-  target: ParsedDatabaseUrl,
-): Promise<'created' | 'reused'> {
+async function provisionWithDocker(target: ParsedDatabaseUrl): Promise<'created' | 'reused'> {
   if (!LOCAL_HOSTS.has(target.host)) {
     throw new Error(
       `Test database ${displayTarget(target)} is unreachable. Automatic provisioning ` +
