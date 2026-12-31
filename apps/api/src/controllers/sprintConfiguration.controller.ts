@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import { sprintConfigurationService } from '../services/sprintConfiguration.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
@@ -50,7 +51,7 @@ export const getGeneratedSprints = asyncHandler(async (req: Request, res: Respon
   }
   const sprints = await sprintConfigurationService.getGeneratedSprints(
     teamId,
-    year ? parseInt(year as string) : undefined
+    year ? parseInt(year as string) : undefined,
   );
   res.json(createSuccessResponse(sprints));
 });

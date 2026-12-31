@@ -11,11 +11,12 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 
-import { Reports } from './Reports';
+import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
+
+import { Reports } from './Reports';
 
 // Mock Chart.js
 vi.mock('react-chartjs-2', () => ({
@@ -288,7 +289,7 @@ describe('Reports - Loading State Tests', () => {
         () => {
           expect(screen.getByTestId('bar-chart')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       // After data loads and chart component lazy-loads, loading states should be gone
@@ -305,7 +306,7 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveVelocity = resolve;
-          })
+          }),
       );
       mockApiService.getTeamMetrics.mockResolvedValue({ data: mockMetricsData });
       mockApiService.getSprintHistory.mockResolvedValue({ data: mockSprintHistory });
@@ -332,7 +333,7 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveMetrics = resolve;
-          })
+          }),
       );
       mockApiService.getSprintHistory.mockResolvedValue({ data: mockSprintHistory });
       mockApiService.getInsights.mockResolvedValue({ data: mockInsights });
@@ -359,7 +360,7 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockVelocityData }), 10000);
-          })
+          }),
       );
       mockApiService.getTeamMetrics.mockImplementation(() => new Promise(() => {}));
       mockApiService.getSprintHistory.mockImplementation(() => new Promise(() => {}));
@@ -384,13 +385,13 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveVelocity = resolve;
-          })
+          }),
       );
       mockApiService.getTeamMetrics.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveMetrics = resolve;
-          })
+          }),
       );
       mockApiService.getSprintHistory.mockResolvedValue({ data: mockSprintHistory });
       mockApiService.getInsights.mockResolvedValue({ data: mockInsights });
@@ -472,7 +473,7 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockVelocityData }), 10000);
-          })
+          }),
       );
       mockApiService.getTeamMetrics.mockImplementation(() => new Promise(() => {}));
       mockApiService.getSprintHistory.mockImplementation(() => new Promise(() => {}));
@@ -494,13 +495,13 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockVelocityData }), 3000);
-          })
+          }),
       );
       mockApiService.getTeamMetrics.mockImplementation(
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockMetricsData }), 3500);
-          })
+          }),
       );
       mockApiService.getSprintHistory.mockResolvedValue({ data: mockSprintHistory });
       mockApiService.getInsights.mockResolvedValue({ data: mockInsights });
@@ -608,7 +609,7 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveVelocity = resolve;
-          })
+          }),
       );
       mockApiService.getTeamMetrics.mockImplementation(() => new Promise(() => {}));
       mockApiService.getSprintHistory.mockImplementation(() => new Promise(() => {}));
@@ -687,7 +688,7 @@ describe('Reports - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveHistory = resolve;
-          })
+          }),
       );
       mockApiService.getInsights.mockResolvedValue({ data: [] });
 

@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
+import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@scrumooth/shared';
+
 import { i18nInstance } from '../../../i18n/config.js';
 import { logger } from '../../../utils/logger.js';
-import { SUPPORTED_LOCALES, DEFAULT_LOCALE } from '@scrumooth/shared';
 
 describe('i18n config', () => {
   beforeAll(async () => {
@@ -128,7 +129,7 @@ describe('i18n config', () => {
       const handler = i18nInstance.options.missingKeyHandler as unknown as (
         lngs: string[],
         ns: string,
-        key: string
+        key: string,
       ) => void;
       expect(typeof handler).toBe('function');
 
@@ -147,7 +148,7 @@ describe('i18n config', () => {
     it('parseMissingKeyHandler returns the last segment of a namespaced key', () => {
       // Arrange
       const parse = i18nInstance.options.parseMissingKeyHandler as unknown as (
-        key: string
+        key: string,
       ) => string;
       expect(typeof parse).toBe('function');
 

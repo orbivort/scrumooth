@@ -12,13 +12,14 @@
  */
 import React from 'react';
 import userEvent from '@testing-library/user-event';
-import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
 import { WorkingAgreementStatus } from '@scrumooth/shared';
 
-import { WorkingAgreements } from './WorkingAgreements';
+import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { workingAgreementsService } from '../../services';
 import { mockWorkingAgreements } from '../../__mocks__/facilitationData';
+
+import { WorkingAgreements } from './WorkingAgreements';
 
 vi.mock('../../services');
 vi.mock('./WorkingAgreements.module.css', () => ({
@@ -31,7 +32,7 @@ const TEAM_ID = 'team-1';
 const fillAgreementForm = async (
   user: ReturnType<typeof userEvent.setup>,
   title: string,
-  description: string
+  description: string,
 ) => {
   await user.type(screen.getByLabelText('Agreement'), title);
   await user.type(screen.getByLabelText('What the team agreed'), description);
@@ -91,7 +92,7 @@ describe('WorkingAgreements', () => {
     vi.mocked(workingAgreementsService.getAgreements).mockResolvedValue({
       success: true,
       data: mockWorkingAgreements.filter(
-        (agreement) => agreement.status === WorkingAgreementStatus.ACTIVE
+        (agreement) => agreement.status === WorkingAgreementStatus.ACTIVE,
       ),
     });
 
@@ -100,7 +101,7 @@ describe('WorkingAgreements', () => {
     await screen.findByText('No meetings before 10:00');
 
     expect(
-      screen.queryByRole('button', { name: /Show retired agreements/ })
+      screen.queryByRole('button', { name: /Show retired agreements/ }),
     ).not.toBeInTheDocument();
   });
 
@@ -150,7 +151,7 @@ describe('WorkingAgreements', () => {
     await fillAgreementForm(
       user,
       'Reviews end on time',
-      'The review stops when its timebox is over.'
+      'The review stops when its timebox is over.',
     );
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -159,11 +160,11 @@ describe('WorkingAgreements', () => {
         teamId: TEAM_ID,
         title: 'Reviews end on time',
         description: 'The review stops when its timebox is over.',
-      })
+      }),
     );
     expect(await screen.findByText('Agreement added')).toBeInTheDocument();
     await waitFor(() =>
-      expect(screen.queryByText('New working agreement')).not.toBeInTheDocument()
+      expect(screen.queryByText('New working agreement')).not.toBeInTheDocument(),
     );
   });
 
@@ -211,7 +212,7 @@ describe('WorkingAgreements', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
 
     await waitFor(() =>
-      expect(screen.queryByText('New working agreement')).not.toBeInTheDocument()
+      expect(screen.queryByText('New working agreement')).not.toBeInTheDocument(),
     );
     expect(workingAgreementsService.createAgreement).not.toHaveBeenCalled();
   });
@@ -237,11 +238,11 @@ describe('WorkingAgreements', () => {
         title: 'No meetings before 11:00',
         description:
           'The team keeps the first hours of the day for focused work on the Sprint Goal.',
-      })
+      }),
     );
     expect(await screen.findByText('Agreement updated')).toBeInTheDocument();
     await waitFor(() =>
-      expect(screen.queryByText('Edit working agreement')).not.toBeInTheDocument()
+      expect(screen.queryByText('Edit working agreement')).not.toBeInTheDocument(),
     );
   });
 
@@ -260,7 +261,7 @@ describe('WorkingAgreements', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
 
     await waitFor(() =>
-      expect(screen.queryByText('Edit working agreement')).not.toBeInTheDocument()
+      expect(screen.queryByText('Edit working agreement')).not.toBeInTheDocument(),
     );
   });
 
@@ -275,7 +276,7 @@ describe('WorkingAgreements', () => {
     await waitFor(() =>
       expect(workingAgreementsService.updateAgreement).toHaveBeenCalledWith('agreement-001', {
         status: WorkingAgreementStatus.RETIRED,
-      })
+      }),
     );
   });
 
@@ -291,7 +292,7 @@ describe('WorkingAgreements', () => {
     await waitFor(() =>
       expect(workingAgreementsService.updateAgreement).toHaveBeenCalledWith('agreement-002', {
         status: WorkingAgreementStatus.ACTIVE,
-      })
+      }),
     );
   });
 

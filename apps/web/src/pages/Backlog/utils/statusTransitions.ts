@@ -53,7 +53,7 @@ export type ValidationType = 'ready' | 'done';
  */
 export const getAutoValidationChecks = (
   item: ProductBacklogItem,
-  type: ValidationType
+  type: ValidationType,
 ): Record<string, boolean> => {
   if (type === 'ready') {
     return {
@@ -91,7 +91,7 @@ export const getAutoValidationChecks = (
  */
 export const isTransitionAllowed = (
   currentStatus: ItemStatus,
-  targetStatus: ItemStatus
+  targetStatus: ItemStatus,
 ): boolean => {
   return VALID_TRANSITIONS[currentStatus].includes(targetStatus);
 };

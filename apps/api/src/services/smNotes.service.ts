@@ -4,14 +4,10 @@
 // coaching record. They are readable and writable only by the team's Scrum Master (the rule lives
 // in `smNotesAccess`), and every real edit appends a revision so the record is a trail rather than
 // a field anyone can overwrite without a trace.
+import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { localizedError } from '../utils/errors.js';
-import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
-import {
-  assertSmNotesScrumMaster,
-  resolveSmNotesSubject,
-  type SmNotesSubject,
-} from './smNotesAccess.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   auditResourceEvent,
@@ -19,6 +15,12 @@ import {
   AuditEventTypes,
   AuditResults,
 } from '../utils/auditLogger.js';
+
+import {
+  assertSmNotesScrumMaster,
+  resolveSmNotesSubject,
+  type SmNotesSubject,
+} from './smNotesAccess.js';
 
 /** Default page size for a history read; the timeline loads on demand, not with the event. */
 const DEFAULT_REVISION_PAGE_SIZE = 20;
@@ -67,7 +69,7 @@ const saveNotes = async (
   entityType: SmNotesEntityType,
   entityId: string,
   smNotes: string,
-  userId: string
+  userId: string,
 ): Promise<StoredNotes & { revision: number; changed: boolean }> => {
   const subject: SmNotesSubject = await resolveSmNotesSubject(entityType, entityId);
 
@@ -126,7 +128,7 @@ const saveNotes = async (
       });
 
       return { ...updated, revision };
-    })
+    }),
   );
 
   // The audit trail records that the notes changed, by whom, and how long they are -- never the
@@ -143,7 +145,7 @@ const saveNotes = async (
       teamId: subject.teamId,
       noteLength: smNotes.length,
       revision: saved.revision,
-    }
+    },
   );
 
   return { ...saved, changed: true };
@@ -184,7 +186,7 @@ export const smNotesService = {
         'errors:unauthorized',
         {},
         403,
-        GATE_CODES.SPRINT_REVIEW_SM_NOTES_SM_ONLY
+        GATE_CODES.SPRINT_REVIEW_SM_NOTES_SM_ONLY,
       );
     }
 
@@ -204,7 +206,7 @@ export const smNotesService = {
         'errors:unauthorized',
         {},
         403,
-        GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY
+        GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY,
       );
     }
 
@@ -221,7 +223,7 @@ export const smNotesService = {
     entityType: SmNotesEntityType,
     entityId: string,
     userId: string | undefined,
-    options: { limit?: number; offset?: number } = {}
+    options: { limit?: number; offset?: number } = {},
   ) {
     const subject = await resolveSmNotesSubject(entityType, entityId);
 
@@ -229,7 +231,7 @@ export const smNotesService = {
 
     const limit = Math.min(
       Math.max(options.limit ?? DEFAULT_REVISION_PAGE_SIZE, 1),
-      MAX_REVISION_PAGE_SIZE
+      MAX_REVISION_PAGE_SIZE,
     );
     const offset = Math.max(options.offset ?? 0, 0);
 

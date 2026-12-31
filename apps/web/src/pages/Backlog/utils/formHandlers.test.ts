@@ -1,12 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
+import { MoSCoWPriority } from '../../../types';
+
 import {
   handleMoscowKeyDown,
   getMoscowPriorityIndex,
   getNextMoscowPriority,
   getPreviousMoscowPriority,
 } from './formHandlers';
-import { MoSCoWPriority } from '../../../types';
 
 describe('formHandlers', () => {
   describe('handleMoscowKeyDown', () => {

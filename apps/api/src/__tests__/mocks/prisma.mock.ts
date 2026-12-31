@@ -1,4 +1,5 @@
 import { vi } from 'vitest';
+
 import { createMockPrismaClient } from '../setup/testSetup.js';
 
 export const mockPrisma: ReturnType<typeof createMockPrismaClient> = createMockPrismaClient();

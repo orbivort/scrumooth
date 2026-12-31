@@ -30,7 +30,7 @@ if (!sprint) {
 }
 
 const developer = MEMBERSHIP_SEEDS.find(
-  (membership) => membership.teamId === team && membership.role === 'DEVELOPERS'
+  (membership) => membership.teamId === team && membership.role === 'DEVELOPERS',
 );
 if (!developer) {
   throw new Error('Team Cindra has no Developer in the demo universe');
@@ -79,7 +79,7 @@ describe('the Daily Scrum of the demo’s frozen day', () => {
     // The day the fewest people were in the room, so the list has entries: the
     // record itself only carries the attendees.
     const thinnest = records.reduce((fewest, record) =>
-      record.participants.length < fewest.participants.length ? record : fewest
+      record.participants.length < fewest.participants.length ? record : fewest,
     );
     const present = thinnest.participants.map((participant) => participant.userId);
     const missing = seededMembersOf(team).filter((userId) => !present.includes(userId));
@@ -100,7 +100,7 @@ describe('the Daily Scrum of the demo’s frozen day', () => {
 
     const { data } = await dailyScrumService.getDailyScrum(
       sprint.id,
-      withAdaptation?.scrumDate ?? ''
+      withAdaptation?.scrumDate ?? '',
     );
     const [declaration] = data?.backlogAdjustments ?? [];
 

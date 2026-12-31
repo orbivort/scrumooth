@@ -146,8 +146,14 @@ describe('checkGlossaryCompliance', () => {
       'Product Goal': 'Product Goal',
     };
 
-    writeFileSync(join(TMP_DIR, 'en', 'common.json'), JSON.stringify({ nav: { productGoals: 'Product Goal' } }));
-    writeFileSync(join(TMP_DIR, 'de', 'common.json'), JSON.stringify({ nav: { productGoals: 'Produkt-Ziel' } }));
+    writeFileSync(
+      join(TMP_DIR, 'en', 'common.json'),
+      JSON.stringify({ nav: { productGoals: 'Product Goal' } }),
+    );
+    writeFileSync(
+      join(TMP_DIR, 'de', 'common.json'),
+      JSON.stringify({ nav: { productGoals: 'Produkt-Ziel' } }),
+    );
 
     const result = checkGlossaryCompliance(glossary, [TMP_DIR], ['de']);
     expect(result.violations).toBe(1);
@@ -202,9 +208,18 @@ describe('checkGlossaryCompliance', () => {
       },
     };
 
-    writeFileSync(join(TMP_DIR, 'en', 'common.json'), JSON.stringify({ sprint: 'Sprint', inc: 'Increment' }));
-    writeFileSync(join(TMP_DIR, 'de', 'common.json'), JSON.stringify({ sprint: 'Sprint', inc: 'Increment' }));
-    writeFileSync(join(TMP_DIR, 'es', 'common.json'), JSON.stringify({ sprint: 'Sprint', inc: 'Incremento' }));
+    writeFileSync(
+      join(TMP_DIR, 'en', 'common.json'),
+      JSON.stringify({ sprint: 'Sprint', inc: 'Increment' }),
+    );
+    writeFileSync(
+      join(TMP_DIR, 'de', 'common.json'),
+      JSON.stringify({ sprint: 'Sprint', inc: 'Increment' }),
+    );
+    writeFileSync(
+      join(TMP_DIR, 'es', 'common.json'),
+      JSON.stringify({ sprint: 'Sprint', inc: 'Incremento' }),
+    );
 
     const result = checkGlossaryCompliance(glossary, [TMP_DIR], ['de', 'es']);
     expect(result.violations).toBe(0);
@@ -231,11 +246,11 @@ describe('checkGlossaryCompliance', () => {
 
     writeFileSync(
       join(TMP_DIR, 'en', 'common.json'),
-      JSON.stringify({ nav: { productGoals: 'Product Goal' } })
+      JSON.stringify({ nav: { productGoals: 'Product Goal' } }),
     );
     writeFileSync(
       join(TMP_DIR, 'de', 'common.json'),
-      JSON.stringify({ nav: { productGoals: 'Produkt-Ziel' } })
+      JSON.stringify({ nav: { productGoals: 'Produkt-Ziel' } }),
     );
 
     const result = checkGlossaryCompliance(glossary, [TMP_DIR], ['de']);

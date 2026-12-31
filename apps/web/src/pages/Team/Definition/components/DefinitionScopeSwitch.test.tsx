@@ -17,11 +17,11 @@
  */
 import React from 'react';
 import userEvent from '@testing-library/user-event';
-import { screen, waitFor, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { vi, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { SharedDefinitionOfDone, TeamGroupSummary } from '@scrumooth/shared';
 
+import { screen, waitFor, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { teamGroupService } from '../../../../services';
 
 import { DefinitionScopeSwitch } from './DefinitionScopeSwitch';
@@ -81,7 +81,7 @@ const renderSwitch = (props: Partial<React.ComponentProps<typeof DefinitionScope
       joinedAt={null}
       canDecide
       {...props}
-    />
+    />,
   );
 
 /** The scope statement holds the decisions now, so anything inside them is one activation away. */
@@ -184,7 +184,7 @@ describe('DefinitionScopeSwitch', () => {
     it('should offer the remedy when the version moved between the review and the commit', async () => {
       const user = userEvent.setup();
       vi.mocked(teamGroupService.joinGroup).mockRejectedValue(
-        gateRefusal(GATE_CODES.TEAM_GROUP_DOD_ACKNOWLEDGEMENT_REQUIRED)
+        gateRefusal(GATE_CODES.TEAM_GROUP_DOD_ACKNOWLEDGEMENT_REQUIRED),
       );
       renderSwitch();
 
@@ -198,10 +198,10 @@ describe('DefinitionScopeSwitch', () => {
 
       // The rule, why it exists, and the act that resolves it -- re-reading the version now in force.
       expect(
-        await screen.findByText(/The shared Definition of Done changed after you reviewed it/)
+        await screen.findByText(/The shared Definition of Done changed after you reviewed it/),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: 'Review the current version' })
+        screen.getByRole('button', { name: 'Review the current version' }),
       ).toBeInTheDocument();
     });
 
@@ -257,11 +257,11 @@ describe('DefinitionScopeSwitch', () => {
       // Drift comes with a remedy, so it is not left behind a control the reader has to think to open.
       expect(screen.getByRole('status')).toBeVisible();
       expect(screen.getByRole('status')).toHaveTextContent(
-        'This team adopted v1 and v3 is in force.'
+        'This team adopted v1 and v3 is in force.',
       );
       expect(screen.getByRole('button', { name: /Review or leave/ })).toHaveAttribute(
         'aria-expanded',
-        'true'
+        'true',
       );
     });
 
@@ -294,8 +294,8 @@ describe('DefinitionScopeSwitch', () => {
 
       expect(
         screen.getByText(
-          'Maintained by the Product Owner or Scrum Master of a team in Payments product.'
-        )
+          'Maintained by the Product Owner or Scrum Master of a team in Payments product.',
+        ),
       ).toBeVisible();
       expect(screen.queryByRole('button', { name: 'Leave the group' })).not.toBeInTheDocument();
     });
@@ -321,7 +321,7 @@ describe('DefinitionScopeSwitch', () => {
       // the decisions, where the rest of the governing is.
       expect(screen.getByRole('link', { name: 'Manage this group in settings' })).toHaveAttribute(
         'href',
-        '/settings/team-groups?group=group-1'
+        '/settings/team-groups?group=group-1',
       );
     });
   });

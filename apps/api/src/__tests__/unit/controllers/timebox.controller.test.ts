@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getTimebox,
   startTimebox,
@@ -91,7 +92,7 @@ describe('Timebox Controller', () => {
           sprintId: 'sprint-1',
           date: '2026-01-01',
         },
-        'user-123'
+        'user-123',
       );
     });
 
@@ -123,7 +124,7 @@ describe('Timebox Controller', () => {
           sprintId: 'sprint-1',
           date: '2026-01-01',
         },
-        'user-123'
+        'user-123',
       );
     });
 
@@ -155,7 +156,7 @@ describe('Timebox Controller', () => {
           sprintId: 'sprint-1',
           date: '2026-01-01',
         },
-        'user-123'
+        'user-123',
       );
     });
 
@@ -187,7 +188,7 @@ describe('Timebox Controller', () => {
           sprintId: 'sprint-1',
           date: '2026-01-01',
         },
-        'user-123'
+        'user-123',
       );
     });
 

@@ -1,8 +1,9 @@
 import React from 'react';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { vi, beforeAll } from 'vitest';
 
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { ItemStatus, type ProductGoal, type ProductBacklogItem } from '../../types';
+
 import styles from './ProductGoals.module.css';
 
 // Mock the entire services module
@@ -173,7 +174,9 @@ describe('ProductGoalsPage', () => {
       });
 
       expect(
-        screen.getByText("Create your first product goal to start tracking your team's objectives.")
+        screen.getByText(
+          "Create your first product goal to start tracking your team's objectives.",
+        ),
       ).toBeInTheDocument();
       expect(screen.getByText('Create First Goal')).toBeInTheDocument();
     });
@@ -364,16 +367,16 @@ describe('ProductGoalsPage', () => {
         screen.getByPlaceholderText('e.g., Launch mobile app v2.0 with offline sync capability'),
         {
           target: { value: 'Test Goal' },
-        }
+        },
       );
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          "Describe the problem you're solving, who benefits, and why it matters..."
+          "Describe the problem you're solving, who benefits, and why it matters...",
         ),
         {
           target: { value: 'Test description' },
-        }
+        },
       );
 
       // Use the hidden date input which accepts ISO format
@@ -385,11 +388,11 @@ describe('ProductGoalsPage', () => {
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time'
+          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time',
         ),
         {
           target: { value: 'Test metrics' },
-        }
+        },
       );
 
       fireEvent.click(screen.getByText('Create Goal'));
@@ -464,7 +467,7 @@ describe('ProductGoalsPage', () => {
       const deleteConfirmButtons = screen.getAllByText('Delete Goal');
       // The button is the second element (first is the modal title h2)
       const deleteConfirmButton = deleteConfirmButtons.find(
-        (el) => el.tagName.toLowerCase() === 'button'
+        (el) => el.tagName.toLowerCase() === 'button',
       );
       if (deleteConfirmButton) {
         fireEvent.click(deleteConfirmButton);
@@ -506,16 +509,16 @@ describe('ProductGoalsPage', () => {
         screen.getByPlaceholderText('e.g., Launch mobile app v2.0 with offline sync capability'),
         {
           target: { value: 'Test Goal' },
-        }
+        },
       );
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          "Describe the problem you're solving, who benefits, and why it matters..."
+          "Describe the problem you're solving, who benefits, and why it matters...",
         ),
         {
           target: { value: 'Test description' },
-        }
+        },
       );
 
       // Use the hidden date input which accepts ISO format
@@ -527,11 +530,11 @@ describe('ProductGoalsPage', () => {
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time'
+          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time',
         ),
         {
           target: { value: 'Test metrics' },
-        }
+        },
       );
 
       fireEvent.click(screen.getByText('Create Goal'));
@@ -562,16 +565,16 @@ describe('ProductGoalsPage', () => {
         screen.getByPlaceholderText('e.g., Launch mobile app v2.0 with offline sync capability'),
         {
           target: { value: 'Test Goal' },
-        }
+        },
       );
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          "Describe the problem you're solving, who benefits, and why it matters..."
+          "Describe the problem you're solving, who benefits, and why it matters...",
         ),
         {
           target: { value: 'Test description' },
-        }
+        },
       );
 
       // Use the hidden date input which accepts ISO format
@@ -583,11 +586,11 @@ describe('ProductGoalsPage', () => {
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time'
+          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time',
         ),
         {
           target: { value: 'Test metrics' },
-        }
+        },
       );
 
       // Create goal with default status 'new' - should not trigger active goal error
@@ -658,16 +661,16 @@ describe('ProductGoalsPage', () => {
         screen.getByPlaceholderText('e.g., Launch mobile app v2.0 with offline sync capability'),
         {
           target: { value: 'Second Active Goal' },
-        }
+        },
       );
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          "Describe the problem you're solving, who benefits, and why it matters..."
+          "Describe the problem you're solving, who benefits, and why it matters...",
         ),
         {
           target: { value: 'Should be refused by the server gate' },
-        }
+        },
       );
 
       const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
@@ -678,11 +681,11 @@ describe('ProductGoalsPage', () => {
 
       fireEvent.change(
         screen.getByPlaceholderText(
-          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time'
+          'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time',
         ),
         {
           target: { value: 'Test metrics' },
-        }
+        },
       );
 
       fireEvent.click(screen.getByText('Create Goal'));
@@ -690,8 +693,8 @@ describe('ProductGoalsPage', () => {
       await waitFor(() => {
         expect(
           screen.getAllByText(
-            'This team already has an active Product Goal. Fulfil or abandon it before activating another.'
-          ).length
+            'This team already has an active Product Goal. Fulfil or abandon it before activating another.',
+          ).length,
         ).toBeGreaterThan(0);
       });
     });

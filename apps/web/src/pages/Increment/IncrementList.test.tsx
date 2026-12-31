@@ -15,6 +15,8 @@
  */
 
 import React from 'react';
+import { vi, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -23,11 +25,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, beforeAll } from 'vitest';
-import { IncrementList } from './IncrementList';
 import { apiService } from '../../services';
 import { useTeamContext } from '../../contexts/TeamContext';
 import { IncrementStatus } from '../../types';
+
+import { IncrementList } from './IncrementList';
 
 // Mocks
 vi.mock('../../services');

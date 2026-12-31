@@ -806,7 +806,7 @@ select.input {
    HIGH CONTRAST MODE
    ======================================== */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .header,
   .card,
   .save-bar,

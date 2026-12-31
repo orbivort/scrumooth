@@ -11,11 +11,12 @@ import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 import { I18nextProvider } from 'react-i18next';
 
 import { ItemStatus, MoSCoWPriority } from '../../../../types';
-import { MoscowCard } from './MoscowCard';
-import styles from './MoscowCard.module.css';
 import { AnnouncerProvider } from '../../../../components/LiveAnnouncer';
 import { initTestI18n, i18nT } from '../../../../test-utils';
 import { getTestI18nInstance } from '../../../../i18n/testConfig';
+
+import styles from './MoscowCard.module.css';
+import { MoscowCard } from './MoscowCard';
 
 /**
  * Mock product backlog item for testing
@@ -52,7 +53,7 @@ const renderWithAnnouncer = (ui: React.ReactElement) => {
   return render(
     <I18nextProvider i18n={getTestI18nInstance()}>
       <AnnouncerProvider>{ui}</AnnouncerProvider>
-    </I18nextProvider>
+    </I18nextProvider>,
   );
 };
 
@@ -80,7 +81,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.getByText('#2345')).toBeInTheDocument();
@@ -96,7 +97,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.getByText(i18nT('backlog:status.new'))).toBeInTheDocument();
@@ -110,7 +111,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.getByTitle('Business Value')).toHaveTextContent('V8');
@@ -126,11 +127,11 @@ describe('MoscowCard', () => {
           onClick={mockOnClick}
           isDragging={false}
           position={4}
-        />
+        />,
       );
 
       expect(
-        screen.getByLabelText(i18nT('backlog:order.positionLabel', { position: 4 }))
+        screen.getByLabelText(i18nT('backlog:order.positionLabel', { position: 4 })),
       ).toHaveTextContent('4');
     });
 
@@ -142,11 +143,11 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(
-        screen.queryByLabelText(/^Position \d+ in the Product Backlog$/)
+        screen.queryByLabelText(/^Position \d+ in the Product Backlog$/),
       ).not.toBeInTheDocument();
     });
 
@@ -159,7 +160,7 @@ describe('MoscowCard', () => {
           onClick={mockOnClick}
           isDragging={false}
           canOrder
-        />
+        />,
       );
 
       expect(container.querySelector('[draggable="true"]')).toBeInTheDocument();
@@ -175,7 +176,7 @@ describe('MoscowCard', () => {
           onClick={mockOnClick}
           isDragging={false}
           canOrder={false}
-        />
+        />,
       );
 
       // The card is still readable; the ordering gesture is withheld and the lock is exposed.
@@ -192,7 +193,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.getByText('frontend')).toBeInTheDocument();
@@ -212,7 +213,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.getByText('+2')).toBeInTheDocument();
@@ -231,7 +232,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.queryByText('pts')).not.toBeInTheDocument();
@@ -250,7 +251,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.queryByText('frontend')).not.toBeInTheDocument();
@@ -266,7 +267,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       fireEvent.click(screen.getByRole('listitem'));
@@ -281,7 +282,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -297,7 +298,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -313,7 +314,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={true}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -330,7 +331,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       expect(screen.getByRole('listitem')).toBeInTheDocument();
@@ -344,7 +345,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -352,7 +353,7 @@ describe('MoscowCard', () => {
       // The i18n key 'aria.backlogItem' includes a trailing period
       expect(card).toHaveAttribute(
         'aria-label',
-        `Backlog item: Test Backlog Item. Priority: ${mustHaveLabel}.`
+        `Backlog item: Test Backlog Item. Priority: ${mustHaveLabel}.`,
       );
     });
 
@@ -364,7 +365,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -379,7 +380,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -394,7 +395,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -409,7 +410,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -428,7 +429,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -448,7 +449,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -466,7 +467,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -485,7 +486,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -504,7 +505,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -517,7 +518,7 @@ describe('MoscowCard', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(`Moving to ${i18nT('backlog:moscow.shouldHave')}`)
+          screen.getByText(`Moving to ${i18nT('backlog:moscow.shouldHave')}`),
         ).toBeInTheDocument();
       });
     });
@@ -534,7 +535,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -547,7 +548,7 @@ describe('MoscowCard', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(`Moving to ${i18nT('backlog:moscow.mustHave')}`)
+          screen.getByText(`Moving to ${i18nT('backlog:moscow.mustHave')}`),
         ).toBeInTheDocument();
       });
     });
@@ -562,7 +563,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -588,7 +589,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -612,7 +613,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -641,7 +642,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -672,7 +673,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -701,7 +702,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -714,7 +715,7 @@ describe('MoscowCard', () => {
         // The i18n key 'aria.draggingItem' includes a trailing period
         expect(card).toHaveAttribute(
           'aria-label',
-          `Dragging Test Backlog Item. Current: ${mustHaveLabel}. Target: ${mustHaveLabel}.`
+          `Dragging Test Backlog Item. Current: ${mustHaveLabel}. Target: ${mustHaveLabel}.`,
         );
       });
     });
@@ -729,7 +730,7 @@ describe('MoscowCard', () => {
           isDragging={false}
           onMovePriority={mockOnMovePriority}
           itemsCountByPriority={mockItemsCountByPriority}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -755,7 +756,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');
@@ -771,7 +772,7 @@ describe('MoscowCard', () => {
           onDragEnd={mockOnDragEnd}
           onClick={mockOnClick}
           isDragging={false}
-        />
+        />,
       );
 
       const card = screen.getByRole('listitem');

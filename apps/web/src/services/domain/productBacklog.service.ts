@@ -32,7 +32,7 @@ class ProductBacklogService {
 
   async getProductBacklog(
     teamId: string,
-    params?: { status?: string; labels?: string; page?: number; limit?: number }
+    params?: { status?: string; labels?: string; page?: number; limit?: number },
   ): Promise<PaginatedResponse<ProductBacklogItem>> {
     const { data } = await this.api.get('/product-backlog', {
       params: { teamId, ...params },
@@ -41,7 +41,7 @@ class ProductBacklogService {
   }
 
   async createProductBacklogItem(
-    item: Partial<ProductBacklogItem>
+    item: Partial<ProductBacklogItem>,
   ): Promise<ApiResponse<ProductBacklogItem>> {
     const { data } = await this.api.post('/product-backlog', item);
     return data;
@@ -49,7 +49,7 @@ class ProductBacklogService {
 
   async updateProductBacklogItem(
     id: string,
-    updates: Partial<ProductBacklogItem>
+    updates: Partial<ProductBacklogItem>,
   ): Promise<ApiResponse<ProductBacklogItem>> {
     const { data } = await this.api.put(`/product-backlog/${id}`, updates);
     return data;
@@ -57,7 +57,7 @@ class ProductBacklogService {
 
   async updateBacklogItemPriority(
     id: string,
-    priority: string
+    priority: string,
   ): Promise<ApiResponse<ProductBacklogItem>> {
     const { data } = await this.api.put(`/product-backlog/${id}/priority`, {
       priority,
@@ -73,7 +73,7 @@ class ProductBacklogService {
    * the caller can reconcile against what was actually written.
    */
   async reorderProductBacklogItems(
-    payload: ReorderBacklogPayload
+    payload: ReorderBacklogPayload,
   ): Promise<ApiResponse<{ items: ReorderedBacklogItem[] }>> {
     const { data } = await this.api.post('/product-backlog/reorder', payload);
     return data;
@@ -88,7 +88,7 @@ class ProductBacklogService {
     items: BulkUploadItem[],
     teamId: string,
     goalId: string,
-    signal?: AbortSignal
+    signal?: AbortSignal,
   ): Promise<ApiResponse<BulkCreateResponseData>> {
     const payload = items.map((item) => ({
       teamId,

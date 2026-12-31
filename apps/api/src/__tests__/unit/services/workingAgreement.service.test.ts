@@ -29,11 +29,12 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { workingAgreementService } from '../../../services/workingAgreement.service.js';
 import prisma from '../../../utils/prisma.js';
 import { auditResourceEvent } from '../../../utils/auditLogger.js';
 import { NotFoundError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;
 
@@ -73,7 +74,7 @@ describe('WorkingAgreementService', () => {
       callerIsNotAMember();
 
       await expect(
-        workingAgreementService.getWorkingAgreements('team-1', 'outsider')
+        workingAgreementService.getWorkingAgreements('team-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.FACILITATION_TEAM_MEMBERS_ONLY });
       expect(prisma.workingAgreement.findMany).not.toHaveBeenCalled();
     });
@@ -101,7 +102,7 @@ describe('WorkingAgreementService', () => {
       asMock(prisma.workingAgreement.findMany).mockResolvedValue([]);
 
       await expect(workingAgreementService.getWorkingAgreements('team-1', 'po-1')).resolves.toEqual(
-        []
+        [],
       );
     });
 
@@ -146,7 +147,7 @@ describe('WorkingAgreementService', () => {
             status: 'ACTIVE',
             createdBy: 'dev-1',
           }),
-        })
+        }),
       );
       expect(auditResourceEvent).toHaveBeenCalled();
       expect(result.id).toBe('agreement-1');
@@ -160,7 +161,7 @@ describe('WorkingAgreementService', () => {
           teamId: 'team-1',
           title: 'x',
           description: 'y',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.FACILITATION_TEAM_MEMBERS_ONLY });
       expect(prisma.workingAgreement.create).not.toHaveBeenCalled();
     });
@@ -180,7 +181,7 @@ describe('WorkingAgreementService', () => {
       asMock(prisma.workingAgreement.findUnique).mockResolvedValue(null);
 
       await expect(
-        workingAgreementService.updateWorkingAgreement('missing', 'dev-1', { title: 'x' })
+        workingAgreementService.updateWorkingAgreement('missing', 'dev-1', { title: 'x' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -188,7 +189,7 @@ describe('WorkingAgreementService', () => {
       callerIsNotAMember();
 
       await expect(
-        workingAgreementService.updateWorkingAgreement('agreement-1', 'outsider', { title: 'x' })
+        workingAgreementService.updateWorkingAgreement('agreement-1', 'outsider', { title: 'x' }),
       ).rejects.toMatchObject({ code: GATE_CODES.FACILITATION_TEAM_MEMBERS_ONLY });
       expect(prisma.workingAgreement.update).not.toHaveBeenCalled();
     });
@@ -207,7 +208,7 @@ describe('WorkingAgreementService', () => {
       expect(prisma.workingAgreement.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: 'RETIRED', retiredAt: expect.any(Date) }),
-        })
+        }),
       );
     });
 
@@ -227,7 +228,7 @@ describe('WorkingAgreementService', () => {
       expect(prisma.workingAgreement.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: 'ACTIVE', retiredAt: null }),
-        })
+        }),
       );
     });
 
@@ -246,7 +247,7 @@ describe('WorkingAgreementService', () => {
       expect(prisma.workingAgreement.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: { title: 'New title', description: 'New description', updatedBy: 'dev-1' },
-        })
+        }),
       );
     });
   });

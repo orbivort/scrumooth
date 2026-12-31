@@ -363,7 +363,7 @@ export const createSuccessResponse = <T>(data: T): SuccessResponse<T> => ({
 export const createErrorResponse = (
   code: string,
   message: string,
-  details?: Array<{ field: string; message: string }>
+  details?: Array<{ field: string; message: string }>,
 ): ErrorResponse => ({
   success: false,
   error: { code, message, details },
@@ -570,7 +570,7 @@ router.patch(
   authenticate,
   requireTeamContext,
   requireTeamRoles('PRODUCT_OWNER', 'SCRUM_MASTER'),
-  teamController.updateSettings
+  teamController.updateSettings,
 );
 ```
 

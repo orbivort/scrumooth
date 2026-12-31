@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getProductGoalForReview,
   submitProductGoalAssessment,
@@ -41,7 +42,7 @@ describe('ProductGoalSnapshot Controller', () => {
       };
 
       vi.spyOn(productGoalSnapshotService, 'getProductGoalForReview').mockResolvedValue(
-        mockResult as any
+        mockResult as any,
       );
 
       getProductGoalForReview(mockReq as any, mockRes as any, mockNext);
@@ -111,7 +112,7 @@ describe('ProductGoalSnapshot Controller', () => {
         {
           assessment: 'On track',
           successMetricValues: { coverage: 80 },
-        }
+        },
       );
       expect(mockRes.status).toHaveBeenCalledWith(201);
       expect(mockRes._json).toEqual({
@@ -180,7 +181,7 @@ describe('ProductGoalSnapshot Controller', () => {
         {
           assessment: 'Done',
           successMetricValues: undefined,
-        }
+        },
       );
     });
   });
@@ -194,7 +195,7 @@ describe('ProductGoalSnapshot Controller', () => {
       ];
 
       vi.spyOn(productGoalSnapshotService, 'getSnapshotsForGoal').mockResolvedValue(
-        mockSnapshots as any
+        mockSnapshots as any,
       );
 
       getGoalSnapshots(mockReq as any, mockRes as any, mockNext);

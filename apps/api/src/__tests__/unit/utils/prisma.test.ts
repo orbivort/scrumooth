@@ -73,7 +73,7 @@ describe('prisma module', () => {
       delete process.env.DATABASE_URL;
 
       await expect(import(`../../../utils/prisma?test=${Date.now()}`)).rejects.toThrow(
-        'DATABASE_URL environment variable is required'
+        'DATABASE_URL environment variable is required',
       );
     });
   });

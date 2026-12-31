@@ -1,12 +1,17 @@
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import {
+  screen,
+  fireEvent,
+  renderWithProviders,
+  initTestI18n,
+  createMockTask,
+} from '../../../test-utils';
 import { TaskStatus } from '../../../types';
-import { createMockTask } from '../../../test-utils';
+import styles from '../SprintBoard.module.css';
 
 import { KanbanColumn } from './KanbanColumn';
-import styles from '../SprintBoard.module.css';
 
 const mockTasks = [
   createMockTask({
@@ -123,7 +128,7 @@ describe('KanbanColumn', () => {
           status={TaskStatus.IN_PROGRESS}
           title="In Progress"
           wipLimit={3}
-        />
+        />,
       );
 
       expect(screen.getByText('/3')).toBeInTheDocument();
@@ -139,7 +144,7 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.IN_PROGRESS,
-          })
+          }),
         );
 
       renderWithProviders(
@@ -149,7 +154,7 @@ describe('KanbanColumn', () => {
           title="In Progress"
           tasks={exceededTasks}
           wipLimit={3}
-        />
+        />,
       );
 
       const countElement = screen.getByText('5');
@@ -164,7 +169,7 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.IN_PROGRESS,
-          })
+          }),
         );
 
       renderWithProviders(
@@ -174,7 +179,7 @@ describe('KanbanColumn', () => {
           title="In Progress"
           tasks={exceededTasks}
           wipLimit={3}
-        />
+        />,
       );
 
       const column = screen.getByRole('listitem', {
@@ -207,7 +212,7 @@ describe('KanbanColumn', () => {
           {...defaultProps}
           keyboardGrabState="grabbed"
           keyboardDropTargetStatus={TaskStatus.TODO}
-        />
+        />,
       );
 
       const column = document.querySelector(`.${styles['keyboard-drop-target']}`);
@@ -220,7 +225,7 @@ describe('KanbanColumn', () => {
           {...defaultProps}
           keyboardGrabState="grabbed"
           keyboardDropTargetStatus={TaskStatus.TODO}
-        />
+        />,
       );
 
       const columns = screen.getAllByRole('listitem');
@@ -236,7 +241,7 @@ describe('KanbanColumn', () => {
       await userEvent.click(screen.getByText('Task One'));
 
       expect(mockOnTaskClick).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 'task-1', title: 'Task One' })
+        expect.objectContaining({ id: 'task-1', title: 'Task One' }),
       );
     });
   });
@@ -250,7 +255,7 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.TODO,
-          })
+          }),
         );
 
       renderWithProviders(<KanbanColumn {...defaultProps} tasks={fewTasks} />);
@@ -269,7 +274,7 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.TODO,
-          })
+          }),
         );
 
       renderWithProviders(<KanbanColumn {...defaultProps} tasks={manyTasks} />);
@@ -287,7 +292,7 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.TODO,
-          })
+          }),
         );
 
       renderWithProviders(<KanbanColumn {...defaultProps} tasks={fewTasks} />);
@@ -305,7 +310,7 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.TODO,
-          })
+          }),
         );
 
       const { container } = renderWithProviders(
@@ -314,7 +319,7 @@ describe('KanbanColumn', () => {
           tasks={manyTasks}
           keyboardGrabState="grabbed"
           keyboardDropTargetStatus={TaskStatus.TODO}
-        />
+        />,
       );
 
       // Should still indicate drop target - check for the class in the container
@@ -330,11 +335,11 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.TODO,
-          })
+          }),
         );
 
       const { container } = renderWithProviders(
-        <KanbanColumn {...defaultProps} tasks={manyTasks} />
+        <KanbanColumn {...defaultProps} tasks={manyTasks} />,
       );
 
       // Should have virtualized styles (overflow auto on column body)
@@ -357,7 +362,7 @@ describe('KanbanColumn', () => {
             id: `task-${i}`,
             title: `Task ${i}`,
             status: TaskStatus.TODO,
-          })
+          }),
         );
 
       renderWithProviders(<KanbanColumn {...defaultProps} tasks={manyTasks} />);
@@ -382,7 +387,7 @@ describe('KanbanColumn', () => {
 
     it('falls back to neutral presentation for a status it does not recognise', () => {
       renderWithProviders(
-        <KanbanColumn {...defaultProps} status={'WEIRD' as TaskStatus} title="Odd" tasks={[]} />
+        <KanbanColumn {...defaultProps} status={'WEIRD' as TaskStatus} title="Odd" tasks={[]} />,
       );
 
       // The unknown status resolves to the generic "no tasks" copy, a null icon and no header tint.

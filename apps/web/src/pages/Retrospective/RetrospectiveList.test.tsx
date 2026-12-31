@@ -1,10 +1,9 @@
 import React from 'react';
-import { screen, waitFor, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { useNavigate } from 'react-router';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
-import { RetrospectiveList } from './RetrospectiveList';
+import { screen, waitFor, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import { apiService } from '../../services';
 import {
   SprintStatus,
@@ -12,6 +11,8 @@ import {
   type Sprint,
   type SprintRetrospective,
 } from '../../types';
+
+import { RetrospectiveList } from './RetrospectiveList';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -31,7 +32,7 @@ const createMockSprint = (overrides: Partial<Sprint> = {}): Sprint => ({
 });
 
 const createMockRetrospective = (
-  overrides: Partial<SprintRetrospective> = {}
+  overrides: Partial<SprintRetrospective> = {},
 ): SprintRetrospective => ({
   id: 'retro-1',
   sprintId: 'sprint-1',
@@ -121,7 +122,7 @@ describe('RetrospectiveList', () => {
   describe('Rendering', () => {
     it('should render loading state while fetching sprints', () => {
       (apiService.getSprints as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       renderWithProviders(<RetrospectiveList />);
@@ -395,7 +396,7 @@ describe('RetrospectiveList', () => {
 
       await waitFor(() => {
         expect(apiService.createRetrospective).toHaveBeenCalledWith(
-          expect.objectContaining({ sprintId: 'sprint-1', isAnonymous: false })
+          expect.objectContaining({ sprintId: 'sprint-1', isAnonymous: false }),
         );
       });
     });
@@ -428,7 +429,7 @@ describe('RetrospectiveList', () => {
 
       await waitFor(() => {
         expect(apiService.createRetrospective).toHaveBeenCalledWith(
-          expect.objectContaining({ isAnonymous: true })
+          expect.objectContaining({ isAnonymous: true }),
         );
       });
     });
@@ -489,7 +490,7 @@ describe('RetrospectiveList', () => {
         data: [],
       });
       (apiService.createRetrospective as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       const user = userEvent.setup();
@@ -520,7 +521,7 @@ describe('RetrospectiveList', () => {
       await waitFor(() => {
         expect(screen.getByText(i18nT('retrospective:list.emptyState.title'))).toBeInTheDocument();
         expect(
-          screen.getByText(i18nT('retrospective:list.emptyState.description'))
+          screen.getByText(i18nT('retrospective:list.emptyState.description')),
         ).toBeInTheDocument();
       });
     });
@@ -538,7 +539,7 @@ describe('RetrospectiveList', () => {
       });
 
       expect(
-        screen.queryByText(i18nT('common:emptyState.noCompletedSprint.title'))
+        screen.queryByText(i18nT('common:emptyState.noCompletedSprint.title')),
       ).not.toBeInTheDocument();
     });
   });

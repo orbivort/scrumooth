@@ -1,10 +1,11 @@
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
-import { TaskCreateModal, type TaskCreateModalProps } from './TaskCreateModal';
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { TaskStatus, type ProductBacklogItem, type TeamMember, type User } from '../../../../types';
+
+import { TaskCreateModal, type TaskCreateModalProps } from './TaskCreateModal';
 
 vi.mock('../../utils/formChangeDetection', () => ({
   hasUnsavedChangesForCreate: vi.fn(() => false),
@@ -26,7 +27,7 @@ const createMockPBI = (overrides: Partial<ProductBacklogItem> = {}): ProductBack
 });
 
 const createMockTeamMember = (
-  overrides: Partial<TeamMember & { user?: User }> = {}
+  overrides: Partial<TeamMember & { user?: User }> = {},
 ): TeamMember & { user?: User } => ({
   id: 'tm-1',
   teamId: 'team-1',
@@ -144,7 +145,7 @@ describe('TaskCreateModal', () => {
     it('should call onFormDataChange when title changes', () => {
       const onFormDataChange = vi.fn();
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />
+        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />,
       );
 
       const titleInput = screen.getByPlaceholderText('Enter task title');
@@ -156,7 +157,7 @@ describe('TaskCreateModal', () => {
     it('should call onFormDataChange when description changes', () => {
       const onFormDataChange = vi.fn();
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />
+        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />,
       );
 
       const descInput = screen.getByPlaceholderText('Enter task description');
@@ -177,7 +178,7 @@ describe('TaskCreateModal', () => {
           {...defaultProps}
           sprintItems={sprintItems}
           onFormDataChange={onFormDataChange}
-        />
+        />,
       );
 
       const select = screen.getByLabelText(/Parent Backlog Item/);
@@ -209,7 +210,7 @@ describe('TaskCreateModal', () => {
           {...defaultProps}
           teamMembers={teamMembers}
           onFormDataChange={onFormDataChange}
-        />
+        />,
       );
 
       const select = screen.getByLabelText(/Assignee/);
@@ -221,7 +222,7 @@ describe('TaskCreateModal', () => {
     it('should call onFormDataChange when estimated hours changes', () => {
       const onFormDataChange = vi.fn();
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />
+        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />,
       );
 
       const input = screen.getByLabelText(/^Estimated Hours/);
@@ -233,7 +234,7 @@ describe('TaskCreateModal', () => {
     it('should call onFormDataChange when remaining hours changes', () => {
       const onFormDataChange = vi.fn();
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />
+        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />,
       );
 
       const input = screen.getByLabelText(/^Remaining Hours/);
@@ -268,7 +269,7 @@ describe('TaskCreateModal', () => {
   describe('Form Validation', () => {
     it('should display error message when title has error', () => {
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} formErrors={{ title: 'Title is required' }} />
+        <TaskCreateModal {...defaultProps} formErrors={{ title: 'Title is required' }} />,
       );
       expect(screen.getByText('Title is required')).toBeInTheDocument();
     });
@@ -278,35 +279,35 @@ describe('TaskCreateModal', () => {
         <TaskCreateModal
           {...defaultProps}
           formErrors={{ description: 'Description is required' }}
-        />
+        />,
       );
       expect(screen.getByText('Description is required')).toBeInTheDocument();
     });
 
     it('should display error message when PBI has error', () => {
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} formErrors={{ pbiId: 'Please select a PBI' }} />
+        <TaskCreateModal {...defaultProps} formErrors={{ pbiId: 'Please select a PBI' }} />,
       );
       expect(screen.getByText('Please select a PBI')).toBeInTheDocument();
     });
 
     it('should display error message when assignee has error', () => {
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} formErrors={{ assigneeId: 'Assignee is required' }} />
+        <TaskCreateModal {...defaultProps} formErrors={{ assigneeId: 'Assignee is required' }} />,
       );
       expect(screen.getByText('Assignee is required')).toBeInTheDocument();
     });
 
     it('should display error message when estimated hours has error', () => {
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} formErrors={{ estimatedHours: 'Invalid hours' }} />
+        <TaskCreateModal {...defaultProps} formErrors={{ estimatedHours: 'Invalid hours' }} />,
       );
       expect(screen.getByText('Invalid hours')).toBeInTheDocument();
     });
 
     it('should display error message when remaining hours has error', () => {
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} formErrors={{ remainingHours: 'Invalid hours' }} />
+        <TaskCreateModal {...defaultProps} formErrors={{ remainingHours: 'Invalid hours' }} />,
       );
       expect(screen.getByText('Invalid hours')).toBeInTheDocument();
     });
@@ -320,7 +321,7 @@ describe('TaskCreateModal', () => {
   describe('Workflow Error', () => {
     it('should display workflow error when present', () => {
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} workflowError="Failed to create task" />
+        <TaskCreateModal {...defaultProps} workflowError="Failed to create task" />,
       );
       expect(screen.getByText('Failed to create task')).toBeInTheDocument();
       expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -347,7 +348,7 @@ describe('TaskCreateModal', () => {
     it('should not call onClose via Escape when isCreating', () => {
       const onClose = vi.fn();
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} isCreating={true} onClose={onClose} />
+        <TaskCreateModal {...defaultProps} isCreating={true} onClose={onClose} />,
       );
 
       fireEvent.keyDown(document, { key: 'Escape' });
@@ -369,7 +370,7 @@ describe('TaskCreateModal', () => {
     it('should not call handleCloseAttempt when Escape is pressed during creation', () => {
       const onClose = vi.fn();
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} isCreating={true} onClose={onClose} />
+        <TaskCreateModal {...defaultProps} isCreating={true} onClose={onClose} />,
       );
 
       fireEvent.keyDown(document, { key: 'Escape' });
@@ -410,7 +411,7 @@ describe('TaskCreateModal', () => {
 
     it('should have aria-describedby for error messages', () => {
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} formErrors={{ title: 'Title is required' }} />
+        <TaskCreateModal {...defaultProps} formErrors={{ title: 'Title is required' }} />,
       );
       const input = screen.getByPlaceholderText('Enter task title');
       expect(input).toHaveAttribute('aria-describedby', 'task-title-error');
@@ -469,7 +470,7 @@ describe('TaskCreateModal', () => {
     it('should display hint for estimated hours', () => {
       renderWithProviders(<TaskCreateModal {...defaultProps} />);
       expect(
-        screen.getByText('Remaining hours will default to estimated hours')
+        screen.getByText('Remaining hours will default to estimated hours'),
       ).toBeInTheDocument();
     });
 
@@ -489,7 +490,7 @@ describe('TaskCreateModal', () => {
     it('should update remaining hours when estimated hours changes', () => {
       const onFormDataChange = vi.fn();
       renderWithProviders(
-        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />
+        <TaskCreateModal {...defaultProps} onFormDataChange={onFormDataChange} />,
       );
 
       const input = screen.getByLabelText(/^Estimated Hours/);
@@ -505,7 +506,7 @@ describe('TaskCreateModal', () => {
           {...defaultProps}
           formData={{ ...defaultFormData, estimatedHours: 8, remainingHours: 8 }}
           onFormDataChange={onFormDataChange}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/^Remaining Hours/);

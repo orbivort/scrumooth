@@ -1,7 +1,8 @@
 import React from 'react';
 import { fireEvent } from '@testing-library/react';
-import { screen, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
+import { screen, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 
 import { CreateSprintReviewModal } from './CreateSprintReviewModal';
 
@@ -63,7 +64,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
           {...defaultProps}
           createReviewData={{ reviewDate: '', summary: '' }}
           setCreateReviewData={setCreateReviewData}
-        />
+        />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -73,7 +74,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
     it('should handle date change to empty string', () => {
       const setCreateReviewData = vi.fn();
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />
+        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -88,7 +89,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
     it('should handle date change to valid date', () => {
       const setCreateReviewData = vi.fn();
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />
+        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -108,7 +109,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
           {...defaultProps}
           createReviewData={{ reviewDate: '2020-01-01', summary: '' }}
           setCreateReviewData={setCreateReviewData}
-        />
+        />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -123,7 +124,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
           {...defaultProps}
           createReviewData={{ reviewDate: '2030-12-31', summary: '' }}
           setCreateReviewData={setCreateReviewData}
-        />
+        />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -139,7 +140,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '2026-01-14', summary: longSummary }}
-        />
+        />,
       );
 
       const textarea = screen.getByLabelText(/Summary/i);
@@ -152,7 +153,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '2026-01-14', summary: specialChars }}
-        />
+        />,
       );
 
       const textarea = screen.getByLabelText(/Summary/i);
@@ -165,7 +166,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '2026-01-14', summary: unicodeText }}
-        />
+        />,
       );
 
       const textarea = screen.getByLabelText(/Summary/i);
@@ -178,7 +179,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '2026-01-14', summary: multilineSummary }}
-        />
+        />,
       );
 
       const textarea = screen.getByLabelText(/Summary/i);
@@ -188,7 +189,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
     it('should handle summary with only whitespace', () => {
       const setCreateReviewData = vi.fn();
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />
+        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />,
       );
 
       const textarea = screen.getByLabelText(/Summary/i);
@@ -212,7 +213,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
           }}
           isError={true}
           error={new Error('API error')}
-        />
+        />,
       );
 
       expect(screen.getByText('Review date is required')).toBeInTheDocument();
@@ -222,11 +223,11 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
 
     it('should display error with non-Error object', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} isError={true} error={null} />
+        <CreateSprintReviewModal {...defaultProps} isError={true} error={null} />,
       );
 
       expect(
-        screen.getByText('Failed to create sprint review. Please try again.')
+        screen.getByText('Failed to create sprint review. Please try again.'),
       ).toBeInTheDocument();
     });
 
@@ -236,11 +237,11 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
           {...defaultProps}
           isError={true}
           error={'String error' as unknown as Error}
-        />
+        />,
       );
 
       expect(
-        screen.getByText('Failed to create sprint review. Please try again.')
+        screen.getByText('Failed to create sprint review. Please try again.'),
       ).toBeInTheDocument();
     });
 
@@ -253,7 +254,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
           onClose={onClose}
           setFormErrors={setFormErrors}
           formErrors={{ reviewDate: 'Error' }}
-        />
+        />,
       );
 
       fireEvent.click(screen.getByText(i18nT('sprint-review:createModal.cancel')));
@@ -266,7 +267,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
   describe('Button State Combinations', () => {
     it('should disable button when isPending is true regardless of hasIncrement', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} isPending={true} hasIncrement={false} />
+        <CreateSprintReviewModal {...defaultProps} isPending={true} hasIncrement={false} />,
       );
 
       expect(screen.getByRole('button', { name: /Creating/i })).toBeDisabled();
@@ -274,7 +275,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
 
     it('should disable button when hasIncrement is false regardless of isPending', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} isPending={false} hasIncrement={false} />
+        <CreateSprintReviewModal {...defaultProps} isPending={false} hasIncrement={false} />,
       );
 
       expect(screen.getByRole('button', { name: /Create Review/i })).toBeDisabled();
@@ -282,7 +283,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
 
     it('should enable button only when both isPending is false and hasIncrement is true', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} isPending={false} hasIncrement={true} />
+        <CreateSprintReviewModal {...defaultProps} isPending={false} hasIncrement={true} />,
       );
 
       expect(screen.getByRole('button', { name: /Create Review/i })).not.toBeDisabled();
@@ -303,7 +304,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         .getAllByRole('button')
         .find(
           (button) =>
-            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel')
+            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel'),
         );
       expect(closeButton).toHaveAttribute('type', 'button');
     });
@@ -322,7 +323,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         .getAllByRole('button')
         .find(
           (button) =>
-            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel')
+            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel'),
         );
       expect(closeButton).toHaveAttribute('aria-label', i18nT('sprint-review:createModal.cancel'));
     });
@@ -360,7 +361,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
     it('should not call onSubmit when button is disabled', () => {
       const onSubmit = vi.fn();
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} onSubmit={onSubmit} hasIncrement={false} />
+        <CreateSprintReviewModal {...defaultProps} onSubmit={onSubmit} hasIncrement={false} />,
       );
 
       fireEvent.click(screen.getByRole('button', { name: /Create Review/i }));
@@ -380,7 +381,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
 
     it('should have aria-invalid set to true when error exists', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} formErrors={{ reviewDate: 'Required' }} />
+        <CreateSprintReviewModal {...defaultProps} formErrors={{ reviewDate: 'Required' }} />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -396,7 +397,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
 
     it('should have role="alert" on error messages', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} formErrors={{ reviewDate: 'Required' }} />
+        <CreateSprintReviewModal {...defaultProps} formErrors={{ reviewDate: 'Required' }} />,
       );
 
       const errorMessage = screen.getByRole('alert');
@@ -405,7 +406,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
 
     it('should have proper id on error message for aria-describedby', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} formErrors={{ reviewDate: 'Required' }} />
+        <CreateSprintReviewModal {...defaultProps} formErrors={{ reviewDate: 'Required' }} />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -423,7 +424,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           formErrors={{ increment: 'No delivered increment found' }}
-        />
+        />,
       );
 
       expect(screen.getByText('No delivered increment found')).toBeInTheDocument();
@@ -440,7 +441,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           formErrors={{ increment: 'No delivered increment found' }}
-        />
+        />,
       );
 
       const warningContainer = screen.getByText('No delivered increment found').parentElement;
@@ -457,7 +458,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         .getAllByRole('button')
         .find(
           (button) =>
-            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel')
+            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel'),
         );
       fireEvent.click(closeButton!);
 
@@ -471,7 +472,7 @@ describe('CreateSprintReviewModal - Additional Edge Case Tests', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '', summary: '' }}
-        />
+        />,
       );
 
       const textarea = screen.getByLabelText(/Summary/i);

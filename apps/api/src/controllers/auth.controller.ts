@@ -1,5 +1,7 @@
 // Auth Controller
 import { type Request, type Response } from 'express';
+import { DEFAULT_LOCALE, isSupportedLocale } from '@scrumooth/shared';
+
 import { authService } from '../services/auth.service.js';
 import {
   asyncHandler,
@@ -34,7 +36,6 @@ import type {
   ForgotPasswordInput,
   ResetPasswordInput,
 } from '../validations/auth.validation.js';
-import { DEFAULT_LOCALE, isSupportedLocale } from '@scrumooth/shared';
 import prisma from '../utils/prisma.js';
 
 interface SessionInfo {
@@ -60,7 +61,7 @@ const headerValueToString = (value: string | string[] | undefined): string | und
 const extractSessionInfo = (req: Request): SessionInfo => ({
   userAgent: sanitizeHeaderForLog(headerValueToString(req.headers['user-agent'])),
   ipAddress: sanitizeHeaderForLog(
-    req.ip ?? headerValueToString(req.headers['x-forwarded-for'])?.split(',')[0]?.trim()
+    req.ip ?? headerValueToString(req.headers['x-forwarded-for'])?.split(',')[0]?.trim(),
   ),
 });
 
@@ -82,14 +83,14 @@ export const register = asyncHandler(async (req: Request, res: Response) => {
   res.cookie(
     COOKIE_NAMES.REFRESH_TOKEN,
     result.tokens.refreshToken,
-    getRefreshTokenCookieOptions()
+    getRefreshTokenCookieOptions(),
   );
 
   // Set locale cookie for SSR/refresh (validated against supported locales)
   res.cookie(
     COOKIE_NAMES.LOCALE,
     isSupportedLocale(result.user.locale) ? result.user.locale : DEFAULT_LOCALE,
-    getLocaleCookieOptions('node', config.nodeEnv === 'production')
+    getLocaleCookieOptions('node', config.nodeEnv === 'production'),
   );
 
   // Return user and session info, but NOT tokens
@@ -97,7 +98,7 @@ export const register = asyncHandler(async (req: Request, res: Response) => {
     createSuccessResponse({
       user: result.user,
       sessionInfo: result.sessionInfo,
-    })
+    }),
   );
 });
 
@@ -108,7 +109,7 @@ export const getRegistrationPolicy = asyncHandler(async (_req: Request, res: Res
     createSuccessResponse({
       restricted: config.registration.isRestricted,
       allowedDomains: config.registration.allowedEmailDomains,
-    })
+    }),
   );
 });
 
@@ -132,14 +133,14 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
     res.cookie(
       COOKIE_NAMES.REFRESH_TOKEN,
       result.tokens.refreshToken,
-      getRefreshTokenCookieOptions()
+      getRefreshTokenCookieOptions(),
     );
 
     // Set locale cookie for SSR/refresh (validated against supported locales)
     res.cookie(
       COOKIE_NAMES.LOCALE,
       isSupportedLocale(result.user.locale) ? result.user.locale : DEFAULT_LOCALE,
-      getLocaleCookieOptions('node', config.nodeEnv === 'production')
+      getLocaleCookieOptions('node', config.nodeEnv === 'production'),
     );
 
     // Return user and session info, but NOT tokens
@@ -147,7 +148,7 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
       createSuccessResponse({
         user: result.user,
         sessionInfo: result.sessionInfo,
-      })
+      }),
     );
   } catch (error) {
     // Audit log: failed login
@@ -206,7 +207,7 @@ export const logoutAllSessions = asyncHandler(async (req: Request, res: Response
   res.json(
     createSuccessResponse({
       message: 'All sessions logged out successfully',
-    })
+    }),
   );
 });
 
@@ -235,7 +236,7 @@ export const refreshToken = asyncHandler(async (req: Request, res: Response) => 
   res.json(
     createSuccessResponse({
       sessionInfo: result.sessionInfo,
-    })
+    }),
   );
 });
 
@@ -322,7 +323,7 @@ export const deleteAccount = asyncHandler(async (req: Request, res: Response) =>
   res.json(
     createSuccessResponse({
       message: 'Account deleted successfully',
-    })
+    }),
   );
 });
 
@@ -343,7 +344,7 @@ export const scheduleDeletion = asyncHandler(async (req: Request, res: Response)
       gracePeriodDays: result.gracePeriodDays,
       status: result.status,
       blockedTeamIds: result.blockedTeamIds,
-    })
+    }),
   );
 });
 
@@ -404,7 +405,7 @@ export const updateProfile = asyncHandler(async (req: Request, res: Response) =>
       AuditActions.UPDATE,
       AuditResults.SUCCESS,
       { type: 'user', id: userId, name: user.email },
-      { field: 'locale', from: previous?.locale ?? DEFAULT_LOCALE, to: data.locale }
+      { field: 'locale', from: previous?.locale ?? DEFAULT_LOCALE, to: data.locale },
     );
   }
 
@@ -412,7 +413,7 @@ export const updateProfile = asyncHandler(async (req: Request, res: Response) =>
   res.cookie(
     COOKIE_NAMES.LOCALE,
     isSupportedLocale(user.locale) ? user.locale : DEFAULT_LOCALE,
-    getLocaleCookieOptions('node', config.nodeEnv === 'production')
+    getLocaleCookieOptions('node', config.nodeEnv === 'production'),
   );
 
   res.json(createSuccessResponse(user));
@@ -438,7 +439,7 @@ export const changePassword = asyncHandler(async (req: Request, res: Response) =
   res.json(
     createSuccessResponse({
       message: 'Password changed successfully',
-    })
+    }),
   );
 });
 
@@ -451,7 +452,7 @@ export const forgotPassword = asyncHandler(async (req: Request, res: Response) =
   res.json(
     createSuccessResponse({
       message: 'If an account with that email exists, a password reset link has been sent.',
-    })
+    }),
   );
 });
 
@@ -482,6 +483,6 @@ export const resetPassword = asyncHandler(async (req: Request, res: Response) =>
   res.json(
     createSuccessResponse({
       message: 'Password reset successfully',
-    })
+    }),
   );
 });

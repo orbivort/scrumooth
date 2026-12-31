@@ -27,7 +27,7 @@ function defaultSharedItems(): SharedDoDItem[] {
   return DOD_DEFAULTS.map((item, index) => ({
     id: crypto.randomUUID(),
     description: item.description,
-    category: item.category ?? null,
+    category: item.category,
     isActive: true,
     order: index,
     defaultKey: item.key,
@@ -71,7 +71,7 @@ export const teamGroupHandlers: RequestHandler[] = [
     if (!leads(teamId, user.id)) {
       return gate(
         GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
-        'Only the team’s Product Owner or Scrum Master can join a group for it'
+        'Only the team’s Product Owner or Scrum Master can join a group for it',
       );
     }
     if (database().teamGroups.some((group) => group.teams.some((member) => member.id === teamId))) {
@@ -88,7 +88,7 @@ export const teamGroupHandlers: RequestHandler[] = [
     if (body.acknowledgedDodVersion !== group.definitionOfDone.version) {
       return gate(
         GATE_CODES.TEAM_GROUP_DOD_ACKNOWLEDGEMENT_REQUIRED,
-        `Adopting this group’s Definition of Done requires acknowledging version ${group.definitionOfDone.version}`
+        `Adopting this group’s Definition of Done requires acknowledging version ${group.definitionOfDone.version}`,
       );
     }
 
@@ -128,12 +128,12 @@ export const teamGroupHandlers: RequestHandler[] = [
     if (!leads(teamId, user.id)) {
       return gate(
         GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
-        'Only the team’s Product Owner or Scrum Master can leave a group for it'
+        'Only the team’s Product Owner or Scrum Master can leave a group for it',
       );
     }
 
     const group = database().teamGroups.find((candidate) =>
-      candidate.teams.some((member) => member.id === teamId)
+      candidate.teams.some((member) => member.id === teamId),
     );
     if (!group) {
       return problems.notFound('Team group membership');
@@ -205,7 +205,7 @@ export const teamGroupHandlers: RequestHandler[] = [
       if (leadingTeams.length === 0) {
         return gate(
           GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
-          'Only a Product Owner or Scrum Master of a team in the group can change the shared Definition of Done'
+          'Only a Product Owner or Scrum Master of a team in the group can change the shared Definition of Done',
         );
       }
 
@@ -235,7 +235,7 @@ export const teamGroupHandlers: RequestHandler[] = [
       if (items.filter((item) => item.isActive).length === 0) {
         return gate(
           GATE_CODES.DOD_REQUIRED,
-          'A shared Definition of Done needs at least one active criterion'
+          'A shared Definition of Done needs at least one active criterion',
         );
       }
 
@@ -252,7 +252,7 @@ export const teamGroupHandlers: RequestHandler[] = [
       group.dodVersion = updated.version;
 
       return accepted(updated);
-    }
+    },
   ),
 
   // --- The directory --------------------------------------------------------
@@ -329,7 +329,7 @@ export const teamGroupHandlers: RequestHandler[] = [
     if (!inGroup(group.id, user.id)) {
       return gate(
         GATE_CODES.TEAM_GROUP_MEMBERS_ONLY,
-        'Only a team in the group can read what it is'
+        'Only a team in the group can read what it is',
       );
     }
 
@@ -353,7 +353,7 @@ export const teamGroupHandlers: RequestHandler[] = [
     if (!group.teams.some((team) => team.id && leads(team.id, user.id))) {
       return gate(
         GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
-        'Only a Product Owner or Scrum Master of a team in the group can change it'
+        'Only a Product Owner or Scrum Master of a team in the group can change it',
       );
     }
 
@@ -389,7 +389,7 @@ export const teamGroupHandlers: RequestHandler[] = [
     if (!group.teams.some((team) => team.id && leads(team.id, user.id))) {
       return gate(
         GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
-        'Only a Product Owner or Scrum Master of a team in the group can dissolve it'
+        'Only a Product Owner or Scrum Master of a team in the group can dissolve it',
       );
     }
     // Removing the group would take away the Definition of Done its teams are
@@ -397,7 +397,7 @@ export const teamGroupHandlers: RequestHandler[] = [
     if (group.teams.length > 0) {
       return gate(
         GATE_CODES.TEAM_GROUP_NOT_EMPTY,
-        'A group that still has teams cannot be dissolved'
+        'A group that still has teams cannot be dissolved',
       );
     }
 

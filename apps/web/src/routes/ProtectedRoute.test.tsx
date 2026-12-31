@@ -9,12 +9,13 @@
  */
 import React from 'react';
 import { MemoryRouter } from 'react-router';
-import { act, render, screen, initTestI18n, i18nT } from '../test-utils';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ProtectedRoute } from './ProtectedRoute';
+import { act, render, screen, initTestI18n, i18nT } from '../test-utils';
 import { useAuthStore } from '../store';
 import { useTeamContext } from '../contexts/TeamContext';
+
+import { ProtectedRoute } from './ProtectedRoute';
 
 vi.mock('../store', () => ({ useAuthStore: vi.fn() }));
 vi.mock('../contexts/TeamContext', () => ({ useTeamContext: vi.fn() }));
@@ -38,7 +39,7 @@ const renderGuard = (roles?: string[]) =>
       <ProtectedRoute roles={roles}>
         <p>guarded page</p>
       </ProtectedRoute>
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 
 describe('ProtectedRoute', () => {
@@ -71,7 +72,7 @@ describe('ProtectedRoute', () => {
     expect(screen.queryByText('guarded page')).not.toBeInTheDocument();
     expect(screen.getByTestId('access-denied')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: i18nT('common:accessDenied.title') })
+      screen.getByRole('heading', { name: i18nT('common:accessDenied.title') }),
     ).toBeInTheDocument();
   });
 

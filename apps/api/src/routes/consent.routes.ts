@@ -1,9 +1,14 @@
 // Consent Routes for GDPR Article 7 Compliance
 
 import { Router, type Router as RouterType } from 'express';
+
 import * as consentController from '../controllers/consent.controller.js';
 import { optionalAuth, authenticate } from '../middleware/auth.middleware.js';
-import { validateBody, validateQuery, validateParams } from '../middleware/validation.middleware.js';
+import {
+  validateBody,
+  validateQuery,
+  validateParams,
+} from '../middleware/validation.middleware.js';
 import { apiRateLimit } from '../middleware/rateLimit.middleware.js';
 import {
   recordConsentSchema,
@@ -18,7 +23,7 @@ router.post(
   optionalAuth,
   apiRateLimit,
   validateBody(recordConsentSchema),
-  consentController.recordConsent
+  consentController.recordConsent,
 );
 
 router.get(
@@ -26,7 +31,7 @@ router.get(
   authenticate,
   apiRateLimit,
   validateQuery(getConsentHistorySchema),
-  consentController.getConsentHistory
+  consentController.getConsentHistory,
 );
 
 router.get('/latest', authenticate, apiRateLimit, consentController.getLatestConsent);
@@ -38,7 +43,7 @@ router.get(
   optionalAuth,
   apiRateLimit,
   validateParams(getConsentByIdSchema),
-  consentController.getAnonymousConsent
+  consentController.getAnonymousConsent,
 );
 
 export default router;

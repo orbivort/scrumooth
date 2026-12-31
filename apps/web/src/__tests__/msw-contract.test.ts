@@ -22,7 +22,7 @@ const API = '/api/v1';
 /** One request through the same path the axios client takes. */
 async function api<T>(
   path: string,
-  init: RequestInit & { body?: unknown } = {}
+  init: RequestInit & { body?: unknown } = {},
 ): Promise<{ status: number; body: T }> {
   const csrf = document.cookie
     .split(';')
@@ -64,7 +64,7 @@ async function signInAs(key: string): Promise<void> {
   const card = await fetch(`${API}/auth/demo-personas`)
     .then((response) => response.json())
     .then((payload: { data: { cards: Array<{ email: string; key: string; teamId: string }> } }) =>
-      payload.data.cards.find((entry) => entry.key === key)
+      payload.data.cards.find((entry) => entry.key === key),
     );
 
   await handshake();
@@ -96,7 +96,7 @@ async function currentTeamId(): Promise<string> {
 /** The Sprint the acting team is running. */
 async function activeSprintId(): Promise<string> {
   const active = await api<Envelope<{ id: string }>>(
-    `/sprints/active?teamId=${await currentTeamId()}`
+    `/sprints/active?teamId=${await currentTeamId()}`,
   );
   return active.body.data.id;
 }
@@ -109,7 +109,7 @@ describe('mock backend contract', () => {
   it('offers the demo persona catalogue with one shared published password', async () => {
     const { status, body } =
       await api<Envelope<{ password: string; cards: Array<{ key: string; role: string }> }>>(
-        '/auth/demo-personas'
+        '/auth/demo-personas',
       );
 
     expect(status).toBe(200);
@@ -170,7 +170,7 @@ describe('mock backend contract', () => {
     const goalId = goals.body.data[0]?.id ?? '';
 
     const { status, body } = await api<{ count: number }>(
-      `/product-backlog/count?goalId=${goalId}`
+      `/product-backlog/count?goalId=${goalId}`,
     );
 
     expect(status).toBe(200);
@@ -183,7 +183,7 @@ describe('mock backend contract', () => {
     const teamId = await currentTeamId();
 
     const backlog = await api<Envelope<Array<{ id: string }>>>(
-      `/product-backlog?teamId=${teamId}&limit=2`
+      `/product-backlog?teamId=${teamId}&limit=2`,
     );
 
     const { status, body } = await api<Envelope<never>>('/product-backlog/reorder', {
@@ -199,7 +199,7 @@ describe('mock backend contract', () => {
     await signInAs('cindra-sm');
 
     const active = await api<Envelope<{ id: string; items: unknown[]; tasks: unknown[] }>>(
-      `/sprints/active?teamId=${await currentTeamId()}`
+      `/sprints/active?teamId=${await currentTeamId()}`,
     );
     expect(active.status).toBe(200);
     expect(active.body.data.items.length).toBeGreaterThan(0);
@@ -237,10 +237,10 @@ describe('mock backend contract', () => {
     await signInAs('pell-sm');
 
     const active = await api<Envelope<{ id: string }>>(
-      `/sprints/active?teamId=${await currentTeamId()}`
+      `/sprints/active?teamId=${await currentTeamId()}`,
     );
     const burndown = await api<Envelope<{ dates: string[] }>>(
-      `/sprints/${active.body.data.id}/burndown`
+      `/sprints/${active.body.data.id}/burndown`,
     );
 
     // Southern depots are off for two regional holidays inside the running
@@ -272,7 +272,7 @@ describe('mock backend contract', () => {
     // eligible-items endpoint answers with, because an Increment listed against
     // anything else could not be resolved by the Increment detail screen.
     const eligible = await api<Envelope<Array<{ id: string }>>>(
-      `/sprints/${sprintId}/eligible-pbis`
+      `/sprints/${sprintId}/eligible-pbis`,
     );
     expect(eligible.body.data.length).toBeGreaterThan(0);
     expect(increment?.includedPBIs).toEqual(eligible.body.data.map((item) => item.id));
@@ -287,7 +287,7 @@ describe('mock backend contract', () => {
     expect(team?.group).not.toBeNull();
 
     const dod = await api<Envelope<{ items: Array<{ description: string }>; version: number }>>(
-      `/teams/${team?.id}/definition-of-done`
+      `/teams/${team?.id}/definition-of-done`,
     );
 
     expect(dod.status).toBe(200);
@@ -300,7 +300,7 @@ describe('mock backend contract', () => {
 
     const { status, body } = await api<Envelope<never>>(
       `/teams/${await currentTeamId()}/definition-of-done`,
-      { method: 'PUT', body: { items: [] } }
+      { method: 'PUT', body: { items: [] } },
     );
 
     expect(status).toBe(409);
@@ -311,7 +311,7 @@ describe('mock backend contract', () => {
     await signInAs('cindra-dev');
 
     const active = await api<Envelope<{ id: string }>>(
-      `/sprints/active?teamId=${await currentTeamId()}`
+      `/sprints/active?teamId=${await currentTeamId()}`,
     );
     const cadence = await api<
       Envelope<{ expected: number; held: number; missedDates: string[]; date: string }>
@@ -326,13 +326,13 @@ describe('mock backend contract', () => {
   it('withholds the Scrum Master notes from everyone but the Scrum Master', async () => {
     await signInAs('cindra-dev');
     const developerView = await api<Envelope<{ smNotes?: string }>>(
-      `/sprints/${await activeSprintId()}`
+      `/sprints/${await activeSprintId()}`,
     );
     expect(developerView.body.data.smNotes).toBeUndefined();
 
     await signInAs('cindra-sm');
     const scrumMasterView = await api<Envelope<{ smNotes?: string | null }>>(
-      `/sprints/${await activeSprintId()}`
+      `/sprints/${await activeSprintId()}`,
     );
     expect(scrumMasterView.body.data.smNotes).toBeTruthy();
   });
@@ -378,7 +378,7 @@ describe('mock backend contract', () => {
     expect(stats.body.data.inProgress).toBe(byStatus('IN_PROGRESS'));
     expect(stats.body.data.resolved).toBe(byStatus('RESOLVED'));
     expect(stats.body.data.overdue).toBe(
-      barriers.body.data.filter((barrier) => barrier.isOverdue).length
+      barriers.body.data.filter((barrier) => barrier.isOverdue).length,
     );
   });
 
@@ -394,7 +394,7 @@ describe('mock backend contract', () => {
     >(`/reports/velocity?teamId=${await currentTeamId()}`);
 
     const unobservable = velocity.body.data.points.filter(
-      (point) => point.completedPoints === null
+      (point) => point.completedPoints === null,
     );
     expect(velocity.body.data.observedSprints).toBeGreaterThan(0);
     expect(velocity.body.data.unavailableSprints).toBe(unobservable.length);
@@ -414,7 +414,7 @@ describe('mock backend contract', () => {
     expect(initiated.body.data.status).toBe('processing');
 
     const status = await api<{ data: { jobId: string; status: string } }>(
-      `/user/export-data/status/${initiated.body.data.jobId}`
+      `/user/export-data/status/${initiated.body.data.jobId}`,
     );
     expect(status.body.data.jobId).toBe(initiated.body.data.jobId);
   });

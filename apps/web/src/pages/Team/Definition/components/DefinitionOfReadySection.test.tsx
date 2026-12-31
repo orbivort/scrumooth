@@ -7,6 +7,8 @@
  * stay the content of the section.
  */
 import React from 'react';
+import { vi } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -14,8 +16,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../../../test-utils';
-import { vi } from 'vitest';
-
 import { definitionService } from '../../../../services';
 import type { DefinitionOfReady } from '../../../../types';
 
@@ -115,7 +115,7 @@ describe('DefinitionOfReadySection', () => {
 
   it('should render loading state initially', () => {
     (definitionService.getDefinitionOfReady as vi.Mock).mockImplementation(
-      () => new Promise(() => {})
+      () => new Promise(() => {}),
     );
 
     renderWithProviders(<DefinitionOfReadySection teamId={TEAM_ID} isActive />);
@@ -141,7 +141,7 @@ describe('DefinitionOfReadySection', () => {
     renderWithProviders(<DefinitionOfReadySection teamId={TEAM_ID} isActive />);
 
     expect(
-      await screen.findByText('No Definition of Ready configured for this team yet.')
+      await screen.findByText('No Definition of Ready configured for this team yet.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Configure DoR' })).toBeInTheDocument();
   });
@@ -184,7 +184,7 @@ describe('DefinitionOfReadySection', () => {
     renderWithProviders(<DefinitionOfReadySection teamId={TEAM_ID} isActive />);
 
     expect(
-      await screen.findByText('Titel und Beschreibung mit dem Product Owner abgestimmt')
+      await screen.findByText('Titel und Beschreibung mit dem Product Owner abgestimmt'),
     ).toBeInTheDocument();
     expect(screen.queryByText('Clear title and description provided')).not.toBeInTheDocument();
   });
@@ -237,7 +237,7 @@ describe('DefinitionOfReadySection', () => {
     renderWithProviders(<DefinitionOfReadySection teamId={TEAM_ID} isActive />);
 
     expect(
-      await screen.findByText('No Definition of Ready configured for this team yet.')
+      await screen.findByText('No Definition of Ready configured for this team yet.'),
     ).toBeInTheDocument();
     // The seeded readiness criteria must not stand in for an agreement this team never declared.
     expect(screen.queryByText('User story clearly written')).not.toBeInTheDocument();
@@ -284,7 +284,7 @@ describe('DefinitionOfReadySection', () => {
     // Matched exactly, so this asserts the note that stands in for the affordance rather than the
     // longer explanation behind the disclosure.
     expect(
-      screen.getByText("The team's Scrum Master maintains this agreement.")
+      screen.getByText("The team's Scrum Master maintains this agreement."),
     ).toBeInTheDocument();
   });
 });
@@ -320,7 +320,7 @@ describe('DefinitionOfReadySection - save and recovery flows', () => {
     await waitFor(() => {
       expect(definitionService.updateDefinitionOfReady).toHaveBeenCalledWith(
         TEAM_ID,
-        expect.any(Array)
+        expect.any(Array),
       );
     });
   });
@@ -374,7 +374,7 @@ describe('DefinitionOfReadySection - save and recovery flows', () => {
       data: withItems(),
     });
     (definitionService.updateDefinitionOfReady as vi.Mock).mockRejectedValue(
-      new Error('Only the Scrum Master may change this.')
+      new Error('Only the Scrum Master may change this.'),
     );
 
     renderWithProviders(<DefinitionOfReadySection teamId={TEAM_ID} isActive />);

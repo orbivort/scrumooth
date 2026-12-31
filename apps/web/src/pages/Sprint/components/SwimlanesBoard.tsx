@@ -136,7 +136,7 @@ const VirtualizedTaskCell: React.FC<VirtualizedTaskCellProps> = ({
     tasks,
     CARD_ESTIMATE_HEIGHT,
     OVERSCAN_COUNT,
-    { enabled: enableVirtualization }
+    { enabled: enableVirtualization },
   );
 
   const getColumnClassName = (cellStatus: TaskStatus): string => {
@@ -323,7 +323,7 @@ export const SwimlanesBoard = React.memo<SwimlanesBoardProps>(
       const totalHours = tasks.reduce((sum, t) => sum + (t.estimatedHours ?? 0), 0);
       const remainingHours = tasks.reduce(
         (sum, t) => sum + (t.remainingHours ?? t.estimatedHours ?? 0),
-        0
+        0,
       );
 
       return { todo, inProgress, review, done, totalHours, remainingHours, total: tasks.length };
@@ -574,7 +574,7 @@ export const SwimlanesBoard = React.memo<SwimlanesBoardProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 SwimlanesBoard.displayName = 'SwimlanesBoard';

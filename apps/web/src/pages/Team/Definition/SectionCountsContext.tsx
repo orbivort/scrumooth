@@ -74,7 +74,7 @@ export function useSectionCounts(): SectionCounts {
  */
 export function usePublishSectionCount(
   sectionId: DefinitionSectionId,
-  count: number | undefined
+  count: number | undefined,
 ): void {
   const publish = useContext(SectionCountsContext)?.publish;
 

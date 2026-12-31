@@ -5,11 +5,13 @@
  * Includes a secure reset link with expiration notice.
  */
 
-import type { BaseTemplateData, RenderedEmail } from './BaseEmailTemplate.js';
-import { BaseEmailTemplate } from './BaseEmailTemplate.js';
 import type { Locale } from '@scrumooth/shared';
 import { escapeHtml } from '@scrumooth/shared';
+
 import { i18nInstance } from '../../../i18n/config.js';
+
+import { BaseEmailTemplate } from './BaseEmailTemplate.js';
+import type { BaseTemplateData, RenderedEmail } from './BaseEmailTemplate.js';
 
 /**
  * Data required for the password reset email template
@@ -108,12 +110,12 @@ export class PasswordResetTemplate extends BaseEmailTemplate<PasswordResetTempla
 
     const html = this.renderHtml(
       this.getBaseHtmlTemplate(renderData, footerStrings),
-      htmlRenderData
+      htmlRenderData,
     );
 
     const text = this.renderText(
       this.getBaseTextTemplate(textRenderData, footerStrings),
-      textRenderData as PasswordResetTemplateData
+      textRenderData,
     );
 
     return { html, text };
@@ -127,7 +129,7 @@ export class PasswordResetTemplate extends BaseEmailTemplate<PasswordResetTempla
    */
   private generateHtmlContent(
     data: PasswordResetTemplateData,
-    t: ReturnType<typeof i18nInstance.getFixedT>
+    t: ReturnType<typeof i18nInstance.getFixedT>,
   ): string {
     return `
       <h2 style="margin: 0 0 16px 0; color: #111827; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 20px; font-weight: 600;">${escapeHtml(t('passwordReset.heading', { name: data.firstName }))}</h2>
@@ -196,7 +198,7 @@ export class PasswordResetTemplate extends BaseEmailTemplate<PasswordResetTempla
    */
   private generateTextContent(
     data: PasswordResetTemplateData,
-    t: ReturnType<typeof i18nInstance.getFixedT>
+    t: ReturnType<typeof i18nInstance.getFixedT>,
   ): string {
     return `
 ${t('passwordReset.heading', { name: data.firstName }).toUpperCase()}

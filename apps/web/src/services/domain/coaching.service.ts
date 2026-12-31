@@ -39,7 +39,7 @@ class CoachingService {
 
   async updateEntry(
     id: string,
-    payload: Partial<Omit<CoachingEntryPayload, 'teamId'>>
+    payload: Partial<Omit<CoachingEntryPayload, 'teamId'>>,
   ): Promise<ApiResponse<CoachingEntry>> {
     const { data } = await this.api.put(`/facilitation/coaching/${id}`, payload);
     return data;

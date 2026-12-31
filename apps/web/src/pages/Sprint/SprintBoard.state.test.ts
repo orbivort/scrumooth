@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+
+import type { Task, TaskStatus } from '../../types';
+
 import {
   initialModalState,
   modalReducer,
@@ -8,7 +11,6 @@ import {
   resetFormState,
 } from './SprintBoard.state';
 import type { ModalState, ModalAction, FormState, FormAction } from './SprintBoard.types';
-import type { Task, TaskStatus } from '../../types';
 
 describe('initialModalState', () => {
   it('should have all modal flags set to false', () => {

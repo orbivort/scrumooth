@@ -35,7 +35,7 @@ export interface LabelledCriterion {
 export function criterionLabel(
   t: TFunction<'settings'>,
   scope: DefinitionType,
-  criterion: LabelledCriterion
+  criterion: LabelledCriterion,
 ): string {
   const seeded = criterion.defaultKey
     ? findDefaultByKey(scope, criterion.defaultKey)

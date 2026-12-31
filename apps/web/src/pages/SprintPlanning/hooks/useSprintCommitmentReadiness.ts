@@ -52,7 +52,7 @@ const VERIFICATION_STALE_TIME = 15 * 1000;
  */
 export const useSprintCommitmentReadiness = (
   teamId: string | undefined,
-  selectedPbiIds: string[]
+  selectedPbiIds: string[],
 ): SprintCommitmentReadiness => {
   // Keyed off the *set* of items, so re-renders that hand back an equal selection (a new array each
   // time) do not start a new read on every render.
@@ -73,12 +73,12 @@ export const useSprintCommitmentReadiness = (
   });
 
   const activeDoDItemCount = (dodQuery.data?.data?.items ?? []).filter(
-    (item) => item.isActive
+    (item) => item.isActive,
   ).length;
 
   const activeDoRItemIds = useMemo(
     () => (dorQuery.data?.data?.items ?? []).filter((item) => item.isActive).map((item) => item.id),
-    [dorQuery.data]
+    [dorQuery.data],
   );
 
   // One read per selected item -- and only when the team actually has an agreement to check against.
@@ -125,7 +125,7 @@ export const useSprintCommitmentReadiness = (
           const verifiedIds = new Set(
             (verificationQueries[index]?.data?.data ?? [])
               .filter((entry) => entry.isVerified)
-              .map((entry) => entry.dorItemId)
+              .map((entry) => entry.dorItemId),
           );
 
           return activeDoRItemIds.some((id) => !verifiedIds.has(id));

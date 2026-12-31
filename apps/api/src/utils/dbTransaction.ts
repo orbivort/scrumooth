@@ -1,8 +1,9 @@
 // Database Transaction Utilities with Circuit Breaker and Retry Logic
 import type { Prisma } from '../generated/prisma/client.js';
+import config from '../config/index.js';
+
 import prisma from './prisma.js';
 import { logger } from './logger.js';
-import config from '../config/index.js';
 
 const RETRYABLE_ERROR_CODES = ['P2034', 'P2028', 'P2014'];
 
@@ -40,7 +41,7 @@ class DatabaseCircuitBreaker {
 
     if (this.state.isOpen) {
       const error = new Error(
-        `Database circuit breaker is OPEN - ${operationName ?? 'Database operation'} temporarily unavailable`
+        `Database circuit breaker is OPEN - ${operationName ?? 'Database operation'} temporarily unavailable`,
       );
       logger.error('Circuit breaker open - rejecting database operation', {
         operation: operationName,
@@ -131,7 +132,7 @@ export function isRetryableError(error: unknown): boolean {
 
 export async function withTransaction<T>(
   operation: (tx: Prisma.TransactionClient) => Promise<T>,
-  options: TransactionOptions = {}
+  options: TransactionOptions = {},
 ): Promise<T> {
   const {
     maxWait = config.database.transaction.default.maxWait,
@@ -210,14 +211,14 @@ export async function withTransaction<T>(
 
 export async function withCircuitBreaker<T>(
   operation: () => Promise<T>,
-  operationName?: string
+  operationName?: string,
 ): Promise<T> {
   return databaseCircuitBreaker.execute(operation, operationName);
 }
 
 export async function withTransactionAndCircuitBreaker<T>(
   operation: (tx: Prisma.TransactionClient) => Promise<T>,
-  options: TransactionOptions = {}
+  options: TransactionOptions = {},
 ): Promise<T> {
   return withCircuitBreaker(() => withTransaction(operation, options), options.operationName);
 }

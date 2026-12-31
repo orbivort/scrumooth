@@ -109,7 +109,9 @@ describe('StartSprintModal', () => {
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: i18nT('sprint:sprintPlanning.startSprintModal.title') })
+        screen.getByRole('heading', {
+          name: i18nT('sprint:sprintPlanning.startSprintModal.title'),
+        }),
       ).toBeInTheDocument();
     });
 
@@ -135,9 +137,9 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByText(
           new RegExp(
-            `${defaultProps.sprintDuration} ${i18nT('sprint:sprintPlanning.startSprintModal.workingDays')}`
-          )
-        )
+            `${defaultProps.sprintDuration} ${i18nT('sprint:sprintPlanning.startSprintModal.workingDays')}`,
+          ),
+        ),
       ).toBeInTheDocument(); // Duration
       expect(screen.getByText('120h')).toBeInTheDocument(); // Team Capacity
     });
@@ -152,7 +154,7 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} sprintGoal="" />);
 
       expect(
-        screen.queryByText(i18nT('sprint:sprintPlanning.startSprintModal.sprintGoal'))
+        screen.queryByText(i18nT('sprint:sprintPlanning.startSprintModal.sprintGoal')),
       ).not.toBeInTheDocument();
     });
 
@@ -168,7 +170,7 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).toBeInTheDocument();
     });
   });
@@ -213,8 +215,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.nearCapacityWarning'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.nearCapacityWarning')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -223,8 +225,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.overCapacityWarning'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.overCapacityWarning')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -235,8 +237,8 @@ describe('StartSprintModal', () => {
         screen.getByText(
           i18nT('sprint:sprintPlanning.startSprintModal.withinToleranceWarning', {
             tolerance: 10,
-          })
-        )
+          }),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -245,13 +247,13 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.queryByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.nearCapacityWarning'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.nearCapacityWarning')),
+        ),
       ).not.toBeInTheDocument();
       expect(
         screen.queryByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.overCapacityWarning'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.overCapacityWarning')),
+        ),
       ).not.toBeInTheDocument();
     });
 
@@ -272,8 +274,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.queryByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart')),
+        ),
       ).not.toBeInTheDocument();
     });
 
@@ -282,21 +284,21 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart')),
+        ),
       ).toBeInTheDocument();
       expect(screen.getByText(/Something went wrong/i)).toBeInTheDocument();
     });
 
     it('should show friendly error message for active sprint conflict', () => {
       renderWithProviders(
-        <StartSprintModal {...defaultProps} error="Another sprint is already active" />
+        <StartSprintModal {...defaultProps} error="Another sprint is already active" />,
       );
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.activeSprintExists'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.activeSprintExists')),
+        ),
       ).toBeInTheDocument();
       // Check for the error text specifically by using a more specific matcher
       expect(screen.getByText(/Another sprint is already active/i)).toBeInTheDocument();
@@ -304,13 +306,13 @@ describe('StartSprintModal', () => {
 
     it('should show friendly error message for assignee error', () => {
       renderWithProviders(
-        <StartSprintModal {...defaultProps} error="Invalid assignee specified" />
+        <StartSprintModal {...defaultProps} error="Invalid assignee specified" />,
       );
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidTaskAssignment'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidTaskAssignment')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -319,8 +321,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sprintGoalRequired'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sprintGoalRequired')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -329,8 +331,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sessionExpired'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sessionExpired')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -339,8 +341,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unauthorized'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unauthorized')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -349,8 +351,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.networkError'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.networkError')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -359,8 +361,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart')),
+        ),
       ).toBeInTheDocument();
       expect(screen.getByText(/Custom unknown error/i)).toBeInTheDocument();
     });
@@ -389,7 +391,7 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.starting')),
-        })
+        }),
       ).toBeDisabled();
     });
 
@@ -399,7 +401,7 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).toBeDisabled();
     });
 
@@ -409,7 +411,7 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).not.toBeDisabled();
     });
 
@@ -420,18 +422,18 @@ describe('StartSprintModal', () => {
           participationReady={false}
           participationHasProductOwner={false}
           participationDeveloperCount={0}
-        />
+        />,
       );
 
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).toBeDisabled();
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.participationMissingBoth'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.participationMissingBoth')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -441,7 +443,7 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).not.toBeDisabled();
     });
 
@@ -528,7 +530,7 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} />);
 
       const closeButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.startSprintModal.cancel')
+        i18nT('sprint:sprintPlanning.startSprintModal.cancel'),
       );
       expect(closeButton).toBeInTheDocument();
     });
@@ -557,7 +559,7 @@ describe('StartSprintModal', () => {
             totalTasks: 0,
             estimatedHours: 0,
           }}
-        />
+        />,
       );
 
       const zeroValues = screen.getAllByText('0');
@@ -579,13 +581,13 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart')),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.saveBacklogFirstMessage'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.saveBacklogFirstMessage')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -594,8 +596,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -605,7 +607,7 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).toBeDisabled();
     });
 
@@ -617,7 +619,7 @@ describe('StartSprintModal', () => {
       });
       expect(startButton).toHaveAttribute(
         'title',
-        i18nT('sprint:sprintPlanning.startSprintModal.saveBacklogFirstHint')
+        i18nT('sprint:sprintPlanning.startSprintModal.saveBacklogFirstHint'),
       );
     });
 
@@ -626,8 +628,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.queryByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart')),
+        ),
       ).not.toBeInTheDocument();
     });
 
@@ -637,7 +639,7 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).not.toBeDisabled();
     });
   });
@@ -649,14 +651,14 @@ describe('StartSprintModal', () => {
       expect(
         screen.getByText(
           new RegExp(
-            i18nT('sprint:sprintPlanning.startSprintModal.commitment.definitionOfDoneMissing')
-          )
-        )
+            i18nT('sprint:sprintPlanning.startSprintModal.commitment.definitionOfDoneMissing'),
+          ),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).toBeDisabled();
     });
 
@@ -667,15 +669,15 @@ describe('StartSprintModal', () => {
           {...defaultProps}
           hasDefinitionOfDone={false}
           onOpenDefinitions={onOpenDefinitions}
-        />
+        />,
       );
 
       fireEvent.click(
         screen.getByRole('button', {
           name: new RegExp(
-            i18nT('sprint:sprintPlanning.startSprintModal.commitment.openDefinitions')
+            i18nT('sprint:sprintPlanning.startSprintModal.commitment.openDefinitions'),
           ),
-        })
+        }),
       );
 
       expect(onOpenDefinitions).toHaveBeenCalled();
@@ -686,13 +688,15 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.commitment.readinessIncomplete'))
-        )
+          new RegExp(
+            i18nT('sprint:sprintPlanning.startSprintModal.commitment.readinessIncomplete'),
+          ),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: new RegExp(`^${i18nT('sprint:sprintPlanning.startSprintModal.start')}$`),
-        })
+        }),
       ).toBeDisabled();
     });
 
@@ -701,34 +705,38 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.queryByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.commitment.readinessIncomplete'))
-        )
+          new RegExp(
+            i18nT('sprint:sprintPlanning.startSprintModal.commitment.readinessIncomplete'),
+          ),
+        ),
       ).not.toBeInTheDocument();
     });
 
     it('should explain a Definition of Done refusal from its gate code', () => {
       renderWithProviders(
-        <StartSprintModal {...defaultProps} error="Refused" errorCode="GATE_DOD_REQUIRED" />
-      );
-
-      expect(
-        screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.definitionOfDoneRequired'))
-        )
-      ).toBeInTheDocument();
-    });
-
-    it('should explain a readiness refusal from its gate code', () => {
-      renderWithProviders(
-        <StartSprintModal {...defaultProps} error="Refused" errorCode="GATE_DOR_NOT_VERIFIED" />
+        <StartSprintModal {...defaultProps} error="Refused" errorCode="GATE_DOD_REQUIRED" />,
       );
 
       expect(
         screen.getByText(
           new RegExp(
-            i18nT('sprint:sprintPlanning.startSprintModal.error.definitionOfReadyNotVerified')
-          )
-        )
+            i18nT('sprint:sprintPlanning.startSprintModal.error.definitionOfDoneRequired'),
+          ),
+        ),
+      ).toBeInTheDocument();
+    });
+
+    it('should explain a readiness refusal from its gate code', () => {
+      renderWithProviders(
+        <StartSprintModal {...defaultProps} error="Refused" errorCode="GATE_DOR_NOT_VERIFIED" />,
+      );
+
+      expect(
+        screen.getByText(
+          new RegExp(
+            i18nT('sprint:sprintPlanning.startSprintModal.error.definitionOfReadyNotVerified'),
+          ),
+        ),
       ).toBeInTheDocument();
     });
   });
@@ -784,8 +792,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.unableToStart')),
+        ),
       ).toBeInTheDocument();
       expect(screen.getByText(/Simple error/i)).toBeInTheDocument();
     });
@@ -795,8 +803,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sprintNotFound'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sprintNotFound')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -805,8 +813,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sprintConflict'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.sprintConflict')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -815,8 +823,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidRequest'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidRequest')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -824,7 +832,7 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} error="Request timeout" />);
 
       expect(
-        screen.getByText(new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.timeout')))
+        screen.getByText(new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.timeout'))),
       ).toBeInTheDocument();
     });
 
@@ -834,18 +842,18 @@ describe('StartSprintModal', () => {
           {...defaultProps}
           hasSavedBacklog={false}
           error="Another sprint is already active"
-        />
+        />,
       );
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.notReadyToStart')),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.activeSprintExists'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.activeSprintExists')),
+        ),
       ).toBeInTheDocument();
     });
   });
@@ -865,7 +873,7 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} isLoading={true} />);
 
       const closeButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.startSprintModal.cancel')
+        i18nT('sprint:sprintPlanning.startSprintModal.cancel'),
       );
       expect(closeButton).toBeDisabled();
     });
@@ -892,7 +900,7 @@ describe('StartSprintModal', () => {
   describe('Sprint Goal Display', () => {
     it('should display sprint goal text when provided', () => {
       renderWithProviders(
-        <StartSprintModal {...defaultProps} sprintGoal="Complete the authentication module" />
+        <StartSprintModal {...defaultProps} sprintGoal="Complete the authentication module" />,
       );
 
       expect(screen.getByText(/Complete the authentication module/i)).toBeInTheDocument();
@@ -902,7 +910,7 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} sprintGoal="" />);
 
       expect(
-        screen.queryByText(i18nT('sprint:sprintPlanning.startSprintModal.sprintGoal'))
+        screen.queryByText(i18nT('sprint:sprintPlanning.startSprintModal.sprintGoal')),
       ).not.toBeInTheDocument();
     });
 
@@ -910,7 +918,7 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} sprintGoal={undefined} />);
 
       expect(
-        screen.queryByText(i18nT('sprint:sprintPlanning.startSprintModal.sprintGoal'))
+        screen.queryByText(i18nT('sprint:sprintPlanning.startSprintModal.sprintGoal')),
       ).not.toBeInTheDocument();
     });
 
@@ -930,7 +938,7 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} />);
 
       expect(
-        screen.getByText(new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.readyToStart')))
+        screen.getByText(new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.readyToStart'))),
       ).toBeInTheDocument();
     });
   });
@@ -940,7 +948,9 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} />);
 
       expect(
-        screen.getByText(new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.startingNotice')))
+        screen.getByText(
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.startingNotice')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -956,22 +966,22 @@ describe('StartSprintModal', () => {
       renderWithProviders(<StartSprintModal {...defaultProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.duration'))
+        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.duration')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.items'))
+        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.items')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.storyPoints'))
+        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.storyPoints')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.tasks'))
+        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.tasks')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.estimatedHours'))
+        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.estimatedHours')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.teamCapacity'))
+        screen.getByText(i18nT('sprint:sprintPlanning.startSprintModal.teamCapacity')),
       ).toBeInTheDocument();
     });
 
@@ -980,14 +990,14 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(`14 ${i18nT('sprint:sprintPlanning.startSprintModal.workingDays')}`)
-        )
+          new RegExp(`14 ${i18nT('sprint:sprintPlanning.startSprintModal.workingDays')}`),
+        ),
       ).toBeInTheDocument();
     });
 
     it('should format estimated hours with h suffix', () => {
       renderWithProviders(
-        <StartSprintModal {...defaultProps} stats={{ ...defaultStats, estimatedHours: 40 }} />
+        <StartSprintModal {...defaultProps} stats={{ ...defaultStats, estimatedHours: 40 }} />,
       );
 
       expect(screen.getByText('40h')).toBeInTheDocument();
@@ -1007,39 +1017,43 @@ describe('StartSprintModal', () => {
           {...defaultProps}
           error="Refused"
           errorCode="GATE_SPRINT_TEAM_MEMBERS_ONLY"
-        />
+        />,
       );
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.teamMembersOnly'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.teamMembersOnly')),
+        ),
       ).toBeInTheDocument();
     });
 
     it('should explain a Definition of Ready refusal from its gate code', () => {
       renderWithProviders(
-        <StartSprintModal {...defaultProps} error="Refused" errorCode="GATE_DOR_REQUIRED" />
+        <StartSprintModal {...defaultProps} error="Refused" errorCode="GATE_DOR_REQUIRED" />,
       );
 
       expect(
         screen.getByText(
           new RegExp(
-            i18nT('sprint:sprintPlanning.startSprintModal.error.definitionOfReadyRequired')
-          )
-        )
+            i18nT('sprint:sprintPlanning.startSprintModal.error.definitionOfReadyRequired'),
+          ),
+        ),
       ).toBeInTheDocument();
     });
 
     it('should fall back to the message matcher for an unrecognised gate code', () => {
       renderWithProviders(
-        <StartSprintModal {...defaultProps} error="400 Bad Request" errorCode="GATE_UNKNOWN_CODE" />
+        <StartSprintModal
+          {...defaultProps}
+          error="400 Bad Request"
+          errorCode="GATE_UNKNOWN_CODE"
+        />,
       );
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidRequest'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidRequest')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -1048,8 +1062,8 @@ describe('StartSprintModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidSprintBacklog'))
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.startSprintModal.error.invalidSprintBacklog')),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -1074,7 +1088,7 @@ describe('StartSprintModal', () => {
 
       const dialog = screen.getByRole('dialog');
       const focusables = dialog.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       );
       const first = focusables[0];
       const last = focusables[focusables.length - 1];

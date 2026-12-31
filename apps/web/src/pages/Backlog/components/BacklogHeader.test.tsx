@@ -50,7 +50,7 @@ describe('BacklogHeader', () => {
       renderWithProviders(<BacklogHeader {...defaultProps} />);
 
       expect(
-        screen.getByText('Manage and prioritize your product backlog items')
+        screen.getByText('Manage and prioritize your product backlog items'),
       ).toBeInTheDocument();
     });
 

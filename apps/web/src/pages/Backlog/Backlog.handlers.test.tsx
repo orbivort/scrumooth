@@ -16,23 +16,26 @@
  * reachable from the DOM and are out of scope here.
  */
 
-import { screen, renderWithProviders, waitFor, i18nT } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/react';
 import { vi, describe, it, expect, beforeEach, beforeAll, afterEach } from 'vitest';
 
-import { useTeamStore } from '../../store';
-import { apiService } from '../../services';
 import {
+  screen,
+  renderWithProviders,
+  waitFor,
+  i18nT,
   createMockBacklogItem,
   createMockTeam,
   createMockProductGoal,
   initTestI18n,
 } from '../../test-utils';
+import { useTeamStore } from '../../store';
+import { apiService } from '../../services';
 import { ItemStatus, MoSCoWPriority } from '../../types';
+import * as teamContextModule from '../../contexts/TeamContext';
 
 import { ProductBacklog } from './Backlog';
-import * as teamContextModule from '../../contexts/TeamContext';
 
 /* ------------------------------------------------------------------ */
 /* Mocks                                                              */
@@ -416,7 +419,7 @@ describe('ProductBacklog handlers coverage', () => {
 
       // The create modal opens (title field is prefilled) -> handler branch covered
       expect(
-        await screen.findByLabelText(i18nT('backlog:createItem.titleLabel'), { exact: false })
+        await screen.findByLabelText(i18nT('backlog:createItem.titleLabel'), { exact: false }),
       ).toBeInTheDocument();
     });
 
@@ -438,7 +441,7 @@ describe('ProductBacklog handlers coverage', () => {
       await renderBacklog();
 
       const implementButton = await screen.findByText(
-        i18nT('backlog:pendingAdjustments.createItem')
+        i18nT('backlog:pendingAdjustments.createItem'),
       );
       await user.click(implementButton);
 
@@ -477,7 +480,7 @@ describe('ProductBacklog handlers coverage', () => {
         expect(apiService.materializeActionItem).toHaveBeenCalledWith('action-1');
       });
       expect(
-        screen.queryByLabelText(i18nT('backlog:createItem.titleLabel'), { exact: false })
+        screen.queryByLabelText(i18nT('backlog:createItem.titleLabel'), { exact: false }),
       ).not.toBeInTheDocument();
     });
   });

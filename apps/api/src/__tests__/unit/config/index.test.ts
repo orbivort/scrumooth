@@ -323,7 +323,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'Missing required environment variables: DATABASE_URL, JWT_SECRET'
+        'Missing required environment variables: DATABASE_URL, JWT_SECRET',
       );
     });
 
@@ -381,7 +381,7 @@ describe('config', () => {
         const { validateConfig } = await import('../../../config/index.js');
 
         expect(() => validateConfig()).toThrow(
-          'JWT_SECRET must be changed from default value in production'
+          'JWT_SECRET must be changed from default value in production',
         );
       });
     });
@@ -392,7 +392,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'JWT_SECRET must be at least 64 characters in production'
+        'JWT_SECRET must be at least 64 characters in production',
       );
     });
 
@@ -422,7 +422,7 @@ describe('config', () => {
         const { validateConfig } = await import('../../../config/index.js');
 
         expect(() => validateConfig()).toThrow(
-          `DATABASE_URL contains a weak password '${weakPassword}'`
+          `DATABASE_URL contains a weak password '${weakPassword}'`,
         );
       });
     });
@@ -434,7 +434,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'CORS_ORIGIN contains localhost/127.0.0.1 (http://localhost:3000)'
+        'CORS_ORIGIN contains localhost/127.0.0.1 (http://localhost:3000)',
       );
     });
 
@@ -445,7 +445,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'CORS_ORIGIN contains localhost/127.0.0.1 (http://127.0.0.1:3000)'
+        'CORS_ORIGIN contains localhost/127.0.0.1 (http://127.0.0.1:3000)',
       );
     });
 
@@ -512,7 +512,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'EVENT_LOOP_WARN_THRESHOLD must be a positive integer'
+        'EVENT_LOOP_WARN_THRESHOLD must be a positive integer',
       );
     });
 
@@ -522,7 +522,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'EVENT_LOOP_CRITICAL_THRESHOLD must be a positive integer'
+        'EVENT_LOOP_CRITICAL_THRESHOLD must be a positive integer',
       );
     });
 
@@ -533,7 +533,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'EVENT_LOOP_WARN_THRESHOLD must be less than EVENT_LOOP_CRITICAL_THRESHOLD'
+        'EVENT_LOOP_WARN_THRESHOLD must be less than EVENT_LOOP_CRITICAL_THRESHOLD',
       );
     });
 
@@ -544,7 +544,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'EVENT_LOOP_WARN_THRESHOLD must be less than EVENT_LOOP_CRITICAL_THRESHOLD'
+        'EVENT_LOOP_WARN_THRESHOLD must be less than EVENT_LOOP_CRITICAL_THRESHOLD',
       );
     });
 
@@ -571,7 +571,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'HEALTH_CHECK_DATABASE_TIMEOUT must be a positive integer'
+        'HEALTH_CHECK_DATABASE_TIMEOUT must be a positive integer',
       );
     });
 
@@ -581,7 +581,7 @@ describe('config', () => {
       const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
-        'HEALTH_CHECK_DATABASE_TIMEOUT must be a positive integer'
+        'HEALTH_CHECK_DATABASE_TIMEOUT must be a positive integer',
       );
     });
 
@@ -836,7 +836,7 @@ describe('config', () => {
 
         // Assert
         expect(consoleWarnSpy).toHaveBeenCalledWith(
-          expect.stringContaining('more than 60 seconds')
+          expect.stringContaining('more than 60 seconds'),
         );
         consoleWarnSpy.mockRestore();
         warnMock.mockReset();
@@ -872,7 +872,7 @@ describe('config', () => {
         process.env.IMPEDIMENT_ESCALATION_THRESHOLD_DAYS = 'abc';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'IMPEDIMENT_ESCALATION_THRESHOLD_DAYS must be a positive integer'
+          'IMPEDIMENT_ESCALATION_THRESHOLD_DAYS must be a positive integer',
         );
       });
 
@@ -881,7 +881,7 @@ describe('config', () => {
         process.env.SPRINT_CAPACITY_TOLERANCE_PCT = 'abc';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'SPRINT_CAPACITY_TOLERANCE_PCT must be a non-negative number'
+          'SPRINT_CAPACITY_TOLERANCE_PCT must be a non-negative number',
         );
       });
 
@@ -905,7 +905,7 @@ describe('config', () => {
         process.env.EMAIL_RETRY_MAX_BACKOFF_MS = '500';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'EMAIL_RETRY_MAX_BACKOFF_MS must be greater than or equal to EMAIL_RETRY_BACKOFF_MS'
+          'EMAIL_RETRY_MAX_BACKOFF_MS must be greater than or equal to EMAIL_RETRY_BACKOFF_MS',
         );
       });
 
@@ -914,7 +914,7 @@ describe('config', () => {
         process.env.EMAIL_RETENTION_SUCCESSFUL_DAYS = '-1';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'EMAIL_RETENTION_SUCCESSFUL_DAYS must be a non-negative integer'
+          'EMAIL_RETENTION_SUCCESSFUL_DAYS must be a non-negative integer',
         );
       });
 
@@ -923,7 +923,7 @@ describe('config', () => {
         process.env.EMAIL_RETENTION_FAILED_DAYS = '-1';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'EMAIL_RETENTION_FAILED_DAYS must be a non-negative integer'
+          'EMAIL_RETENTION_FAILED_DAYS must be a non-negative integer',
         );
       });
 
@@ -932,7 +932,7 @@ describe('config', () => {
         process.env.EMAIL_RETENTION_BOUNCED_DAYS = '-1';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'EMAIL_RETENTION_BOUNCED_DAYS must be a non-negative integer'
+          'EMAIL_RETENTION_BOUNCED_DAYS must be a non-negative integer',
         );
       });
 
@@ -941,7 +941,7 @@ describe('config', () => {
         process.env.EMAIL_CIRCUIT_BREAKER_FAILURE_THRESHOLD = '0';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'EMAIL_CIRCUIT_BREAKER_FAILURE_THRESHOLD must be a positive integer'
+          'EMAIL_CIRCUIT_BREAKER_FAILURE_THRESHOLD must be a positive integer',
         );
       });
 
@@ -950,7 +950,7 @@ describe('config', () => {
         process.env.EMAIL_CIRCUIT_BREAKER_RESET_TIMEOUT_MS = '500';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'EMAIL_CIRCUIT_BREAKER_RESET_TIMEOUT_MS must be at least 1000ms'
+          'EMAIL_CIRCUIT_BREAKER_RESET_TIMEOUT_MS must be at least 1000ms',
         );
       });
 
@@ -960,7 +960,7 @@ describe('config', () => {
         process.env.SMTP_RATE_LIMIT_MAX_MESSAGES = '0';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'SMTP_RATE_LIMIT_MAX_MESSAGES must be a positive integer when rate limiting is enabled'
+          'SMTP_RATE_LIMIT_MAX_MESSAGES must be a positive integer when rate limiting is enabled',
         );
       });
 
@@ -971,7 +971,7 @@ describe('config', () => {
         process.env.SMTP_RATE_LIMIT_WINDOW_MS = '500';
         const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
-          'SMTP_RATE_LIMIT_WINDOW_MS must be at least 1000ms when rate limiting is enabled'
+          'SMTP_RATE_LIMIT_WINDOW_MS must be at least 1000ms when rate limiting is enabled',
         );
       });
 

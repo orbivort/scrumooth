@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { WorkingAgreementStatus } from '@scrumooth/shared';
 
-import { workingAgreementsService } from './workingAgreements.service';
 import { coreApiService } from '../core/api.core';
+
+import { workingAgreementsService } from './workingAgreements.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -88,7 +89,7 @@ describe('WorkingAgreementsService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Network error'));
 
       await expect(workingAgreementsService.getAgreements('team-1')).rejects.toThrow(
-        'Network error'
+        'Network error',
       );
     });
   });
@@ -137,7 +138,7 @@ describe('WorkingAgreementsService', () => {
           teamId: 'team-1',
           title: '',
           description: 'Missing title',
-        })
+        }),
       ).rejects.toThrow('Title is required');
     });
   });
@@ -172,7 +173,7 @@ describe('WorkingAgreementsService', () => {
 
       expect(mockApi.put).toHaveBeenCalledWith(
         '/facilitation/working-agreements/agreement-3',
-        payload
+        payload,
       );
       expect(result.success).toBe(true);
       expect(result.data?.title).toBe('Review every pull request before merge');
@@ -209,7 +210,7 @@ describe('WorkingAgreementsService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Agreement not found'));
 
       await expect(
-        workingAgreementsService.updateAgreement('missing', { title: 'x' })
+        workingAgreementsService.updateAgreement('missing', { title: 'x' }),
       ).rejects.toThrow('Agreement not found');
     });
   });

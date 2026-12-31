@@ -281,7 +281,7 @@ describe('logger', () => {
         ({ level, message, timestamp, ...metadata }: Record<string, unknown>) => {
           const metaStr = Object.keys(metadata).length ? JSON.stringify(metadata) : '';
           return `${timestamp} [${level}]: ${message} ${metaStr}`;
-        }
+        },
       );
 
       const info = {

@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
-import { initTestI18n, i18nT } from '@/test-utils';
-
 import { SkeletonCard } from './SkeletonCard';
+
+import { initTestI18n, i18nT } from '@/test-utils';
 
 // Mock the CSS module
 vi.mock('./Skeleton.module.css', () => ({
@@ -239,7 +239,7 @@ describe('SkeletonCard', () => {
       render(<SkeletonCard />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        i18nT('loadingStates.loadingCardContent')
+        i18nT('loadingStates.loadingCardContent'),
       );
     });
   });
@@ -338,7 +338,7 @@ describe('SkeletonCard', () => {
 
     it('renders complete card structure with stats variant', () => {
       const { container } = render(
-        <SkeletonCard variant="stats" itemCount={3} label="Loading stats" />
+        <SkeletonCard variant="stats" itemCount={3} label="Loading stats" />,
       );
 
       // Check container

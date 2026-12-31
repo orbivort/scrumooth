@@ -1,5 +1,6 @@
 // Product Goals Controller
 import { type Request, type Response } from 'express';
+
 import { productGoalService } from '../services/goals.service.js';
 import { workflowService } from '../services/workflow.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';

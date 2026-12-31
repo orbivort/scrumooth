@@ -116,7 +116,7 @@ export const DeleteTeamModal: React.FC<DeleteTeamModalProps> = ({
         handleConfirm();
       }
     },
-    [confirmationText, team?.name, hasProductGoals, handleConfirm, pastePreventionHandlers]
+    [confirmationText, team?.name, hasProductGoals, handleConfirm, pastePreventionHandlers],
   );
 
   // Reset confirmation text and scroll to top when modal opens

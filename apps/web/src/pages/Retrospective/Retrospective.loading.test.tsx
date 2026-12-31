@@ -11,12 +11,13 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 
-import { SprintRetrospective } from './Retrospective';
+import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
 import { RetrospectiveCategory, RetrospectiveStatus } from '../../types';
+
+import { SprintRetrospective } from './Retrospective';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -219,7 +220,7 @@ describe('Retrospective - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             _resolveRetro = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -266,7 +267,7 @@ describe('Retrospective - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveTeam = resolve;
-          })
+          }),
       );
       mockApiService.getRetrospectiveBySprintId.mockResolvedValue({
         success: true,
@@ -294,7 +295,7 @@ describe('Retrospective - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getRetrospectiveBySprintId.mockResolvedValue({
         success: true,
@@ -345,7 +346,7 @@ describe('Retrospective - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             _resolveRetro = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -372,7 +373,7 @@ describe('Retrospective - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveRetro = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -397,7 +398,7 @@ describe('Retrospective - Loading State Tests', () => {
             setTimeout(() => {
               resolve({ success: true, data: mockRetrospective });
             }, 5000);
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -549,7 +550,7 @@ describe('Retrospective - Loading State Tests', () => {
             setTimeout(() => {
               resolve({ success: true, data: mockRetrospective });
             }, 10000);
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -570,7 +571,7 @@ describe('Retrospective - Loading State Tests', () => {
             setTimeout(() => {
               resolve({ success: true, data: mockRetrospective });
             }, 3000);
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -595,7 +596,7 @@ describe('Retrospective - Loading State Tests', () => {
             setTimeout(() => {
               resolve({ success: true, data: mockRetrospective });
             }, 5000);
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -625,7 +626,7 @@ describe('Retrospective - Loading State Tests', () => {
             setTimeout(() => {
               resolve({ success: true, data: mockRetrospective });
             }, 2000);
-          })
+          }),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -783,7 +784,7 @@ describe('Retrospective - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveRetro = resolve;
-          })
+          }),
       );
 
       const { unmount } = renderWithProviders(<SprintRetrospective />);

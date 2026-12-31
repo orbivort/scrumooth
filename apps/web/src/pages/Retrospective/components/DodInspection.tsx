@@ -83,7 +83,7 @@ export const DodInspection: React.FC<DodInspectionProps> = ({ retrospective, rea
 
   const dodItems = useMemo(
     () => (dodData?.data?.items ?? []).filter((item) => item.isActive),
-    [dodData]
+    [dodData],
   );
   const dodVersion = dodData?.data?.version ?? null;
 
@@ -104,10 +104,10 @@ export const DodInspection: React.FC<DodInspectionProps> = ({ retrospective, rea
       dodItems.map((item) => ({
         dodItemId: item.id,
         description: item.description,
-        decision: 'KEEP' as DodReflectionDecision,
+        decision: 'KEEP',
         proposedDescription: '',
         note: '',
-      }))
+      })),
     );
     // Re-seeding on every DoD refetch would discard decisions the team has not saved yet.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -119,7 +119,7 @@ export const DodInspection: React.FC<DodInspectionProps> = ({ retrospective, rea
 
   const persisted = useMemo(
     () => JSON.stringify(toPayload(toRows(retrospective.dodReflections))),
-    [retrospective.dodReflections]
+    [retrospective.dodReflections],
   );
   const current = useMemo(() => JSON.stringify(toPayload(rows)), [rows]);
 
@@ -172,17 +172,17 @@ export const DodInspection: React.FC<DodInspectionProps> = ({ retrospective, rea
 
   const setDecision = useCallback((index: number, decision: DodReflectionDecision) => {
     setRows((prev) =>
-      prev.map((row, rowIndex) => (rowIndex === index ? { ...row, decision } : row))
+      prev.map((row, rowIndex) => (rowIndex === index ? { ...row, decision } : row)),
     );
   }, []);
 
   const setRowField = useCallback(
     (index: number, field: 'proposedDescription' | 'note', value: string) => {
       setRows((prev) =>
-        prev.map((row, rowIndex) => (rowIndex === index ? { ...row, [field]: value } : row))
+        prev.map((row, rowIndex) => (rowIndex === index ? { ...row, [field]: value } : row)),
       );
     },
-    []
+    [],
   );
 
   const handleAddCriterion = useCallback(() => {

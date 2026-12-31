@@ -8,6 +8,8 @@
  * guard can never be reached through the rendered UI, only by the handler's own contract.
  */
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   waitFor,
@@ -16,12 +18,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
-
-import { SprintReviewList } from './SprintReviewList';
 import { SprintStatus, IncrementStatus } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as teamStoreModule from '../../store';
+
+import { SprintReviewList } from './SprintReviewList';
 
 vi.mock('./SprintReviewList.module.css', () => ({ default: {} }));
 
@@ -126,7 +127,7 @@ describe('SprintReviewList guards', () => {
 
   it('should surface the mutation error when creating a review fails', async () => {
     vi.spyOn(apiServiceModule.apiService, 'createSprintReview').mockRejectedValue(
-      new Error('review create failed')
+      new Error('review create failed'),
     );
     await renderList();
 
@@ -136,7 +137,7 @@ describe('SprintReviewList guards', () => {
     fireEvent.click(screen.getByText('invoke-submit'));
 
     await waitFor(() =>
-      expect(screen.getByTestId('modal-error')).toHaveTextContent('review create failed')
+      expect(screen.getByTestId('modal-error')).toHaveTextContent('review create failed'),
     );
   });
 

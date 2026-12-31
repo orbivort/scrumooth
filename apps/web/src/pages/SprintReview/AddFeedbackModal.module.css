@@ -304,7 +304,7 @@
 }
 
 .feedback-form-body .form-group select.category-select {
-  padding-left: var(--space-8);
+  padding-inline-start: var(--space-8);
 }
 
 .action-required-toggle {
@@ -484,7 +484,7 @@
 
 .required-asterisk {
   color: var(--color-error-600);
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 
 .form-group input.error,

@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import {
   getRetrospectives,
   getRetrospectiveById,
@@ -23,7 +25,6 @@ import {
 } from '../../../controllers/retrospective.controller.js';
 import { retrospectiveService } from '../../../services/retrospective.service.js';
 import { BadRequestError, NotFoundError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { createMockRequest, createMockResponse } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/retrospective.service', () => ({
@@ -98,7 +99,7 @@ describe('Retrospective Controller', () => {
       mockReq.params = { teamId: 'team-123' };
 
       (retrospectiveService.getRetrospectivesByTeam as any).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await getRetrospectives(mockReq as any, mockRes as any);
@@ -167,7 +168,7 @@ describe('Retrospective Controller', () => {
       mockReq.params = { sprintId: 'sprint-123' };
 
       (retrospectiveService.getRetrospectiveBySprintId as any).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await getRetrospectiveBySprintId(mockReq as any, mockRes as any);
@@ -196,7 +197,7 @@ describe('Retrospective Controller', () => {
       mockReq.body = { name: 'New Retro' };
 
       (retrospectiveService.createRetrospective as any).mockRejectedValue(
-        new Error('A retrospective already exists')
+        new Error('A retrospective already exists'),
       );
 
       await createRetrospective(mockReq as any, mockRes as any);
@@ -476,7 +477,7 @@ describe('Retrospective Controller', () => {
           role: 'DEVELOPERS',
           attended: true,
         },
-        'user-123'
+        'user-123',
       );
     });
   });
@@ -553,7 +554,7 @@ describe('Retrospective Controller', () => {
       mockReq.params = {};
 
       (retrospectiveService.getRetrospectivesByTeam as any).mockRejectedValue(
-        new Error('Team ID is required')
+        new Error('Team ID is required'),
       );
 
       await getRetrospectives(mockReq as any, mockRes as any);
@@ -702,7 +703,7 @@ describe('Retrospective Controller', () => {
       mockReq.params = { teamId: 'team-123' };
 
       (retrospectiveService.getPendingActionItemsByTeam as any).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await getPendingActionItems(mockReq as any, mockRes as any);
@@ -736,7 +737,7 @@ describe('Retrospective Controller', () => {
       mockReq.body = { name: 'New Retro', teamId: 'team-123' };
 
       (retrospectiveService.createRetrospective as any).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await createRetrospective(mockReq as any, mockRes as any);
@@ -804,7 +805,7 @@ describe('Retrospective Controller', () => {
           role: 'DEVELOPERS',
           attended: false,
         },
-        'user-123'
+        'user-123',
       );
       expect(mockRes._status).toBe(201);
     });
@@ -824,7 +825,7 @@ describe('Retrospective Controller', () => {
         {
           attended: true,
         },
-        'user-123'
+        'user-123',
       );
     });
 
@@ -844,7 +845,7 @@ describe('Retrospective Controller', () => {
           name: 'John Doe',
           email: undefined,
         },
-        'user-123'
+        'user-123',
       );
     });
   });
@@ -859,8 +860,8 @@ describe('Retrospective Controller', () => {
         new BadRequestError(
           'The Retrospective belongs to its Scrum Team',
           undefined,
-          GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY
-        )
+          GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY,
+        ),
       );
 
       await addItem(mockReq as any, mockRes as any);
@@ -892,8 +893,8 @@ describe('Retrospective Controller', () => {
         new BadRequestError(
           'Nothing to apply',
           undefined,
-          GATE_CODES.RETROSPECTIVE_DOD_CHANGES_MISSING
-        )
+          GATE_CODES.RETROSPECTIVE_DOD_CHANGES_MISSING,
+        ),
       );
 
       await applyDodChanges(mockReq as any, mockRes as any);
@@ -915,7 +916,7 @@ describe('Retrospective Controller', () => {
 
       expect(retrospectiveService.materializeActionItem).toHaveBeenCalledWith(
         'action-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({ success: true, data: linked });
@@ -945,7 +946,7 @@ describe('Retrospective Controller', () => {
       expect(retrospectiveService.linkActionItemToPbi).toHaveBeenCalledWith(
         'action-123',
         'pbi-1',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({ success: true, data: linked });
     });
@@ -1117,7 +1118,7 @@ describe('Retrospective Controller', () => {
       expect(retrospectiveService.updateAttendee).toHaveBeenCalledWith(
         'attendee-123',
         expect.objectContaining({ email: 'john@example.com' }),
-        'user-123'
+        'user-123',
       );
     });
   });

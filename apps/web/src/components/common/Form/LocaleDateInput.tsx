@@ -87,7 +87,7 @@ export const LocaleDateInput: React.FC<LocaleDateInputProps> = ({
         onChange('');
       }
     },
-    [locale, onChange]
+    [locale, onChange],
   );
 
   const handleBlur = useCallback(
@@ -108,7 +108,7 @@ export const LocaleDateInput: React.FC<LocaleDateInputProps> = ({
         onBlur?.('');
       }
     },
-    [locale, value, onChange, onBlur]
+    [locale, value, onChange, onBlur],
   );
 
   const handleFocus = useCallback(() => {
@@ -140,7 +140,7 @@ export const LocaleDateInput: React.FC<LocaleDateInputProps> = ({
         onChange('');
       }
     },
-    [locale, onChange]
+    [locale, onChange],
   );
 
   return (

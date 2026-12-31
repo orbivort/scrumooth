@@ -1,4 +1,6 @@
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';
+
 import {
   screen,
   waitFor,
@@ -8,8 +10,6 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';
-
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
 import { RetrospectiveCategory, RetrospectiveStatus } from '../../types';
@@ -265,7 +265,7 @@ describe('Retrospective Component', () => {
   describe('Loading and Error States', () => {
     it('should render loading state initially', () => {
       (apiService.getRetrospectiveBySprintId as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -317,7 +317,7 @@ describe('Retrospective Component', () => {
             .calls.length;
           expect(callCount).toBeGreaterThanOrEqual(1);
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       // Try to find and click retry button if it exists
@@ -537,10 +537,10 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ })
+          screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ }),
         ).toBeInTheDocument();
         expect(
-          screen.getByRole('button', { name: /Remove vote for this item \(2 votes\)/ })
+          screen.getByRole('button', { name: /Remove vote for this item \(2 votes\)/ }),
         ).toBeInTheDocument();
       });
     });
@@ -589,7 +589,7 @@ describe('Retrospective Component', () => {
           expect.objectContaining({
             content: 'New retrospective item',
             category: RetrospectiveCategory.WENT_WELL,
-          })
+          }),
         );
       });
     });
@@ -651,7 +651,7 @@ describe('Retrospective Component', () => {
       fireEvent.click(cancelButton);
 
       expect(
-        screen.queryByPlaceholderText('What went well during this Sprint?')
+        screen.queryByPlaceholderText('What went well during this Sprint?'),
       ).not.toBeInTheDocument();
     });
 
@@ -680,7 +680,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -704,7 +704,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -719,7 +719,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ })
+          screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ }),
         ).toBeInTheDocument();
       });
     });
@@ -731,7 +731,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -756,7 +756,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -767,7 +767,7 @@ describe('Retrospective Component', () => {
       fireEvent.click(editButton);
 
       const textarea = within(item!).getByDisplayValue(
-        'Good collaboration on authentication feature'
+        'Good collaboration on authentication feature',
       );
       fireEvent.change(textarea, { target: { value: 'Updated content' } });
 
@@ -787,7 +787,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -798,7 +798,7 @@ describe('Retrospective Component', () => {
       fireEvent.click(editButton);
 
       const textarea = within(item!).getByDisplayValue(
-        'Good collaboration on authentication feature'
+        'Good collaboration on authentication feature',
       );
       fireEvent.change(textarea, { target: { value: '' } });
 
@@ -813,7 +813,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -824,7 +824,7 @@ describe('Retrospective Component', () => {
       fireEvent.click(editButton);
 
       const textarea = within(item!).getByDisplayValue(
-        'Good collaboration on authentication feature'
+        'Good collaboration on authentication feature',
       );
       fireEvent.change(textarea, { target: { value: 'a'.repeat(501) } });
 
@@ -843,7 +843,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -857,7 +857,7 @@ describe('Retrospective Component', () => {
       fireEvent.click(cancelButton);
 
       expect(
-        screen.queryByDisplayValue('Good collaboration on authentication feature')
+        screen.queryByDisplayValue('Good collaboration on authentication feature'),
       ).not.toBeInTheDocument();
     });
 
@@ -871,7 +871,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -888,7 +888,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -912,7 +912,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -936,7 +936,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -962,7 +962,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -1018,7 +1018,7 @@ describe('Retrospective Component', () => {
       });
 
       expect(
-        screen.getByText('This item will be present in the Product Backlog page for action.')
+        screen.getByText('This item will be present in the Product Backlog page for action.'),
       ).toBeInTheDocument();
     });
 
@@ -1032,7 +1032,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('No action items yet. Convert improvement items into actionable tasks.')
+          screen.getByText('No action items yet. Convert improvement items into actionable tasks.'),
         ).toBeInTheDocument();
       });
     });
@@ -1049,10 +1049,10 @@ describe('Retrospective Component', () => {
 
       // Use getByRole to distinguish between heading and button
       expect(
-        screen.getByRole('heading', { name: i18nT('retrospective:createActionItemModal.title') })
+        screen.getByRole('heading', { name: i18nT('retrospective:createActionItemModal.title') }),
       ).toBeInTheDocument();
       expect(
-        screen.getByPlaceholderText(i18nT('retrospective:createActionItemModal.titlePlaceholder'))
+        screen.getByPlaceholderText(i18nT('retrospective:createActionItemModal.titlePlaceholder')),
       ).toBeInTheDocument();
     });
 
@@ -1073,14 +1073,14 @@ describe('Retrospective Component', () => {
 
       // Fill in the form fields that are available
       const titleInput = screen.queryByPlaceholderText(
-        i18nT('retrospective:createActionItemModal.titlePlaceholder')
+        i18nT('retrospective:createActionItemModal.titlePlaceholder'),
       );
       if (titleInput) {
         fireEvent.change(titleInput, { target: { value: 'New action item' } });
       }
 
       const descriptionInput = screen.queryByPlaceholderText(
-        i18nT('retrospective:createActionItemModal.descriptionPlaceholder')
+        i18nT('retrospective:createActionItemModal.descriptionPlaceholder'),
       );
       if (descriptionInput) {
         fireEvent.change(descriptionInput, { target: { value: 'Description' } });
@@ -1126,13 +1126,13 @@ describe('Retrospective Component', () => {
             'retro-1',
             expect.objectContaining({
               title: 'New action item',
-            })
+            }),
           );
         } else {
           // If API wasn't called, verify the form is still open (validation prevented submission)
           const formStillOpen =
             screen.queryByPlaceholderText(
-              i18nT('retrospective:createActionItemModal.titlePlaceholder')
+              i18nT('retrospective:createActionItemModal.titlePlaceholder'),
             ) || screen.queryByText(i18nT('retrospective:createActionItemModal.title'));
           expect(formStillOpen).toBeTruthy();
         }
@@ -1152,7 +1152,7 @@ describe('Retrospective Component', () => {
       // Wait for form to be visible
       await waitFor(() => {
         const titleInput = screen.queryByPlaceholderText(
-          i18nT('retrospective:createActionItemModal.titlePlaceholder')
+          i18nT('retrospective:createActionItemModal.titlePlaceholder'),
         );
         expect(titleInput).toBeTruthy();
       });
@@ -1212,7 +1212,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes('at least 3 characters'))
+          screen.getByText((content) => content.includes('at least 3 characters')),
         ).toBeInTheDocument();
       });
     });
@@ -1244,7 +1244,7 @@ describe('Retrospective Component', () => {
 
         await waitFor(() => {
           expect(
-            screen.getByText((content) => content.match(/past|future|valid/i) !== null)
+            screen.getByText((content) => content.match(/past|future|valid/i) !== null),
           ).toBeInTheDocument();
         });
       } else {
@@ -1266,7 +1266,7 @@ describe('Retrospective Component', () => {
       fireEvent.click(cancelButton);
 
       expect(
-        screen.queryByText(i18nT('retrospective:createActionItemModal.title'))
+        screen.queryByText(i18nT('retrospective:createActionItemModal.title')),
       ).not.toBeInTheDocument();
     });
 
@@ -1292,7 +1292,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Sprint retrospective identified strong collaboration.')
+          screen.getByText('Sprint retrospective identified strong collaboration.'),
         ).toBeInTheDocument();
       });
     });
@@ -1320,7 +1320,7 @@ describe('Retrospective Component', () => {
 
       expect(screen.getByLabelText('Retrospective summary')).toBeInTheDocument();
       expect(
-        screen.getByDisplayValue('Sprint retrospective identified strong collaboration.')
+        screen.getByDisplayValue('Sprint retrospective identified strong collaboration.'),
       ).toBeInTheDocument();
     });
 
@@ -1485,7 +1485,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button')))
+          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button'))),
         ).toBeInTheDocument();
       });
     });
@@ -1500,7 +1500,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button')))
+          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button'))),
         ).toBeInTheDocument();
       });
 
@@ -1508,12 +1508,12 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle'))
+          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle')),
         ).toBeInTheDocument();
       });
 
       expect(
-        screen.getByText(i18nT('retrospective:validation.summaryRequiredBeforeComplete'))
+        screen.getByText(i18nT('retrospective:validation.summaryRequiredBeforeComplete')),
       ).toBeInTheDocument();
     });
 
@@ -1541,7 +1541,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button')))
+          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button'))),
         ).toBeInTheDocument();
       });
 
@@ -1573,7 +1573,7 @@ describe('Retrospective Component', () => {
       // Wait for and click the complete retrospective button using aria-label
       await waitFor(() => {
         const completeButton = screen.getByLabelText(
-          i18nT('retrospective:completeRetro.ariaLabel')
+          i18nT('retrospective:completeRetro.ariaLabel'),
         );
         expect(completeButton).toBeInTheDocument();
       });
@@ -1585,7 +1585,7 @@ describe('Retrospective Component', () => {
       await waitFor(() => {
         // Check for the modal by looking for the "Complete" button inside the modal
         expect(
-          screen.getByText(i18nT('retrospective:confirmationModal.complete'))
+          screen.getByText(i18nT('retrospective:confirmationModal.complete')),
         ).toBeInTheDocument();
       });
 
@@ -1618,7 +1618,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button')))
+          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button'))),
         ).toBeInTheDocument();
       });
 
@@ -1626,15 +1626,15 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.cancel') })
+          screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.cancel') }),
         ).toBeInTheDocument();
         expect(
-          screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') })
+          screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') }),
         ).toBeInTheDocument();
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') })
+        screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') }),
       );
 
       await waitFor(() => {
@@ -1655,7 +1655,7 @@ describe('Retrospective Component', () => {
       });
 
       expect(
-        screen.queryByText(new RegExp(i18nT('retrospective:completeRetro.button')))
+        screen.queryByText(new RegExp(i18nT('retrospective:completeRetro.button'))),
       ).not.toBeInTheDocument();
     });
   });
@@ -1678,7 +1678,7 @@ describe('Retrospective Component', () => {
       const inThreeDays = new Date();
       inThreeDays.setDate(inThreeDays.getDate() + 3);
       (apiService.getSprint as ReturnType<typeof vi.fn>).mockResolvedValue(
-        sprintEndingOn(inThreeDays)
+        sprintEndingOn(inThreeDays),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -1689,10 +1689,10 @@ describe('Retrospective Component', () => {
 
       expect(completeButton()).toBeDisabled();
       expect(
-        screen.getByText(/This Retrospective can be completed from the Sprint's end date/)
+        screen.getByText(/This Retrospective can be completed from the Sprint's end date/),
       ).toBeInTheDocument();
       expect(
-        screen.queryByText(i18nT('retrospective:completeRetro.description'))
+        screen.queryByText(i18nT('retrospective:completeRetro.description')),
       ).not.toBeInTheDocument();
     });
 
@@ -1700,7 +1700,7 @@ describe('Retrospective Component', () => {
       const endOfToday = new Date();
       endOfToday.setHours(23, 59, 59, 999);
       (apiService.getSprint as ReturnType<typeof vi.fn>).mockResolvedValue(
-        sprintEndingOn(endOfToday)
+        sprintEndingOn(endOfToday),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -1711,7 +1711,7 @@ describe('Retrospective Component', () => {
 
       expect(completeButton()).toBeEnabled();
       expect(
-        screen.queryByText(/This Retrospective can be completed from the Sprint's end date/)
+        screen.queryByText(/This Retrospective can be completed from the Sprint's end date/),
       ).not.toBeInTheDocument();
     });
 
@@ -1742,7 +1742,7 @@ describe('Retrospective Component', () => {
       });
 
       expect(
-        screen.getByRole('region', { name: 'Retrospective feedback columns' })
+        screen.getByRole('region', { name: 'Retrospective feedback columns' }),
       ).toBeInTheDocument();
     });
 
@@ -1751,7 +1751,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('region', { name: 'Retrospective feedback columns' })
+          screen.getByRole('region', { name: 'Retrospective feedback columns' }),
         ).toBeInTheDocument();
       });
 
@@ -1774,7 +1774,7 @@ describe('Retrospective Component', () => {
 
     it('should have proper loading state with role status', async () => {
       (apiService.getRetrospectiveBySprintId as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       const { container } = renderWithProviders(<SprintRetrospective />);
@@ -1802,10 +1802,10 @@ describe('Retrospective Component', () => {
           // Check for alert role or error message - use more flexible matching
           const alerts = screen.queryAllByRole('alert');
           const errorMessages = screen.queryAllByText(
-            /error|required|cannot|must|validation|invalid/i
+            /error|required|cannot|must|validation|invalid/i,
           );
           const formErrors = document.querySelectorAll(
-            '.error, [class*="error"], [aria-invalid="true"]'
+            '.error, [class*="error"], [aria-invalid="true"]',
           );
 
           // If any validation feedback is found, test passes
@@ -1931,7 +1931,7 @@ describe('Retrospective Component', () => {
       await waitFor(() => {
         expect(screen.getByText('No votes yet')).toBeInTheDocument();
         expect(
-          screen.getByRole('button', { name: /Vote for this item \(0 votes\)/ })
+          screen.getByRole('button', { name: /Vote for this item \(0 votes\)/ }),
         ).toBeInTheDocument();
       });
     });
@@ -1966,7 +1966,7 @@ describe('Retrospective Component', () => {
 
     it('should show error notification on API failure', async () => {
       (apiService.addRetrospectiveItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('API Error')
+        new Error('API Error'),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -2021,13 +2021,13 @@ describe('Retrospective Component', () => {
         () => {
           expect(screen.queryByText(/Item added successfully/i)).not.toBeInTheDocument();
         },
-        { timeout: 4000 }
+        { timeout: 4000 },
       );
     });
 
     it('should keep an error notification visible past the success duration', async () => {
       (apiService.addRetrospectiveItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('API Error')
+        new Error('API Error'),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -2060,7 +2060,7 @@ describe('Retrospective Component', () => {
   describe('Error Handling - HTTP Error Codes', () => {
     it('should show network error message for Network Error type', async () => {
       (apiService.addRetrospectiveItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network Error')
+        new Error('Network Error'),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -2081,14 +2081,14 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Network error. Please check your internet connection.')
+          screen.getByText('Network error. Please check your internet connection.'),
         ).toBeInTheDocument();
       });
     });
 
     it('should show 404 error message for resource not found', async () => {
       (apiService.addRetrospectiveItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('404')
+        new Error('404'),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -2109,14 +2109,14 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Resource not found. It may have been deleted.')
+          screen.getByText('Resource not found. It may have been deleted.'),
         ).toBeInTheDocument();
       });
     });
 
     it('should show 401 error message for unauthorized', async () => {
       (apiService.addRetrospectiveItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('401')
+        new Error('401'),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -2137,14 +2137,14 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('You are not authorized to perform this action.')
+          screen.getByText('You are not authorized to perform this action.'),
         ).toBeInTheDocument();
       });
     });
 
     it('should show 500 error message for server error', async () => {
       (apiService.addRetrospectiveItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('500')
+        new Error('500'),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -2170,7 +2170,7 @@ describe('Retrospective Component', () => {
 
     it('should show 400 error message for invalid request', async () => {
       (apiService.addRetrospectiveItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('400')
+        new Error('400'),
       );
 
       renderWithProviders(<SprintRetrospective />);
@@ -2191,7 +2191,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Invalid request. Please check your input and try again.')
+          screen.getByText('Invalid request. Please check your input and try again.'),
         ).toBeInTheDocument();
       });
     });
@@ -2219,7 +2219,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(new RegExp(i18nT('retrospective:actionItems.inBacklog')))
+          screen.getByText(new RegExp(i18nT('retrospective:actionItems.inBacklog'))),
         ).toBeInTheDocument();
       });
 
@@ -2306,7 +2306,7 @@ describe('Retrospective Component', () => {
       });
 
       expect(
-        screen.queryByText('This item will be present in the Product Backlog page for action.')
+        screen.queryByText('This item will be present in the Product Backlog page for action.'),
       ).not.toBeInTheDocument();
     });
 
@@ -2355,7 +2355,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button')))
+          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button'))),
         ).toBeInTheDocument();
       });
 
@@ -2363,12 +2363,12 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle'))
+          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle')),
         ).toBeInTheDocument();
       });
 
       expect(
-        screen.getByText(i18nT('retrospective:validation.participantRequired'))
+        screen.getByText(i18nT('retrospective:validation.participantRequired')),
       ).toBeInTheDocument();
     });
 
@@ -2385,7 +2385,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button')))
+          screen.getByText(new RegExp(i18nT('retrospective:completeRetro.button'))),
         ).toBeInTheDocument();
       });
 
@@ -2393,7 +2393,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle'))
+          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle')),
         ).toBeInTheDocument();
       });
 
@@ -2402,7 +2402,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.queryByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle'))
+          screen.queryByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle')),
         ).not.toBeInTheDocument();
       });
     });
@@ -2444,12 +2444,12 @@ describe('Retrospective Component', () => {
       });
 
       expect(
-        screen.getByText(i18nT('retrospective:sprintInfo.taskCount', { count: 0 }))
+        screen.getByText(i18nT('retrospective:sprintInfo.taskCount', { count: 0 })),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          i18nT('retrospective:sprintInfo.taskCompletion', { completed: 0, total: 0 })
-        )
+          i18nT('retrospective:sprintInfo.taskCompletion', { completed: 0, total: 0 }),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -2478,7 +2478,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 
@@ -2489,7 +2489,7 @@ describe('Retrospective Component', () => {
       fireEvent.click(editButton);
 
       const textarea = within(item!).getByDisplayValue(
-        'Good collaboration on authentication feature'
+        'Good collaboration on authentication feature',
       );
       fireEvent.change(textarea, { target: { value: '' } });
 
@@ -2509,7 +2509,7 @@ describe('Retrospective Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Good collaboration on authentication feature')
+          screen.getByText('Good collaboration on authentication feature'),
         ).toBeInTheDocument();
       });
 

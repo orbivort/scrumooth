@@ -15,6 +15,7 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { CoachingTopic, type CoachingEntry } from '@scrumooth/shared';
+
 import {
   fireEvent,
   screen,
@@ -25,7 +26,6 @@ import {
   initTestI18n,
   renderWithProviders,
 } from '../../../test-utils';
-
 import { queryKeys } from '../../../hooks/queryKeys';
 
 import { CoachingLog } from './CoachingLog';
@@ -83,7 +83,7 @@ const sprints = [
  * option text, which would otherwise be folded into the queried name.
  */
 const controlFor = (
-  labelText: string
+  labelText: string,
 ): HTMLSelectElement | HTMLInputElement | HTMLTextAreaElement => {
   const label = screen.getByText(labelText).closest('label');
   const control = label?.querySelector('select, input, textarea');
@@ -151,13 +151,13 @@ describe('CoachingLog', () => {
 
       expect(topicSelect).toHaveValue(CoachingTopic.SELF_MANAGEMENT);
       expect(screen.getByRole('option', { name: t('coaching.topicSelfManagement') })).toHaveValue(
-        CoachingTopic.SELF_MANAGEMENT
+        CoachingTopic.SELF_MANAGEMENT,
       );
       expect(
-        screen.getByRole('option', { name: t('coaching.topicCrossFunctionality') })
+        screen.getByRole('option', { name: t('coaching.topicCrossFunctionality') }),
       ).toHaveValue(CoachingTopic.CROSS_FUNCTIONALITY);
       expect(screen.getByRole('option', { name: t('coaching.topicOther') })).toHaveValue(
-        CoachingTopic.OTHER
+        CoachingTopic.OTHER,
       );
     });
 
@@ -212,23 +212,23 @@ describe('CoachingLog', () => {
             sprintId: null,
             followUpDate: null,
           }),
-        ])
+        ]),
       );
 
       renderLog();
 
       const selfManagementEntry = await entryRowFor(
-        /The team split the release work without being asked\./
+        /The team split the release work without being asked\./,
       );
       const crossFunctionalityEntry = await entryRowFor(
-        /Only one member can run the release pipeline\./
+        /Only one member can run the release pipeline\./,
       );
 
       expect(
-        within(selfManagementEntry).getByText(t('coaching.topicSelfManagement'))
+        within(selfManagementEntry).getByText(t('coaching.topicSelfManagement')),
       ).toBeInTheDocument();
       expect(
-        within(crossFunctionalityEntry).getByText(t('coaching.topicCrossFunctionality'))
+        within(crossFunctionalityEntry).getByText(t('coaching.topicCrossFunctionality')),
       ).toBeInTheDocument();
       expect(screen.queryByText(t('coaching.empty'))).not.toBeInTheDocument();
     });
@@ -238,13 +238,13 @@ describe('CoachingLog', () => {
         entryPage([
           buildEntry({ id: 'entry-1', followUpDate: '2026-10-01T00:00:00.000Z' }),
           buildEntry({ id: 'entry-2', followUpDate: null, note: 'No follow-up needed.' }),
-        ])
+        ]),
       );
 
       renderLog();
 
       const withFollowUp = await entryRowFor(
-        /The team split the release work without being asked\./
+        /The team split the release work without being asked\./,
       );
       const withoutFollowUp = await entryRowFor(/No follow-up needed\./);
 
@@ -256,7 +256,7 @@ describe('CoachingLog', () => {
 
     it('renders a delete control for every entry', async () => {
       mocks.getEntries.mockResolvedValue(
-        entryPage([buildEntry({ id: 'entry-1' }), buildEntry({ id: 'entry-2' })])
+        entryPage([buildEntry({ id: 'entry-1' }), buildEntry({ id: 'entry-2' })]),
       );
 
       renderLog();
@@ -399,7 +399,7 @@ describe('CoachingLog', () => {
       mocks.createEntry.mockReturnValue(
         new Promise((resolve) => {
           resolveCreate = resolve;
-        })
+        }),
       );
 
       renderLog();
@@ -424,7 +424,7 @@ describe('CoachingLog', () => {
   describe('Deleting an entry', () => {
     it('deletes the entry the Scrum Master picked and invalidates the log', async () => {
       mocks.getEntries.mockResolvedValue(
-        entryPage([buildEntry({ id: 'entry-1' }), buildEntry({ id: 'entry-2' })])
+        entryPage([buildEntry({ id: 'entry-1' }), buildEntry({ id: 'entry-2' })]),
       );
       const { invalidateSpy } = renderLog();
 

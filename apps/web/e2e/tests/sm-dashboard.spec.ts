@@ -27,7 +27,7 @@ const TEAM = TEAM_SEEDS[0];
 /** The account holding a role in that team. */
 function accountFor(role: HarnessRole): { email: string; password: string } {
   const membership = MEMBERSHIP_SEEDS.find(
-    (candidate) => candidate.teamId === TEAM?.id && candidate.role === role
+    (candidate) => candidate.teamId === TEAM?.id && candidate.role === role,
   );
   const person = PEOPLE_SEEDS.find((candidate) => candidate.id === membership?.userId);
   if (!person) {
@@ -174,11 +174,11 @@ test.describe('Scrum Master Dashboard', () => {
         await expect(smDashboardPage.overviewTab).toHaveAttribute('aria-selected', 'false');
         await expect(smDashboardPage.facilitationPanel).toHaveAttribute(
           'aria-labelledby',
-          'dashboard-facilitation-tab'
+          'dashboard-facilitation-tab',
         );
         await expect(smDashboardPage.facilitationTab).toHaveAttribute(
           'aria-controls',
-          'dashboard-facilitation-panel'
+          'dashboard-facilitation-panel',
         );
       });
 

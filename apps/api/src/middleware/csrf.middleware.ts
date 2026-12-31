@@ -1,5 +1,7 @@
 import crypto from 'node:crypto';
+
 import { type Request, type Response, type NextFunction } from 'express';
+
 import { ForbiddenError } from '../utils/errors.js';
 import { logger } from '../utils/logger.js';
 import config from '../config/index.js';
@@ -37,7 +39,7 @@ function verifyCsrfToken(signedToken: string): { valid: boolean; token?: string 
   try {
     const isValid = crypto.timingSafeEqual(
       Buffer.from(signature, 'hex'),
-      Buffer.from(expectedSignature, 'hex')
+      Buffer.from(expectedSignature, 'hex'),
     );
 
     return isValid ? { valid: true, token } : { valid: false };

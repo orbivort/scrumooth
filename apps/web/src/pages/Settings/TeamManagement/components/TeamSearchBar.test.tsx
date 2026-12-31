@@ -1,6 +1,7 @@
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { vi } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 
 import { TeamSearchBar } from './TeamSearchBar';
 
@@ -70,7 +71,7 @@ describe('TeamSearchBar', () => {
   describe('Debouncing state', () => {
     it('should show debounce spinner when isDebouncing is true', () => {
       const { container } = renderWithProviders(
-        <TeamSearchBar search="alpha" onSearchChange={mockOnSearchChange} isDebouncing={true} />
+        <TeamSearchBar search="alpha" onSearchChange={mockOnSearchChange} isDebouncing={true} />,
       );
 
       // The spinner is a span with aria-hidden, check by class pattern
@@ -80,7 +81,7 @@ describe('TeamSearchBar', () => {
 
     it('should NOT show clear button when debouncing', () => {
       renderWithProviders(
-        <TeamSearchBar search="alpha" onSearchChange={mockOnSearchChange} isDebouncing={true} />
+        <TeamSearchBar search="alpha" onSearchChange={mockOnSearchChange} isDebouncing={true} />,
       );
 
       expect(screen.queryByRole('button', { name: /clear search/i })).not.toBeInTheDocument();
@@ -88,7 +89,7 @@ describe('TeamSearchBar', () => {
 
     it('should NOT show debounce spinner when isDebouncing is false', () => {
       renderWithProviders(
-        <TeamSearchBar search="alpha" onSearchChange={mockOnSearchChange} isDebouncing={false} />
+        <TeamSearchBar search="alpha" onSearchChange={mockOnSearchChange} isDebouncing={false} />,
       );
 
       // When not debouncing and search has value, clear button should be shown instead of spinner
@@ -114,7 +115,7 @@ describe('TeamSearchBar', () => {
 
       expect(screen.getByPlaceholderText(/search teams by name/i)).toHaveAttribute(
         'autocomplete',
-        'off'
+        'off',
       );
     });
   });

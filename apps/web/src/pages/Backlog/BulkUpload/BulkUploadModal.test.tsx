@@ -1,12 +1,13 @@
-import { screen, renderWithProviders, waitFor, fireEvent, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, vi, afterEach, beforeAll } from 'vitest';
 
-import { BulkUploadModal } from './BulkUploadModal';
+import { screen, renderWithProviders, waitFor, fireEvent, initTestI18n } from '../../../test-utils';
 import { apiService } from '../../../services';
 import { BacklogProvider } from '../context/BacklogContext';
-import * as bulkUploadUtils from './bulkUploadUtils';
 import * as teamContextModule from '../../../contexts/TeamContext';
+
+import * as bulkUploadUtils from './bulkUploadUtils';
+import { BulkUploadModal } from './BulkUploadModal';
 
 vi.mock('../../../services', () => ({
   apiService: {
@@ -41,7 +42,7 @@ const renderBulkUploadModal = (props = {}) => {
         existingItems={[]}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 };
 
@@ -417,7 +418,7 @@ describe('BulkUploadModal', () => {
       mockValidateItems.mockReturnValue(mockItems);
       mockGetValidItems.mockReturnValue(mockItems);
       (apiService.createProductBacklogItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('API Error')
+        new Error('API Error'),
       );
 
       renderBulkUploadModal();
@@ -464,7 +465,7 @@ describe('BulkUploadModal', () => {
             goalId="goal-1"
             existingItems={[]}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -479,7 +480,7 @@ describe('BulkUploadModal', () => {
             goalId="goal-1"
             existingItems={[]}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -546,7 +547,7 @@ describe('BulkUploadModal', () => {
       mockGetValidItems.mockReturnValue(mockItems);
 
       (apiService.createProductBacklogItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('API Error')
+        new Error('API Error'),
       );
 
       renderBulkUploadModal();
@@ -945,7 +946,7 @@ describe('BulkUploadModal', () => {
       mockGetValidItems.mockReturnValue(mockItems);
 
       (apiService.createProductBacklogItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Upload failed')
+        new Error('Upload failed'),
       );
 
       renderBulkUploadModal();
@@ -1187,7 +1188,7 @@ describe('BulkUploadModal', () => {
       mockGetValidItems.mockReturnValue(mockItems);
 
       (apiService.createProductBacklogItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Upload failed')
+        new Error('Upload failed'),
       );
 
       renderBulkUploadModal({ onUploadComplete: mockOnUploadComplete });
@@ -1230,7 +1231,7 @@ describe('BulkUploadModal', () => {
       mockGetValidItems.mockReturnValue(mockItems);
 
       (apiService.createProductBacklogItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        'string error'
+        'string error',
       );
 
       renderBulkUploadModal();

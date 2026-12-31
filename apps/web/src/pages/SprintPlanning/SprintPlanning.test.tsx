@@ -131,7 +131,7 @@ vi.mock('./SprintPlanning.module.css', () => ({
       ['toast-message', 'toast-message'],
       ['toast-close', 'toast-close'],
       ['metric-value', 'metric-value'],
-    ])
+    ]),
   ),
 }));
 
@@ -366,7 +366,7 @@ describe('SprintPlanning Integration Tests', () => {
     mockStore(useAuthStore, createMockAuthStoreState());
     mockApiMethod(
       apiService.getProductGoals,
-      createMockApiResponse({ data: [createMockProductGoal()] })
+      createMockApiResponse({ data: [createMockProductGoal()] }),
     );
     // Default: no saved Sprint Planning draft (fresh planning session) so existing tests
     // do not rehydrate state. Individual tests override this to exercise resume.
@@ -388,14 +388,14 @@ describe('SprintPlanning Integration Tests', () => {
           },
           conflicts: [],
         },
-      })
+      }),
     );
     // Velocity is read from the reports endpoint (per-Sprint, server-computed).
     mockApiMethod(
       apiService.getVelocityData,
       createMockApiResponse({
         data: { sprints: [], planned: [], completed: [], statuses: [] },
-      })
+      }),
     );
     // Planning participation defaults to recorded (PO + one Developer) so the Start action is
     // not blocked; participation-specific tests override this.
@@ -417,7 +417,7 @@ describe('SprintPlanning Integration Tests', () => {
           developerCount: 1,
           isReadyToStart: true,
         },
-      })
+      }),
     );
   });
 
@@ -435,7 +435,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       // The loading spinner has role="progressbar" and aria-label="Loading Sprint Planning..."
       expect(
-        screen.getByRole('progressbar', { name: /Loading Sprint Planning/i })
+        screen.getByRole('progressbar', { name: /Loading Sprint Planning/i }),
       ).toBeInTheDocument();
     });
   });
@@ -448,7 +448,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -504,7 +504,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [mockSprint1, mockSprint2] })
+        createMockApiResponse({ data: [mockSprint1, mockSprint2] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -535,7 +535,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -573,7 +573,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -647,7 +647,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -667,7 +667,7 @@ describe('SprintPlanning Integration Tests', () => {
         await waitFor(() => {
           expect(mockAnnounce).toHaveBeenCalledWith(
             expect.stringContaining('select a sprint'),
-            'assertive'
+            'assertive',
           );
         });
       }
@@ -680,7 +680,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -708,7 +708,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -739,7 +739,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem1, mockBacklogItem2] })
+        createMockApiResponse({ data: [mockBacklogItem1, mockBacklogItem2] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -777,7 +777,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -808,7 +808,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -837,7 +837,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -865,7 +865,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -891,7 +891,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1051,7 +1051,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1174,7 +1174,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('link', { name: /Configure sprint settings/i })
+          screen.getByRole('link', { name: /Configure sprint settings/i }),
         ).toBeInTheDocument();
       });
     });
@@ -1216,7 +1216,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [readyItem, draftItem] })
+        createMockApiResponse({ data: [readyItem, draftItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1241,7 +1241,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1273,7 +1273,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1301,7 +1301,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1330,7 +1330,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1364,7 +1364,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1390,7 +1390,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1427,7 +1427,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem1, mockBacklogItem2] })
+        createMockApiResponse({ data: [mockBacklogItem1, mockBacklogItem2] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1460,7 +1460,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem1, mockBacklogItem2] })
+        createMockApiResponse({ data: [mockBacklogItem1, mockBacklogItem2] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1493,7 +1493,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(
         apiService.getTeam,
-        createMockApiResponse({ data: { ...createMockTeam(), members: [] } })
+        createMockApiResponse({ data: { ...createMockTeam(), members: [] } }),
       );
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
 
@@ -1548,7 +1548,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [pastSprint, futureSprint] })
+        createMockApiResponse({ data: [pastSprint, futureSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -1558,13 +1558,13 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(futureSprint.name))
+          screen.getByText((content) => content.includes(futureSprint.name)),
         ).toBeInTheDocument();
       });
 
       // Past sprint should not be visible
       expect(
-        screen.queryByText((content) => content.includes(pastSprint.name))
+        screen.queryByText((content) => content.includes(pastSprint.name)),
       ).not.toBeInTheDocument();
     });
   });
@@ -1579,7 +1579,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [currentSprint] })
+        createMockApiResponse({ data: [currentSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -1589,7 +1589,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(currentSprint.name))
+          screen.getByText((content) => content.includes(currentSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -1604,7 +1604,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1624,7 +1624,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       // Change assignee
       const assigneeSelects = screen.getAllByLabelText(
-        /Task assignee: Plan: Assignee Item - Task/i
+        /Task assignee: Plan: Assignee Item - Task/i,
       );
       await user.selectOptions(assigneeSelects[0], '');
     });
@@ -1640,7 +1640,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       // Two Developers on the team: the acting user and a colleague.
       mockApiMethod(
@@ -1653,7 +1653,7 @@ describe('SprintPlanning Integration Tests', () => {
               createMockTeamMember({ userId: 'user-2', role: 'developers' }),
             ],
           },
-        })
+        }),
       );
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
 
@@ -1671,7 +1671,7 @@ describe('SprintPlanning Integration Tests', () => {
       await user.click(screen.getByText('Team Assignee Item'));
 
       const assigneeSelects = screen.getAllByLabelText(
-        /Task assignee: Plan: Team Assignee Item - Task/i
+        /Task assignee: Plan: Team Assignee Item - Task/i,
       );
       // The acting user can assign the task to the colleague, not just themselves.
       expect(assigneeSelects[0].options[1]).toHaveValue('user-1');
@@ -1692,7 +1692,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1727,7 +1727,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1786,7 +1786,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1824,7 +1824,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1912,7 +1912,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -1946,7 +1946,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -2072,7 +2072,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -2241,7 +2241,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [readyItem, draftItem] })
+        createMockApiResponse({ data: [readyItem, draftItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -2271,7 +2271,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -2296,7 +2296,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -2315,7 +2315,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [completedSprint] })
+        createMockApiResponse({ data: [completedSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -2364,7 +2364,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [currentSprint] })
+        createMockApiResponse({ data: [currentSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -2374,7 +2374,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(currentSprint.name))
+          screen.getByText((content) => content.includes(currentSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -2388,7 +2388,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [futureSprint] })
+        createMockApiResponse({ data: [futureSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -2398,7 +2398,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(futureSprint.name))
+          screen.getByText((content) => content.includes(futureSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -2420,7 +2420,7 @@ describe('SprintPlanning Integration Tests', () => {
       await waitFor(() => {
         // Past sprint should not be visible
         expect(
-          screen.queryByText((content) => content.includes(pastSprint.name))
+          screen.queryByText((content) => content.includes(pastSprint.name)),
         ).not.toBeInTheDocument();
       });
     });
@@ -2439,7 +2439,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(mockSprint.name))
+          screen.getByText((content) => content.includes(mockSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -2536,7 +2536,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [completedSprint] })
+        createMockApiResponse({ data: [completedSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -2616,7 +2616,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [currentSprint, futureSprint] })
+        createMockApiResponse({ data: [currentSprint, futureSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -2626,10 +2626,10 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(currentSprint.name))
+          screen.getByText((content) => content.includes(currentSprint.name)),
         ).toBeInTheDocument();
         expect(
-          screen.getByText((content) => content.includes(futureSprint.name))
+          screen.getByText((content) => content.includes(futureSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -2846,7 +2846,7 @@ describe('SprintPlanning Integration Tests', () => {
             observedSprints: 2,
             unavailableSprints: 0,
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -2882,7 +2882,7 @@ describe('SprintPlanning Integration Tests', () => {
             observedSprints: 0,
             unavailableSprints: 1,
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -2902,7 +2902,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -2931,7 +2931,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -2966,7 +2966,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3002,7 +3002,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3022,7 +3022,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       // Change assignee
       const assigneeSelects = screen.getAllByLabelText(
-        /Task assignee: Plan: Assignee Callback - Task/i
+        /Task assignee: Plan: Assignee Callback - Task/i,
       );
       await user.selectOptions(assigneeSelects[0], '');
     });
@@ -3040,7 +3040,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3077,7 +3077,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3090,7 +3090,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       const backlogItems = screen.getAllByRole('option');
       const backlogItem = backlogItems.find((item) =>
-        item.textContent?.includes('Drag Start Callback')
+        item.textContent?.includes('Drag Start Callback'),
       );
 
       if (backlogItem) {
@@ -3114,7 +3114,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3127,7 +3127,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       const backlogItems = screen.getAllByRole('option');
       const backlogItem = backlogItems.find((item) =>
-        item.textContent?.includes('Drag End Callback')
+        item.textContent?.includes('Drag End Callback'),
       );
 
       if (backlogItem) {
@@ -3144,7 +3144,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3171,7 +3171,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3201,7 +3201,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3225,7 +3225,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3238,7 +3238,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       const backlogItems = screen.getAllByRole('option');
       const backlogItem = backlogItems.find((item) =>
-        item.textContent?.includes('KeyDown Callback')
+        item.textContent?.includes('KeyDown Callback'),
       );
 
       if (backlogItem) {
@@ -3255,7 +3255,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3290,7 +3290,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3308,7 +3308,7 @@ describe('SprintPlanning Integration Tests', () => {
       // Grab item
       const backlogItems = screen.getAllByRole('option');
       const backlogItem = backlogItems.find((item) =>
-        item.textContent?.includes('Drop Sprint Callback')
+        item.textContent?.includes('Drop Sprint Callback'),
       );
 
       if (backlogItem) {
@@ -3332,7 +3332,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3350,7 +3350,7 @@ describe('SprintPlanning Integration Tests', () => {
       // Grab item
       const backlogItems = screen.getAllByRole('option');
       const backlogItem = backlogItems.find((item) =>
-        item.textContent?.includes('Cancel Drag Callback')
+        item.textContent?.includes('Cancel Drag Callback'),
       );
 
       if (backlogItem) {
@@ -3373,7 +3373,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3410,7 +3410,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3447,7 +3447,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3484,7 +3484,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3521,7 +3521,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3697,7 +3697,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3722,7 +3722,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3743,7 +3743,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: /Add task to Draft Tasks Gen Item/i })
+          screen.getByRole('button', { name: /Add task to Draft Tasks Gen Item/i }),
         ).toBeInTheDocument();
       });
     });
@@ -3759,7 +3759,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [currentSprint] })
+        createMockApiResponse({ data: [currentSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -3769,7 +3769,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(currentSprint.name))
+          screen.getByText((content) => content.includes(currentSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -3785,7 +3785,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [currentSprint] })
+        createMockApiResponse({ data: [currentSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -3795,7 +3795,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(currentSprint.name))
+          screen.getByText((content) => content.includes(currentSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -3809,7 +3809,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [futureSprint] })
+        createMockApiResponse({ data: [futureSprint] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -3819,7 +3819,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(futureSprint.name))
+          screen.getByText((content) => content.includes(futureSprint.name)),
         ).toBeInTheDocument();
       });
     });
@@ -3841,7 +3841,7 @@ describe('SprintPlanning Integration Tests', () => {
       await waitFor(() => {
         // Past sprint should not be visible
         expect(
-          screen.queryByText((content) => content.includes(pastSprint.name))
+          screen.queryByText((content) => content.includes(pastSprint.name)),
         ).not.toBeInTheDocument();
       });
     });
@@ -3877,7 +3877,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3900,7 +3900,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3923,7 +3923,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -3990,7 +3990,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(
         apiService.getTeam,
-        createMockApiResponse({ data: { ...createMockTeam(), members: [] } })
+        createMockApiResponse({ data: { ...createMockTeam(), members: [] } }),
       );
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
 
@@ -4008,7 +4008,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [mockSprint1, mockSprint2, mockSprint3] })
+        createMockApiResponse({ data: [mockSprint1, mockSprint2, mockSprint3] }),
       );
       mockApiMethod(apiService.getProductBacklog, createMockApiResponse({ data: [] }));
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
@@ -4018,13 +4018,13 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText((content) => content.includes(mockSprint1.name))
+          screen.getByText((content) => content.includes(mockSprint1.name)),
         ).toBeInTheDocument();
         expect(
-          screen.getByText((content) => content.includes(mockSprint2.name))
+          screen.getByText((content) => content.includes(mockSprint2.name)),
         ).toBeInTheDocument();
         expect(
-          screen.getByText((content) => content.includes(mockSprint3.name))
+          screen.getByText((content) => content.includes(mockSprint3.name)),
         ).toBeInTheDocument();
       });
     });
@@ -4040,7 +4040,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4063,7 +4063,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4087,7 +4087,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4108,7 +4108,7 @@ describe('SprintPlanning Integration Tests', () => {
       // Check tasks are generated
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: /Add task to With Tasks Item/i })
+          screen.getByRole('button', { name: /Add task to With Tasks Item/i }),
         ).toBeInTheDocument();
       });
     });
@@ -4121,7 +4121,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4162,7 +4162,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4185,7 +4185,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4206,7 +4206,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4239,7 +4239,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4266,7 +4266,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4300,7 +4300,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4332,7 +4332,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4355,7 +4355,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4438,7 +4438,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4474,13 +4474,13 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
       mockApiMethod(
         apiService.saveSprintBacklog,
-        createMockApiResponse({ data: { sprintId: mockSprint.id, backlogItems: [], taskIds: [] } })
+        createMockApiResponse({ data: { sprintId: mockSprint.id, backlogItems: [], taskIds: [] } }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -4532,7 +4532,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4558,7 +4558,7 @@ describe('SprintPlanning Integration Tests', () => {
             ],
             conflicts: [],
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -4573,7 +4573,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: /Add task to Resumed Item/i })
+          screen.getByRole('button', { name: /Add task to Resumed Item/i }),
         ).toBeInTheDocument();
       });
 
@@ -4588,7 +4588,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4605,7 +4605,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       // Item is still only in the available backlog pool, not the sprint backlog yet.
       expect(
-        screen.queryByRole('button', { name: /Add task to Fresh Item/i })
+        screen.queryByRole('button', { name: /Add task to Fresh Item/i }),
       ).not.toBeInTheDocument();
 
       // The draft-status indicator confirms there is no saved draft for this sprint.
@@ -4633,11 +4633,11 @@ describe('SprintPlanning Integration Tests', () => {
 
       mockApiMethod(
         apiService.getGeneratedSprints,
-        createMockApiResponse({ data: [mockSprintWithDraft, mockSprintNoDraft] })
+        createMockApiResponse({ data: [mockSprintWithDraft, mockSprintNoDraft] }),
       );
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4667,7 +4667,7 @@ describe('SprintPlanning Integration Tests', () => {
                     ],
                     conflicts: [],
                   },
-                })
+                }),
               );
             } else {
               resolve(
@@ -4679,10 +4679,10 @@ describe('SprintPlanning Integration Tests', () => {
                     tasks: [],
                     conflicts: [],
                   },
-                })
+                }),
               );
             }
-          })
+          }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -4698,7 +4698,7 @@ describe('SprintPlanning Integration Tests', () => {
       fireEvent.change(sprintSelect, { target: { value: mockSprintWithDraft.id } });
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: /Add task to Backlogged Item/i })
+          screen.getByRole('button', { name: /Add task to Backlogged Item/i }),
         ).toBeInTheDocument();
       });
       expect(screen.getByText('Stale Task Assignment')).toBeInTheDocument();
@@ -4711,7 +4711,7 @@ describe('SprintPlanning Integration Tests', () => {
       });
       // The item is no longer in the sprint backlog and its task assignment is gone.
       expect(
-        screen.queryByRole('button', { name: /Add task to Backlogged Item/i })
+        screen.queryByRole('button', { name: /Add task to Backlogged Item/i }),
       ).not.toBeInTheDocument();
       expect(screen.queryByText('Stale Task Assignment')).not.toBeInTheDocument();
     });
@@ -4726,7 +4726,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4742,7 +4742,7 @@ describe('SprintPlanning Integration Tests', () => {
             tasks: [],
             conflicts: [{ pbiId: mockBacklogItem.id, sprintName: 'Sprint-Active' }],
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -4776,7 +4776,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4802,7 +4802,7 @@ describe('SprintPlanning Integration Tests', () => {
             ],
             conflicts: [],
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -4821,7 +4821,7 @@ describe('SprintPlanning Integration Tests', () => {
       expect(screen.getByText('Committed Task')).toBeInTheDocument();
       // ...but the misleading "Resumed... continue planning" banner must NOT appear.
       expect(
-        screen.queryByText(/Resumed the saved Sprint Planning draft/i)
+        screen.queryByText(/Resumed the saved Sprint Planning draft/i),
       ).not.toBeInTheDocument();
       expect(screen.getByRole('button', { name: /Start Sprint/i })).toBeDisabled();
       expect(screen.getByRole('button', { name: /Add task to Committed Item/i })).toBeDisabled();
@@ -4844,7 +4844,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4865,7 +4865,7 @@ describe('SprintPlanning Integration Tests', () => {
 
       // No "Add to Sprint" action is rendered for a non-Developer.
       expect(
-        screen.queryByRole('button', { name: /Add PO View Item to sprint/i })
+        screen.queryByRole('button', { name: /Add PO View Item to sprint/i }),
       ).not.toBeInTheDocument();
 
       // ...but the Start Sprint action remains available to the PO/SM (it is disabled only
@@ -4875,7 +4875,7 @@ describe('SprintPlanning Integration Tests', () => {
       expect(startSprintButton).toBeDisabled();
       // The Developer-only "Save Sprint Backlog" button is NOT shown to a non-Developer.
       expect(
-        screen.queryByRole('button', { name: /Save Sprint Backlog/i })
+        screen.queryByRole('button', { name: /Save Sprint Backlog/i }),
       ).not.toBeInTheDocument();
     });
 
@@ -4887,7 +4887,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4905,7 +4905,7 @@ describe('SprintPlanning Integration Tests', () => {
             tasks: [],
             conflicts: [],
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -4927,7 +4927,7 @@ describe('SprintPlanning Integration Tests', () => {
       const startSprintButton = screen.getByRole('button', { name: /Start Sprint/i });
       expect(startSprintButton).toBeEnabled();
       expect(
-        screen.queryByRole('button', { name: /Save Sprint Backlog/i })
+        screen.queryByRole('button', { name: /Save Sprint Backlog/i }),
       ).not.toBeInTheDocument();
     });
 
@@ -4939,7 +4939,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -4954,7 +4954,7 @@ describe('SprintPlanning Integration Tests', () => {
             tasks: [],
             conflicts: [],
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -4988,7 +4988,7 @@ describe('SprintPlanning Integration Tests', () => {
       mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [mockSprint] }));
       mockApiMethod(
         apiService.getProductBacklog,
-        createMockApiResponse({ data: [mockBacklogItem] })
+        createMockApiResponse({ data: [mockBacklogItem] }),
       );
       mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
       mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -5004,7 +5004,7 @@ describe('SprintPlanning Integration Tests', () => {
             tasks: [],
             conflicts: [],
           },
-        })
+        }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -5023,7 +5023,7 @@ describe('SprintPlanning Integration Tests', () => {
       expect(screen.getByText('PO Remove Item')).toBeInTheDocument();
       // ...but no remove button is rendered for a non-Developer.
       expect(
-        screen.queryByRole('button', { name: /Remove PO Remove Item from sprint/i })
+        screen.queryByRole('button', { name: /Remove PO Remove Item from sprint/i }),
       ).not.toBeInTheDocument();
     });
   });
@@ -5044,7 +5044,7 @@ describe('SprintPlanning handler coverage', () => {
     mockStore(useAuthStore, createMockAuthStoreState());
     mockApiMethod(
       apiService.getProductGoals,
-      createMockApiResponse({ data: [createMockProductGoal()] })
+      createMockApiResponse({ data: [createMockProductGoal()] }),
     );
     mockApiMethod(
       apiService.getSprintPlanningDraft,
@@ -5064,11 +5064,11 @@ describe('SprintPlanning handler coverage', () => {
           },
           conflicts: [],
         },
-      })
+      }),
     );
     mockApiMethod(
       apiService.getVelocityData,
-      createMockApiResponse({ data: { sprints: [], planned: [], completed: [], statuses: [] } })
+      createMockApiResponse({ data: { sprints: [], planned: [], completed: [], statuses: [] } }),
     );
     mockApiMethod(
       apiService.getPlanningParticipation,
@@ -5088,7 +5088,7 @@ describe('SprintPlanning handler coverage', () => {
           developerCount: 1,
           isReadyToStart: true,
         },
-      })
+      }),
     );
   });
 
@@ -5099,7 +5099,7 @@ describe('SprintPlanning handler coverage', () => {
     mockApiMethod(apiService.getGeneratedSprints, createMockApiResponse({ data: [sprint] }));
     mockApiMethod(
       apiService.getProductBacklog,
-      createMockApiResponse({ data: opts.backlog ?? [] })
+      createMockApiResponse({ data: opts.backlog ?? [] }),
     );
     mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
     mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -5132,14 +5132,14 @@ describe('SprintPlanning handler coverage', () => {
       expect(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintPlanning.addTaskToItemAria', { title: 'Item A' }),
-        })
-      ).toBeInTheDocument()
+        }),
+      ).toBeInTheDocument(),
     );
 
     fireEvent.click(
       screen.getByRole('button', {
         name: i18nT('sprint:sprintPlanning.addTaskToItemAria', { title: 'Item A' }),
-      })
+      }),
     );
     expect(sprModalProps.addTask).toBeTruthy();
     await act(async () => {
@@ -5157,26 +5157,26 @@ describe('SprintPlanning handler coverage', () => {
     fireEvent.click(
       screen.getByRole('button', {
         name: i18nT('sprint:sprintPlanning.removeTaskAria', { title: 'Task One' }),
-      })
+      }),
     );
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') }),
     );
     await waitFor(() => expect(apiService.saveSprintBacklog).toHaveBeenCalled());
 
     fireEvent.click(
       screen.getByRole('button', {
         name: i18nT('sprint:sprintPlanning.removeItemAria', { title: 'Item A' }),
-      })
+      }),
     );
     // Removing from the Sprint returns the item to the Product Backlog pool.
     await waitFor(() =>
       expect(
         screen.queryByRole('button', {
           name: i18nT('sprint:sprintPlanning.removeItemAria', { title: 'Item A' }),
-        })
-      ).not.toBeInTheDocument()
+        }),
+      ).not.toBeInTheDocument(),
     );
   });
 
@@ -5185,7 +5185,7 @@ describe('SprintPlanning handler coverage', () => {
     await addFirstItem('Item B');
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') }),
     );
     await waitFor(() => expect(apiService.saveSprintBacklog).toHaveBeenCalled());
 
@@ -5212,7 +5212,7 @@ describe('SprintPlanning handler coverage', () => {
     await waitFor(() => expect(screen.getByText('Goal')).toBeInTheDocument());
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.editSprintGoalAria') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.editSprintGoalAria') }),
     );
     await waitFor(() => expect(sprModalProps.goal?.isOpen).toBe(true));
 
@@ -5222,7 +5222,7 @@ describe('SprintPlanning handler coverage', () => {
     await waitFor(() =>
       expect(apiService.updateGeneratedSprint).toHaveBeenCalledWith(expect.anything(), {
         sprintGoal: 'New Goal',
-      })
+      }),
     );
 
     await act(async () => {
@@ -5315,7 +5315,7 @@ describe('SprintPlanning branch coverage', () => {
     mockStore(useAuthStore, createMockAuthStoreState());
     mockApiMethod(
       apiService.getProductGoals,
-      createMockApiResponse({ data: [createMockProductGoal()] })
+      createMockApiResponse({ data: [createMockProductGoal()] }),
     );
     mockApiMethod(
       apiService.getSprintPlanningDraft,
@@ -5335,11 +5335,11 @@ describe('SprintPlanning branch coverage', () => {
           },
           conflicts: [],
         },
-      })
+      }),
     );
     mockApiMethod(
       apiService.getVelocityData,
-      createMockApiResponse({ data: { sprints: [], planned: [], completed: [], statuses: [] } })
+      createMockApiResponse({ data: { sprints: [], planned: [], completed: [], statuses: [] } }),
     );
     mockApiMethod(
       apiService.getPlanningParticipation,
@@ -5350,7 +5350,7 @@ describe('SprintPlanning branch coverage', () => {
           developerCount: 1,
           isReadyToStart: true,
         },
-      })
+      }),
     );
     mockApiMethod(apiService.saveSprintBacklog, createMockApiResponse({ success: true }));
     mockApiMethod(apiService.startSprint, createMockApiResponse({ success: true }));
@@ -5363,16 +5363,16 @@ describe('SprintPlanning branch coverage', () => {
       sprints?: any[];
       backlog?: any[];
       velocity?: any;
-    } = {}
+    } = {},
   ) => {
     const sprint = opts.sprint ?? mk({ id: 's-current', sprintGoal: 'Goal', status: 'PLANNED' });
     mockApiMethod(
       apiService.getGeneratedSprints,
-      createMockApiResponse({ data: opts.sprints ?? [sprint] })
+      createMockApiResponse({ data: opts.sprints ?? [sprint] }),
     );
     mockApiMethod(
       apiService.getProductBacklog,
-      createMockApiResponse({ data: opts.backlog ?? [] })
+      createMockApiResponse({ data: opts.backlog ?? [] }),
     );
     mockApiMethod(apiService.getTeam, createMockApiResponse({ data: createMockTeam() }));
     mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
@@ -5402,7 +5402,7 @@ describe('SprintPlanning branch coverage', () => {
     });
 
     await waitFor(() =>
-      expect(document.querySelector('[class*="velocity-indicator"]')).toBeTruthy()
+      expect(document.querySelector('[class*="velocity-indicator"]')).toBeTruthy(),
     );
   });
 
@@ -5444,8 +5444,8 @@ describe('SprintPlanning branch coverage', () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.backlogLockedNotice'))
-      ).toBeInTheDocument()
+        screen.getByText(i18nT('sprint:sprintPlanning.backlogLockedNotice')),
+      ).toBeInTheDocument(),
     );
 
     const region = screen.getByRole('region', {
@@ -5461,13 +5461,13 @@ describe('SprintPlanning branch coverage', () => {
       createMockApiResponse({
         success: false,
         error: { message: 'Refused', code: 'GATE_DOR_REQUIRED' },
-      })
+      }),
     );
     await renderPage({ backlog: [createMockBacklogItem({ title: 'Item R', status: 'READY' })] });
     await waitFor(() => expect(screen.getByText('Item R')).toBeInTheDocument());
     fireEvent.click(screen.getByText('Item R'));
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') }),
     );
     await waitFor(() => expect(apiService.saveSprintBacklog).toHaveBeenCalled());
 
@@ -5488,13 +5488,13 @@ describe('SprintPlanning branch coverage', () => {
 
   it('surfaces a thrown start error', async () => {
     (apiService.startSprint as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('boom')
+      new Error('boom'),
     );
     await renderPage({ backlog: [createMockBacklogItem({ title: 'Item E', status: 'READY' })] });
     await waitFor(() => expect(screen.getByText('Item E')).toBeInTheDocument());
     fireEvent.click(screen.getByText('Item E'));
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') }),
     );
     await waitFor(() => expect(apiService.saveSprintBacklog).toHaveBeenCalled());
 
@@ -5511,13 +5511,13 @@ describe('SprintPlanning branch coverage', () => {
   it('keeps the plan unsaved when the backlog save is refused', async () => {
     mockApiMethod(
       apiService.saveSprintBacklog,
-      createMockApiResponse({ success: false, error: { message: 'no' } })
+      createMockApiResponse({ success: false, error: { message: 'no' } }),
     );
     await renderPage({ backlog: [createMockBacklogItem({ title: 'Item S', status: 'READY' })] });
     await waitFor(() => expect(screen.getByText('Item S')).toBeInTheDocument());
     fireEvent.click(screen.getByText('Item S'));
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') }),
     );
 
     await waitFor(() => expect(apiService.saveSprintBacklog).toHaveBeenCalled());
@@ -5528,13 +5528,13 @@ describe('SprintPlanning branch coverage', () => {
   it('keeps the goal dialog open when the update is refused', async () => {
     mockApiMethod(
       apiService.updateGeneratedSprint,
-      createMockApiResponse({ success: false, error: { message: 'no' } })
+      createMockApiResponse({ success: false, error: { message: 'no' } }),
     );
     await renderPage();
     await waitFor(() => expect(screen.getByText('Goal')).toBeInTheDocument());
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.editSprintGoalAria') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.editSprintGoalAria') }),
     );
     await act(async () => {
       sprModalProps.goal.onSave('New Goal');
@@ -5567,8 +5567,8 @@ describe('SprintPlanning branch coverage', () => {
       expect(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintPlanning.removeItemAria', { title: 'Drop Item' }),
-        })
-      ).toBeInTheDocument()
+        }),
+      ).toBeInTheDocument(),
     );
   });
 
@@ -5600,13 +5600,13 @@ describe('SprintPlanning branch coverage', () => {
 
   it('surfaces a thrown backlog save error', async () => {
     (apiService.saveSprintBacklog as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('save boom')
+      new Error('save boom'),
     );
     await renderPage({ backlog: [createMockBacklogItem({ title: 'Item SE', status: 'READY' })] });
     await waitFor(() => expect(screen.getByText('Item SE')).toBeInTheDocument());
     fireEvent.click(screen.getByText('Item SE'));
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') }),
     );
 
     await waitFor(() => expect(apiService.saveSprintBacklog).toHaveBeenCalled());
@@ -5614,13 +5614,13 @@ describe('SprintPlanning branch coverage', () => {
 
   it('surfaces a thrown goal update error', async () => {
     (apiService.updateGeneratedSprint as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('goal boom')
+      new Error('goal boom'),
     );
     await renderPage();
     await waitFor(() => expect(screen.getByText('Goal')).toBeInTheDocument());
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.editSprintGoalAria') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.editSprintGoalAria') }),
     );
     await act(async () => {
       sprModalProps.goal.onSave('New Goal');
@@ -5639,23 +5639,25 @@ describe('SprintPlanning branch coverage', () => {
           developerCount: 0,
           isReadyToStart: false,
         },
-      })
+      }),
     );
     await renderPage();
     await waitFor(() =>
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.participation.incomplete'))
-      ).toBeInTheDocument()
+        screen.getByText(i18nT('sprint:sprintPlanning.participation.incomplete')),
+      ).toBeInTheDocument(),
     );
   });
 
   it('reports a failed draft load', async () => {
     (apiService.getSprintPlanningDraft as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('draft boom')
+      new Error('draft boom'),
     );
     await renderPage();
     await waitFor(() =>
-      expect(screen.getByText(i18nT('sprint:sprintPlanning.draftFailedNotice'))).toBeInTheDocument()
+      expect(
+        screen.getByText(i18nT('sprint:sprintPlanning.draftFailedNotice')),
+      ).toBeInTheDocument(),
     );
   });
 
@@ -5726,8 +5728,8 @@ describe('SprintPlanning branch coverage', () => {
       expect(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintPlanning.removeItemAria', { title: 'No Pts' }),
-        })
-      ).toBeInTheDocument()
+        }),
+      ).toBeInTheDocument(),
     );
   });
 
@@ -5758,13 +5760,15 @@ describe('SprintPlanning branch coverage', () => {
   it('handles a draft that cannot be read', async () => {
     mockApiMethod(
       apiService.getSprintPlanningDraft,
-      createMockApiResponse({ success: false, error: { message: 'nope' } })
+      createMockApiResponse({ success: false, error: { message: 'nope' } }),
     );
 
     await renderPage();
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('sprint:sprintPlanning.draftFailedNotice'))).toBeInTheDocument()
+      expect(
+        screen.getByText(i18nT('sprint:sprintPlanning.draftFailedNotice')),
+      ).toBeInTheDocument(),
     );
   });
 
@@ -5779,7 +5783,7 @@ describe('SprintPlanning branch coverage', () => {
     expect(
       screen.queryByRole('button', {
         name: i18nT('sprint:sprintPlanning.removeItemAria', { title: 'No Id' }),
-      })
+      }),
     ).not.toBeInTheDocument();
   });
 });
@@ -5813,7 +5817,7 @@ const makeMember = (
   userId: string,
   role: 'product_owner' | 'scrum_master' | 'developers',
   first?: string,
-  last?: string
+  last?: string,
 ) =>
   createMockTeamMember({
     id,
@@ -5860,7 +5864,7 @@ const sprintItemName = (title: string, taskCount: number, readOnly = false) =>
     readOnly
       ? 'sprint:sprintPlanning.sprintItemReadOnlyAria'
       : 'sprint:sprintPlanning.sprintItemAria',
-    { title, points: 5, taskCount }
+    { title, points: 5, taskCount },
   );
 
 const planningDraft = (sprintId: string, over: Record<string, unknown> = {}) => ({
@@ -5894,16 +5898,16 @@ describe('SprintPlanning extended coverage', () => {
     mockStore(useAuthStore, createMockAuthStoreState());
     mockApiMethod(
       apiService.getProductGoals,
-      createMockApiResponse({ data: [createMockProductGoal()] })
+      createMockApiResponse({ data: [createMockProductGoal()] }),
     );
     mockApiMethod(apiService.getSprintPlanningDraft, createMockApiResponse({ data: EMPTY_DRAFT }));
     mockApiMethod(
       apiService.getVelocityData,
-      createMockApiResponse({ data: { sprints: [], planned: [], completed: [], statuses: [] } })
+      createMockApiResponse({ data: { sprints: [], planned: [], completed: [], statuses: [] } }),
     );
     mockApiMethod(
       apiService.getPlanningParticipation,
-      createMockApiResponse({ data: EMPTY_PARTICIPATION })
+      createMockApiResponse({ data: EMPTY_PARTICIPATION }),
     );
     mockApiMethod(apiService.saveSprintBacklog, createMockApiResponse({ success: true }));
     mockApiMethod(apiService.saveSprintPlanningDraft, createMockApiResponse({ success: true }));
@@ -5923,22 +5927,22 @@ describe('SprintPlanning extended coverage', () => {
       team?: any;
       participation?: any;
       velocity?: any;
-    } = {}
+    } = {},
   ) => {
     const sprint =
       opts.sprint ??
       createMockGeneratedSprint({ id: 's-ext', sprintGoal: 'Goal', status: 'PLANNED' });
     mockApiMethod(
       apiService.getGeneratedSprints,
-      createMockApiResponse({ data: opts.sprints ?? [sprint] })
+      createMockApiResponse({ data: opts.sprints ?? [sprint] }),
     );
     mockApiMethod(
       apiService.getProductBacklog,
-      createMockApiResponse({ data: opts.backlog ?? [] })
+      createMockApiResponse({ data: opts.backlog ?? [] }),
     );
     mockApiMethod(
       apiService.getTeam,
-      createMockApiResponse({ data: opts.team ?? createMockTeam() })
+      createMockApiResponse({ data: opts.team ?? createMockTeam() }),
     );
     mockApiMethod(apiService.getSprintTasks, createMockApiResponse({ data: [] }));
     if (opts.draft) {
@@ -5947,7 +5951,7 @@ describe('SprintPlanning extended coverage', () => {
     if (opts.participation) {
       mockApiMethod(
         apiService.getPlanningParticipation,
-        createMockApiResponse({ data: opts.participation })
+        createMockApiResponse({ data: opts.participation }),
       );
     }
     if (opts.velocity) {
@@ -6013,7 +6017,7 @@ describe('SprintPlanning extended coverage', () => {
       screen.getByRole('combobox', {
         name: i18nT('sprint:sprintPlanning.taskAssigneeAria', { title: 'Assigned Task' }),
       }),
-      { target: { value: 'user-2' } }
+      { target: { value: 'user-2' } },
     );
     await waitFor(() => expect(apiService.saveSprintPlanningDraft).toHaveBeenCalled(), {
       timeout: 3000,
@@ -6035,12 +6039,12 @@ describe('SprintPlanning extended coverage', () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('sprint:sprintPlanning.draftNoneNotice'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('sprint:sprintPlanning.draftNoneNotice'))).toBeInTheDocument(),
     );
     expect(
       screen.queryByRole('button', {
         name: i18nT('sprint:sprintPlanning.addTaskToItemAria', { title: 'Pool Only' }),
-      })
+      }),
     ).not.toBeInTheDocument();
   });
 
@@ -6071,7 +6075,7 @@ describe('SprintPlanning extended coverage', () => {
           title: 'Plan: Flush Item - Task 1',
         }),
       }),
-      { target: { value: 'user-1' } }
+      { target: { value: 'user-1' } },
     );
 
     await act(async () => {
@@ -6088,13 +6092,13 @@ describe('SprintPlanning extended coverage', () => {
     fireEvent.click(
       screen.getByRole('button', {
         name: i18nT('sprint:sprintPlanning.addItemAria', { title: 'Button Item' }),
-      })
+      }),
     );
 
     fireEvent.click(
       await screen.findByRole('button', {
         name: i18nT('sprint:sprintPlanning.addTaskToItemAria', { title: 'Button Item' }),
-      })
+      }),
     );
     await waitFor(() => expect(sprModalProps.addTask?.isOpen).toBe(true));
 
@@ -6150,7 +6154,7 @@ describe('SprintPlanning extended coverage', () => {
     });
 
     await waitFor(() =>
-      expect(document.querySelector('[class*="velocity-indicator"]')).toBeTruthy()
+      expect(document.querySelector('[class*="velocity-indicator"]')).toBeTruthy(),
     );
   });
 
@@ -6175,18 +6179,18 @@ describe('SprintPlanning extended coverage', () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('sprint:sprintPlanning.capacityRecorded'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('sprint:sprintPlanning.capacityRecorded'))).toBeInTheDocument(),
     );
     await waitFor(() => expect(screen.getByText('Heavy Item')).toBeInTheDocument());
     // 3 tasks x 8h against 20h of recorded capacity -> over 100%.
     fireEvent.click(screen.getByText('Heavy Item'));
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('sprint:sprintPlanning.overCapacity'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('sprint:sprintPlanning.overCapacity'))).toBeInTheDocument(),
     );
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') })
+      screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.saveSprintBacklog') }),
     );
     await waitFor(() => expect(apiService.saveSprintBacklog).toHaveBeenCalled());
 
@@ -6220,7 +6224,7 @@ describe('SprintPlanning extended coverage', () => {
     fireEvent.click(screen.getByText('Full Item'));
     // 3 tasks x 8h against 24h of recorded capacity -> exactly 100%.
     await waitFor(() =>
-      expect(screen.getByText(i18nT('sprint:sprintPlanning.nearLimit'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('sprint:sprintPlanning.nearLimit'))).toBeInTheDocument(),
     );
   });
 
@@ -6240,7 +6244,7 @@ describe('SprintPlanning extended coverage', () => {
     fireEvent.click(
       await screen.findByRole('button', {
         name: i18nT('sprint:sprintPlanning.addTaskToItemAria', { title: 'Item Alpha' }),
-      })
+      }),
     );
     await act(async () => {
       sprModalProps.addTask.onSubmit({
@@ -6256,12 +6260,12 @@ describe('SprintPlanning extended coverage', () => {
       screen.getByRole('combobox', {
         name: i18nT('sprint:sprintPlanning.taskAssigneeAria', { title: 'Alpha Task' }),
       }),
-      { target: { value: 'user-2' } }
+      { target: { value: 'user-2' } },
     );
     fireEvent.click(
       screen.getByRole('button', {
         name: i18nT('sprint:sprintPlanning.removeTaskAria', { title: 'Alpha Task' }),
-      })
+      }),
     );
     await waitFor(() => expect(screen.queryByText('Alpha Task')).not.toBeInTheDocument());
   });
@@ -6333,8 +6337,8 @@ describe('SprintPlanning extended coverage', () => {
       expect(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintPlanning.removeItemAria', { title: 'Legacy B' }),
-        })
-      ).toBeInTheDocument()
+        }),
+      ).toBeInTheDocument(),
     );
 
     const sprintItemB = screen.getByRole('listitem', { name: sprintItemName('Legacy B', 2) });
@@ -6374,8 +6378,8 @@ describe('SprintPlanning extended coverage', () => {
       expect(
         screen.queryByRole('button', {
           name: i18nT('sprint:sprintPlanning.removeItemAria', { title: 'Delete Item' }),
-        })
-      ).not.toBeInTheDocument()
+        }),
+      ).not.toBeInTheDocument(),
     );
   });
 
@@ -6397,7 +6401,7 @@ describe('SprintPlanning extended coverage', () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText((content) => content.includes('ghost-pbi'))).toBeInTheDocument()
+      expect(screen.getByText((content) => content.includes('ghost-pbi'))).toBeInTheDocument(),
     );
     expect(screen.getByText((content) => content.includes('Sprint-X'))).toBeInTheDocument();
   });
@@ -6427,7 +6431,7 @@ describe('SprintPlanning extended coverage', () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('common:attendeesSection.title'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('common:attendeesSection.title'))).toBeInTheDocument(),
     );
 
     // One "mark as attended" quick action per unmarked team member, in roster order.
@@ -6464,13 +6468,13 @@ describe('SprintPlanning extended coverage', () => {
     await waitFor(() =>
       expect(apiService.updatePlanningAttendee).toHaveBeenCalledWith(expect.any(String), 'pa-1', {
         attended: false,
-      })
+      }),
     );
   });
 
   it('surfaces an error when recording planning attendance fails', async () => {
     (apiService.addPlanningAttendee as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('attendee boom')
+      new Error('attendee boom'),
     );
     const members = [makeMember('member-po', 'user-po', 'product_owner', 'Prod', 'Owner')];
     const sprint = createMockGeneratedSprint({
@@ -6491,7 +6495,7 @@ describe('SprintPlanning extended coverage', () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('common:attendeesSection.title'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('common:attendeesSection.title'))).toBeInTheDocument(),
     );
     await act(async () => {
       fireEvent.click(screen.getByTitle(i18nT('common:attendeesSection.markAsAttended')));
@@ -6502,7 +6506,7 @@ describe('SprintPlanning extended coverage', () => {
 
   it('surfaces an error when toggling attendance fails', async () => {
     (apiService.updatePlanningAttendee as unknown as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('toggle boom')
+      new Error('toggle boom'),
     );
 
     await renderPlanning({
@@ -6543,8 +6547,8 @@ describe('SprintPlanning extended coverage', () => {
 
     await waitFor(() =>
       expect(
-        screen.getByRole('listitem', { name: sprintItemName('Goalless Item', 0) })
-      ).toBeInTheDocument()
+        screen.getByRole('listitem', { name: sprintItemName('Goalless Item', 0) }),
+      ).toBeInTheDocument(),
     );
 
     const startButton = screen.getByRole('button', {
@@ -6569,23 +6573,23 @@ describe('SprintPlanning extended coverage', () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('common:attendeesSection.title'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('common:attendeesSection.title'))).toBeInTheDocument(),
     );
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('common:attendeesSection.addAttendeesAriaLabel') })
+      screen.getByRole('button', { name: i18nT('common:attendeesSection.addAttendeesAriaLabel') }),
     );
 
     fireEvent.change(
       await screen.findByPlaceholderText(i18nT('common:attendeesSection.formNamePlaceholder')),
-      { target: { value: 'Facilitator One' } }
+      { target: { value: 'Facilitator One' } },
     );
     fireEvent.change(
       screen.getByPlaceholderText(i18nT('common:attendeesSection.formEmailPlaceholder')),
-      { target: { value: 'facilitator@example.com' } }
+      { target: { value: 'facilitator@example.com' } },
     );
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('common:attendeesSection.addAttendee') })
+      screen.getByRole('button', { name: i18nT('common:attendeesSection.addAttendee') }),
     );
 
     await waitFor(() =>
@@ -6594,7 +6598,7 @@ describe('SprintPlanning extended coverage', () => {
         email: 'facilitator@example.com',
         role: 'stakeholder',
         attended: true,
-      })
+      }),
     );
   });
 
@@ -6615,7 +6619,7 @@ describe('SprintPlanning extended coverage', () => {
 
     fireEvent.change(
       await screen.findByPlaceholderText(i18nT('common:attendeesSection.formNamePlaceholder')),
-      { target: { value: 'Guest Renamed' } }
+      { target: { value: 'Guest Renamed' } },
     );
     fireEvent.click(screen.getByRole('button', { name: i18nT('common:attendeesSection.update') }));
 
@@ -6628,8 +6632,8 @@ describe('SprintPlanning extended coverage', () => {
           email: '',
           role: 'stakeholder',
           attended: true,
-        }
-      )
+        },
+      ),
     );
   });
 
@@ -6658,14 +6662,14 @@ describe('SprintPlanning extended coverage', () => {
     fireEvent.click(
       within(dialog).getByRole('button', {
         name: i18nT('common:attendeesSection.removeAttendeeConfirm'),
-      })
+      }),
     );
 
     await waitFor(() =>
       expect(apiService.deletePlanningAttendee).toHaveBeenCalledWith(
         expect.any(String),
-        'pa-delete'
-      )
+        'pa-delete',
+      ),
     );
   });
 });

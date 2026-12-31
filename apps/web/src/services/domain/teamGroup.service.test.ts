@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-import { teamGroupService } from './teamGroup.service';
 import { coreApiService } from '../core/api.core';
+
+import { teamGroupService } from './teamGroup.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -254,7 +255,7 @@ describe('TeamGroupService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Group not found'));
 
       await expect(teamGroupService.updateGroup('missing', { name: 'x' })).rejects.toThrow(
-        'Group not found'
+        'Group not found',
       );
     });
   });
@@ -275,7 +276,7 @@ describe('TeamGroupService', () => {
       vi.mocked(mockApi.delete).mockRejectedValue(new Error('Group has member teams'));
 
       await expect(teamGroupService.deleteGroup('group-1')).rejects.toThrow(
-        'Group has member teams'
+        'Group has member teams',
       );
     });
   });
@@ -297,7 +298,7 @@ describe('TeamGroupService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Group not found'));
 
       await expect(teamGroupService.getSharedDefinitionOfDone('missing')).rejects.toThrow(
-        'Group not found'
+        'Group not found',
       );
     });
   });
@@ -342,7 +343,7 @@ describe('TeamGroupService', () => {
 
       expect(mockApi.put).toHaveBeenCalledWith(
         '/team-groups/group-1/shared-definition-of-done',
-        payload
+        payload,
       );
       expect(result.success).toBe(true);
       expect(result.data?.version).toBe(4);
@@ -353,7 +354,7 @@ describe('TeamGroupService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('A Definition of Done cannot be empty'));
 
       await expect(
-        teamGroupService.updateSharedDefinitionOfDone('group-1', { items: [] })
+        teamGroupService.updateSharedDefinitionOfDone('group-1', { items: [] }),
       ).rejects.toThrow('A Definition of Done cannot be empty');
     });
   });
@@ -406,11 +407,11 @@ describe('TeamGroupService', () => {
 
     it('should surface errors when the acknowledged version is stale', async () => {
       vi.mocked(mockApi.post).mockRejectedValue(
-        new Error('The Definition of Done has moved on since it was read')
+        new Error('The Definition of Done has moved on since it was read'),
       );
 
       await expect(
-        teamGroupService.joinGroup('team-1', { groupId: 'group-1', acknowledgedDodVersion: 2 })
+        teamGroupService.joinGroup('team-1', { groupId: 'group-1', acknowledgedDodVersion: 2 }),
       ).rejects.toThrow('The Definition of Done has moved on since it was read');
     });
   });

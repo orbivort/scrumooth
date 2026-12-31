@@ -127,7 +127,7 @@ describe('roleUtils', () => {
           hasSprintGoal: true,
           hasSavedBacklog: true,
           hasPlanningParticipation: true,
-        })
+        }),
       ).toBe(true);
     });
 
@@ -137,7 +137,7 @@ describe('roleUtils', () => {
           hasSprintGoal: false,
           hasSavedBacklog: true,
           hasPlanningParticipation: true,
-        })
+        }),
       ).toBe(false);
     });
 
@@ -147,7 +147,7 @@ describe('roleUtils', () => {
           hasSprintGoal: true,
           hasSavedBacklog: false,
           hasPlanningParticipation: true,
-        })
+        }),
       ).toBe(false);
     });
 
@@ -157,7 +157,7 @@ describe('roleUtils', () => {
           hasSprintGoal: true,
           hasSavedBacklog: true,
           hasPlanningParticipation: false,
-        })
+        }),
       ).toBe(false);
     });
 
@@ -167,7 +167,7 @@ describe('roleUtils', () => {
           hasSprintGoal: false,
           hasSavedBacklog: false,
           hasPlanningParticipation: false,
-        })
+        }),
       ).toBe(false);
     });
   });

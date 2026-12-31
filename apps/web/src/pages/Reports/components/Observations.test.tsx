@@ -30,7 +30,7 @@ beforeAll(async () => {
 describe('Observations', () => {
   it('renders the skeleton list while loading', () => {
     const { container } = renderWithProviders(
-      <Observations insights={[makeInsight()]} isLoading />
+      <Observations insights={[makeInsight()]} isLoading />,
     );
 
     expect(screen.getByTestId('reports-observations')).toBeInTheDocument();
@@ -52,7 +52,7 @@ describe('Observations', () => {
           makeInsight({ id: 'verdict-1', icon: 'verdict', kind: 'attention' }),
         ]}
         isLoading={false}
-      />
+      />,
     );
 
     expect(screen.getByTestId('observation-goal-1')).toBeInTheDocument();
@@ -66,7 +66,7 @@ describe('Observations', () => {
       <Observations
         insights={[makeInsight({ id: 'unknown-1', icon: 'token-the-ui-does-not-know' })]}
         isLoading={false}
-      />
+      />,
     );
 
     expect(screen.getByTestId('observation-unknown-1')).toBeInTheDocument();

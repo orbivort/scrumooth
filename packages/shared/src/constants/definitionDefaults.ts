@@ -113,7 +113,7 @@ export function definitionDefaults(type: DefinitionType): readonly DefinitionDef
  */
 export function findDefaultByDescription(
   type: DefinitionType,
-  description: string
+  description: string,
 ): DefinitionDefaultItem | undefined {
   return definitionDefaults(type).find((item) => item.description === description);
 }
@@ -121,7 +121,7 @@ export function findDefaultByDescription(
 /** The seeded criterion a stable key names, or undefined for a key no longer seeded. */
 export function findDefaultByKey(
   type: DefinitionType,
-  key: string
+  key: string,
 ): DefinitionDefaultItem | undefined {
   return definitionDefaults(type).find((item) => item.key === key);
 }

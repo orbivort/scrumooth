@@ -11,6 +11,8 @@
 //  2. Nothing is asserted that the store cannot show. Points are read from the immutable record
 //     written when a Sprint closed (`sprintCompletion`), never from the live item statuses, and a
 //     point whose evidence does not survive is returned as `null` and left out of every average.
+import type { CompletionProvenance, SprintItemCompletion } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { t as requestT } from '../i18n/requestT.js';
 import {
@@ -19,6 +21,8 @@ import {
   AuditEventTypes,
   AuditResults,
 } from '../utils/auditLogger.js';
+import type { Prisma } from '../generated/prisma/client.js';
+
 import { smDashboardService } from './smDashboard.service.js';
 import { assertReportsTeamMember } from './reportsAccess.js';
 import {
@@ -27,8 +31,6 @@ import {
   summariseItemCompletion,
   type SprintCompletionPoint,
 } from './sprintCompletion.js';
-import type { CompletionProvenance, SprintItemCompletion } from '@scrumooth/shared';
-import type { Prisma } from '../generated/prisma/client.js';
 
 /** How many Sprints a report looks back over. */
 const REPORTS_SPRINT_WINDOW = 10;
@@ -267,7 +269,7 @@ class ReportsService {
   private async admitReport(
     report: 'velocity' | 'sprint-history' | 'metrics' | 'insights',
     teamId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<void> {
     await assertReportsTeamMember(userId, teamId);
 
@@ -276,7 +278,7 @@ class ReportsService {
       AuditActions.VIEW,
       AuditResults.SUCCESS,
       { type: 'REPORT', name: report },
-      { teamId }
+      { teamId },
     );
   }
 
@@ -411,7 +413,8 @@ class ReportsService {
     // Sprint Goal was met.
     const fullyDelivered = observed.filter(
       (point) =>
-        (point.plannedPoints ?? 0) > 0 && (point.completedPoints ?? 0) >= (point.plannedPoints ?? 0)
+        (point.plannedPoints ?? 0) > 0 &&
+        (point.completedPoints ?? 0) >= (point.plannedPoints ?? 0),
     );
 
     const [verdicts, impedimentMetrics] = await Promise.all([
@@ -435,7 +438,7 @@ class ReportsService {
       sprintGoalVerdicts: {
         achieved: recorded.filter((verdict) => verdict.sprintGoalOutcome === 'ACHIEVED').length,
         partiallyAchieved: recorded.filter(
-          (verdict) => verdict.sprintGoalOutcome === 'PARTIALLY_ACHIEVED'
+          (verdict) => verdict.sprintGoalOutcome === 'PARTIALLY_ACHIEVED',
         ).length,
         notAchieved: recorded.filter((verdict) => verdict.sprintGoalOutcome === 'NOT_ACHIEVED')
           .length,
@@ -503,7 +506,7 @@ class ReportsService {
 
     const activeSprint = sprints.find((sprint) => sprint.status === 'ACTIVE');
     const recordedVerdicts = sprints.filter(
-      (sprint) => sprint.sprintReview?.sprintGoalOutcome != null
+      (sprint) => sprint.sprintReview?.sprintGoalOutcome != null,
     );
 
     const [impedimentMetrics, dod, churn] = await Promise.all([
@@ -554,7 +557,7 @@ class ReportsService {
       const fullyDelivered = observed.filter(
         (point) =>
           (point.plannedPoints ?? 0) > 0 &&
-          (point.completedPoints ?? 0) >= (point.plannedPoints ?? 0)
+          (point.completedPoints ?? 0) >= (point.plannedPoints ?? 0),
       );
 
       insights.push({
@@ -587,13 +590,13 @@ class ReportsService {
         assessed: recordedVerdicts.length,
         sprintCount: sprints.length,
         achieved: recordedVerdicts.filter(
-          (sprint) => sprint.sprintReview?.sprintGoalOutcome === 'ACHIEVED'
+          (sprint) => sprint.sprintReview?.sprintGoalOutcome === 'ACHIEVED',
         ).length,
         partiallyAchieved: recordedVerdicts.filter(
-          (sprint) => sprint.sprintReview?.sprintGoalOutcome === 'PARTIALLY_ACHIEVED'
+          (sprint) => sprint.sprintReview?.sprintGoalOutcome === 'PARTIALLY_ACHIEVED',
         ).length,
         notAchieved: recordedVerdicts.filter(
-          (sprint) => sprint.sprintReview?.sprintGoalOutcome === 'NOT_ACHIEVED'
+          (sprint) => sprint.sprintReview?.sprintGoalOutcome === 'NOT_ACHIEVED',
         ).length,
       },
       evidenceKey: 'reports:evidence.sprintGoalVerdict',
@@ -734,7 +737,7 @@ class ReportsService {
       changes: changes.length,
       endangeringGoal: changes.filter((change) => change.goalImpact === ENDANGERS_GOAL).length,
       awaitingAcknowledgement: changes.filter(
-        (change) => change.approvalStatus === PENDING_ACKNOWLEDGEMENT
+        (change) => change.approvalStatus === PENDING_ACKNOWLEDGEMENT,
       ).length,
     };
   }

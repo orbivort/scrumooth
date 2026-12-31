@@ -1,4 +1,6 @@
 import React from 'react';
+import { vi } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -6,9 +8,9 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../../../test-utils';
-import { vi } from 'vitest';
 
 import { EditTeamModal } from './EditTeamModal';
+
 import type { Team } from '@/types/teamManagement.types';
 
 const mockTeam: Team = {
@@ -49,7 +51,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -64,7 +66,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -78,7 +80,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -92,7 +94,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.getByDisplayValue('Team Alpha')).toBeInTheDocument();
@@ -107,7 +109,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: /cancel/i })).toBeInTheDocument();
@@ -124,7 +126,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -142,7 +144,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -153,7 +155,7 @@ describe('EditTeamModal', () => {
 
       await waitFor(() => {
         expect(screen.getByRole('alert')).toHaveTextContent(
-          /team name must be less than 100 characters/i
+          /team name must be less than 100 characters/i,
         );
       });
     });
@@ -166,7 +168,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -180,7 +182,7 @@ describe('EditTeamModal', () => {
 
       await waitFor(() => {
         expect(screen.getByRole('alert')).toHaveTextContent(
-          /description must be less than 1000 characters/i
+          /description must be less than 1000 characters/i,
         );
       });
     });
@@ -195,7 +197,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -218,7 +220,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -244,7 +246,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const submitButton = screen.getByRole('button', { name: /save changes/i });
@@ -259,7 +261,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -277,7 +279,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={true}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -295,7 +297,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={true}
-        />
+        />,
       );
 
       expect(screen.getByText(/saving/i)).toBeInTheDocument();
@@ -311,7 +313,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -328,7 +330,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -348,7 +350,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const cancelButton = screen.getByRole('button', { name: /cancel/i });
@@ -365,7 +367,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const closeButton = screen.getByRole('button', { name: /close modal/i });
@@ -382,7 +384,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={true}
-        />
+        />,
       );
 
       const cancelButton = screen.getByRole('button', { name: /cancel/i });
@@ -399,7 +401,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -419,7 +421,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -442,7 +444,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -468,7 +470,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.getByText('10 / 100')).toBeInTheDocument();
@@ -482,7 +484,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.getByText('20 / 1000')).toBeInTheDocument();
@@ -497,7 +499,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const counter = screen.getByText('85 / 100');
@@ -513,7 +515,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const counter = screen.getByText('100 / 100');
@@ -529,7 +531,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const counter = screen.getByText('850 / 1000');
@@ -545,7 +547,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const counter = screen.getByText('1000 / 1000');
@@ -562,7 +564,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={true}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -580,7 +582,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       expect(screen.getByText(/required fields/i)).toBeInTheDocument();
@@ -594,7 +596,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const overlay = document.querySelector('[class*="overlay"]');
@@ -612,7 +614,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -633,7 +635,7 @@ describe('EditTeamModal', () => {
           onClose={mockOnClose}
           onSubmit={mockOnSubmit}
           isSubmitting={false}
-        />
+        />,
       );
 
       const nameInput = screen.getByLabelText(/team name/i);
@@ -644,7 +646,7 @@ describe('EditTeamModal', () => {
       fireEvent.click(submitButton);
 
       expect(screen.getByRole('alert')).toHaveTextContent(
-        /team name must be less than 100 characters/i
+        /team name must be less than 100 characters/i,
       );
 
       // Fix input

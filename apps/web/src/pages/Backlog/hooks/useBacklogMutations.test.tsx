@@ -3,9 +3,10 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
-import { useBacklogMutations } from './useBacklogMutations';
 import { apiService } from '../../../services';
 import { ItemStatus, MoSCoWPriority } from '../../../types';
+
+import { useBacklogMutations } from './useBacklogMutations';
 
 // Mock react-i18next
 vi.mock('react-i18next', () => ({
@@ -350,7 +351,7 @@ describe('useBacklogMutations', () => {
 
     it('should handle edit error with workflow error', async () => {
       vi.mocked(apiService.updateProductBacklogItem).mockRejectedValue(
-        new Error('Invalid workflow transition')
+        new Error('Invalid workflow transition'),
       );
 
       const { result } = renderHook(() => useBacklogMutations(getProps()), {
@@ -427,9 +428,9 @@ describe('useBacklogMutations', () => {
                   success: true,
                   data: createMockBacklogItem(),
                 }),
-              100
-            )
-          )
+              100,
+            ),
+          ),
       );
 
       const { result } = renderHook(() => useBacklogMutations(getProps()), {
@@ -462,9 +463,9 @@ describe('useBacklogMutations', () => {
                   success: true,
                   data: createMockBacklogItem(),
                 }),
-              100
-            )
-          )
+              100,
+            ),
+          ),
       );
 
       const { result } = renderHook(() => useBacklogMutations(getProps()), {
@@ -489,7 +490,7 @@ describe('useBacklogMutations', () => {
 
     it('should track pending state for delete mutation', async () => {
       vi.mocked(apiService.deleteProductBacklogItem).mockImplementation(
-        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100))
+        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100)),
       );
 
       const { result } = renderHook(() => useBacklogMutations(getProps()), {

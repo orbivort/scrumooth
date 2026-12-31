@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { sprintReviewService } from './sprintReview.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { sprintReviewService } from './sprintReview.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -167,7 +169,7 @@ describe('SprintReviewService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Update failed'));
 
       await expect(sprintReviewService.updateSprintReview('review-1', updates)).rejects.toThrow(
-        'Update failed'
+        'Update failed',
       );
     });
   });
@@ -248,7 +250,7 @@ describe('SprintReviewService', () => {
       const result = await sprintReviewService.markAdjustmentImplemented('adjustment-1');
 
       expect(mockApi.put).toHaveBeenCalledWith(
-        '/sprint-reviews/adjustments/adjustment-1/implement'
+        '/sprint-reviews/adjustments/adjustment-1/implement',
       );
       expect(result.success).toBe(true);
     });
@@ -324,7 +326,7 @@ describe('SprintReviewService', () => {
 
       expect(mockApi.post).toHaveBeenCalledWith(
         '/sprint-reviews/adjustments/adjustment-1/materialize',
-        { title: 'Add SSO' }
+        { title: 'Add SSO' },
       );
       expect(result.data?.pbi.id).toBe('pbi-1');
     });
@@ -395,7 +397,7 @@ describe('SprintReviewService', () => {
 
       expect(mockApi.put).toHaveBeenCalledWith(
         '/sprint-reviews/attendees/attendee-1',
-        attendeeData
+        attendeeData,
       );
       expect(result.success).toBe(true);
       expect(result.data?.attended).toBe(false);

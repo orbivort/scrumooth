@@ -100,7 +100,7 @@ export const ScrumHealthPanel: React.FC<ScrumHealthPanelProps> = ({ teamId, isUn
 
   const handleRecordAssessment = useCallback(
     (values: CrossFunctionalityAssessmentValues) => assessmentMutation.mutate(values),
-    [assessmentMutation]
+    [assessmentMutation],
   );
 
   return (

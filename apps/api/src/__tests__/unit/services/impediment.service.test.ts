@@ -31,11 +31,12 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 // Now import the service and other dependencies
 import { impedimentService } from '../../../services/impediment.service.js';
 import prisma from '../../../utils/prisma.js';
 import { ImpedimentStatus, NotificationType, UserRole } from '../../../generated/prisma/client.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;
 
@@ -91,7 +92,7 @@ describe('ImpedimentService', () => {
         expect.objectContaining({
           where: { teamId },
           orderBy: [{ priority: 'asc' }, { createdAt: 'asc' }],
-        })
+        }),
       );
     });
   });
@@ -117,7 +118,7 @@ describe('ImpedimentService', () => {
       expect(result).not.toBeNull();
       expect(result!.title).toBe('Blocked API');
       expect(prisma.impediment.findFirst).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { id: impedimentId, teamId } })
+        expect.objectContaining({ where: { id: impedimentId, teamId } }),
       );
     });
 
@@ -169,7 +170,7 @@ describe('ImpedimentService', () => {
             priority: 'MEDIUM',
             status: ImpedimentStatus.OPEN,
           }),
-        })
+        }),
       );
     });
 
@@ -190,7 +191,7 @@ describe('ImpedimentService', () => {
       expect(prisma.impediment.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ targetDate: new Date('2026-10-01T00:00:00.000Z') }),
-        })
+        }),
       );
     });
 
@@ -203,7 +204,7 @@ describe('ImpedimentService', () => {
           title: 'Blocked',
           description: 'Blocked on the shared CI account',
           targetDate: 'not-a-date',
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.impediment.create).not.toHaveBeenCalled();
@@ -217,7 +218,7 @@ describe('ImpedimentService', () => {
           teamId: 'team-1',
           title: 'Blocked',
           description: 'Blocked on access',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.IMPEDIMENT_TEAM_MEMBERS_ONLY,
@@ -261,7 +262,7 @@ describe('ImpedimentService', () => {
       expect(prisma.impediment.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ ownerId: 'sm-1' }),
-        })
+        }),
       );
       expect(prisma.notification.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -269,7 +270,7 @@ describe('ImpedimentService', () => {
             userId: 'sm-1',
             type: NotificationType.IMPEDIMENT_ASSIGNMENT,
           }),
-        })
+        }),
       );
     });
 
@@ -284,7 +285,7 @@ describe('ImpedimentService', () => {
           title: 'Blocked',
           description: 'Blocked',
           ownerId: 'outsider',
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 403 });
 
       expect(prisma.impediment.create).not.toHaveBeenCalled();
@@ -300,7 +301,7 @@ describe('ImpedimentService', () => {
           title: 'Blocked',
           description: 'Blocked',
           sprintId: 'sprint-of-another-team',
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 403 });
 
       expect(prisma.impediment.create).not.toHaveBeenCalled();
@@ -349,7 +350,7 @@ describe('ImpedimentService', () => {
       await expect(
         impedimentService.updateImpediment('imp-1', 'team-1', 'outsider', {
           status: ImpedimentStatus.IN_PROGRESS,
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.IMPEDIMENT_TEAM_MEMBERS_ONLY,
@@ -365,7 +366,7 @@ describe('ImpedimentService', () => {
       await expect(
         impedimentService.updateImpediment('imp-1', 'team-1', 'user-1', {
           status: ImpedimentStatus.IN_PROGRESS,
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 404 });
 
       expect(prisma.impediment.update).not.toHaveBeenCalled();
@@ -398,7 +399,7 @@ describe('ImpedimentService', () => {
             resolvedAt: expect.any(Date),
             updatedBy: 'user-1',
           }),
-        })
+        }),
       );
     });
 
@@ -409,7 +410,7 @@ describe('ImpedimentService', () => {
       await expect(
         impedimentService.updateImpediment('imp-1', 'team-1', 'user-1', {
           status: ImpedimentStatus.RESOLVED,
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.IMPEDIMENT_TERMINAL_RESOLUTION_REQUIRED,
@@ -425,7 +426,7 @@ describe('ImpedimentService', () => {
       await expect(
         impedimentService.updateImpediment('imp-1', 'team-1', 'user-1', {
           status: ImpedimentStatus.CLOSED,
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.IMPEDIMENT_TERMINAL_RESOLUTION_REQUIRED,
@@ -451,7 +452,7 @@ describe('ImpedimentService', () => {
       expect(prisma.impediment.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: ImpedimentStatus.CLOSED }),
-        })
+        }),
       );
     });
 
@@ -480,7 +481,7 @@ describe('ImpedimentService', () => {
             status: ImpedimentStatus.OPEN,
             resolvedAt: null,
           }),
-        })
+        }),
       );
     });
 
@@ -501,7 +502,7 @@ describe('ImpedimentService', () => {
             // The documented date-only form is normalized, because Prisma rejects it verbatim.
             targetDate: new Date('2026-10-01T00:00:00.000Z'),
           }),
-        })
+        }),
       );
     });
   });
@@ -513,7 +514,7 @@ describe('ImpedimentService', () => {
       mockNoMembership();
 
       await expect(
-        impedimentService.deleteImpediment('imp-1', 'team-1', 'outsider')
+        impedimentService.deleteImpediment('imp-1', 'team-1', 'outsider'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.IMPEDIMENT_TEAM_MEMBERS_ONLY,
@@ -527,7 +528,7 @@ describe('ImpedimentService', () => {
       asMock(prisma.impediment.findFirst).mockResolvedValue(null);
 
       await expect(
-        impedimentService.deleteImpediment('imp-1', 'team-1', 'user-1')
+        impedimentService.deleteImpediment('imp-1', 'team-1', 'user-1'),
       ).rejects.toMatchObject({ statusCode: 404 });
 
       expect(prisma.impediment.delete).not.toHaveBeenCalled();
@@ -568,7 +569,7 @@ describe('ImpedimentService', () => {
       asMock(prisma.impediment.findFirst).mockResolvedValue(existing);
 
       await expect(
-        impedimentService.deleteImpediment('imp-1', 'team-1', 'bystander')
+        impedimentService.deleteImpediment('imp-1', 'team-1', 'bystander'),
       ).rejects.toMatchObject({ statusCode: 403 });
 
       expect(prisma.impediment.delete).not.toHaveBeenCalled();
@@ -635,7 +636,7 @@ describe('ImpedimentService', () => {
             createdAt: { lte: expect.any(Date) },
             OR: [{ escalatedAt: null }, { escalatedAt: { lte: expect.any(Date) } }],
           }),
-        })
+        }),
       );
     });
 
@@ -654,7 +655,7 @@ describe('ImpedimentService', () => {
             userId: 'sm-1',
             type: NotificationType.IMPEDIMENT_ESCALATION,
           }),
-        })
+        }),
       );
       expect(prisma.impediment.update).toHaveBeenCalledWith({
         where: { id: 'imp-1' },

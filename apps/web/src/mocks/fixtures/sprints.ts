@@ -410,7 +410,7 @@ function windowOf(seed: SprintSeed): SprintWindow {
   const active = sprintWindowContaining(FROZEN_DATE, cadence);
   const window = active
     ? sprintWindowsFor(active.year, cadence).find(
-        (candidate) => candidate.number === active.number + seed.windowOffset
+        (candidate) => candidate.number === active.number + seed.windowOffset,
       )
     : undefined;
 
@@ -454,7 +454,7 @@ const SPRINTS: readonly Sprint[] = SPRINT_SEEDS.map((seed) => {
 export const SPRINTS_FIXTURE: readonly Sprint[] = SPRINTS;
 
 const SPRINT_BACKLOG_ITEMS: readonly SprintBacklogItem[] = Object.entries(
-  SPRINT_BACKLOG_KEYS
+  SPRINT_BACKLOG_KEYS,
 ).flatMap(([sprintKey, keys]) => {
   const [teamKey, numberText] = sprintKey.split(':') as [TeamKey, string];
   const id = sprintId(teamKey, Number(numberText));
@@ -491,13 +491,13 @@ export const TASKS_FIXTURE: readonly Task[] = TASKS;
 /** The Sprint a team is running now, if it has one. */
 export function seededActiveSprint(teamId: string): Sprint | undefined {
   return SPRINTS.find(
-    (sprint) => sprint.teamId === teamId && sprint.status === SprintStatus.ACTIVE
+    (sprint) => sprint.teamId === teamId && sprint.status === SprintStatus.ACTIVE,
   );
 }
 
 /** A team's Sprints, newest first, the way the Sprint screens list them. */
 export function seededSprintsOf(teamId: string): Sprint[] {
   return SPRINTS.filter((sprint) => sprint.teamId === teamId).sort((a, b) =>
-    b.startDate.localeCompare(a.startDate)
+    b.startDate.localeCompare(a.startDate),
   );
 }

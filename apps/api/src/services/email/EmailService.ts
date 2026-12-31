@@ -7,9 +7,11 @@
  */
 
 import { randomUUID } from 'node:crypto';
+
 import prisma from '../../utils/prisma.js';
 import { logger } from '../../utils/logger.js';
 import { config } from '../../config/index.js';
+
 import { SMTPProvider, type SMTPConfig } from './providers/SMTPProvider.js';
 import { TestProvider, type TestProviderConfig } from './providers/TestProvider.js';
 import type {
@@ -272,7 +274,7 @@ export class EmailService {
   private async logEmailToDatabase(
     input: SendEmailInput,
     result: EmailResult,
-    providerName: string
+    providerName: string,
   ): Promise<void> {
     try {
       // Determine email type from metadata or default to NOTIFICATION
@@ -302,8 +304,7 @@ export class EmailService {
             | 'TEAM_INVITATION'
             | 'NOTIFICATION',
           subject: input.subject,
-          status: status as
-            'PENDING' | 'SENT' | 'DELIVERED' | 'FAILED' | 'BOUNCED' | 'OPENED' | 'CLICKED',
+          status,
           provider: providerName,
           messageId: result.messageId,
           errorMessage: result.error?.message,

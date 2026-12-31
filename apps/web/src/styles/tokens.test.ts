@@ -8,6 +8,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+
 import {
   tokens,
   color,
@@ -238,7 +239,7 @@ describe('Design Tokens', () => {
           '700',
           '800',
           '900',
-        ])
+        ]),
       );
     });
 
@@ -256,7 +257,7 @@ describe('Design Tokens', () => {
           'success',
           'warning',
           'error',
-        ])
+        ]),
       );
     });
   });

@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -16,6 +15,8 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
 
 describe('E2E: Team Management', () => {
   const testEmails: string[] = [];

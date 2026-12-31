@@ -24,7 +24,7 @@ const createTestApp = (
   mockCheckHealth: Mock<(timeout: number) => Promise<DatabaseHealthStatus>>,
   config: {
     eventLoop: { warnThreshold: number; criticalThreshold: number };
-  }
+  },
 ): Application => {
   const app = express();
 

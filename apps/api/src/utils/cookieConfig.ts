@@ -1,11 +1,12 @@
 // Cookie Configuration for Secure Token Storage
-import config from '../config/index.js';
 import {
   LOCALE_COOKIE_NAME,
   getLocaleCookieOptions,
   buildLocaleCookieString,
   type LocaleCookieOptions,
 } from '@scrumooth/shared';
+
+import config from '../config/index.js';
 
 export { getLocaleCookieOptions, buildLocaleCookieString, type LocaleCookieOptions };
 

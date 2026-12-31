@@ -1,8 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useApiError } from './useApiError';
-import { useAuthStore } from '../store';
 import type { AxiosError } from 'axios';
+
+import { useAuthStore } from '../store';
+
+import { useApiError } from './useApiError';
 
 // Mock the store
 vi.mock('../store', () => ({

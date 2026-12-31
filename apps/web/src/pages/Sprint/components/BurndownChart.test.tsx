@@ -1,10 +1,11 @@
 import React from 'react';
-import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
-import { BurndownChart, type BurndownChartProps } from './BurndownChart';
+import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../test-utils';
 import type { BurndownDataPoint } from '../SprintBoard.types';
+
+import { BurndownChart, type BurndownChartProps } from './BurndownChart';
 
 const createMockBurndownData = (): BurndownDataPoint[] => [
   { day: 0, date: '2026-01-01', ideal: 80, actual: 80 },
@@ -118,7 +119,7 @@ describe('BurndownChart', () => {
       const user = userEvent.setup();
 
       renderWithProviders(
-        <BurndownChart {...defaultProps} onToggleDataTable={onToggleDataTable} />
+        <BurndownChart {...defaultProps} onToggleDataTable={onToggleDataTable} />,
       );
 
       const toggleButton = screen.getByText('View Data Table');
@@ -147,7 +148,7 @@ describe('BurndownChart', () => {
 
     it('should have correct aria-expanded on toggle button', () => {
       const { rerender } = renderWithProviders(
-        <BurndownChart {...defaultProps} showDataTable={false} />
+        <BurndownChart {...defaultProps} showDataTable={false} />,
       );
 
       const toggleButton = screen.getByText('View Data Table');
@@ -169,7 +170,7 @@ describe('BurndownChart', () => {
 
     it('should have correct aria-label on data table region', () => {
       const { container } = renderWithProviders(
-        <BurndownChart {...defaultProps} showDataTable={true} />
+        <BurndownChart {...defaultProps} showDataTable={true} />,
       );
 
       // The data table region has id="burndown-data-table" and aria-label="Sprint Burndown Chart"
@@ -177,7 +178,7 @@ describe('BurndownChart', () => {
       expect(tableRegion).toBeInTheDocument();
       expect(tableRegion).toHaveAttribute(
         'aria-label',
-        i18nT('sprint:burndownChart.sprintBurndownChart')
+        i18nT('sprint:burndownChart.sprintBurndownChart'),
       );
     });
 
@@ -228,7 +229,7 @@ describe('BurndownChart', () => {
 
     it('should handle zero total estimated hours', () => {
       renderWithProviders(
-        <BurndownChart {...defaultProps} totalEstimatedHours={0} totalRemainingHours={0} />
+        <BurndownChart {...defaultProps} totalEstimatedHours={0} totalRemainingHours={0} />,
       );
 
       const zeroHourElements = screen.getAllByText('0h');
@@ -248,7 +249,7 @@ describe('BurndownChart', () => {
       ];
 
       renderWithProviders(
-        <BurndownChart {...defaultProps} burndownChartData={dataAhead} showDataTable={true} />
+        <BurndownChart {...defaultProps} burndownChartData={dataAhead} showDataTable={true} />,
       );
 
       // Check for variance text containing "ahead"

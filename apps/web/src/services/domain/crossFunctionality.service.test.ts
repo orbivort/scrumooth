@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SkillCoverage } from '@scrumooth/shared';
 
-import { crossFunctionalityService } from './crossFunctionality.service';
 import { coreApiService } from '../core/api.core';
+
+import { crossFunctionalityService } from './crossFunctionality.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -133,7 +134,7 @@ describe('CrossFunctionalityService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Assessment not found'));
 
       await expect(crossFunctionalityService.getAssessment('missing')).rejects.toThrow(
-        'Assessment not found'
+        'Assessment not found',
       );
     });
   });
@@ -219,7 +220,7 @@ describe('CrossFunctionalityService', () => {
         crossFunctionalityService.createAssessment({
           teamId: 'team-1',
           skills: [{ name: '', coverage: SkillCoverage.NONE }],
-        })
+        }),
       ).rejects.toThrow('Skill name is required');
     });
   });

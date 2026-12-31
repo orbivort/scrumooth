@@ -325,7 +325,7 @@
 
 .nav-icon {
   font-size: var(--font-size-xl);
-  margin-right: var(--space-3);
+  margin-inline-end: var(--space-3);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -336,7 +336,7 @@
 }
 
 .sidebar-collapsed .nav-icon {
-  margin-right: 0;
+  margin-inline-end: 0;
 }
 
 .nav-item:hover .nav-icon {
@@ -461,7 +461,7 @@
 }
 
 .user-details {
-  margin-left: var(--space-3);
+  margin-inline-start: var(--space-3);
   overflow: hidden;
 }
 
@@ -509,7 +509,7 @@
 /* Main Wrapper */
 .main-wrapper {
   flex: 1;
-  margin-left: calc(var(--space-32) + var(--space-24));
+  margin-inline-start: calc(var(--space-32) + var(--space-24));
   transition: margin-left var(--transition-slow);
   display: flex;
   flex-direction: column;
@@ -517,7 +517,7 @@
 }
 
 .layout.sidebar-collapsed .main-wrapper {
-  margin-left: calc(var(--space-12) + var(--space-4));
+  margin-inline-start: calc(var(--space-12) + var(--space-4));
 }
 
 /* Top Bar - Enhanced with modern styling */
@@ -665,7 +665,7 @@
 .team-dropdown {
   position: relative;
   display: inline-block;
-  margin-left: var(--space-2);
+  margin-inline-start: var(--space-2);
 }
 
 .team-dropdown-trigger {
@@ -1095,13 +1095,13 @@
   }
 
   .main-wrapper {
-    margin-left: 0;
+    margin-inline-start: 0;
     width: 100%;
     transition: transform var(--transition-slow);
   }
 
   .layout.sidebar-collapsed .main-wrapper {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .layout.sidebar-open::before {
@@ -1185,7 +1185,7 @@
   .nav-icon {
     width: calc(var(--space-6) + var(--space-2));
     height: calc(var(--space-6) + var(--space-2));
-    margin-right: var(--space-4);
+    margin-inline-end: var(--space-4);
     flex-shrink: 0;
   }
 
@@ -1266,11 +1266,11 @@
   }
 
   .main-wrapper {
-    margin-left: calc(var(--space-12) * 2 + var(--space-8));
+    margin-inline-start: calc(var(--space-12) * 2 + var(--space-8));
   }
 
   .layout.sidebar-collapsed .main-wrapper {
-    margin-left: calc(var(--space-12) + var(--space-4));
+    margin-inline-start: calc(var(--space-12) + var(--space-4));
   }
 
   .nav-item {
@@ -1367,5 +1367,5 @@
 
 /* Adjust main wrapper margin for collapsed sidebar with scrollbar */
 .layout.sidebar-collapsed.sidebar-has-scrollbar .main-wrapper {
-  margin-left: calc(var(--space-12) + var(--space-6));
+  margin-inline-start: calc(var(--space-12) + var(--space-6));
 }

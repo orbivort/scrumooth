@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+
 import { initTestI18n } from '../test-utils';
+import type { Notification } from '../types/notification.types';
 
 import { getNotificationTitle, getNotificationMessage } from './notificationTranslation';
-import type { Notification } from '../types/notification.types';
 
 beforeAll(async () => {
   await initTestI18n();

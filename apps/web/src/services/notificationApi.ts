@@ -21,7 +21,7 @@ export interface SendMessageRequest {
 export const notificationApi = {
   getConfig: async () => {
     const response = await apiService.get<{ success: boolean; data: NotificationConfig }>(
-      '/config/notifications'
+      '/config/notifications',
     );
     return response.data.data;
   },
@@ -34,7 +34,7 @@ export const notificationApi = {
     if (filters?.isRead !== undefined) params.append('isRead', filters.isRead.toString());
 
     const response = await apiService.get<NotificationsResponse>(
-      `/notifications?${params.toString()}`
+      `/notifications?${params.toString()}`,
     );
     return response.data.data;
   },
@@ -55,7 +55,7 @@ export const notificationApi = {
   markAllAsRead: async (notificationIds?: string[]) => {
     const response = await apiService.patch<{ success: boolean; data: { updatedCount: number } }>(
       '/notifications/mark-all-read',
-      { notificationIds }
+      { notificationIds },
     );
     return response.data.data.updatedCount;
   },

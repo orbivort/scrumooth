@@ -3,10 +3,11 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import { ItemStatus, MoSCoWPriority } from '../../generated/prisma/client.js';
@@ -52,7 +53,7 @@ const seedPlanningParticipation = async (sprintId: string, createdBy?: string): 
 const seedTeamDefinitions = async (
   teamId: string,
   pbiIds: string[],
-  createdBy: string
+  createdBy: string,
 ): Promise<void> => {
   await prisma.definitionOfDone.create({
     data: {
@@ -110,7 +111,7 @@ describe('Sprint Configuration Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -131,7 +132,7 @@ describe('Sprint Configuration Integration Tests', () => {
   // Helper to login and get cookies
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -164,7 +165,7 @@ describe('Sprint Configuration Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -182,7 +183,7 @@ describe('Sprint Configuration Integration Tests', () => {
     name: string,
     status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'PLANNED',
     startDate?: Date,
-    endDate?: Date
+    endDate?: Date,
   ) => {
     const sprintId = generateUUIDv7();
     const start = startDate || new Date();
@@ -206,7 +207,7 @@ describe('Sprint Configuration Integration Tests', () => {
     teamId: string,
     title: string = 'Test PBI',
     status: ItemStatus = ItemStatus.READY,
-    storyPoints: number = 5
+    storyPoints: number = 5,
   ) => {
     const pbiId = generateUUIDv7();
     const pbi = await prisma.productBacklogItem.create({
@@ -273,7 +274,7 @@ describe('Sprint Configuration Integration Tests', () => {
   const completePrerequisiteEvents = async (
     sprintId: string,
     teamId: string,
-    userId: string
+    userId: string,
   ): Promise<void> => {
     const increment = await prisma.increment.create({
       data: {
@@ -1091,7 +1092,7 @@ describe('Sprint Configuration Integration Tests', () => {
           expect(response.body.error.details).toBeDefined();
 
           const teamIdError = response.body.error.details.find(
-            (d: { field: string; message: string }) => d.field === 'teamId'
+            (d: { field: string; message: string }) => d.field === 'teamId',
           );
           expect(teamIdError).toBeDefined();
           expect(teamIdError.message).toBeDefined();
@@ -1130,7 +1131,7 @@ describe('Sprint Configuration Integration Tests', () => {
           expect(response.body.error.details).toBeDefined();
 
           const durationError = response.body.error.details.find(
-            (d: { field: string; message: string }) => d.field === 'duration'
+            (d: { field: string; message: string }) => d.field === 'duration',
           );
           expect(durationError).toBeDefined();
           expect(durationError.message).toBeDefined();
@@ -1169,7 +1170,7 @@ describe('Sprint Configuration Integration Tests', () => {
           expect(response.body.error.details).toBeDefined();
 
           const yearError = response.body.error.details.find(
-            (d: { field: string; message: string }) => d.field === 'year'
+            (d: { field: string; message: string }) => d.field === 'year',
           );
           expect(yearError).toBeDefined();
           expect(yearError.message).toBeDefined();
@@ -1237,7 +1238,7 @@ describe('Sprint Configuration Integration Tests', () => {
           expect(response.body.error.details).toBeDefined();
 
           const startDayError = response.body.error.details.find(
-            (d: { field: string; message: string }) => d.field === 'sprintStartDay'
+            (d: { field: string; message: string }) => d.field === 'sprintStartDay',
           );
           expect(startDayError).toBeDefined();
           expect(startDayError.message).toBeDefined();
@@ -1268,7 +1269,7 @@ describe('Sprint Configuration Integration Tests', () => {
           expect(response.body.error.details).toBeDefined();
 
           const idError = response.body.error.details.find(
-            (d: { field: string; message: string }) => d.field === 'id'
+            (d: { field: string; message: string }) => d.field === 'id',
           );
           expect(idError).toBeDefined();
           expect(idError.message).toBeDefined();
@@ -1474,7 +1475,7 @@ describe('Sprint Configuration Integration Tests', () => {
             expect(response.body.error.details).toBeDefined();
 
             const goalError = response.body.error.details.find(
-              (d: { field: string; message: string }) => d.field === 'sprintGoal'
+              (d: { field: string; message: string }) => d.field === 'sprintGoal',
             );
             expect(goalError).toBeDefined();
             expect(goalError.message).toBeDefined();

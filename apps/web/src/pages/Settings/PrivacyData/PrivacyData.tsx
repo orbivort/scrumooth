@@ -109,17 +109,17 @@ export const PrivacyData: React.FC = () => {
   // the ref pattern used inside DataExportButton).
   const handleExportStart = useCallback<NonNullable<DataExportButtonProps['onExportStart']>>(
     () => logger.debug('Export started'),
-    []
+    [],
   );
 
   const handleExportComplete = useCallback<NonNullable<DataExportButtonProps['onExportComplete']>>(
     () => logger.debug('Export completed'),
-    []
+    [],
   );
 
   const handleExportError = useCallback<NonNullable<DataExportButtonProps['onExportError']>>(
     (error: Error) => logger.error('Export failed', undefined, { error }),
-    []
+    [],
   );
 
   const currentSessionId = sessions.length > 0 ? (sessions[0] as { id: string }).id : null;

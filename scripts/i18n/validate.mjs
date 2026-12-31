@@ -34,7 +34,10 @@ function loadI18nignore() {
   if (!existsSync(I18NIGNORE_PATH)) return new Set();
   const content = readFileSync(I18NIGNORE_PATH, 'utf-8');
   return new Set(
-    content.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
+    content
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith('#')),
   );
 }
 
@@ -157,21 +160,7 @@ function validateLocaleDir(localesDir, label) {
   }
 }
 
-function findPendingValues(obj, path = '') {
-  for (const [key, value] of Object.entries(obj)) {
-    const currentPath = path ? `${path}.${key}` : key;
-    if (typeof value === 'string' && value === '__pending__') {
-      return true;
-    } else if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-      if (findPendingValues(value, currentPath)) {
-        return true;
-      }
-    }
-  }
-  return false;
-}
-
-function validateStrictPending(localesDir, label) {
+function validateStrictPending(localesDir) {
   if (!existsSync(localesDir)) return;
 
   let hasPendingErrors = false;
@@ -191,7 +180,9 @@ function validateStrictPending(localesDir, label) {
         for (const [key, value] of Object.entries(obj)) {
           const currentPath = path ? `${path}.${key}` : key;
           if (typeof value === 'string' && value === '__pending__') {
-            console.error(`  ❌ ${relative(process.cwd(), filePath)}: ${currentPath} = "__pending__"`);
+            console.error(
+              `  ❌ ${relative(process.cwd(), filePath)}: ${currentPath} = "__pending__"`,
+            );
             hasPendingErrors = true;
           } else if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
             checkPending(value, currentPath);
@@ -213,8 +204,8 @@ validateLocaleDir(LOCALES_DIR_BACKEND, 'Backend locales');
 
 if (isStrict) {
   console.log('\n📋 Strict mode: Checking for __pending__ values...');
-  const frontendPending = validateStrictPending(LOCALES_DIR_FRONTEND, 'Frontend locales');
-  const backendPending = validateStrictPending(LOCALES_DIR_BACKEND, 'Backend locales');
+  const frontendPending = validateStrictPending(LOCALES_DIR_FRONTEND);
+  const backendPending = validateStrictPending(LOCALES_DIR_BACKEND);
 
   if (frontendPending || backendPending) {
     console.error('\n❌ Strict mode failed: __pending__ values found in non-source locales.');

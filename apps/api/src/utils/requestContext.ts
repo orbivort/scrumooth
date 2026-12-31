@@ -1,5 +1,6 @@
 // Request Context Propagation using AsyncLocalStorage
 import { AsyncLocalStorage } from 'node:async_hooks';
+
 import type { Locale } from '@scrumooth/shared';
 import { DEFAULT_LOCALE, isSupportedLocale } from '@scrumooth/shared';
 

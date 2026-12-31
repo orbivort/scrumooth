@@ -346,7 +346,7 @@ export const ListView = memo<ListViewProps>(({ items, onItemClick, onMove, canOr
     items,
     ROW_ESTIMATE_HEIGHT,
     OVERSCAN_COUNT,
-    { enabled: enableVirtualization }
+    { enabled: enableVirtualization },
   );
 
   return (

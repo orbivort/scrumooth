@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
 import { createRef } from 'react';
-import { screen, fireEvent, renderWithProviders, act } from '@/test-utils';
 
-import { initTestI18n, i18nT } from '@/test-utils';
 import { ErrorBoundary } from './ErrorBoundary';
 import { APIErrorBoundary } from './APIErrorBoundary';
+
+import { screen, fireEvent, renderWithProviders, act, initTestI18n, i18nT } from '@/test-utils';
 import { getTestI18nInstance } from '@/i18n/testConfig';
 
 const ThrowError: React.FC<{ error?: Error }> = ({ error }) => {
@@ -80,7 +80,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <div>Test content</div>
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText('Test content')).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.title'))).toBeInTheDocument();
@@ -100,7 +100,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary fallback={<div>Custom fallback</div>}>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText('Custom fallback')).toBeInTheDocument();
@@ -111,7 +111,7 @@ describe('ErrorBoundary Component', () => {
       const { container } = renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(container.querySelector('svg')).toBeInTheDocument();
@@ -123,7 +123,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Network Error: Failed to fetch')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.networkError'))).toBeInTheDocument();
@@ -133,7 +133,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('401 Unauthorized')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.authError'))).toBeInTheDocument();
@@ -143,7 +143,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('400 Bad Request')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.validationError'))).toBeInTheDocument();
@@ -153,7 +153,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('404 Not Found')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.notFoundError'))).toBeInTheDocument();
@@ -163,7 +163,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Unknown error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.runtimeError'))).toBeInTheDocument();
@@ -173,7 +173,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('422 Unprocessable Entity')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.validationError'))).toBeInTheDocument();
@@ -183,7 +183,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('validation failed')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.validationError'))).toBeInTheDocument();
@@ -193,7 +193,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Failed to load i18n locale resources')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.i18nError'))).toBeInTheDocument();
@@ -205,7 +205,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary maxRetries={3}>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.tryAgain'))).toBeInTheDocument();
@@ -215,7 +215,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary maxRetries={0}>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.queryByText(i18nT('errorBoundary.tryAgain'))).not.toBeInTheDocument();
@@ -225,7 +225,7 @@ describe('ErrorBoundary Component', () => {
       const { container, rerender } = renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.tryAgain'))).toBeInTheDocument();
@@ -234,7 +234,7 @@ describe('ErrorBoundary Component', () => {
       rerender(
         <ErrorBoundary>
           <div>Recovered content</div>
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       fireEvent.click(screen.getByText(i18nT('errorBoundary.tryAgain')));
@@ -250,7 +250,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       fireEvent.click(screen.getByText(i18nT('errorBoundary.reloadPage')));
@@ -278,7 +278,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       // FALLBACK_TEXT.runtimeError, distinct from the translated runtime message
@@ -293,7 +293,7 @@ describe('ErrorBoundary Component', () => {
       renderWithProviders(
         <ErrorBoundary>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundary>
+        </ErrorBoundary>,
       );
 
       expect(screen.getByText('An unexpected error occurred.')).toBeInTheDocument();
@@ -306,7 +306,7 @@ describe('ErrorBoundary Component', () => {
       const { container, rerender } = renderWithProviders(
         <ErrorBoundaryClass ref={instanceRef} t={() => ''} i18n={{}} tReady>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundaryClass>
+        </ErrorBoundaryClass>,
       );
 
       expect(container.querySelector('.error-boundary')).toBeInTheDocument();
@@ -315,7 +315,7 @@ describe('ErrorBoundary Component', () => {
       rerender(
         <ErrorBoundaryClass ref={instanceRef} t={() => ''} i18n={{}} tReady>
           <div>Recovered content</div>
-        </ErrorBoundaryClass>
+        </ErrorBoundaryClass>,
       );
 
       act(() => {
@@ -331,7 +331,7 @@ describe('ErrorBoundary Component', () => {
       const { container, rerender } = renderWithProviders(
         <ErrorBoundaryClass ref={instanceRef} t={() => ''} i18n={{}} tReady maxRetries={0}>
           <ThrowError error={new Error('Test error')} />
-        </ErrorBoundaryClass>
+        </ErrorBoundaryClass>,
       );
 
       expect(container.querySelector('.error-boundary')).toBeInTheDocument();
@@ -339,7 +339,7 @@ describe('ErrorBoundary Component', () => {
       rerender(
         <ErrorBoundaryClass ref={instanceRef} t={() => ''} i18n={{}} tReady maxRetries={0}>
           <div>Recovered content</div>
-        </ErrorBoundaryClass>
+        </ErrorBoundaryClass>,
       );
 
       // retryCount (0) is not < maxRetries (0), so the state is not reset
@@ -371,7 +371,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <div>API content</div>
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText('API content')).toBeInTheDocument();
@@ -381,7 +381,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('Network Error')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.connectionError'))).toBeInTheDocument();
@@ -391,7 +391,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('Request timeout')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.connectionError'))).toBeInTheDocument();
@@ -401,7 +401,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('401 Unauthorized')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.connectionError'))).toBeInTheDocument();
@@ -411,7 +411,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('403 Forbidden')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.connectionError'))).toBeInTheDocument();
@@ -421,7 +421,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('404 Not Found')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.connectionError'))).toBeInTheDocument();
@@ -431,7 +431,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('500 Internal Server Error')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.connectionError'))).toBeInTheDocument();
@@ -441,7 +441,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('API request failed')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.connectionError'))).toBeInTheDocument();
@@ -453,7 +453,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('Network Error')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.networkError'))).toBeInTheDocument();
@@ -463,7 +463,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('Request timeout')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.timeoutError'))).toBeInTheDocument();
@@ -473,7 +473,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('401 Unauthorized')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.authError'))).toBeInTheDocument();
@@ -483,7 +483,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('403 Forbidden')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.forbiddenError'))).toBeInTheDocument();
@@ -493,7 +493,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('404 Not Found')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.notFoundError'))).toBeInTheDocument();
@@ -503,7 +503,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('500 Internal Server Error')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.serverError'))).toBeInTheDocument();
@@ -513,7 +513,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('API error')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       expect(screen.getByText(i18nT('errorBoundary.apiError'))).toBeInTheDocument();
@@ -527,7 +527,7 @@ describe('APIErrorBoundary Component', () => {
       renderWithProviders(
         <APIErrorBoundary onRetry={onRetry}>
           <ThrowError error={new Error('Network Error')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       const retryButton = screen.getByText(i18nT('retry'));
@@ -540,14 +540,14 @@ describe('APIErrorBoundary Component', () => {
       const { container, rerender } = renderWithProviders(
         <APIErrorBoundary>
           <ThrowError error={new Error('Network Error')} />
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       // First, rerender with non-throwing children while still in error state
       rerender(
         <APIErrorBoundary>
           <div>No error</div>
-        </APIErrorBoundary>
+        </APIErrorBoundary>,
       );
 
       // Verify error UI is still shown (because hasError is true)
@@ -575,7 +575,7 @@ describe('APIErrorBoundary Component', () => {
         renderWithProviders(
           <APIErrorBoundary>
             <ThrowError error={nonAPIError} />
-          </APIErrorBoundary>
+          </APIErrorBoundary>,
         );
       }).toThrow('Generic runtime error');
     });

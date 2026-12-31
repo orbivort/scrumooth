@@ -8,10 +8,10 @@
  * of the locale files.
  */
 import React from 'react';
-import { screen, fireEvent, waitFor, renderWithProviders } from '../../test-utils';
 import { useNavigate } from 'react-router';
 import { vi, beforeEach, describe, it, expect, type Mock } from 'vitest';
 
+import { screen, fireEvent, waitFor, renderWithProviders } from '../../test-utils';
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
 import { ImpedimentStatus, UserRole } from '../../types';
@@ -415,8 +415,8 @@ describe('DailyScrum coverage', () => {
       .getAllByRole('combobox')
       .find((el) =>
         Array.from(el.querySelectorAll('option')).some(
-          (o) => o.textContent === 'promoteModal.priorityHigh'
-        )
+          (o) => o.textContent === 'promoteModal.priorityHigh',
+        ),
       ) as HTMLSelectElement;
     fireEvent.change(prioritySelect, { target: { value: 'HIGH' } });
 

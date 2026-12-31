@@ -39,15 +39,15 @@ describe('CrossFunctionalityPanel', () => {
         record={mockCrossFunctionality}
         canRecord={false}
         onRecord={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('1 covered · 1 partial · 1 not covered')).toBeInTheDocument();
     expect(screen.getByText('Database migrations')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'The team can build and test the frontend, but the migration tooling depends on one person.'
-      )
+        'The team can build and test the frontend, but the migration tooling depends on one person.',
+      ),
     ).toBeInTheDocument();
   });
 
@@ -60,7 +60,7 @@ describe('CrossFunctionalityPanel', () => {
 
   it('does not offer the recording to a team member who is not the Scrum Master', () => {
     renderWithProviders(
-      <CrossFunctionalityPanel record={null} canRecord={false} onRecord={vi.fn()} />
+      <CrossFunctionalityPanel record={null} canRecord={false} onRecord={vi.fn()} />,
     );
 
     expect(screen.queryByRole('button', { name: 'Record an assessment' })).not.toBeInTheDocument();
@@ -171,11 +171,11 @@ describe('CrossFunctionalityPanel', () => {
             note: 'One person, recently trained.',
           },
         ],
-      })
+      }),
     );
 
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Save assessment' })).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Save assessment' })).not.toBeInTheDocument(),
     );
     expect(screen.getByRole('button', { name: 'Record an assessment' })).toBeInTheDocument();
   });
@@ -194,7 +194,7 @@ describe('CrossFunctionalityPanel', () => {
       expect(onRecord).toHaveBeenCalledWith({
         summary: '',
         skills: [{ name: 'React', coverage: SkillCoverage.NONE, note: null }],
-      })
+      }),
     );
   });
 
@@ -213,7 +213,7 @@ describe('CrossFunctionalityPanel', () => {
       expect(onRecord).toHaveBeenCalledWith({
         summary: '',
         skills: [{ name: 'React', coverage: SkillCoverage.NONE, note: null }],
-      })
+      }),
     );
     expect(onRecord).toHaveBeenCalledTimes(1);
   });
@@ -251,14 +251,14 @@ describe('CrossFunctionalityPanel', () => {
     const user = userEvent.setup();
 
     renderWithProviders(
-      <CrossFunctionalityPanel record={null} canRecord submitting onRecord={vi.fn()} />
+      <CrossFunctionalityPanel record={null} canRecord submitting onRecord={vi.fn()} />,
     );
     await openRecording(user);
 
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Save assessment' })).toHaveAttribute(
       'aria-busy',
-      'true'
+      'true',
     );
   });
 });

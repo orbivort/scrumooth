@@ -64,7 +64,7 @@ describe('ConsentService', () => {
             action: 'accepted',
             version: '1.0.0',
           }),
-        })
+        }),
       );
     });
 
@@ -122,7 +122,7 @@ describe('ConsentService', () => {
           orderBy: { createdAt: 'desc' },
           take: 10,
           skip: 0,
-        })
+        }),
       );
     });
   });

@@ -1,7 +1,8 @@
 import { renderHook, act } from '@testing-library/react';
 
-import { useSprintPlanningState } from './useSprintPlanningState';
 import { MoSCoWPriority, ItemStatus } from '../types';
+
+import { useSprintPlanningState } from './useSprintPlanningState';
 
 describe('useSprintPlanningState Hook', () => {
   describe('Initial State', () => {
@@ -204,7 +205,7 @@ describe('useSprintPlanningState Hook', () => {
       expect(result.current.state.sprint.backlogItems[0].isReady).toBe(true);
       expect(result.current.state.sprint.backlogItems[0].readyChecklist).toHaveLength(4);
       expect(
-        result.current.state.sprint.backlogItems[0].readyChecklist?.every((c) => c.checked)
+        result.current.state.sprint.backlogItems[0].readyChecklist?.every((c) => c.checked),
       ).toBe(true);
     });
 
@@ -237,7 +238,7 @@ describe('useSprintPlanningState Hook', () => {
 
       expect(result.current.state.sprint.backlogItems[0].isReady).toBe(false);
       expect(
-        result.current.state.sprint.backlogItems[0].readyChecklist?.some((c) => !c.checked)
+        result.current.state.sprint.backlogItems[0].readyChecklist?.some((c) => !c.checked),
       ).toBe(true);
     });
   });

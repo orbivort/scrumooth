@@ -47,7 +47,7 @@ export const useBeforeUnload = (enabled: boolean, message?: string): void => {
       // Modern browsers ignore this message and show a generic one
       event.returnValue = message ?? '';
     },
-    [enabled, message]
+    [enabled, message],
   );
 
   useEffect(() => {
@@ -91,7 +91,7 @@ interface UseFormUnloadProtectionOptions {
 
 export const useFormUnloadProtection = (
   isDirty: boolean,
-  options: UseFormUnloadProtectionOptions = {}
+  options: UseFormUnloadProtectionOptions = {},
 ): {
   /** Whether protection is currently active */
   isProtected: boolean;

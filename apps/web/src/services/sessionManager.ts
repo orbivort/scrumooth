@@ -329,7 +329,7 @@ class SessionManager {
         JSON.stringify({
           ...this.config,
           expiresAt: this.config.expiresAt.toISOString(),
-        })
+        }),
       );
     } catch (error) {
       logger.error('[SessionManager] Failed to store session config', undefined, { error });

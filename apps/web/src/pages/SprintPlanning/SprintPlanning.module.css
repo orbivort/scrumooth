@@ -1277,7 +1277,7 @@
   width: var(--space-5);
   height: var(--space-5);
   font-size: var(--font-size-sm);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .remove-item-btn:hover,

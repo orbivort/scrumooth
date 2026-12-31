@@ -6,6 +6,11 @@
  * success, plus the attendee and Scrum Master notes integration.
  */
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+import { Route, Routes } from 'react-router';
+import { QueryClient } from '@tanstack/react-query';
+import { render } from '@testing-library/react';
+
 import {
   screen,
   fireEvent,
@@ -15,16 +20,12 @@ import {
   AllProviders,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
-import { Route, Routes } from 'react-router';
-import { QueryClient } from '@tanstack/react-query';
-import { render } from '@testing-library/react';
-
-import { SprintReview } from './SprintReview';
 import { SprintStatus, IncrementStatus } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as teamStoreModule from '../../store';
 import * as useMutationErrorHandlerModule from '../../hooks/useMutationErrorHandler';
+
+import { SprintReview } from './SprintReview';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -145,7 +146,7 @@ function renderComponent(route = '/sprint-review/sprint-1', path = '/sprint-revi
       <Routes>
         <Route path={path} element={<SprintReview />} />
       </Routes>
-    </AllProviders>
+    </AllProviders>,
   );
 }
 
@@ -272,18 +273,18 @@ describe('SprintReview coverage', () => {
         screen.getByPlaceholderText('How is the team progressing toward the Product Goal?'),
         {
           target: { value: 'On track' },
-        }
+        },
       );
 
       fireEvent.click(
-        within(screen.getByRole('dialog')).getByRole('button', { name: 'Add Feedback' })
+        within(screen.getByRole('dialog')).getByRole('button', { name: 'Add Feedback' }),
       );
 
       await waitFor(() =>
         expect(apiServiceModule.apiService.addStakeholderFeedback).toHaveBeenCalledWith(
           'review-1',
-          expect.objectContaining({ authorName: 'Audrey', content: 'Great progress' })
-        )
+          expect.objectContaining({ authorName: 'Audrey', content: 'Great progress' }),
+        ),
       );
       expect(submitAssessment).toHaveBeenCalled();
     });
@@ -302,14 +303,14 @@ describe('SprintReview coverage', () => {
       fireEvent.click(within(dialog).getByRole('button', { name: 'Add Feedback' }));
 
       await waitFor(() =>
-        expect(within(dialog).getAllByRole('alert').length).toBeGreaterThanOrEqual(2)
+        expect(within(dialog).getAllByRole('alert').length).toBeGreaterThanOrEqual(2),
       );
       expect(apiServiceModule.apiService.addStakeholderFeedback).not.toHaveBeenCalled();
     });
 
     it('surfaces an error when adding feedback is refused', async () => {
       vi.spyOn(apiServiceModule.apiService, 'addStakeholderFeedback').mockRejectedValue(
-        new Error('refused')
+        new Error('refused'),
       );
 
       renderComponent();
@@ -324,11 +325,11 @@ describe('SprintReview coverage', () => {
         target: { value: 'Great progress' },
       });
       fireEvent.click(
-        within(screen.getByRole('dialog')).getByRole('button', { name: 'Add Feedback' })
+        within(screen.getByRole('dialog')).getByRole('button', { name: 'Add Feedback' }),
       );
 
       await waitFor(() =>
-        expect(apiServiceModule.apiService.addStakeholderFeedback).toHaveBeenCalled()
+        expect(apiServiceModule.apiService.addStakeholderFeedback).toHaveBeenCalled(),
       );
     });
   });
@@ -404,8 +405,8 @@ describe('SprintReview coverage', () => {
             backlogAdjustments: expect.arrayContaining([
               expect.objectContaining({ description: 'Add a new item' }),
             ]),
-          })
-        )
+          }),
+        ),
       );
     });
 
@@ -419,7 +420,7 @@ describe('SprintReview coverage', () => {
       fireEvent.click(within(dialog).getByRole('button', { name: 'Add Adjustment' }));
 
       await waitFor(() =>
-        expect(within(dialog).getAllByRole('alert').length).toBeGreaterThanOrEqual(2)
+        expect(within(dialog).getAllByRole('alert').length).toBeGreaterThanOrEqual(2),
       );
       expect(apiServiceModule.apiService.updateSprintReview).not.toHaveBeenCalled();
     });
@@ -435,20 +436,20 @@ describe('SprintReview coverage', () => {
 
       renderComponent();
       await waitFor(() =>
-        expect(screen.getByText(i18nT('sprint-review:noReview.title'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('sprint-review:noReview.title'))).toBeInTheDocument(),
       );
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint-review:noReview.createSprintReview') })
+        screen.getByRole('button', { name: i18nT('sprint-review:noReview.createSprintReview') }),
       );
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint-review:createModal.createReview') })
+        screen.getByRole('button', { name: i18nT('sprint-review:createModal.createReview') }),
       );
 
       await waitFor(() =>
         expect(apiServiceModule.apiService.createSprintReview).toHaveBeenCalledWith(
-          expect.objectContaining({ sprintId: 'sprint-1', teamId: 'team-1' })
-        )
+          expect.objectContaining({ sprintId: 'sprint-1', teamId: 'team-1' }),
+        ),
       );
     });
 
@@ -457,14 +458,14 @@ describe('SprintReview coverage', () => {
 
       renderComponent();
       await waitFor(() =>
-        expect(screen.getByText(i18nT('sprint-review:noReview.title'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('sprint-review:noReview.title'))).toBeInTheDocument(),
       );
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint-review:noReview.createSprintReview') })
+        screen.getByRole('button', { name: i18nT('sprint-review:noReview.createSprintReview') }),
       );
       fireEvent.click(
-        screen.getAllByRole('button', { name: i18nT('sprint-review:createModal.cancel') })[0]
+        screen.getAllByRole('button', { name: i18nT('sprint-review:createModal.cancel') })[0],
       );
 
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
@@ -479,16 +480,16 @@ describe('SprintReview coverage', () => {
 
       renderComponent();
       await waitFor(() =>
-        expect(screen.getByText(i18nT('sprint-review:noReview.title'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('sprint-review:noReview.title'))).toBeInTheDocument(),
       );
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint-review:noReview.createIncrement') })
+        screen.getByRole('button', { name: i18nT('sprint-review:noReview.createIncrement') }),
       );
 
       // The "Create Increment" action routes away to the increments page, unmounting this view.
       await waitFor(() =>
-        expect(screen.queryByText(i18nT('sprint-review:noReview.title'))).not.toBeInTheDocument()
+        expect(screen.queryByText(i18nT('sprint-review:noReview.title'))).not.toBeInTheDocument(),
       );
     });
   });
@@ -502,7 +503,7 @@ describe('SprintReview coverage', () => {
       renderComponent('/sprint-review', '/sprint-review');
 
       await waitFor(() =>
-        expect(screen.getByText(i18nT('sprint-review:selectSprint'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('sprint-review:selectSprint'))).toBeInTheDocument(),
       );
 
       fireEvent.click(screen.getByRole('button', { name: i18nT('sprint-review:backToReviews') }));
@@ -528,8 +529,8 @@ describe('SprintReview coverage', () => {
 
       await waitFor(() =>
         expect(
-          screen.getByRole('button', { name: i18nT('sprint-review:select') })
-        ).toBeInTheDocument()
+          screen.getByRole('button', { name: i18nT('sprint-review:select') }),
+        ).toBeInTheDocument(),
       );
 
       fireEvent.click(screen.getByRole('button', { name: i18nT('sprint-review:select') }));
@@ -538,12 +539,12 @@ describe('SprintReview coverage', () => {
 
     it('shows the load error and returns to the list', async () => {
       vi.spyOn(apiServiceModule.apiService, 'getSprintReviews').mockRejectedValue(
-        new Error('boom')
+        new Error('boom'),
       );
 
       renderComponent();
       await waitFor(() =>
-        expect(screen.getByText(i18nT('sprint-review:error.failedToLoad'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('sprint-review:error.failedToLoad'))).toBeInTheDocument(),
       );
 
       fireEvent.click(screen.getByRole('button', { name: i18nT('sprint-review:backToReviews') }));
@@ -558,27 +559,27 @@ describe('SprintReview coverage', () => {
       await waitForReady();
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint-review:completeReview.button') })
+        screen.getByRole('button', { name: i18nT('sprint-review:completeReview.button') }),
       );
 
       await waitFor(() =>
         expect(
           screen.getByText(
-            i18nT('sprint-review:completeReview.confirmationModal.cannotCompleteTitle')
-          )
-        ).toBeInTheDocument()
+            i18nT('sprint-review:completeReview.confirmationModal.cannotCompleteTitle'),
+          ),
+        ).toBeInTheDocument(),
       );
 
       expect(
         screen.getByText(
-          i18nT('sprint-review:completeReview.confirmationModal.validationAttendees')
-        )
+          i18nT('sprint-review:completeReview.confirmationModal.validationAttendees'),
+        ),
       ).toBeInTheDocument();
 
       fireEvent.click(
         screen.getByRole('button', {
           name: i18nT('sprint-review:completeReview.confirmationModal.gotIt'),
-        })
+        }),
       );
     });
 
@@ -595,47 +596,47 @@ describe('SprintReview coverage', () => {
       fireEvent.click(
         screen.getByRole('radio', {
           name: i18nT('sprint-review:completeReview.confirmationModal.goalAchieved'),
-        })
+        }),
       );
       fireEvent.change(screen.getByLabelText(/team's own words/i), {
         target: { value: 'We delivered' },
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint-review:completeReview.button') })
+        screen.getByRole('button', { name: i18nT('sprint-review:completeReview.button') }),
       );
 
       await waitFor(() =>
         expect(
           screen.getByRole('button', {
             name: i18nT('sprint-review:completeReview.confirmationModal.complete'),
-          })
-        ).toBeInTheDocument()
+          }),
+        ).toBeInTheDocument(),
       );
 
       fireEvent.click(
         screen.getByRole('button', {
           name: i18nT('sprint-review:completeReview.confirmationModal.complete'),
-        })
+        }),
       );
 
       await waitFor(() =>
         expect(apiServiceModule.apiService.updateSprintReview).toHaveBeenCalledWith(
           'review-1',
-          expect.objectContaining({ status: 'completed', sprintGoalOutcome: 'ACHIEVED' })
-        )
+          expect.objectContaining({ status: 'completed', sprintGoalOutcome: 'ACHIEVED' }),
+        ),
       );
 
       await waitFor(() =>
         expect(
-          screen.getByText(i18nT('sprint-review:completeReview.successModal.message'))
-        ).toBeInTheDocument()
+          screen.getByText(i18nT('sprint-review:completeReview.successModal.message')),
+        ).toBeInTheDocument(),
       );
 
       fireEvent.click(
         screen.getByRole('button', {
           name: i18nT('sprint-review:completeReview.confirmationModal.closeDialog'),
-        })
+        }),
       );
     });
   });
@@ -681,7 +682,7 @@ describe('SprintReview coverage', () => {
       });
       expect(apiServiceModule.apiService.addAttendee).toHaveBeenCalledWith(
         'review-1',
-        expect.objectContaining({ name: 'Pat' })
+        expect.objectContaining({ name: 'Pat' }),
       );
 
       await attendees.apiConfig.updateAttendee('att-1', {
@@ -692,7 +693,7 @@ describe('SprintReview coverage', () => {
       });
       expect(apiServiceModule.apiService.updateAttendee).toHaveBeenCalledWith(
         'att-1',
-        expect.objectContaining({ attended: false })
+        expect.objectContaining({ attended: false }),
       );
 
       await attendees.apiConfig.deleteAttendee('att-1');
@@ -702,7 +703,7 @@ describe('SprintReview coverage', () => {
       await waitFor(() =>
         expect(apiServiceModule.apiService.updateAttendee).toHaveBeenCalledWith('att-1', {
           attended: true,
-        })
+        }),
       );
 
       attendees.onAddTeamMember(
@@ -711,13 +712,13 @@ describe('SprintReview coverage', () => {
           user: { id: 'user-1', firstName: 'John', lastName: 'Doe', email: 'john@example.com' },
           role: 'scrum_master',
         },
-        true
+        true,
       );
       await waitFor(() =>
         expect(apiServiceModule.apiService.addAttendee).toHaveBeenCalledWith(
           'review-1',
-          expect.objectContaining({ role: 'scrum_master', name: 'John Doe' })
-        )
+          expect.objectContaining({ role: 'scrum_master', name: 'John Doe' }),
+        ),
       );
 
       await waitFor(() => expect(captured.smNotes).toBeTruthy());

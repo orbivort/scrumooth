@@ -92,7 +92,7 @@ export const SprintConfiguration: React.FC = () => {
   const { handleMutationError } = useMutationErrorHandler();
 
   const [selectedDuration, setSelectedDuration] = useState<SprintDuration>(
-    SprintDurationEnum.TWO_WEEKS
+    SprintDurationEnum.TWO_WEEKS,
   );
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [showPreview, setShowPreview] = useState(false);
@@ -389,7 +389,7 @@ export const SprintConfiguration: React.FC = () => {
                         | 'sprintStatus.ACTIVE'
                         | 'sprintStatus.COMPLETED'
                         | 'sprintStatus.PLANNED'
-                        | 'sprintStatus.CANCELLED'
+                        | 'sprintStatus.CANCELLED',
                     )}
                   </span>
                 </div>
@@ -569,12 +569,12 @@ export const SprintConfiguration: React.FC = () => {
                   <p className={styles['delete-sprint-dates']}>
                     {formatLocaleDate(
                       generatedSprints.find((s) => s.id === showDeleteConfirm)?.startDate ?? '',
-                      locale
+                      locale,
                     )}{' '}
                     -{' '}
                     {formatLocaleDate(
                       generatedSprints.find((s) => s.id === showDeleteConfirm)?.endDate ?? '',
-                      locale
+                      locale,
                     )}
                   </p>
                 </div>
@@ -629,7 +629,7 @@ function adjustToPreviousFriday(date: Date): Date {
 
 function generateSprintPreview(
   year: number,
-  duration: SprintDuration
+  duration: SprintDuration,
 ): Array<{ name: string; dateRange: string }> {
   const sprints: Array<{ name: string; dateRange: string }> = [];
   const shortYear = year.toString().slice(-2);

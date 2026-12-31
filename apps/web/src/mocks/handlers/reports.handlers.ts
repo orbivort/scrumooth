@@ -130,7 +130,7 @@ function workflowStateOf(
     color: string | null;
     icon: string | null;
   },
-  change: { workflowId: string; createdAt: string }
+  change: { workflowId: string; createdAt: string },
 ): WorkflowState {
   return {
     id: state.id,
@@ -166,7 +166,7 @@ export const reportHandlers: RequestHandler[] = [
 
     const points = sprintsOf(teamId).map(velocityPointOf);
     const observed = points.filter(
-      (point) => point.provenance === 'recorded' && point.completedPoints !== null
+      (point) => point.provenance === 'recorded' && point.completedPoints !== null,
     );
 
     const velocity: VelocityData = {
@@ -177,7 +177,7 @@ export const reportHandlers: RequestHandler[] = [
           : Math.round(
               (observed.reduce((sum, point) => sum + (point.completedPoints ?? 0), 0) /
                 observed.length) *
-                10
+                10,
             ) / 10,
       observedSprints: observed.length,
       unavailableSprints: points.filter((point) => point.completedPoints === null).length,
@@ -231,7 +231,7 @@ export const reportHandlers: RequestHandler[] = [
           sprintGoalNote: verdict.note,
           teamMembers,
           impediments: database().impediments.filter(
-            (impediment) => impediment.sprintId === sprint.id
+            (impediment) => impediment.sprintId === sprint.id,
           ).length,
         };
       })
@@ -273,11 +273,11 @@ export const reportHandlers: RequestHandler[] = [
     const resolved = impediments.filter(
       (impediment) =>
         impediment.status === ImpedimentStatus.RESOLVED ||
-        impediment.status === ImpedimentStatus.CLOSED
+        impediment.status === ImpedimentStatus.CLOSED,
     ).length;
 
     const fullyDelivered = closedPoints.filter(
-      (point) => point.plannedPoints !== null && point.completedPoints === point.plannedPoints
+      (point) => point.plannedPoints !== null && point.completedPoints === point.plannedPoints,
     ).length;
 
     const metrics: TeamMetrics = {
@@ -285,7 +285,8 @@ export const reportHandlers: RequestHandler[] = [
         completedValues.length === 0
           ? null
           : Math.round(
-              (completedValues.reduce((sum, value) => sum + value, 0) / completedValues.length) * 10
+              (completedValues.reduce((sum, value) => sum + value, 0) / completedValues.length) *
+                10,
             ) / 10,
       observedSprints: completedValues.length,
       totalSprints: sprints.length,
@@ -380,7 +381,7 @@ export const reportHandlers: RequestHandler[] = [
       (impediment) =>
         impediment.teamId === teamId &&
         impediment.status !== ImpedimentStatus.RESOLVED &&
-        impediment.status !== ImpedimentStatus.CLOSED
+        impediment.status !== ImpedimentStatus.CLOSED,
     );
     if (openImpediments.length > 0) {
       insights.push({
@@ -400,7 +401,7 @@ export const reportHandlers: RequestHandler[] = [
         .dailyScrums.filter((scrum) => scrum.sprintId === active.id)
         .reduce((sum, scrum) => sum + scrum.backlogAdjustments.length, 0);
       const noAdaptation = database().dailyScrums.filter(
-        (scrum) => scrum.sprintId === active.id && scrum.noAdaptationNeeded
+        (scrum) => scrum.sprintId === active.id && scrum.noAdaptationNeeded,
       ).length;
 
       insights.push({
@@ -452,7 +453,7 @@ export const reportHandlers: RequestHandler[] = [
       .statusChanges.filter(
         (change) =>
           change.entityType === String(params.entityType ?? '') &&
-          change.entityId === String(params.entityId ?? '')
+          change.entityId === String(params.entityId ?? ''),
       )
       .sort((left, right) => right.createdAt.localeCompare(left.createdAt))
       .slice(offset, offset + limit)

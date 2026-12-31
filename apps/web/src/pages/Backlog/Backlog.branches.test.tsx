@@ -1,19 +1,21 @@
-import { screen, renderWithProviders, waitFor } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach, beforeAll, afterEach } from 'vitest';
 
-import { useTeamStore } from '../../store';
-import { apiService, definitionService } from '../../services';
 import {
+  screen,
+  renderWithProviders,
+  waitFor,
   createMockBacklogItem,
   createMockTeam,
   createMockProductGoal,
   initTestI18n,
 } from '../../test-utils';
+import { useTeamStore } from '../../store';
+import { apiService, definitionService } from '../../services';
 import { ItemStatus, MoSCoWPriority, TaskStatus } from '../../types';
+import * as teamContextModule from '../../contexts/TeamContext';
 
 import { ProductBacklog } from './Backlog';
-import * as teamContextModule from '../../contexts/TeamContext';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -249,7 +251,7 @@ describe('Backlog Branch Coverage Tests', () => {
             data: [itemWithoutStoryPoints],
             pagination: { page: 1, totalPages: 1, total: 1 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -272,7 +274,7 @@ describe('Backlog Branch Coverage Tests', () => {
               { id: 'task-2', title: 'Task 2', status: TaskStatus.DONE },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -299,7 +301,7 @@ describe('Backlog Branch Coverage Tests', () => {
               { id: 'task-2', title: 'Task 2', status: TaskStatus.DONE },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -314,7 +316,7 @@ describe('Backlog Branch Coverage Tests', () => {
         apiService,
         setupApiMocks({
           getTasksByPbiId: vi.fn().mockRejectedValue(new Error('Network error')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -338,7 +340,7 @@ describe('Backlog Branch Coverage Tests', () => {
             success: true,
             data: manyIncompleteTasks,
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -367,7 +369,7 @@ describe('Backlog Branch Coverage Tests', () => {
               ],
             },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -408,7 +410,7 @@ describe('Backlog Branch Coverage Tests', () => {
               ],
             },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -453,7 +455,7 @@ describe('Backlog Branch Coverage Tests', () => {
           updateProductBacklogItem: vi.fn().mockRejectedValue({
             response: { status: 400, data: { error: { message: 'Invalid transition' } } },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -470,7 +472,7 @@ describe('Backlog Branch Coverage Tests', () => {
           updateProductBacklogItem: vi.fn().mockRejectedValue({
             response: { status: 403, data: { error: { message: 'Permission denied' } } },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -487,7 +489,7 @@ describe('Backlog Branch Coverage Tests', () => {
           updateProductBacklogItem: vi.fn().mockRejectedValue({
             response: { status: 403 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -536,7 +538,7 @@ describe('Backlog Branch Coverage Tests', () => {
             data: [itemWithLabels],
             pagination: { page: 1, totalPages: 1, total: 1 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -563,7 +565,7 @@ describe('Backlog Branch Coverage Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -594,7 +596,7 @@ describe('Backlog Branch Coverage Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -621,7 +623,7 @@ describe('Backlog Branch Coverage Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -647,7 +649,7 @@ describe('Backlog Branch Coverage Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -674,7 +676,7 @@ describe('Backlog Branch Coverage Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -698,7 +700,7 @@ describe('Backlog Branch Coverage Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -746,7 +748,7 @@ describe('Backlog Branch Coverage Tests', () => {
             data: items,
             pagination: { page: 1, totalPages: 1, total: items.length },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -786,7 +788,7 @@ describe('Backlog Branch Coverage Tests', () => {
             data: items,
             pagination: { page: 1, totalPages: 1, total: items.length },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -813,7 +815,7 @@ describe('Backlog Branch Coverage Tests', () => {
             data: items,
             pagination: { page: 1, totalPages: 1, total: items.length },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -837,7 +839,7 @@ describe('Backlog Branch Coverage Tests', () => {
             data: items,
             pagination: { page: 1, totalPages: 1, total: items.length },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -985,7 +987,7 @@ describe('Backlog Branch Coverage Tests', () => {
         apiService,
         setupApiMocks({
           getProductBacklog: vi.fn().mockRejectedValue(new Error('API Error')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1005,7 +1007,7 @@ describe('Backlog Branch Coverage Tests', () => {
           createProductBacklogItem: vi.fn().mockRejectedValue({
             response: { data: { error: { message: 'Create failed' } } },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1032,7 +1034,7 @@ describe('Backlog Branch Coverage Tests', () => {
         apiService,
         setupApiMocks({
           deleteProductBacklogItem: vi.fn().mockRejectedValue(new Error('Delete failed')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1070,7 +1072,7 @@ describe('Backlog Branch Coverage Tests', () => {
             data: mockBacklogItems,
             pagination: { page: 1, totalPages: 2, total: 8 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);

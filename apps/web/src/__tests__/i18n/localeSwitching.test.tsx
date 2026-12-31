@@ -13,7 +13,6 @@ import { DEFAULT_LOCALE } from '@scrumooth/shared';
 
 import { initTestI18n, getTestI18nInstance, changeTestLanguage } from '@/i18n/testConfig';
 import { useI18nStore } from '@/i18n/useI18nStore';
-
 import { EmptyState } from '@/components/EmptyState/EmptyState';
 
 vi.mock('@/components/EmptyState/EmptyState.module.css', () => ({
@@ -51,7 +50,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-team" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify English text is shown initially
@@ -67,14 +66,14 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-team" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify German text is shown after switch
     await waitFor(() => {
       expect(screen.getByText('Kein Team ausgewählt')).toBeInTheDocument();
       expect(
-        screen.getByText('Bitte wählen Sie ein Team aus, um fortzufahren.')
+        screen.getByText('Bitte wählen Sie ein Team aus, um fortzufahren.'),
       ).toBeInTheDocument();
     });
   });
@@ -87,7 +86,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-active-goal" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify English text is shown initially
@@ -101,7 +100,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-active-goal" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify French text is shown after switch
@@ -118,7 +117,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-active-sprint" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify English action button
@@ -132,7 +131,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-active-sprint" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify Spanish action button
@@ -150,7 +149,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-data" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Rapid switches
@@ -163,7 +162,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="no-data" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Should show the last language (Italian)
@@ -182,7 +181,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="error" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify English text
@@ -197,7 +196,7 @@ describe('Dynamic Locale Switching', () => {
         <MemoryRouter>
           <EmptyState type="error" />
         </MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     // Verify German text

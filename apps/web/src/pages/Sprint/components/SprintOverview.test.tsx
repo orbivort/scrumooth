@@ -1,6 +1,7 @@
 import React from 'react';
-import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../test-utils';
 import { describe, it, expect, beforeAll } from 'vitest';
+
+import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../test-utils';
 
 import { SprintOverview, type SprintOverviewProps } from './SprintOverview';
 
@@ -62,7 +63,7 @@ describe('SprintOverview', () => {
 
       // PBI stats show as "2/5" for completed/total (without spaces)
       expect(
-        screen.getByText((content) => content.includes('2') && content.includes('5'))
+        screen.getByText((content) => content.includes('2') && content.includes('5')),
       ).toBeInTheDocument();
     });
   });
@@ -87,7 +88,7 @@ describe('SprintOverview', () => {
           reviewTasks={0}
           doneTasks={0}
           progressPercentage={0}
-        />
+        />,
       );
 
       expect(screen.getByText('0')).toBeInTheDocument();
@@ -100,7 +101,7 @@ describe('SprintOverview', () => {
           totalTasks={999}
           totalEstimatedHours={10000}
           totalRemainingHours={5000}
-        />
+        />,
       );
 
       expect(screen.getByText('999')).toBeInTheDocument();
@@ -123,7 +124,7 @@ describe('SprintOverview', () => {
           doneTasks={10}
           progressPercentage={100}
           totalRemainingHours={0}
-        />
+        />,
       );
 
       expect(screen.getByText('0h')).toBeInTheDocument();

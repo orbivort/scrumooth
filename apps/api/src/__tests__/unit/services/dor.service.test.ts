@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { definitionOfReadyService } from '../../../services/dor.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 vi.mock('../../../utils/prisma', () => ({
   default: {
@@ -66,7 +67,7 @@ const tx = {
  */
 const transactionMock = prisma.$transaction as unknown as {
   mockImplementation: (
-    implementation: (callback: (client: typeof tx) => Promise<unknown>) => Promise<unknown>
+    implementation: (callback: (client: typeof tx) => Promise<unknown>) => Promise<unknown>,
   ) => void;
 };
 
@@ -159,7 +160,7 @@ describe('DefinitionOfReadyService', () => {
 
       const result = await definitionOfReadyService.createDefaultDefinitionOfReady(
         'team-1',
-        'user-1'
+        'user-1',
       );
 
       expect(prisma.definitionOfReady.create).toHaveBeenCalledWith({
@@ -247,7 +248,7 @@ describe('DefinitionOfReadyService', () => {
             teamId: 'team-1',
             createdBy: undefined,
           }),
-        })
+        }),
       );
     });
   });
@@ -260,8 +261,8 @@ describe('DefinitionOfReadyService', () => {
         definitionOfReadyService.updateDefinitionOfReady(
           'team-1',
           [{ description: 'Anything', isActive: true, order: 0 }],
-          'user-1'
-        )
+          'user-1',
+        ),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DOR_SCRUM_MASTER_ONLY,
@@ -275,8 +276,8 @@ describe('DefinitionOfReadyService', () => {
         definitionOfReadyService.updateDefinitionOfReady(
           'team-1',
           [{ description: 'Retired', isActive: false, order: 0 }],
-          'user-1'
-        )
+          'user-1',
+        ),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOR_REQUIRED,
@@ -288,7 +289,7 @@ describe('DefinitionOfReadyService', () => {
 
     it('should refuse an empty readiness agreement outright', async () => {
       await expect(
-        definitionOfReadyService.updateDefinitionOfReady('team-1', [], 'user-1')
+        definitionOfReadyService.updateDefinitionOfReady('team-1', [], 'user-1'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOR_REQUIRED,
@@ -328,7 +329,7 @@ describe('DefinitionOfReadyService', () => {
       const result = await definitionOfReadyService.updateDefinitionOfReady(
         'team-1',
         [{ description: 'Custom item', category: 'documentation', isActive: true, order: 0 }],
-        'user-1'
+        'user-1',
       );
 
       expect(prisma.definitionOfReady.create).toHaveBeenCalled();
@@ -354,7 +355,7 @@ describe('DefinitionOfReadyService', () => {
           { id: 'item-a', description: 'Acceptance criteria agreed', isActive: true, order: 0 },
           { description: 'Added this Sprint', isActive: true, order: 1 },
         ],
-        'user-1'
+        'user-1',
       );
 
       // Only the criterion the payload dropped is deleted -- the surviving one keeps its row, and
@@ -415,7 +416,7 @@ describe('DefinitionOfReadyService', () => {
             order: 0,
           },
         ],
-        'user-1'
+        'user-1',
       );
 
       expect(tx.doRVersionSnapshot.upsert).toHaveBeenCalledWith({
@@ -445,7 +446,7 @@ describe('DefinitionOfReadyService', () => {
           { id: 'item-from-another-agreement', description: 'Foreign', isActive: true, order: 0 },
           { description: 'Another', isActive: true, order: 1 },
         ],
-        'user-1'
+        'user-1',
       );
 
       // No update in place: an unknown id cannot reach across agreements.
@@ -459,7 +460,7 @@ describe('DefinitionOfReadyService', () => {
       await expect(
         definitionOfReadyService.updateDefinitionOfReady('team-1', [
           { description: 'Kept', isActive: true, order: 0 },
-        ])
+        ]),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DOR_SCRUM_MASTER_ONLY,
@@ -524,7 +525,7 @@ describe('DefinitionOfReadyService', () => {
 
     it('should parse superseded snapshots, dropping malformed entries, and name their authors', async () => {
       vi.mocked(prisma.definitionOfReady.findUnique).mockResolvedValue(
-        currentDoR({ updatedBy: null, items: [] }) as never
+        currentDoR({ updatedBy: null, items: [] }) as never,
       );
       // One well-formed snapshot with a mix of good and malformed criteria, and one whose item
       // column is not even an array: a malformed entry must never poison the whole history.
@@ -585,7 +586,7 @@ describe('DefinitionOfReadyService', () => {
 
     it('should resolve a null author name when the recorded author is unknown', async () => {
       vi.mocked(prisma.definitionOfReady.findUnique).mockResolvedValue(
-        currentDoR({ updatedBy: 'ghost', items: [] }) as never
+        currentDoR({ updatedBy: 'ghost', items: [] }) as never,
       );
       vi.mocked(prisma.doRVersionSnapshot.findMany).mockResolvedValue([
         {
@@ -607,7 +608,7 @@ describe('DefinitionOfReadyService', () => {
 
     it('should skip the author lookup entirely when no version records one', async () => {
       vi.mocked(prisma.definitionOfReady.findUnique).mockResolvedValue(
-        currentDoR({ updatedBy: null, items: [] }) as never
+        currentDoR({ updatedBy: null, items: [] }) as never,
       );
       vi.mocked(prisma.doRVersionSnapshot.findMany).mockResolvedValue([
         {
@@ -674,7 +675,7 @@ describe('DefinitionOfReadyService', () => {
       await expect(
         definitionOfReadyService.verifyDoRForPBI('pbi-1', 'outsider', [
           { dorItemId: 'item-1', isVerified: true },
-        ])
+        ]),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DOR_TEAM_MEMBERS_ONLY,
@@ -712,7 +713,7 @@ describe('DefinitionOfReadyService', () => {
       const result = await definitionOfReadyService.verifyDoRForPBI(
         'pbi-1',
         'user-1',
-        verifications
+        verifications,
       );
 
       expect(result).toHaveLength(1);
@@ -745,10 +746,10 @@ describe('DefinitionOfReadyService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(mockPBI as any);
       vi.mocked(prisma.definitionOfReady.findUnique).mockResolvedValue(mockDoR as any);
       vi.mocked(prisma.doRChecklistVerification.findUnique).mockResolvedValue(
-        existingVerification as any
+        existingVerification as any,
       );
       vi.mocked(prisma.doRChecklistVerification.update).mockResolvedValue(
-        updatedVerification as any
+        updatedVerification as any,
       );
 
       const verifications = [{ dorItemId: 'item-1', isVerified: true, notes: 'Now ready' }];
@@ -756,7 +757,7 @@ describe('DefinitionOfReadyService', () => {
       const result = await definitionOfReadyService.verifyDoRForPBI(
         'pbi-1',
         'user-1',
-        verifications
+        verifications,
       );
 
       expect(prisma.doRChecklistVerification.update).toHaveBeenCalledWith({
@@ -776,7 +777,7 @@ describe('DefinitionOfReadyService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as any);
 
       await expect(definitionOfReadyService.verifyDoRForPBI('pbi-1', 'user-1', [])).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -785,7 +786,7 @@ describe('DefinitionOfReadyService', () => {
       vi.mocked(prisma.definitionOfReady.findUnique).mockResolvedValue(null as any);
 
       await expect(definitionOfReadyService.verifyDoRForPBI('pbi-1', 'user-1', [])).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -802,7 +803,7 @@ describe('DefinitionOfReadyService', () => {
       const verifications = [{ dorItemId: 'invalid-item', isVerified: true }];
 
       await expect(
-        definitionOfReadyService.verifyDoRForPBI('pbi-1', 'user-1', verifications)
+        definitionOfReadyService.verifyDoRForPBI('pbi-1', 'user-1', verifications),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -815,7 +816,7 @@ describe('DefinitionOfReadyService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        definitionOfReadyService.getDoRVerificationsForPBI('pbi-1', 'outsider')
+        definitionOfReadyService.getDoRVerificationsForPBI('pbi-1', 'outsider'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DOR_TEAM_MEMBERS_ONLY,
@@ -828,7 +829,7 @@ describe('DefinitionOfReadyService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        definitionOfReadyService.getDoRVerificationsForPBI('pbi-1', 'user-1')
+        definitionOfReadyService.getDoRVerificationsForPBI('pbi-1', 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -851,7 +852,7 @@ describe('DefinitionOfReadyService', () => {
         teamId: 'team-1',
       } as any);
       vi.mocked(prisma.doRChecklistVerification.findMany).mockResolvedValue(
-        mockVerifications as any
+        mockVerifications as any,
       );
 
       const result = await definitionOfReadyService.getDoRVerificationsForPBI('pbi-1', 'user-1');

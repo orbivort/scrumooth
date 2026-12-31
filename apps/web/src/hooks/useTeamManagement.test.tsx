@@ -3,6 +3,9 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { vi } from 'vitest';
 
+import { apiService } from '../services';
+import type { Team } from '../types';
+
 import {
   useTeams,
   useTeam,
@@ -10,8 +13,6 @@ import {
   useUpdateTeam,
   useDeleteTeam,
 } from './useTeamManagement';
-import { apiService } from '../services';
-import type { Team } from '../types';
 
 interface WrapperProps {
   children: React.ReactNode;
@@ -116,7 +117,7 @@ describe('useTeamManagement Hooks', () => {
         () => {
           expect(result.current.isError).toBe(true);
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       expect(result.current.error).toBeInstanceOf(Error);
@@ -227,7 +228,7 @@ describe('useTeamManagement Hooks', () => {
         () => {
           expect(result.current.isError).toBe(true);
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       expect(result.current.error).toBeInstanceOf(Error);

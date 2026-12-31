@@ -342,6 +342,6 @@ export const PRODUCT_BACKLOG_ITEMS: readonly ProductBacklogItem[] = [
 /** One team's items, in the order of record. */
 export function seededBacklogOf(teamId: string): ProductBacklogItem[] {
   return PRODUCT_BACKLOG_ITEMS.filter((item) => item.teamId === teamId).sort(
-    (a, b) => a.rank - b.rank
+    (a, b) => a.rank - b.rank,
   );
 }

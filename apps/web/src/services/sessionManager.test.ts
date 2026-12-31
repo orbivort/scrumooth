@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
 import { sessionManager, type SessionConfig, type SessionEventHandlers } from './sessionManager';
 
 const STORAGE_KEY_SESSION_CONFIG = 'sessionConfig';
@@ -60,7 +61,7 @@ describe('SessionManager', () => {
       expect(addEventListenerSpy).toHaveBeenCalledWith(
         'mousedown',
         expect.any(Function),
-        expect.objectContaining({ passive: true, capture: true })
+        expect.objectContaining({ passive: true, capture: true }),
       );
     });
   });
@@ -378,7 +379,7 @@ describe('SessionManager', () => {
       expect(addEventListenerSpy).toHaveBeenCalledWith(
         'mousedown',
         expect.any(Function),
-        expect.objectContaining({ passive: true, capture: true })
+        expect.objectContaining({ passive: true, capture: true }),
       );
     });
 
@@ -389,7 +390,7 @@ describe('SessionManager', () => {
       expect(addEventListenerSpy).toHaveBeenCalledWith(
         'keydown',
         expect.any(Function),
-        expect.objectContaining({ passive: true, capture: true })
+        expect.objectContaining({ passive: true, capture: true }),
       );
     });
 
@@ -400,7 +401,7 @@ describe('SessionManager', () => {
       expect(addEventListenerSpy).toHaveBeenCalledWith(
         'mousemove',
         expect.any(Function),
-        expect.objectContaining({ passive: true, capture: true })
+        expect.objectContaining({ passive: true, capture: true }),
       );
     });
 
@@ -411,7 +412,7 @@ describe('SessionManager', () => {
       expect(addEventListenerSpy).toHaveBeenCalledWith(
         'scroll',
         expect.any(Function),
-        expect.objectContaining({ passive: true, capture: true })
+        expect.objectContaining({ passive: true, capture: true }),
       );
     });
 
@@ -422,7 +423,7 @@ describe('SessionManager', () => {
       expect(addEventListenerSpy).toHaveBeenCalledWith(
         'touchstart',
         expect.any(Function),
-        expect.objectContaining({ passive: true, capture: true })
+        expect.objectContaining({ passive: true, capture: true }),
       );
     });
 
@@ -433,7 +434,7 @@ describe('SessionManager', () => {
       expect(addEventListenerSpy).toHaveBeenCalledWith(
         'click',
         expect.any(Function),
-        expect.objectContaining({ passive: true, capture: true })
+        expect.objectContaining({ passive: true, capture: true }),
       );
     });
   });
@@ -469,7 +470,7 @@ describe('SessionManager', () => {
 
       expect(setItemSpy).toHaveBeenCalledWith(
         STORAGE_KEY_SESSION_CONFIG,
-        expect.stringContaining('idleTimeoutMs')
+        expect.stringContaining('idleTimeoutMs'),
       );
     });
 
@@ -490,7 +491,7 @@ describe('SessionManager', () => {
 
       expect(setItemSpy).toHaveBeenCalledWith(
         STORAGE_KEY_SESSION_CONFIG,
-        expect.stringContaining('300000')
+        expect.stringContaining('300000'),
       );
     });
 
@@ -511,7 +512,7 @@ describe('SessionManager', () => {
 
       expect(setItemSpy).toHaveBeenCalledWith(
         STORAGE_KEY_SESSION_EVENTS,
-        expect.stringContaining('session-start')
+        expect.stringContaining('session-start'),
       );
     });
 
@@ -524,7 +525,7 @@ describe('SessionManager', () => {
 
       expect(setItemSpy).toHaveBeenCalledWith(
         STORAGE_KEY_SESSION_EVENTS,
-        expect.stringContaining('session-end')
+        expect.stringContaining('session-end'),
       );
     });
 
@@ -538,7 +539,7 @@ describe('SessionManager', () => {
 
       expect(setItemSpy).toHaveBeenCalledWith(
         STORAGE_KEY_SESSION_EVENTS,
-        expect.stringContaining('activity')
+        expect.stringContaining('activity'),
       );
     });
   });
@@ -585,7 +586,7 @@ describe('SessionManager', () => {
       sessionManager.initialize(testConfig, mockHandlers);
 
       const sessionStartCalls = setItemSpy.mock.calls.filter(
-        (call) => call[0] === STORAGE_KEY_SESSION_EVENTS
+        (call) => call[0] === STORAGE_KEY_SESSION_EVENTS,
       );
 
       expect(sessionStartCalls.length).toBeGreaterThan(0);
@@ -601,7 +602,7 @@ describe('SessionManager', () => {
       sessionManager.initialize(testConfig, mockHandlers);
 
       const sessionStartCalls = setItemSpy.mock.calls.filter(
-        (call) => call[0] === STORAGE_KEY_SESSION_EVENTS
+        (call) => call[0] === STORAGE_KEY_SESSION_EVENTS,
       );
 
       expect(sessionStartCalls.length).toBeGreaterThan(0);
@@ -673,7 +674,7 @@ describe('SessionManager', () => {
 
       expect(sessionManager.getTimeUntilTimeout()).toBeLessThanOrEqual(config.idleTimeoutMs);
       expect(sessionManager.getTimeUntilWarning()).toBeLessThanOrEqual(
-        config.idleTimeoutMs - config.warningThresholdMs
+        config.idleTimeoutMs - config.warningThresholdMs,
       );
     });
 
@@ -1116,7 +1117,7 @@ describe('SessionManager', () => {
         JSON.stringify({
           ...testConfig,
           expiresAt: testConfig.expiresAt.toISOString(),
-        })
+        }),
       );
 
       Object.defineProperty(document, 'visibilityState', {

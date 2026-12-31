@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import { screen, renderWithProviders, waitFor, initTestI18n } from '../../test-utils';
 
+import { screen, renderWithProviders, waitFor, initTestI18n } from '../../test-utils';
 import { useTeamStore } from '../../store';
 import {
   createMockTask,

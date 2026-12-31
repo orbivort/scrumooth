@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+
+import { TaskStatus } from '../../types';
+
 import {
   initialFormData,
   calculateWIPLimit,
@@ -6,7 +9,6 @@ import {
   TASK_STATUS_LABEL_KEYS,
   TASK_STATUS_DESCRIPTION_KEYS,
 } from './SprintBoard.constants';
-import { TaskStatus } from '../../types';
 
 describe('initialFormData', () => {
   it('should have empty title', () => {

@@ -1,9 +1,14 @@
 import { Router, type Router as RouterType } from 'express';
-import * as dailyScrumController from '../controllers/dailyScrum.controller.js';
-import { authenticate } from '../middleware/auth.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { z } from 'zod';
 import { DAILY_SCRUM_ADJUSTMENT_ACTIONS, DAILY_SCRUM_FOCUS_MODES } from '@scrumooth/shared';
+
+import * as dailyScrumController from '../controllers/dailyScrum.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -94,7 +99,7 @@ const promoteImpedimentSchema = z.object({
     .string()
     .refine(
       (value) => value === '' || !Number.isNaN(Date.parse(value)),
-      'Invalid target date: expected an ISO date'
+      'Invalid target date: expected an ISO date',
     )
     .nullish(),
 });
@@ -108,7 +113,7 @@ router.get(
   '/:sprintId/today',
   validateParams(sprintIdParamSchema),
   validateQuery(dateQuerySchema),
-  dailyScrumController.getDailyScrum
+  dailyScrumController.getDailyScrum,
 );
 
 /**
@@ -120,7 +125,7 @@ router.get(
   '/:sprintId',
   validateParams(sprintIdParamSchema),
   validateQuery(dateQuerySchema),
-  dailyScrumController.getDailyScrums
+  dailyScrumController.getDailyScrums,
 );
 
 /**
@@ -132,7 +137,7 @@ router.get(
   '/:sprintId/participation',
   validateParams(sprintIdParamSchema),
   validateQuery(dateQuerySchema),
-  dailyScrumController.getParticipation
+  dailyScrumController.getParticipation,
 );
 
 /**
@@ -144,7 +149,7 @@ router.get(
   '/:sprintId/cadence',
   validateParams(sprintIdParamSchema),
   validateQuery(dateQuerySchema),
-  dailyScrumController.getCadence
+  dailyScrumController.getCadence,
 );
 
 /**
@@ -156,7 +161,7 @@ router.post(
   '/:sprintId',
   validateParams(sprintIdParamSchema),
   validateBody(createDailyScrumSchema),
-  dailyScrumController.createDailyScrum
+  dailyScrumController.createDailyScrum,
 );
 
 /**
@@ -167,7 +172,7 @@ router.post(
 router.get(
   '/record/:id',
   validateParams(dailyScrumIdParamSchema),
-  dailyScrumController.getDailyScrumById
+  dailyScrumController.getDailyScrumById,
 );
 
 /**
@@ -179,7 +184,7 @@ router.put(
   '/record/:id',
   validateParams(dailyScrumIdParamSchema),
   validateBody(updateDailyScrumSchema),
-  dailyScrumController.updateDailyScrum
+  dailyScrumController.updateDailyScrum,
 );
 
 /**
@@ -190,7 +195,7 @@ router.put(
 router.post(
   '/record/:id/participate',
   validateParams(dailyScrumIdParamSchema),
-  dailyScrumController.recordParticipation
+  dailyScrumController.recordParticipation,
 );
 
 /**
@@ -202,7 +207,7 @@ router.post(
   '/:id/promote-impediment',
   validateParams(dailyScrumIdParamSchema),
   validateBody(promoteImpedimentSchema),
-  dailyScrumController.promoteToImpediment
+  dailyScrumController.promoteToImpediment,
 );
 
 /**
@@ -213,7 +218,7 @@ router.post(
 router.post(
   '/:sprintId/team-signal',
   validateParams(sprintIdParamSchema),
-  dailyScrumController.sendTeamSignal
+  dailyScrumController.sendTeamSignal,
 );
 
 export default router;

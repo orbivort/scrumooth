@@ -6,8 +6,9 @@
  * emails to files (with full text formatting) and the output-directory guard.
  */
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import * as fs from 'node:fs';
+
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../../../utils/logger.js', () => ({
   logger: {
@@ -192,7 +193,7 @@ describe('TestProvider (dedicated)', () => {
       expect(result.success).toBe(true);
       expect(logger.error).toHaveBeenCalledWith(
         'Failed to save email to files',
-        expect.objectContaining({ error: 'mkdir failed' })
+        expect.objectContaining({ error: 'mkdir failed' }),
       );
     });
 
@@ -211,7 +212,7 @@ describe('TestProvider (dedicated)', () => {
       // Assert
       expect(logger.error).toHaveBeenCalledWith(
         'Failed to save email to files',
-        expect.objectContaining({ error: 'Unknown error' })
+        expect.objectContaining({ error: 'Unknown error' }),
       );
     });
   });

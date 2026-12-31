@@ -106,7 +106,7 @@ export const DailyScrumSchedule: React.FC = () => {
   const isScrumMaster = userRoleInCurrentTeam?.toUpperCase() === 'SCRUM_MASTER';
   const browserTimeZone = useMemo(
     () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
-    []
+    [],
   );
 
   const [startTime, setStartTime] = useState('09:30');
@@ -163,13 +163,13 @@ export const DailyScrumSchedule: React.FC = () => {
     setLocationName(schedule.location ?? '');
     setLocationUrl(schedule.locationUrl ?? '');
     setWorkingDays(
-      schedule.workingDays.length > 0 ? [...schedule.workingDays] : [...DEFAULT_WORKING_DAYS]
+      schedule.workingDays.length > 0 ? [...schedule.workingDays] : [...DEFAULT_WORKING_DAYS],
     );
   }, [schedule]);
 
   const timeZoneOptions = useMemo(
     () => buildTimeZoneOptions(browserTimeZone, schedule?.timezone, timezone),
-    [browserTimeZone, schedule?.timezone, timezone]
+    [browserTimeZone, schedule?.timezone, timezone],
   );
 
   const calendar: WorkingDayCalendar = useMemo(
@@ -177,7 +177,7 @@ export const DailyScrumSchedule: React.FC = () => {
       workingDays,
       nonWorkingDays: exceptions.map((exception) => exception.date),
     }),
-    [workingDays, exceptions]
+    [workingDays, exceptions],
   );
 
   /** The next day the team is due to meet, from today forward. */
@@ -277,7 +277,7 @@ export const DailyScrumSchedule: React.FC = () => {
     setWorkingDays((previous) =>
       previous.includes(weekday)
         ? previous.filter((day) => day !== weekday)
-        : [...previous, weekday].sort((a, b) => a - b)
+        : [...previous, weekday].sort((a, b) => a - b),
     );
   }, []);
 
@@ -294,7 +294,7 @@ export const DailyScrumSchedule: React.FC = () => {
     setWorkingDays(
       schedule && schedule.workingDays.length > 0
         ? [...schedule.workingDays]
-        : [...DEFAULT_WORKING_DAYS]
+        : [...DEFAULT_WORKING_DAYS],
     );
     setFormError(null);
   }, [schedule, browserTimeZone]);

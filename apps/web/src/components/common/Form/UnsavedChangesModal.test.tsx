@@ -1,3 +1,6 @@
+import userEvent from '@testing-library/user-event';
+import { vi, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -6,8 +9,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../../test-utils';
-import userEvent from '@testing-library/user-event';
-import { vi, beforeAll } from 'vitest';
 
 import { UnsavedChangesModal } from './UnsavedChangesModal';
 
@@ -62,7 +63,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should not render when isOpen is false', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen={false} onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen={false} onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -70,7 +71,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should render when isOpen is true', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -79,11 +80,11 @@ describe('UnsavedChangesModal', () => {
 
   it('should display default message', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     expect(
-      screen.getByText('You have unsaved changes. Are you sure you want to discard them?')
+      screen.getByText('You have unsaved changes. Are you sure you want to discard them?'),
     ).toBeInTheDocument();
   });
 
@@ -95,7 +96,7 @@ describe('UnsavedChangesModal', () => {
         onCancel={mockOnCancel}
         title="Custom Title"
         message="Custom message"
-      />
+      />,
     );
 
     expect(screen.getByText('Custom Title')).toBeInTheDocument();
@@ -104,7 +105,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should call onConfirm when discard button is clicked', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     fireEvent.click(screen.getByText('Discard Changes'));
@@ -113,7 +114,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should call onCancel when cancel button is clicked', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     // Click the secondary button (Go Back)
@@ -124,7 +125,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should call onCancel when close button is clicked', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     fireEvent.click(screen.getByLabelText('Close'));
@@ -133,7 +134,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should not call onCancel when overlay is clicked (feature disabled)', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     const overlay = screen.getByRole('dialog');
@@ -143,7 +144,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should call onCancel when Escape key is pressed', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     fireEvent.keyDown(document, { key: 'Escape' });
@@ -152,7 +153,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should have correct ARIA attributes', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     const dialog = screen.getByRole('dialog');
@@ -163,12 +164,12 @@ describe('UnsavedChangesModal', () => {
 
   it('should display warning box with icon', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     expect(screen.getByText('Attention Required')).toBeInTheDocument();
     expect(
-      screen.getByText(/Your changes will be permanently lost if you discard them/)
+      screen.getByText(/Your changes will be permanently lost if you discard them/),
     ).toBeInTheDocument();
     // Check options list is displayed
     expect(screen.getByText('What would you like to do?')).toBeInTheDocument();
@@ -176,7 +177,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should focus discard button when opened', async () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     await waitFor(() => {
@@ -186,7 +187,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should have focusable elements', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     // Verify all interactive elements are present
@@ -198,7 +199,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should prevent body scroll when open', () => {
     renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     expect(document.body.style.overflow).toBe('hidden');
@@ -206,7 +207,7 @@ describe('UnsavedChangesModal', () => {
 
   it('should restore body scroll when closed', () => {
     const { unmount } = renderWithProviders(
-      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+      <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
     );
 
     unmount();
@@ -217,7 +218,7 @@ describe('UnsavedChangesModal', () => {
     it('should trap focus within modal when Tab is pressed', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const closeButton = screen.getByLabelText('Close');
@@ -240,7 +241,7 @@ describe('UnsavedChangesModal', () => {
     it('should trap focus within modal when Shift+Tab is pressed', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const closeButton = screen.getByLabelText('Close');
@@ -262,7 +263,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should not call onCancel for non-Escape keys', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       fireEvent.keyDown(document, { key: 'Enter' });
@@ -276,7 +277,7 @@ describe('UnsavedChangesModal', () => {
     it('should handle rapid Tab key presses', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       await user.click(screen.getByLabelText('Close'));
@@ -292,7 +293,7 @@ describe('UnsavedChangesModal', () => {
   describe('Accessibility Tests', () => {
     it('should have h2 heading for dialog title', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const heading = screen.getByRole('heading', { level: 2 });
@@ -301,7 +302,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should have h3 heading for warning title', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const warningHeading = screen.getByRole('heading', { level: 3 });
@@ -310,7 +311,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should have a ul element for options list', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const optionsList = screen.getByRole('list');
@@ -319,7 +320,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should have list items in options list', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const listItems = screen.getAllByRole('listitem');
@@ -328,7 +329,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should have all interactive buttons accessible', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const buttons = screen.getAllByRole('button');
@@ -346,7 +347,7 @@ describe('UnsavedChangesModal', () => {
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
           message="Custom test message"
-        />
+        />,
       );
 
       const dialog = screen.getByRole('dialog');
@@ -366,7 +367,7 @@ describe('UnsavedChangesModal', () => {
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
           title={longTitle}
-        />
+        />,
       );
 
       expect(screen.getByText(longTitle)).toBeInTheDocument();
@@ -381,7 +382,7 @@ describe('UnsavedChangesModal', () => {
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
           message={longMessage}
-        />
+        />,
       );
 
       expect(screen.getByText(longMessage)).toBeInTheDocument();
@@ -395,7 +396,7 @@ describe('UnsavedChangesModal', () => {
           onCancel={mockOnCancel}
           title="Delete <item> & 'quotes'"
           message='Are you sure you want to delete "this item"?'
-        />
+        />,
       );
 
       expect(screen.getByText("Delete <item> & 'quotes'")).toBeInTheDocument();
@@ -410,7 +411,7 @@ describe('UnsavedChangesModal', () => {
           onCancel={mockOnCancel}
           title=""
           message=""
-        />
+        />,
       );
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -420,13 +421,13 @@ describe('UnsavedChangesModal', () => {
 
     it('should handle rapid open/close transitions', () => {
       const { rerender } = renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
 
       rerender(
-        <UnsavedChangesModal isOpen={false} onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen={false} onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -434,7 +435,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should handle repeated onConfirm calls gracefully', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const discardButton = screen.getByText('Discard Changes');
@@ -450,7 +451,7 @@ describe('UnsavedChangesModal', () => {
     it('should call onConfirm when discard button is clicked via userEvent', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       await user.click(screen.getByText('Discard Changes'));
@@ -460,7 +461,7 @@ describe('UnsavedChangesModal', () => {
     it('should call onCancel when go back button is clicked via userEvent', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       await user.click(screen.getByRole('button', { name: /go back/i }));
@@ -470,7 +471,7 @@ describe('UnsavedChangesModal', () => {
     it('should call onCancel when close button is clicked via userEvent', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       await user.click(screen.getByLabelText('Close'));
@@ -480,7 +481,7 @@ describe('UnsavedChangesModal', () => {
     it('should handle Enter key on interactive elements', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const discardButton = screen.getByText('Discard Changes');
@@ -493,7 +494,7 @@ describe('UnsavedChangesModal', () => {
   describe('Visual Elements Tests', () => {
     it('should render gradient orb decorative element', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const orb = document.querySelector('[class*="gradient-orb"]');
@@ -502,7 +503,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should render warning card with proper styling', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const warningCard = document.querySelector('[class*="warning-card"]');
@@ -511,17 +512,17 @@ describe('UnsavedChangesModal', () => {
 
     it('should render info box with icon and text', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       expect(
-        screen.getByText(/Your changes will be permanently lost if you discard them/)
+        screen.getByText(/Your changes will be permanently lost if you discard them/),
       ).toBeInTheDocument();
     });
 
     it('should render header with icon wrapper', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const headerContent = document.querySelector('[class*="header-content"]');
@@ -530,7 +531,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should render footer with action buttons', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const footer = document.querySelector('[class*="footer"]');
@@ -543,7 +544,7 @@ describe('UnsavedChangesModal', () => {
   describe('Callback Behavior Tests', () => {
     it('should not call any callbacks when overlay is clicked but modal content is not', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       const overlay = document.querySelector('[class*="overlay"]');
@@ -558,7 +559,7 @@ describe('UnsavedChangesModal', () => {
     it('should call correct callback based on button clicked', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       await user.click(screen.getByRole('button', { name: /go back/i }));
@@ -574,7 +575,7 @@ describe('UnsavedChangesModal', () => {
 
     it('should handle callbacks that are functions', () => {
       renderWithProviders(
-        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />
+        <UnsavedChangesModal isOpen onConfirm={mockOnConfirm} onCancel={mockOnCancel} />,
       );
 
       expect(typeof mockOnConfirm).toBe('function');

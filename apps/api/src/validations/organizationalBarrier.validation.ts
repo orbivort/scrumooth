@@ -22,7 +22,7 @@ const dateSchema = z
   .string()
   .refine(
     (value) => value === '' || !Number.isNaN(Date.parse(value)),
-    'Invalid date: expected an ISO date'
+    'Invalid date: expected an ISO date',
   )
   .nullish();
 

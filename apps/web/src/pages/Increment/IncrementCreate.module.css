@@ -565,7 +565,7 @@
 
 .error-list {
   margin: var(--space-2) 0 0 0;
-  padding-left: var(--space-4);
+  padding-inline-start: var(--space-4);
   list-style: disc;
 }
 
@@ -608,7 +608,7 @@
   gap: var(--space-3);
   max-height: 400px;
   overflow-y: auto;
-  padding-right: var(--space-2);
+  padding-inline-end: var(--space-2);
 }
 
 .pbi-selection-list::-webkit-scrollbar {
@@ -887,7 +887,7 @@
    HIGH CONTRAST MODE
    ======================================== */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .detail-card {
     border-width: var(--border-width-2);
   }

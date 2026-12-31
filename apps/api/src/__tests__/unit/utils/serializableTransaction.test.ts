@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+
 import { withSerializableTransaction } from '../../../utils/serializableTransaction.js';
 import prisma from '../../../utils/prisma.js';
 import { Prisma } from '../../../generated/prisma/client.js';
@@ -15,7 +16,7 @@ vi.mock('../../../utils/logger', () => ({
 
 const transactionMock = prisma.$transaction as unknown as {
   mockImplementation: (
-    implementation: (callback: (client: unknown) => Promise<unknown>) => Promise<unknown>
+    implementation: (callback: (client: unknown) => Promise<unknown>) => Promise<unknown>,
   ) => void;
 };
 
@@ -67,7 +68,7 @@ describe('withSerializableTransaction', () => {
       attempts += 1;
       if (attempts === 1) {
         return Promise.reject(
-          Object.assign(new Error('could not serialize access'), { code: '40001' })
+          Object.assign(new Error('could not serialize access'), { code: '40001' }),
         );
       }
       return callback({ id: 'tx' });
@@ -84,7 +85,7 @@ describe('withSerializableTransaction', () => {
       attempts += 1;
       if (attempts === 1) {
         return Promise.reject(
-          Object.assign(new Error('deadlock detected'), { meta: { code: '40P01' } })
+          Object.assign(new Error('deadlock detected'), { meta: { code: '40P01' } }),
         );
       }
       return callback({ id: 'tx' });

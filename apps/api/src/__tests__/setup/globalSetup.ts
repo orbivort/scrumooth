@@ -1,6 +1,7 @@
 // Global test setup - runs before all test files
-import dotenv from 'dotenv';
 import path from 'node:path';
+
+import dotenv from 'dotenv';
 
 // Load environment variables from .env.test file first for test environment
 // This ensures test database is used instead of dev database

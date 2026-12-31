@@ -7,10 +7,10 @@
  * than counted as zero. These tests supply that history and read the numbers the panel renders.
  */
 import React from 'react';
-import { screen, renderWithProviders, initTestI18n, createMockTeam } from '../../../test-utils';
 import { within } from '@testing-library/react';
 import { vi, beforeAll, beforeEach } from 'vitest';
 
+import { screen, renderWithProviders, initTestI18n, createMockTeam } from '../../../test-utils';
 import { apiService } from '../../../services';
 
 import { OverviewPanel } from './OverviewPanel';
@@ -73,7 +73,7 @@ describe('OverviewPanel', () => {
           ],
         })}
         isUninvitedUser={false}
-      />
+      />,
     );
 
     expect(await screen.findByText('Alpha Team')).toBeInTheDocument();
@@ -100,7 +100,7 @@ describe('OverviewPanel', () => {
         teamId={TEAM_ID}
         team={createMockTeam({ id: TEAM_ID })}
         isUninvitedUser={false}
-      />
+      />,
     );
 
     const stats = statsSection();

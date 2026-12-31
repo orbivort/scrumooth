@@ -64,7 +64,7 @@ describe('ActiveGoalBanner', () => {
           itemsByMoscow={mockItemsByMoscow}
           doneCount={1}
           totalCount={3}
-        />
+        />,
       );
 
       const activeGoalLabels = screen.getAllByText('Active Goal');
@@ -79,7 +79,7 @@ describe('ActiveGoalBanner', () => {
           itemsByMoscow={mockItemsByMoscow}
           doneCount={1}
           totalCount={3}
-        />
+        />,
       );
 
       expect(screen.getByText(/target:/i)).toBeInTheDocument();
@@ -94,7 +94,7 @@ describe('ActiveGoalBanner', () => {
           itemsByMoscow={mockItemsByMoscow}
           doneCount={1}
           totalCount={3}
-        />
+        />,
       );
 
       expect(screen.queryByText(/target:/i)).not.toBeInTheDocument();
@@ -108,7 +108,7 @@ describe('ActiveGoalBanner', () => {
           itemsByMoscow={mockItemsByMoscow}
           doneCount={1}
           totalCount={3}
-        />
+        />,
       );
 
       expect(screen.getByText('3')).toBeInTheDocument();
@@ -123,7 +123,7 @@ describe('ActiveGoalBanner', () => {
           itemsByMoscow={mockItemsByMoscow}
           doneCount={1}
           totalCount={3}
-        />
+        />,
       );
 
       expect(screen.getByText('Must Have')).toBeInTheDocument();
@@ -137,7 +137,7 @@ describe('ActiveGoalBanner', () => {
           itemsByMoscow={mockItemsByMoscow}
           doneCount={1}
           totalCount={3}
-        />
+        />,
       );
 
       expect(screen.getByText('Done')).toBeInTheDocument();
@@ -153,7 +153,7 @@ describe('ActiveGoalBanner', () => {
           itemsByMoscow={mockItemsByMoscow}
           doneCount={1}
           totalCount={3}
-        />
+        />,
       );
 
       const goalBanner = document.querySelector('[class*="active-goal-banner"]');
@@ -173,7 +173,7 @@ describe('ActiveGoalBanner', () => {
           }}
           doneCount={0}
           totalCount={0}
-        />
+        />,
       );
 
       const zeroElements = screen.getAllByText('0');

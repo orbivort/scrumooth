@@ -107,7 +107,7 @@ export function selectActiveProductGoal(goals: ProductGoal[] | undefined): Produ
  */
 export function deriveGoalProgress(
   items: ProductBacklogItem[],
-  goalId: string
+  goalId: string,
 ): ProductGoalProgress {
   const goalItems = items.filter((item) => item.goalId === goalId);
   const completed = goalItems.filter((item) => item.status === ItemStatus.DONE);
@@ -133,7 +133,7 @@ export function deriveGoalProgress(
 
 /** Picks the most recently produced Increment of the active Sprint. */
 export function selectSprintIncrementSummary(
-  increments: Increment[] | undefined
+  increments: Increment[] | undefined,
 ): SprintIncrementSummary {
   const list = increments ?? [];
 
@@ -142,7 +142,7 @@ export function selectSprintIncrementSummary(
       ? ([...list].sort(
           (a, b) =>
             new Date(b.deliveredAt ?? b.createdAt).getTime() -
-            new Date(a.deliveredAt ?? a.createdAt).getTime()
+            new Date(a.deliveredAt ?? a.createdAt).getTime(),
         )[0] ?? null)
       : null;
 
@@ -162,7 +162,7 @@ export function selectSprintIncrementSummary(
 export function useDashboardArtifacts(
   teamId?: string,
   activeSprintId?: string,
-  enabled = true
+  enabled = true,
 ): DashboardArtifacts {
   const isEnabled = enabled && !!teamId;
 
@@ -179,7 +179,7 @@ export function useDashboardArtifacts(
 
   const activeGoal = useMemo(
     () => selectActiveProductGoal(goalsQuery.data?.data),
-    [goalsQuery.data]
+    [goalsQuery.data],
   );
 
   // Waits for the goal lookup so the backlog is fetched once, with the goal
@@ -250,7 +250,7 @@ export function useDashboardArtifacts(
       data: activeGoal ? { goal: activeGoal, progress } : null,
       isLoading: goalsQuery.isLoading || (!!activeGoal && backlogQuery.isLoading),
       isError: goalsQuery.isError || backlogQuery.isError,
-      error: goalsQuery.error ?? backlogQuery.error ?? null,
+      error: goalsQuery.error ?? backlogQuery.error,
       isEnabled,
     };
   }, [
@@ -270,7 +270,7 @@ export function useDashboardArtifacts(
       data: backlogQuery.data?.summary ?? null,
       isLoading: goalsQuery.isLoading || backlogQuery.isLoading,
       isError: backlogQuery.isError,
-      error: backlogQuery.error ?? null,
+      error: backlogQuery.error,
       isEnabled,
     }),
     [
@@ -280,7 +280,7 @@ export function useDashboardArtifacts(
       backlogQuery.error,
       goalsQuery.isLoading,
       isEnabled,
-    ]
+    ],
   );
 
   const increment = useMemo(
@@ -288,7 +288,7 @@ export function useDashboardArtifacts(
       data: incrementQuery.data ? selectSprintIncrementSummary(incrementQuery.data.data) : null,
       isLoading: incrementQuery.isLoading,
       isError: incrementQuery.isError,
-      error: incrementQuery.error ?? null,
+      error: incrementQuery.error,
       isEnabled: isEnabled && !!activeSprintId,
     }),
     [
@@ -298,7 +298,7 @@ export function useDashboardArtifacts(
       incrementQuery.error,
       isEnabled,
       activeSprintId,
-    ]
+    ],
   );
 
   const dodCompliance = useMemo(
@@ -306,10 +306,17 @@ export function useDashboardArtifacts(
       data: dodQuery.data?.data ?? null,
       isLoading: dodQuery.isLoading,
       isError: dodQuery.isError,
-      error: dodQuery.error ?? null,
+      error: dodQuery.error,
       isEnabled: isEnabled && !!activeSprintId,
     }),
-    [dodQuery.data, dodQuery.isLoading, dodQuery.isError, dodQuery.error, isEnabled, activeSprintId]
+    [
+      dodQuery.data,
+      dodQuery.isLoading,
+      dodQuery.isError,
+      dodQuery.error,
+      isEnabled,
+      activeSprintId,
+    ],
   );
 
   const { refetch: refetchGoals } = goalsQuery;

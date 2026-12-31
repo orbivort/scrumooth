@@ -1,8 +1,8 @@
 import i18next, { type i18n as I18nType } from 'i18next';
 import 'intl-pluralrules';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from '@scrumooth/shared';
-import { logger } from '../utils/logger.js';
 
+import { logger } from '../utils/logger.js';
 import enEmails from '../locales/en/emails.json' with { type: 'json' };
 import enNotifications from '../locales/en/notifications.json' with { type: 'json' };
 import enErrors from '../locales/en/errors.json' with { type: 'json' };

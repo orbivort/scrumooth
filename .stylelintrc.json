@@ -1,11 +1,16 @@
 {
   "extends": ["stylelint-config-standard"],
   "plugins": ["stylelint-no-unsupported-browser-features"],
+  "reportNeedlessDisables": true,
+  "reportInvalidScopeDisables": true,
+  "reportDescriptionlessDisables": true,
   "rules": {
-    "selector-class-pattern": [
-      "^([a-z][a-z0-9]*)(-[a-z0-9]+)*$",
+    "plugin/no-unsupported-browser-features": [
+      true,
       {
-        "message": "Expected class selector to be kebab-case (e.g., 'my-class-name')"
+        "browsers": ["Chrome >= 120", "Edge >= 120", "Firefox >= 121", "Safari >= 17.2"],
+        "ignorePartialSupport": true,
+        "ignore": ["extended-system-fonts"]
       }
     ],
     "declaration-property-value-allowed-list": {
@@ -27,25 +32,15 @@
     "declaration-property-value-disallowed-list": {
       "transition": ["all"],
       "/^transition-/": ["all"],
-      "/^margin|padding$/": ["left", "right"],
-      "/^text-align$/": ["left", "right"],
-      "float": ["left", "right"]
+      "/^text-align$/": ["left", "right"]
     },
-    "property-disallowed-list": ["float"],
-    "media-feature-name-value-no-unknown": null
+    "property-disallowed-list": ["float", "/^(margin|padding)-(left|right)$/"]
   },
   "overrides": [
     {
       "files": ["**/tokens.css"],
       "rules": {
-        "declaration-property-value-allowed-list": null,
-        "color-named": null,
-        "function-disallowed-list": null,
-        "declaration-property-value-disallowed-list": null,
-        "color-function-notation": null,
-        "color-function-alias-notation": null,
-        "alpha-value-notation": null,
-        "value-keyword-case": null
+        "color-named": null
       }
     }
   ]

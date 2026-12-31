@@ -82,7 +82,7 @@ describe('DailyScrumScheduleService', () => {
 
     it('publishes the commitment with instants as ISO strings', async () => {
       (prisma.dailyScrumSchedule.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue(
-        scheduleRow()
+        scheduleRow(),
       );
 
       const schedule = await dailyScrumScheduleService.getSchedule('team-1');
@@ -104,7 +104,7 @@ describe('DailyScrumScheduleService', () => {
   describe('saveSchedule', () => {
     it('records a new commitment with its audit trail', async () => {
       (prisma.dailyScrumSchedule.create as ReturnType<typeof vi.fn>).mockResolvedValue(
-        scheduleRow()
+        scheduleRow(),
       );
 
       await dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', validInput);
@@ -127,7 +127,7 @@ describe('DailyScrumScheduleService', () => {
         id: 'schedule-1',
       });
       (prisma.dailyScrumSchedule.update as ReturnType<typeof vi.fn>).mockResolvedValue(
-        scheduleRow({ startMinute: 600 })
+        scheduleRow({ startMinute: 600 }),
       );
 
       const result = await dailyScrumScheduleService.saveSchedule('sm-2', 'team-1', {
@@ -145,7 +145,7 @@ describe('DailyScrumScheduleService', () => {
 
     it('normalises the working week to whole ISO weekdays, Monday first', async () => {
       (prisma.dailyScrumSchedule.create as ReturnType<typeof vi.fn>).mockResolvedValue(
-        scheduleRow()
+        scheduleRow(),
       );
 
       await dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
@@ -163,7 +163,7 @@ describe('DailyScrumScheduleService', () => {
         dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
           ...validInput,
           timezone: 'Mars/Olympus',
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
       expect(prisma.dailyScrumSchedule.create).not.toHaveBeenCalled();
     });
@@ -173,22 +173,28 @@ describe('DailyScrumScheduleService', () => {
         dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
           ...validInput,
           startMinute: 1440,
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
       await expect(
-        dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', { ...validInput, startMinute: -1 })
+        dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
+          ...validInput,
+          startMinute: -1,
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
 
     it('refuses a working week with no working days in it', async () => {
       await expect(
-        dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', { ...validInput, workingDays: [] })
+        dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
+          ...validInput,
+          workingDays: [],
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
       await expect(
         dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
           ...validInput,
           workingDays: [0, 9],
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
 
@@ -198,7 +204,7 @@ describe('DailyScrumScheduleService', () => {
           ...validInput,
           location: null,
           locationUrl: null,
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
 
@@ -208,20 +214,20 @@ describe('DailyScrumScheduleService', () => {
           ...validInput,
           location: null,
           locationUrl: 'javascript:alert(1)',
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
       await expect(
         dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
           ...validInput,
           location: null,
           locationUrl: 'not a url',
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
 
     it('accepts a meeting link instead of a room', async () => {
       (prisma.dailyScrumSchedule.create as ReturnType<typeof vi.fn>).mockResolvedValue(
-        scheduleRow()
+        scheduleRow(),
       );
 
       await dailyScrumScheduleService.saveSchedule('sm-1', 'team-1', {
@@ -248,13 +254,13 @@ describe('DailyScrumScheduleService', () => {
 
     it('refuses a window wider than a year', () => {
       expect(() =>
-        dailyScrumScheduleService.resolveWindow({ from: '2020-01-01', to: '2026-12-31' })
+        dailyScrumScheduleService.resolveWindow({ from: '2020-01-01', to: '2026-12-31' }),
       ).toThrow();
     });
 
     it('refuses a reversed or unparseable window', () => {
       expect(() =>
-        dailyScrumScheduleService.resolveWindow({ from: '2026-12-31', to: '2026-01-01' })
+        dailyScrumScheduleService.resolveWindow({ from: '2026-12-31', to: '2026-01-01' }),
       ).toThrow();
       expect(() => dailyScrumScheduleService.resolveWindow({ from: 'someday' })).toThrow();
     });
@@ -262,7 +268,7 @@ describe('DailyScrumScheduleService', () => {
     it('allows a window of exactly the documented maximum', () => {
       const from = '2026-01-01';
       const to = new Date(
-        Date.UTC(2026, 0, 1) + NON_WORKING_DAY_MAX_WINDOW_DAYS * 24 * 60 * 60 * 1000
+        Date.UTC(2026, 0, 1) + NON_WORKING_DAY_MAX_WINDOW_DAYS * 24 * 60 * 60 * 1000,
       )
         .toISOString()
         .slice(0, 10);
@@ -314,7 +320,7 @@ describe('DailyScrumScheduleService', () => {
   describe('addNonWorkingDay', () => {
     it('records the exception as a calendar date', async () => {
       (prisma.teamNonWorkingDay.create as ReturnType<typeof vi.fn>).mockResolvedValue(
-        exceptionRow()
+        exceptionRow(),
       );
 
       await dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', {
@@ -334,7 +340,7 @@ describe('DailyScrumScheduleService', () => {
 
     it('refuses a date that does not exist', async () => {
       await expect(
-        dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', { date: '2026-02-31' })
+        dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', { date: '2026-02-31' }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
 
@@ -344,7 +350,7 @@ describe('DailyScrumScheduleService', () => {
       });
 
       await expect(
-        dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', { date: '2026-12-25' })
+        dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', { date: '2026-12-25' }),
       ).rejects.toMatchObject({ statusCode: 409 });
     });
 
@@ -353,11 +359,11 @@ describe('DailyScrumScheduleService', () => {
         code: 'P2002',
       });
       (prisma.teamNonWorkingDay.create as ReturnType<typeof vi.fn>).mockRejectedValue(
-        uniqueViolation
+        uniqueViolation,
       );
 
       await expect(
-        dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', { date: '2026-12-25' })
+        dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', { date: '2026-12-25' }),
       ).rejects.toMatchObject({ statusCode: 409 });
     });
 
@@ -366,7 +372,7 @@ describe('DailyScrumScheduleService', () => {
         dailyScrumScheduleService.addNonWorkingDay('sm-1', 'team-1', {
           date: '2026-12-25',
           name: 'x'.repeat(121),
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
   });
@@ -390,7 +396,7 @@ describe('DailyScrumScheduleService', () => {
       });
 
       await expect(
-        dailyScrumScheduleService.deleteNonWorkingDay('team-1', 'nwd-1')
+        dailyScrumScheduleService.deleteNonWorkingDay('team-1', 'nwd-1'),
       ).rejects.toBeInstanceOf(NotFoundError);
     });
   });
@@ -398,7 +404,7 @@ describe('DailyScrumScheduleService', () => {
   describe('resolveCalendar', () => {
     it('composes the schedule, the exceptions and the calendar they produce', async () => {
       (prisma.dailyScrumSchedule.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue(
-        scheduleRow({ workingDays: [1, 2, 3, 4, 5, 6] })
+        scheduleRow({ workingDays: [1, 2, 3, 4, 5, 6] }),
       );
       (prisma.teamNonWorkingDay.findMany as ReturnType<typeof vi.fn>).mockResolvedValue([
         exceptionRow(),
@@ -463,7 +469,7 @@ describe('resolveCadenceWindow', () => {
       resolveCadenceWindow([
         new Date('2026-09-18T00:00:00.000Z'),
         new Date('2026-09-07T00:00:00.000Z'),
-      ])
+      ]),
     ).toEqual({ from: '2026-09-07', to: localToday() });
   });
 

@@ -8,10 +8,11 @@ import { vi, describe, it, expect, beforeEach, afterEach, beforeAll } from 'vite
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
 import { SprintStatus, TaskStatus, ImpedimentStatus } from '../../types';
-import { initTestI18n, i18nT } from '@/test-utils';
 import { getTestI18nInstance } from '../../i18n/testConfig';
 
 import { Dashboard } from './Dashboard';
+
+import { initTestI18n, i18nT } from '@/test-utils';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -71,7 +72,7 @@ const renderWithProviders = (ui: React.ReactElement) => {
       <QueryClientProvider client={testQueryClient}>
         <BrowserRouter>{ui}</BrowserRouter>
       </QueryClientProvider>
-    </I18nextProvider>
+    </I18nextProvider>,
   );
 };
 
@@ -264,7 +265,7 @@ describe('Dashboard Component', () => {
         success: true,
         data: [],
         pagination: { page: 1, limit: 1, total: params?.status ? 2 : 12, totalPages: 1 },
-      })
+      }),
     );
     (apiService.getBacklogItemCountByGoal as ReturnType<typeof vi.fn>).mockResolvedValue(5);
     (apiService.getIncrements as ReturnType<typeof vi.fn>).mockResolvedValue({
@@ -328,7 +329,7 @@ describe('Dashboard Component', () => {
   describe('Loading State', () => {
     it('should render loading state while fetching sprint data', () => {
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       renderWithProviders(<Dashboard />);
@@ -339,7 +340,7 @@ describe('Dashboard Component', () => {
 
     it('should have proper ARIA attributes for loading state', () => {
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       renderWithProviders(<Dashboard />);
@@ -356,7 +357,7 @@ describe('Dashboard Component', () => {
   describe('Error State', () => {
     it('should render error state when sprint fetch fails', async () => {
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network Error')
+        new Error('Network Error'),
       );
       // Mock other APIs to prevent cascading errors
       (apiService.getBurndownData as ReturnType<typeof vi.fn>).mockResolvedValue({
@@ -374,16 +375,16 @@ describe('Dashboard Component', () => {
       await waitFor(
         () => {
           expect(
-            screen.getByText((content) => content.includes(i18nT('dashboard:failedToLoad')))
+            screen.getByText((content) => content.includes(i18nT('dashboard:failedToLoad'))),
           ).toBeInTheDocument();
         },
-        { timeout: 10000 }
+        { timeout: 10000 },
       );
     });
 
     it('should have retry button in error state', async () => {
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network Error')
+        new Error('Network Error'),
       );
       // Mock other APIs to prevent cascading errors
       (apiService.getBurndownData as ReturnType<typeof vi.fn>).mockResolvedValue({
@@ -400,10 +401,10 @@ describe('Dashboard Component', () => {
       await waitFor(
         () => {
           expect(
-            screen.getByRole('button', { name: i18nT('dashboard:retryLoadingDashboard') })
+            screen.getByRole('button', { name: i18nT('dashboard:retryLoadingDashboard') }),
           ).toBeInTheDocument();
         },
-        { timeout: 10000 }
+        { timeout: 10000 },
       );
     });
 
@@ -418,7 +419,7 @@ describe('Dashboard Component', () => {
         return Promise.reject(new Error('Network Error'));
       });
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockImplementation(
-        mockGetActiveSprint
+        mockGetActiveSprint,
       );
 
       // Mock other APIs
@@ -441,7 +442,7 @@ describe('Dashboard Component', () => {
           });
           expect(retryBtn).toBeTruthy();
         },
-        { timeout: 20000, interval: 500 }
+        { timeout: 20000, interval: 500 },
       );
 
       // Get initial call count
@@ -459,7 +460,7 @@ describe('Dashboard Component', () => {
         () => {
           expect(callCount).toBeGreaterThan(initialCallCount);
         },
-        { timeout: 5000 }
+        { timeout: 5000 },
       );
     });
   });
@@ -546,10 +547,10 @@ describe('Dashboard Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('common:emptyState.noActiveSprint.title'))
+          screen.getByText(i18nT('common:emptyState.noActiveSprint.title')),
         ).toBeInTheDocument();
         expect(
-          screen.getByText(i18nT('common:emptyState.noActiveSprint.action'))
+          screen.getByText(i18nT('common:emptyState.noActiveSprint.action')),
         ).toBeInTheDocument();
       });
     });
@@ -618,10 +619,10 @@ describe('Dashboard Component', () => {
       await waitFor(
         () => {
           expect(
-            screen.getByText((content) => content.includes(i18nT('dashboard:taskList.noTasks')))
+            screen.getByText((content) => content.includes(i18nT('dashboard:taskList.noTasks'))),
           ).toBeInTheDocument();
         },
-        { timeout: 5000 }
+        { timeout: 5000 },
       );
     });
   });
@@ -685,7 +686,7 @@ describe('Dashboard Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('dashboard:dailyScrumSummary.notYetJoined', { count: 1 }))
+          screen.getByText(i18nT('dashboard:dailyScrumSummary.notYetJoined', { count: 1 })),
         ).toBeInTheDocument();
         expect(screen.queryByText('Jane Smith')).not.toBeInTheDocument();
       });
@@ -705,7 +706,7 @@ describe('Dashboard Component', () => {
         data: mockImpediments,
       });
       (apiService.getDailyScrumParticipation as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       renderWithProviders(<Dashboard />);
@@ -713,7 +714,7 @@ describe('Dashboard Component', () => {
       await waitFor(() => {
         // LoadingState and SkeletonList both render aria-label
         expect(
-          screen.getAllByLabelText(i18nT('dashboard:loadingTeamUpdates')).length
+          screen.getAllByLabelText(i18nT('dashboard:loadingTeamUpdates')).length,
         ).toBeGreaterThan(0);
       });
     });
@@ -732,7 +733,7 @@ describe('Dashboard Component', () => {
         data: mockImpediments,
       });
       (apiService.getDailyScrum as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Failed to load')
+        new Error('Failed to load'),
       );
 
       renderWithProviders(<Dashboard />);
@@ -740,10 +741,10 @@ describe('Dashboard Component', () => {
       await waitFor(
         () => {
           expect(
-            screen.getByText((content) => content.includes(i18nT('dashboard:unableToLoadUpdates')))
+            screen.getByText((content) => content.includes(i18nT('dashboard:unableToLoadUpdates'))),
           ).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
     });
 
@@ -765,7 +766,7 @@ describe('Dashboard Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('dashboard:dailyScrumSummary.notStarted'))
+          screen.getByText(i18nT('dashboard:dailyScrumSummary.notStarted')),
         ).toBeInTheDocument();
       });
     });
@@ -788,11 +789,11 @@ describe('Dashboard Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('dashboard:dailyScrumSummary.notStarted'))
+          screen.getByText(i18nT('dashboard:dailyScrumSummary.notStarted')),
         ).toBeInTheDocument();
       });
       expect(
-        screen.queryByLabelText(i18nT('dashboard:dailyScrumSummary.startAriaLabel'))
+        screen.queryByLabelText(i18nT('dashboard:dailyScrumSummary.startAriaLabel')),
       ).not.toBeInTheDocument();
     });
   });
@@ -861,7 +862,7 @@ describe('Dashboard Component', () => {
         // Use getAllByText since status may appear in multiple places
         const openBadges = screen.getAllByText(i18nT('dashboard:impedimentStatus.OPEN'));
         const inProgressBadges = screen.getAllByText(
-          i18nT('dashboard:impedimentStatus.IN_PROGRESS')
+          i18nT('dashboard:impedimentStatus.IN_PROGRESS'),
         );
         expect(openBadges.length).toBeGreaterThan(0);
         expect(inProgressBadges.length).toBeGreaterThan(0);
@@ -878,7 +879,7 @@ describe('Dashboard Component', () => {
         data: mockBurndownData,
       });
       (apiService.getImpediments as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       renderWithProviders(<Dashboard />);
@@ -886,7 +887,7 @@ describe('Dashboard Component', () => {
       await waitFor(() => {
         // LoadingState and SkeletonList both render aria-label
         expect(
-          screen.getAllByLabelText(i18nT('dashboard:loadingImpediments')).length
+          screen.getAllByLabelText(i18nT('dashboard:loadingImpediments')).length,
         ).toBeGreaterThan(0);
       });
     });
@@ -901,7 +902,7 @@ describe('Dashboard Component', () => {
         data: mockBurndownData,
       });
       (apiService.getImpediments as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Failed to load')
+        new Error('Failed to load'),
       );
 
       renderWithProviders(<Dashboard />);
@@ -910,11 +911,11 @@ describe('Dashboard Component', () => {
         () => {
           expect(
             screen.getByText((content) =>
-              content.includes(i18nT('dashboard:unableToLoadImpediments'))
-            )
+              content.includes(i18nT('dashboard:unableToLoadImpediments')),
+            ),
           ).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
     });
 
@@ -1022,7 +1023,7 @@ describe('Dashboard Component', () => {
         data: mockImpediments,
       });
       (apiService.getBurndownData as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Failed to load')
+        new Error('Failed to load'),
       );
 
       renderWithProviders(<Dashboard />);
@@ -1030,10 +1031,12 @@ describe('Dashboard Component', () => {
       await waitFor(
         () => {
           expect(
-            screen.getByText((content) => content.includes(i18nT('dashboard:unableToLoadBurndown')))
+            screen.getByText((content) =>
+              content.includes(i18nT('dashboard:unableToLoadBurndown')),
+            ),
           ).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
     });
   });
@@ -1202,7 +1205,7 @@ describe('Dashboard Component', () => {
         expect(screen.getByLabelText(i18nT('dashboard:viewAllDeveloperTasks'))).toBeInTheDocument();
         expect(screen.getByLabelText(i18nT('dashboard:viewAllTeamUpdates'))).toBeInTheDocument();
         expect(
-          screen.getByLabelText(i18nT('dashboard:viewAllOpenImpediments'))
+          screen.getByLabelText(i18nT('dashboard:viewAllOpenImpediments')),
         ).toBeInTheDocument();
       });
     });
@@ -1354,7 +1357,7 @@ describe('Dashboard Component', () => {
 
       expect(await screen.findByTestId('facilitation-panel-stub')).toBeInTheDocument();
       expect(
-        screen.getByRole('tab', { name: i18nT('dashboard:tabs.facilitation') })
+        screen.getByRole('tab', { name: i18nT('dashboard:tabs.facilitation') }),
       ).toHaveAttribute('aria-selected', 'true');
     });
 

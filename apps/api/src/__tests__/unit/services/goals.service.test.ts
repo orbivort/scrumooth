@@ -54,13 +54,14 @@ vi.mock('../../../utils/dbTransaction', () => ({
   TRANSACTION_CONFIG: { DEFAULT: { timeout: 10000 } },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 // Now import the service and other dependencies
 import { productGoalService } from '../../../services/goals.service.js';
 import prisma from '../../../utils/prisma.js';
 import { workflowService } from '../../../services/workflow.service.js';
 import { withTransaction } from '../../../utils/dbTransaction.js';
 import { NotFoundError, BadRequestError, ForbiddenError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 describe('ProductGoalService', () => {
   beforeEach(() => {
@@ -108,7 +109,7 @@ describe('ProductGoalService', () => {
         expect.objectContaining({
           where: { teamId },
           orderBy: [{ status: 'asc' }, { createdAt: 'desc' }],
-        })
+        }),
       );
     });
   });
@@ -137,7 +138,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.productGoal.findUnique).mockResolvedValue(null as any);
 
       await expect(productGoalService.getProductGoalById('non-existent-id')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -190,7 +191,7 @@ describe('ProductGoalService', () => {
           teamId: 'non-existent-team',
           title: 'New Goal',
           successMetrics: 'Reach the target',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -205,7 +206,7 @@ describe('ProductGoalService', () => {
           teamId: 'team-1',
           title: 'New Goal',
           successMetrics: 'Reach the target',
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -225,7 +226,7 @@ describe('ProductGoalService', () => {
           teamId: 'team-1',
           title: 'New Goal',
           successMetrics: 'Reach the target',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.PRODUCT_OWNER_ONLY_PRODUCT_GOAL,
@@ -257,7 +258,7 @@ describe('ProductGoalService', () => {
           title: 'New Goal',
           successMetrics: 'Reach the target',
           status: 'COMPLETED',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -283,7 +284,7 @@ describe('ProductGoalService', () => {
           title: 'New Goal',
           successMetrics: 'Reach the target',
           status: 'ACTIVE',
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -308,7 +309,7 @@ describe('ProductGoalService', () => {
           title: 'New Goal',
           successMetrics: 'Reach the target',
           status: 'ACTIVE',
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -328,7 +329,7 @@ describe('ProductGoalService', () => {
           teamId: 'team-1',
           title: 'New Goal',
           successMetrics: '   ',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.productGoal.create).not.toHaveBeenCalled();
@@ -360,7 +361,7 @@ describe('ProductGoalService', () => {
       expect(prisma.productGoal.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ successMetrics: 'Monthly active users +30%' }),
-        })
+        }),
       );
     });
   });
@@ -435,7 +436,7 @@ describe('ProductGoalService', () => {
         'NEW',
         'ACTIVE',
         userId,
-        ['PRODUCT_OWNER']
+        ['PRODUCT_OWNER'],
       );
     });
 
@@ -445,7 +446,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.productGoal.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        productGoalService.updateProductGoal('non-existent-id', userId, { title: 'New Title' })
+        productGoalService.updateProductGoal('non-existent-id', userId, { title: 'New Title' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -464,7 +465,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(null as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { title: 'Updated Title' })
+        productGoalService.updateProductGoal(goalId, userId, { title: 'Updated Title' }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -488,7 +489,7 @@ describe('ProductGoalService', () => {
       } as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { title: 'Updated Title' })
+        productGoalService.updateProductGoal(goalId, userId, { title: 'Updated Title' }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.PRODUCT_OWNER_ONLY_PRODUCT_GOAL,
@@ -522,7 +523,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.productGoal.count).mockResolvedValue(1 as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { status: 'ACTIVE' })
+        productGoalService.updateProductGoal(goalId, userId, { status: 'ACTIVE' }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.PRODUCT_GOAL_ALREADY_ACTIVE,
@@ -622,7 +623,7 @@ describe('ProductGoalService', () => {
       } as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { status: 'COMPLETED' })
+        productGoalService.updateProductGoal(goalId, userId, { status: 'COMPLETED' }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -651,7 +652,7 @@ describe('ProductGoalService', () => {
       } as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { status: 'ACTIVE' })
+        productGoalService.updateProductGoal(goalId, userId, { status: 'ACTIVE' }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -680,7 +681,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.productGoalSnapshot.findMany).mockResolvedValue([] as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { status: 'COMPLETED' })
+        productGoalService.updateProductGoal(goalId, userId, { status: 'COMPLETED' }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.PRODUCT_GOAL_EVIDENCE_REQUIRED,
@@ -720,7 +721,7 @@ describe('ProductGoalService', () => {
       ] as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { status: 'COMPLETED' })
+        productGoalService.updateProductGoal(goalId, userId, { status: 'COMPLETED' }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.PRODUCT_GOAL_EVIDENCE_REQUIRED,
@@ -789,7 +790,7 @@ describe('ProductGoalService', () => {
       } as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { status: 'ABANDONED' })
+        productGoalService.updateProductGoal(goalId, userId, { status: 'ABANDONED' }),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.productGoal.update).not.toHaveBeenCalled();
@@ -830,13 +831,13 @@ describe('ProductGoalService', () => {
       expect(prisma.productGoal.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.not.objectContaining({ reason: expect.anything() }),
-        })
+        }),
       );
       expect(workflowService.executeStatusChange).toHaveBeenCalledWith(
         expect.objectContaining({
           toStatus: 'ABANDONED',
           changeReason: 'Strategy shifted to the enterprise segment',
-        })
+        }),
       );
     });
 
@@ -861,7 +862,7 @@ describe('ProductGoalService', () => {
       } as any);
 
       await expect(
-        productGoalService.updateProductGoal(goalId, userId, { successMetrics: '   ' })
+        productGoalService.updateProductGoal(goalId, userId, { successMetrics: '   ' }),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.productGoal.update).not.toHaveBeenCalled();
@@ -913,7 +914,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.productBacklogItem.count).mockResolvedValue(3 as any);
 
       await expect(productGoalService.deleteProductGoal(goalId, userId)).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -923,7 +924,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.productGoal.findUnique).mockResolvedValue(null as any);
 
       await expect(productGoalService.deleteProductGoal('non-existent-id', userId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -941,7 +942,7 @@ describe('ProductGoalService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(null as any);
 
       await expect(productGoalService.deleteProductGoal(goalId, userId)).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
 

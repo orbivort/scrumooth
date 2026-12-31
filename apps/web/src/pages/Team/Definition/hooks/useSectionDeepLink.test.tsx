@@ -9,6 +9,7 @@
  */
 import React from 'react';
 import { vi, afterEach, beforeEach, describe, expect, it } from 'vitest';
+
 import { screen, waitFor, renderWithProviders } from '../../../../test-utils';
 
 import {
@@ -68,7 +69,7 @@ interface RectSpec {
  */
 const mockGeometry = (rects: Record<string, RectSpec>): void => {
   vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
-    this: Element
+    this: Element,
   ): DOMRect {
     const key = this.id || (this.hasAttribute('data-app-topbar') ? 'topbar' : '');
     const spec = rects[key] ?? {};
@@ -212,7 +213,7 @@ describe('useSectionDeepLink', () => {
     window.dispatchEvent(new Event('scroll'));
 
     await waitFor(() =>
-      expect(screen.getByTestId('active-section')).toHaveTextContent('definition-of-ready')
+      expect(screen.getByTestId('active-section')).toHaveTextContent('definition-of-ready'),
     );
   });
 

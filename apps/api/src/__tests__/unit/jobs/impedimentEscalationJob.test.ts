@@ -66,7 +66,7 @@ describe('impedimentEscalationJob', () => {
 
       expect(mockSchedule).not.toHaveBeenCalled();
       expect(mockError).toHaveBeenCalledWith(
-        'Invalid cron expression for impediment escalation: 0 6 * * *'
+        'Invalid cron expression for impediment escalation: 0 6 * * *',
       );
     });
 
@@ -87,7 +87,7 @@ describe('impedimentEscalationJob', () => {
 
       expect(mockInfo).toHaveBeenCalledWith(
         'Escalated aged impediments to their Scrum Masters',
-        expect.objectContaining({ escalated: 3, thresholdDays: 7 })
+        expect.objectContaining({ escalated: 3, thresholdDays: 7 }),
       );
     });
 
@@ -98,7 +98,7 @@ describe('impedimentEscalationJob', () => {
 
       expect(mockInfo).not.toHaveBeenCalledWith(
         'Escalated aged impediments to their Scrum Masters',
-        expect.anything()
+        expect.anything(),
       );
     });
 

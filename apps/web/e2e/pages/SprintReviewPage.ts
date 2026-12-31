@@ -21,13 +21,13 @@ export class SprintReviewPage extends BasePage {
     this.reviewList = page.locator('[class*="review-list"], [class*="sprint-reviews"]');
     this.reviewCard = page.locator('[class*="review-card"], [class*="sprint-review-item"]');
     this.createModal = page.locator(
-      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))'
+      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))',
     );
     this.feedbackModal = page.locator(
-      '[class*="feedback-modal"], [class*="modal"]:has(h2:has-text("Feedback"))'
+      '[class*="feedback-modal"], [class*="modal"]:has(h2:has-text("Feedback"))',
     );
     this.adjustmentModal = page.locator(
-      '[class*="adjustment-modal"], [class*="modal"]:has(h2:has-text("Adjustment"))'
+      '[class*="adjustment-modal"], [class*="modal"]:has(h2:has-text("Adjustment"))',
     );
     this.emptyState = page.locator('[class*="empty-state"]').first();
     this.searchInput = page.locator('input[type="search"], input[placeholder*="search" i]');

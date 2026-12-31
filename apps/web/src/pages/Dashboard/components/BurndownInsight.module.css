@@ -161,7 +161,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .insight-container,
   .insight-forecast-note {
     border-width: var(--border-width-2);

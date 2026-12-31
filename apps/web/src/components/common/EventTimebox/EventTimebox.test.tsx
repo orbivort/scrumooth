@@ -3,10 +3,11 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import { initTestI18n } from '@/test-utils';
+import type { TimeboxState } from '../../../types';
 
 import { EventTimebox } from './EventTimebox';
-import type { TimeboxState } from '../../../types';
+
+import { initTestI18n } from '@/test-utils';
 
 const { currentRole, currentTeamId, mockStore } = vi.hoisted(() => {
   const currentRole = { value: 'scrum_master' };
@@ -113,7 +114,7 @@ describe('EventTimebox Component', () => {
     await screen.findByText('Idle');
     expect(timeboxServiceMock.getTimebox).toHaveBeenCalledWith(
       'dailyScrum',
-      expect.objectContaining({ teamId: 'team-1', sprintId: 'sprint-1' })
+      expect.objectContaining({ teamId: 'team-1', sprintId: 'sprint-1' }),
     );
   });
 
@@ -169,7 +170,7 @@ describe('EventTimebox Component', () => {
     renderWithClient(<EventTimebox event="dailyScrum" sprintId="sprint-1" />);
 
     await waitFor(() =>
-      expect(screen.getByRole('timer')).toHaveAttribute('aria-label', 'Time remaining: 2:00:00')
+      expect(screen.getByRole('timer')).toHaveAttribute('aria-label', 'Time remaining: 2:00:00'),
     );
   });
 

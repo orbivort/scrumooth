@@ -3,10 +3,12 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import {
@@ -15,7 +17,6 @@ import {
   createI18nTestUser,
   getTranslatedMessage,
 } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 // Helper to generate unique test identifier
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
@@ -26,7 +27,7 @@ describe('Notifications Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -47,7 +48,7 @@ describe('Notifications Integration Tests', () => {
   // Helper to login and get cookies
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -70,7 +71,7 @@ describe('Notifications Integration Tests', () => {
     userId: string,
     type: 'TEAM_INVITATION' | 'TASK_ASSIGNMENT' | 'DAILY_SCRUM_SIGNAL' = 'TASK_ASSIGNMENT',
     title: string = 'Test Notification',
-    isRead: boolean = false
+    isRead: boolean = false,
   ) => {
     const notificationId = generateUUIDv7();
     const notification = await prisma.notification.create({
@@ -487,7 +488,7 @@ describe('Notifications Integration Tests', () => {
           : response.body.data?.notifications || [];
 
         const teamNotification = notifications.find(
-          (n: { type: string }) => n.type === 'TEAM_INVITATION'
+          (n: { type: string }) => n.type === 'TEAM_INVITATION',
         );
         expect(teamNotification).toBeDefined();
 

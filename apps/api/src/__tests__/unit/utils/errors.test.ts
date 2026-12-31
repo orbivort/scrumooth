@@ -1,4 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
+import { type Request, type Response, type NextFunction } from 'express';
+
 import {
   AppError,
   BadRequestError,
@@ -26,7 +28,6 @@ import {
   asyncHandler,
   formatValidationErrors,
 } from '../../../utils/errors.js';
-import { type Request, type Response, type NextFunction } from 'express';
 
 describe('Error Utilities', () => {
   describe('AppError', () => {

@@ -264,7 +264,7 @@
 }
 
 .adjustment-form-body .form-group select.action-type-select {
-  padding-left: var(--space-10);
+  padding-inline-start: var(--space-10);
 }
 
 .adjustment-form-footer {
@@ -401,7 +401,7 @@
 
 .required-asterisk {
   color: var(--color-error-600);
-  margin-left: 2px;
+  margin-inline-start: 2px;
 }
 
 .form-group input.error,

@@ -1,6 +1,8 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SharedDefinitionOfDone, TeamGroupDetail, TeamGroupSummary } from '@scrumooth/shared';
+
 import {
   i18nT,
   initTestI18n,
@@ -9,8 +11,6 @@ import {
   waitFor,
   within,
 } from '../../../test-utils';
-import type { SharedDefinitionOfDone, TeamGroupDetail, TeamGroupSummary } from '@scrumooth/shared';
-
 import { teamGroupService } from '../../../services';
 
 import { TeamGroupsPage } from './index';
@@ -166,11 +166,11 @@ describe('TeamGroupsPage', () => {
       expect(within(roster).getByText('Checkout team')).toBeInTheDocument();
       expect(
         within(roster).getByText(
-          i18nT('settings:teamGroups.roster.drift', { adopted: 1, current: 3 })
-        )
+          i18nT('settings:teamGroups.roster.drift', { adopted: 1, current: 3 }),
+        ),
       ).toBeInTheDocument();
       expect(
-        within(roster).getByText(i18nT('settings:teamGroups.roster.inStep'))
+        within(roster).getByText(i18nT('settings:teamGroups.roster.inStep')),
       ).toBeInTheDocument();
     });
   });
@@ -180,15 +180,15 @@ describe('TeamGroupsPage', () => {
       renderPage();
 
       await userEvent.click(
-        await screen.findByRole('button', { name: i18nT('settings:teamGroups.newGroup') })
+        await screen.findByRole('button', { name: i18nT('settings:teamGroups.newGroup') }),
       );
 
       await userEvent.type(
         screen.getByPlaceholderText(i18nT('settings:teamGroups.form.namePlaceholder')),
-        'Payments product'
+        'Payments product',
       );
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.create') })
+        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.create') }),
       );
 
       await waitFor(() => {
@@ -204,18 +204,18 @@ describe('TeamGroupsPage', () => {
       renderPage();
 
       await userEvent.click(
-        await screen.findByRole('button', { name: i18nT('settings:teamGroups.newGroup') })
+        await screen.findByRole('button', { name: i18nT('settings:teamGroups.newGroup') }),
       );
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.create') })
+        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.create') }),
       );
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
-        i18nT('settings:teamGroups.form.nameRequired')
+        i18nT('settings:teamGroups.form.nameRequired'),
       );
       expect(teamGroupService.createGroup).not.toHaveBeenCalled();
       expect(
-        screen.getByPlaceholderText(i18nT('settings:teamGroups.form.namePlaceholder'))
+        screen.getByPlaceholderText(i18nT('settings:teamGroups.form.namePlaceholder')),
       ).toHaveFocus();
     });
 
@@ -225,19 +225,19 @@ describe('TeamGroupsPage', () => {
       renderPage();
 
       await userEvent.click(
-        await screen.findByRole('button', { name: i18nT('settings:teamGroups.newGroup') })
+        await screen.findByRole('button', { name: i18nT('settings:teamGroups.newGroup') }),
       );
       await userEvent.type(
         screen.getByPlaceholderText(i18nT('settings:teamGroups.form.namePlaceholder')),
-        'Payments product'
+        'Payments product',
       );
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.create') })
+        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.create') }),
       );
 
       expect(await screen.findByRole('alert')).toHaveTextContent('Refused.');
       expect(
-        screen.getByPlaceholderText(i18nT('settings:teamGroups.form.namePlaceholder'))
+        screen.getByPlaceholderText(i18nT('settings:teamGroups.form.namePlaceholder')),
       ).toHaveValue('Payments product');
     });
 
@@ -245,16 +245,16 @@ describe('TeamGroupsPage', () => {
       renderPage(selectPayments);
 
       await userEvent.click(
-        await screen.findByRole('button', { name: i18nT('settings:teamGroups.detail.rename') })
+        await screen.findByRole('button', { name: i18nT('settings:teamGroups.detail.rename') }),
       );
 
       const nameInput = screen.getByPlaceholderText(
-        i18nT('settings:teamGroups.form.namePlaceholder')
+        i18nT('settings:teamGroups.form.namePlaceholder'),
       );
       await userEvent.clear(nameInput);
       await userEvent.type(nameInput, 'Payments');
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.save') })
+        screen.getByRole('button', { name: i18nT('settings:teamGroups.form.save') }),
       );
 
       await waitFor(() => {
@@ -269,7 +269,7 @@ describe('TeamGroupsPage', () => {
       renderPage(selectOnboarding);
 
       await userEvent.click(
-        await screen.findByRole('button', { name: i18nT('settings:teamGroups.detail.delete') })
+        await screen.findByRole('button', { name: i18nT('settings:teamGroups.detail.delete') }),
       );
       await userEvent.click(screen.getByRole('button', { name: i18nT('common:confirm') }));
 
@@ -287,7 +287,7 @@ describe('TeamGroupsPage', () => {
 
       expect(deleteButton).toBeDisabled();
       expect(
-        screen.getByText(i18nT('settings:teamGroups.detail.deleteBlocked'))
+        screen.getByText(i18nT('settings:teamGroups.detail.deleteBlocked')),
       ).toBeInTheDocument();
       expect(teamGroupService.deleteGroup).not.toHaveBeenCalled();
     });
@@ -299,7 +299,7 @@ describe('TeamGroupsPage', () => {
 
       // The commitment is stated with the version in force...
       expect(
-        await screen.findByText(i18nT('settings:teamGroups.sharedDoD.title'))
+        await screen.findByText(i18nT('settings:teamGroups.sharedDoD.title')),
       ).toBeInTheDocument();
 
       const commitment = screen.getByRole('region', {
@@ -307,12 +307,12 @@ describe('TeamGroupsPage', () => {
       });
       expect(within(commitment).getByText('v3')).toBeInTheDocument();
       expect(
-        within(commitment).getByText(i18nT('settings:teamGroups.sharedDoD.delegated'))
+        within(commitment).getByText(i18nT('settings:teamGroups.sharedDoD.delegated')),
       ).toBeInTheDocument();
 
       // ...and the change is made where the criteria and the Sprint they gate are in view.
       expect(
-        screen.getByRole('link', { name: i18nT('settings:teamGroups.sharedDoD.openAction') })
+        screen.getByRole('link', { name: i18nT('settings:teamGroups.sharedDoD.openAction') }),
       ).toHaveAttribute('href', '/team?tab=definition#definition-of-done');
     });
 
@@ -324,23 +324,23 @@ describe('TeamGroupsPage', () => {
       // A second editor here would be a second answer to "where do I change our Definition of Done?",
       // and the only one a reader would find by looking under Settings.
       expect(
-        screen.queryByRole('button', { name: i18nT('settings:teamGroups.sharedDoD.edit') })
+        screen.queryByRole('button', { name: i18nT('settings:teamGroups.sharedDoD.edit') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByLabelText(i18nT('settings:definitionEditor.ariaLabels.itemDescription'))
+        screen.queryByLabelText(i18nT('settings:definitionEditor.ariaLabels.itemDescription')),
       ).not.toBeInTheDocument();
       expect(teamGroupService.updateSharedDefinitionOfDone).not.toHaveBeenCalled();
     });
 
     it('should be readable but not editable by someone who leads none of the teams', async () => {
       vi.mocked(teamGroupService.getGroup).mockRejectedValue(
-        gateRefusal('GATE_TEAM_GROUP_MEMBERS_ONLY')
+        gateRefusal('GATE_TEAM_GROUP_MEMBERS_ONLY'),
       );
 
       renderPage(selectPayments);
 
       expect(
-        await screen.findByText(i18nT('settings:teamGroups.detail.readOnlyNotice'))
+        await screen.findByText(i18nT('settings:teamGroups.detail.readOnlyNotice')),
       ).toBeInTheDocument();
       // The commitment is still readable -- the refusal is of the roster, not of the agreement.
       const commitment = screen.getByRole('region', {
@@ -349,10 +349,10 @@ describe('TeamGroupsPage', () => {
       expect(within(commitment).getByText('v3')).toBeInTheDocument();
 
       expect(
-        screen.queryByRole('button', { name: i18nT('settings:teamGroups.detail.rename') })
+        screen.queryByRole('button', { name: i18nT('settings:teamGroups.detail.rename') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('settings:teamGroups.detail.delete') })
+        screen.queryByRole('button', { name: i18nT('settings:teamGroups.detail.delete') }),
       ).not.toBeInTheDocument();
     });
 
@@ -362,7 +362,7 @@ describe('TeamGroupsPage', () => {
       renderPage(selectPayments);
 
       expect(
-        await screen.findByText(i18nT('settings:teamGroups.groupLoadError'))
+        await screen.findByText(i18nT('settings:teamGroups.groupLoadError')),
       ).toBeInTheDocument();
       expect(teamGroupService.getSharedDefinitionOfDone).not.toHaveBeenCalled();
     });

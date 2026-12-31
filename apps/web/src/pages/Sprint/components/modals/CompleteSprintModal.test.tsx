@@ -1,7 +1,8 @@
 import React from 'react';
-import { screen, renderWithProviders, initTestI18n, i18nT } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
+
+import { screen, renderWithProviders, initTestI18n, i18nT } from '../../../../test-utils';
 
 import { CompleteSprintModal, type CompleteSprintModalProps } from './CompleteSprintModal';
 
@@ -64,8 +65,8 @@ describe('CompleteSprintModal', () => {
       expect(screen.getByText(i18nT('sprint:completeSprint.incompleteWork'))).toBeInTheDocument();
       expect(
         screen.getByText(
-          i18nT('sprint:completeSprint.incompleteWorkDetails', { taskCount: 2, pbiCount: 2 })
-        )
+          i18nT('sprint:completeSprint.incompleteWorkDetails', { taskCount: 2, pbiCount: 2 }),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -111,7 +112,7 @@ describe('CompleteSprintModal', () => {
           sprintStats={{ ...defaultProps.sprintStats, totalTasks: 0, doneTasks: 0 }}
           incompleteTasks={[]}
           incompleteTasksCount={0}
-        />
+        />,
       );
 
       // Both total and completed tasks show 0
@@ -123,7 +124,7 @@ describe('CompleteSprintModal', () => {
   describe('Error State', () => {
     it('should display error message when present', () => {
       renderWithProviders(
-        <CompleteSprintModal {...defaultProps} completeSprintError="Failed to complete sprint" />
+        <CompleteSprintModal {...defaultProps} completeSprintError="Failed to complete sprint" />,
       );
 
       // Look for the error message specifically
@@ -156,7 +157,7 @@ describe('CompleteSprintModal', () => {
       const user = userEvent.setup();
 
       renderWithProviders(
-        <CompleteSprintModal {...defaultProps} onManageBacklog={onManageBacklog} />
+        <CompleteSprintModal {...defaultProps} onManageBacklog={onManageBacklog} />,
       );
 
       const manageButton = screen.getByText('Manage Backlog');
@@ -239,10 +240,12 @@ describe('CompleteSprintModal', () => {
       renderWithProviders(<CompleteSprintModal {...impedimentsProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint:completeSprint.outstandingImpediments'))
+        screen.getByText(i18nT('sprint:completeSprint.outstandingImpediments')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:completeSprint.outstandingImpedimentsDetails', { count: 2 }))
+        screen.getByText(
+          i18nT('sprint:completeSprint.outstandingImpedimentsDetails', { count: 2 }),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -287,11 +290,11 @@ describe('CompleteSprintModal', () => {
           {...defaultProps}
           outstandingImpediments={manyImpediments}
           outstandingImpedimentsCount={7}
-        />
+        />,
       );
 
       expect(
-        screen.getByText(i18nT('sprint:completeSprint.moreImpediments', { count: 2 }))
+        screen.getByText(i18nT('sprint:completeSprint.moreImpediments', { count: 2 })),
       ).toBeInTheDocument();
     });
 
@@ -300,7 +303,7 @@ describe('CompleteSprintModal', () => {
       const user = userEvent.setup();
 
       renderWithProviders(
-        <CompleteSprintModal {...impedimentsProps} onViewImpediments={onViewImpediments} />
+        <CompleteSprintModal {...impedimentsProps} onViewImpediments={onViewImpediments} />,
       );
 
       const viewButton = screen.getByText('View Impediments');
@@ -367,7 +370,7 @@ describe('CompleteSprintModal', () => {
       const user = userEvent.setup();
 
       renderWithProviders(
-        <CompleteSprintModal {...allClearProps} onCompleteSprint={onCompleteSprint} />
+        <CompleteSprintModal {...allClearProps} onCompleteSprint={onCompleteSprint} />,
       );
 
       const completeButton = screen.getByRole('button', { name: /Complete Sprint/i });
@@ -425,23 +428,23 @@ describe('CompleteSprintModal', () => {
       renderWithProviders(<CompleteSprintModal {...defaultProps} isReviewCompleted={false} />);
 
       expect(
-        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintReview'))
+        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintReview')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintReviewDetails'))
+        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintReviewDetails')),
       ).toBeInTheDocument();
     });
 
     it('should show Sprint Retrospective warning when retrospective is not completed', () => {
       renderWithProviders(
-        <CompleteSprintModal {...defaultProps} isRetrospectiveCompleted={false} />
+        <CompleteSprintModal {...defaultProps} isRetrospectiveCompleted={false} />,
       );
 
       expect(
-        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintRetrospective'))
+        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintRetrospective')),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintRetrospectiveDetails'))
+        screen.getByText(i18nT('sprint:completeSprint.incompleteSprintRetrospectiveDetails')),
       ).toBeInTheDocument();
     });
 
@@ -455,7 +458,7 @@ describe('CompleteSprintModal', () => {
 
     it('should disable Complete Sprint button when retrospective is not completed', () => {
       renderWithProviders(
-        <CompleteSprintModal {...defaultProps} isRetrospectiveCompleted={false} />
+        <CompleteSprintModal {...defaultProps} isRetrospectiveCompleted={false} />,
       );
 
       const completeButton = screen.getByRole('button', { name: /Complete Sprint/i });
@@ -472,7 +475,7 @@ describe('CompleteSprintModal', () => {
           outstandingImpediments={[]}
           outstandingImpedimentsCount={0}
           isReviewCompleted={false}
-        />
+        />,
       );
 
       expect(screen.queryByText(/All tasks are complete/)).not.toBeInTheDocument();
@@ -487,7 +490,7 @@ describe('CompleteSprintModal', () => {
           {...defaultProps}
           isReviewCompleted={false}
           onViewSprintReview={onViewSprintReview}
-        />
+        />,
       );
 
       const viewButton = screen.getByText('View Sprint Review');
@@ -505,7 +508,7 @@ describe('CompleteSprintModal', () => {
           {...defaultProps}
           isRetrospectiveCompleted={false}
           onViewRetrospective={onViewRetrospective}
-        />
+        />,
       );
 
       const viewButton = screen.getByText('View Retrospective');
@@ -518,10 +521,10 @@ describe('CompleteSprintModal', () => {
       renderWithProviders(<CompleteSprintModal {...defaultProps} />);
 
       expect(
-        screen.queryByText(i18nT('sprint:completeSprint.incompleteSprintReview'))
+        screen.queryByText(i18nT('sprint:completeSprint.incompleteSprintReview')),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByText(i18nT('sprint:completeSprint.incompleteSprintRetrospective'))
+        screen.queryByText(i18nT('sprint:completeSprint.incompleteSprintRetrospective')),
       ).not.toBeInTheDocument();
     });
 
@@ -547,28 +550,28 @@ describe('CompleteSprintModal', () => {
           outstandingImpedimentsCount={1}
           isReviewCompleted={false}
           isRetrospectiveCompleted={false}
-        />
+        />,
       );
 
       const outstandingImpediments = screen.getByText(
-        i18nT('sprint:completeSprint.outstandingImpediments')
+        i18nT('sprint:completeSprint.outstandingImpediments'),
       );
       const incompleteWork = screen.getByText(i18nT('sprint:completeSprint.incompleteWork'));
       const incompleteReview = screen.getByText(
-        i18nT('sprint:completeSprint.incompleteSprintReview')
+        i18nT('sprint:completeSprint.incompleteSprintReview'),
       );
       const incompleteRetrospective = screen.getByText(
-        i18nT('sprint:completeSprint.incompleteSprintRetrospective')
+        i18nT('sprint:completeSprint.incompleteSprintRetrospective'),
       );
 
       expect(outstandingImpediments.compareDocumentPosition(incompleteWork)).toBe(
-        Node.DOCUMENT_POSITION_FOLLOWING
+        Node.DOCUMENT_POSITION_FOLLOWING,
       );
       expect(incompleteWork.compareDocumentPosition(incompleteReview)).toBe(
-        Node.DOCUMENT_POSITION_FOLLOWING
+        Node.DOCUMENT_POSITION_FOLLOWING,
       );
       expect(incompleteReview.compareDocumentPosition(incompleteRetrospective)).toBe(
-        Node.DOCUMENT_POSITION_FOLLOWING
+        Node.DOCUMENT_POSITION_FOLLOWING,
       );
     });
   });

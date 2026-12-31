@@ -1,6 +1,7 @@
 // Consent Controller for GDPR Article 7 Compliance
 
 import { type Request, type Response } from 'express';
+
 import { consentService } from '../services/consent.service.js';
 import {
   asyncHandler,
@@ -10,7 +11,10 @@ import {
 } from '../utils/errors.js';
 import { logger } from '../utils/logger.js';
 import { getParamValue } from '../utils/validation.js';
-import type { RecordConsentInput, GetConsentHistoryQuery } from '../validations/consent.validation.js';
+import type {
+  RecordConsentInput,
+  GetConsentHistoryQuery,
+} from '../validations/consent.validation.js';
 
 export const recordConsent = asyncHandler(async (req: Request, res: Response) => {
   const userId = req.userId;
@@ -41,7 +45,7 @@ export const recordConsent = asyncHandler(async (req: Request, res: Response) =>
       action: record.action,
       createdAt: record.createdAt.toISOString(),
       message: 'Consent recorded successfully',
-    })
+    }),
   );
 });
 
@@ -72,7 +76,7 @@ export const getConsentHistory = asyncHandler(async (req: Request, res: Response
         offset,
         total: history.length,
       },
-    })
+    }),
   );
 });
 
@@ -89,7 +93,7 @@ export const getLatestConsent = asyncHandler(async (req: Request, res: Response)
       createSuccessResponse({
         consent: null,
         message: 'No consent record found',
-      })
+      }),
     );
     return;
   }
@@ -103,7 +107,7 @@ export const getLatestConsent = asyncHandler(async (req: Request, res: Response)
         version: consent.version,
         createdAt: consent.createdAt.toISOString(),
       },
-    })
+    }),
   );
 });
 
@@ -125,7 +129,7 @@ export const withdrawConsent = asyncHandler(async (req: Request, res: Response) 
       action: record.action,
       createdAt: record.createdAt.toISOString(),
       message: 'Consent withdrawn successfully',
-    })
+    }),
   );
 });
 
@@ -143,7 +147,7 @@ export const getAnonymousConsent = asyncHandler(async (req: Request, res: Respon
       createSuccessResponse({
         consent: null,
         message: 'No consent record found',
-      })
+      }),
     );
     return;
   }
@@ -157,6 +161,6 @@ export const getAnonymousConsent = asyncHandler(async (req: Request, res: Respon
         version: consent.version,
         createdAt: consent.createdAt.toISOString(),
       },
-    })
+    }),
   );
 });

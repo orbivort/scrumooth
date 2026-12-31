@@ -297,6 +297,9 @@ pnpm-lock.yaml
 # Third-party/vendor files
 vendor/
 
+# Generated service worker (kept in sync with the installed MSW version)
+apps/web/public/mockServiceWorker.js
+
 # -----------------------------------------------------------------------------
 # Project Specific
 # -----------------------------------------------------------------------------

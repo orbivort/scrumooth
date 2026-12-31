@@ -19,7 +19,7 @@ vi.mock('../../../../hooks', async (importOriginal) => {
 
 const makeGroup = (
   data: DoDComplianceReport | null,
-  overrides: Partial<ArtifactGroup<DoDComplianceReport>> = {}
+  overrides: Partial<ArtifactGroup<DoDComplianceReport>> = {},
 ): ArtifactGroup<DoDComplianceReport> => ({
   data,
   isLoading: false,
@@ -62,7 +62,7 @@ describe('DefinitionOfDoneCard', () => {
 
     expect(screen.getByRole('img')).toHaveAttribute(
       'aria-label',
-      "75% of the Sprint's items meet the Definition of Done (3 of 4)"
+      "75% of the Sprint's items meet the Definition of Done (3 of 4)",
     );
   });
 
@@ -71,7 +71,7 @@ describe('DefinitionOfDoneCard', () => {
       <DefinitionOfDoneCard
         group={makeGroup({ ...report, failedCompliance: 1, complianceRate: 50 })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('not compliant')).toBeInTheDocument();
@@ -82,7 +82,7 @@ describe('DefinitionOfDoneCard', () => {
       <DefinitionOfDoneCard
         group={makeGroup({ ...report, totalPBIs: 0, complianceRate: 0, pendingVerification: 0 })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('No items in this Sprint')).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe('DefinitionOfDoneCard', () => {
 
   it('explains that the DoD gate needs an active Sprint', () => {
     renderWithProviders(
-      <DefinitionOfDoneCard group={makeGroup(null, { isEnabled: false })} onRetry={vi.fn()} />
+      <DefinitionOfDoneCard group={makeGroup(null, { isEnabled: false })} onRetry={vi.fn()} />,
     );
 
     expect(screen.getByText('No active Sprint')).toBeInTheDocument();
@@ -98,12 +98,12 @@ describe('DefinitionOfDoneCard', () => {
 
   it('shows a loading state while compliance is fetched', () => {
     renderWithProviders(
-      <DefinitionOfDoneCard group={makeGroup(null, { isLoading: true })} onRetry={vi.fn()} />
+      <DefinitionOfDoneCard group={makeGroup(null, { isLoading: true })} onRetry={vi.fn()} />,
     );
 
     // LoadingState renders nested status regions (outer wrapper + skeleton list).
     expect(
-      screen.getAllByRole('status', { name: /Loading Definition of Done compliance/i }).length
+      screen.getAllByRole('status', { name: /Loading Definition of Done compliance/i }).length,
     ).toBeGreaterThan(0);
   });
 
@@ -113,7 +113,7 @@ describe('DefinitionOfDoneCard', () => {
       <DefinitionOfDoneCard
         group={makeGroup(null, { isError: true, error: new Error('boom') })}
         onRetry={onRetry}
-      />
+      />,
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Unable to load Definition of Done.');
@@ -128,7 +128,7 @@ describe('DefinitionOfDoneCard', () => {
     renderWithProviders(<DefinitionOfDoneCard group={makeGroup(report)} onRetry={vi.fn()} />);
 
     expect(
-      screen.getByRole('link', { name: 'Open team definitions to review the Definition of Done' })
+      screen.getByRole('link', { name: 'Open team definitions to review the Definition of Done' }),
     ).toHaveAttribute('href', '/team?tab=definition');
   });
 });

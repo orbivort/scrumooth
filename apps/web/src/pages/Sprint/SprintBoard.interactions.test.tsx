@@ -9,6 +9,7 @@
  * internals.
  */
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   renderWithProviders,
@@ -17,7 +18,6 @@ import {
   fireEvent,
   initTestI18n,
 } from '../../test-utils';
-
 import { useTeamStore } from '../../store';
 import { TaskStatus, type Task, type Sprint } from '../../types';
 import {
@@ -61,7 +61,7 @@ const H = vi.hoisted(() => ({
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
   useAuthStore: vi.fn((selector: (s: { user: { id: string } }) => unknown) =>
-    selector({ user: { id: 'user-1' } })
+    selector({ user: { id: 'user-1' } }),
   ),
 }));
 
@@ -251,7 +251,7 @@ const renderBoard = async (data: Record<string, unknown> = buildData()) => {
       H.mutationOpts = opts;
       H.mutations = mutationsObj;
       return mutationsObj;
-    }
+    },
   );
   (hooks.useTaskFormValidation as ReturnType<typeof vi.fn>).mockImplementation(
     (opts: Record<string, unknown>) => {
@@ -261,7 +261,7 @@ const renderBoard = async (data: Record<string, unknown> = buildData()) => {
         validateAndPrepareTransition,
         getAvailableTransitions: vi.fn(() => [TaskStatus.IN_PROGRESS, TaskStatus.DONE]),
       };
-    }
+    },
   );
   (hooks.useDragAndDrop as ReturnType<typeof vi.fn>).mockImplementation(
     (opts: Record<string, unknown>) => {
@@ -275,7 +275,7 @@ const renderBoard = async (data: Record<string, unknown> = buildData()) => {
         handleDragOver: vi.fn(),
         handleDragLeave: vi.fn(),
       };
-    }
+    },
   );
   (hooks.useKeyboardNavigation as ReturnType<typeof vi.fn>).mockImplementation(
     (opts: Record<string, unknown>) => {
@@ -288,7 +288,7 @@ const renderBoard = async (data: Record<string, unknown> = buildData()) => {
         keyboardDropTargetStatus: null,
         handleKeyDown: vi.fn(),
       };
-    }
+    },
   );
   (hooks.useFocusTrap as ReturnType<typeof vi.fn>).mockReturnValue(undefined);
 
@@ -369,7 +369,7 @@ describe('SprintBoard interactions', () => {
         filteredTasks: [doneTask],
         tasksByStatus: { todo: [], in_progress: [], review: [], done: [doneTask] },
         impediments: [],
-      })
+      }),
     );
 
     call(H.header, 'onCompleteSprint');
@@ -484,7 +484,7 @@ describe('SprintBoard interactions', () => {
         tasks: [bareTask],
         filteredTasks: [bareTask],
         tasksByStatus: { todo: [bareTask], in_progress: [], review: [], done: [] },
-      })
+      }),
     );
 
     call(kanban(TaskStatus.TODO), 'onTaskClick', bareTask);

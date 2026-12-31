@@ -45,19 +45,19 @@ export class BacklogPage extends BasePage {
     this.couldHaveColumn = page.locator('[class*="could-have"], [data-priority="could"]').first();
     this.wontHaveColumn = page.locator('[class*="wont-have"], [data-priority="wont"]').first();
     this.createModal = page.locator(
-      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))'
+      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))',
     );
     this.editModal = page.locator(
-      '[class*="edit-modal"], [class*="modal"]:has(h2:has-text("Edit"))'
+      '[class*="edit-modal"], [class*="modal"]:has(h2:has-text("Edit"))',
     );
     this.detailModal = page.locator(
-      '[class*="detail-modal"], [class*="modal"]:has(h2:has-text("Details"))'
+      '[class*="detail-modal"], [class*="modal"]:has(h2:has-text("Details"))',
     );
     this.deleteModal = page.locator(
-      '[class*="delete-modal"], [class*="modal"]:has(h2:has-text("Delete"))'
+      '[class*="delete-modal"], [class*="modal"]:has(h2:has-text("Delete"))',
     );
     this.validationModal = page.locator(
-      '[class*="validation-modal"], [class*="modal"]:has(h2:has-text("Validation"))'
+      '[class*="validation-modal"], [class*="modal"]:has(h2:has-text("Validation"))',
     );
     this.emptyState = page.locator('[class*="empty-state"]').first();
     this.activeGoalBanner = page.locator('[class*="active-goal"], [class*="goal-banner"]');
@@ -103,7 +103,7 @@ export class BacklogPage extends BasePage {
   async getItemByTitle(title: string): Promise<Locator> {
     return this.page
       .locator(
-        `[class*="backlog-item"]:has-text("${title}"), [class*="product-item"]:has-text("${title}")`
+        `[class*="backlog-item"]:has-text("${title}"), [class*="product-item"]:has-text("${title}")`,
       )
       .first();
   }

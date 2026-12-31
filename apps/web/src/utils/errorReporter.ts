@@ -64,7 +64,7 @@ export interface ErrorReporter {
   captureMessage: (
     message: string,
     level?: 'info' | 'warning' | 'error',
-    context?: ErrorContext
+    context?: ErrorContext,
   ) => void;
   setUser: (user: ErrorReporterUser | null) => void;
   setContext: (key: string, context: Record<string, unknown>) => void;
@@ -117,7 +117,7 @@ const redactSensitiveData = (obj: unknown, depth = 0): unknown => {
 
     // Check if the key is sensitive
     const isSensitive = SENSITIVE_FIELDS.some(
-      (field) => lowerKey === field.toLowerCase() || lowerKey.includes(field.toLowerCase())
+      (field) => lowerKey === field.toLowerCase() || lowerKey.includes(field.toLowerCase()),
     );
 
     if (isSensitive) {
@@ -204,14 +204,14 @@ export class ConsoleErrorReporter implements ErrorReporter {
         error: redactedError,
         tags: enrichedContext.tags,
         extra: enrichedContext.extra,
-      }
+      },
     );
   }
 
   captureMessage(
     message: string,
     level: 'info' | 'warning' | 'error' = 'info',
-    context?: ErrorContext
+    context?: ErrorContext,
   ): void {
     const enrichedContext = enrichErrorContext(context);
     const redactedMessage = redactSensitiveData(message) as string;
@@ -240,7 +240,7 @@ export class ConsoleErrorReporter implements ErrorReporter {
       {
         tags: enrichedContext.tags,
         extra: enrichedContext.extra,
-      }
+      },
     );
   }
 
@@ -328,7 +328,7 @@ export class SentryErrorReporter implements ErrorReporter {
   captureMessage(
     message: string,
     level: 'info' | 'warning' | 'error' = 'info',
-    context?: ErrorContext
+    context?: ErrorContext,
   ): void {
     const enrichedContext = enrichErrorContext(context);
     const redactedMessage = redactSensitiveData(message) as string;
@@ -415,7 +415,7 @@ class CompositeErrorReporter implements ErrorReporter {
   captureMessage(
     message: string,
     level: 'info' | 'warning' | 'error' = 'info',
-    context?: ErrorContext
+    context?: ErrorContext,
   ): void {
     this.reporters.forEach((reporter) => {
       try {

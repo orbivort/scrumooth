@@ -1,11 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { renderWithProviders, screen, initTestI18n, waitFor, act } from '../test-utils';
 import userEvent from '@testing-library/user-event';
 
-import { TeamProvider, TeamInitializer, useTeamContext } from './TeamContext';
+import { renderWithProviders, screen, initTestI18n, waitFor, act } from '../test-utils';
 import { useAuthStore } from '../store';
 import * as useTeamStateModule from '../hooks/useTeamState';
 import type { Team } from '../types';
+
+import { TeamProvider, TeamInitializer, useTeamContext } from './TeamContext';
 
 // Mock hooks and modules
 vi.mock('../hooks/useTeamState');
@@ -31,7 +32,7 @@ vi.mock('react-router', async () => {
 const createMockTeam = (
   id: string,
   name: string,
-  role = 'DEVELOPERS'
+  role = 'DEVELOPERS',
 ): Team & { userRole: string } => ({
   id,
   name,
@@ -93,7 +94,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('current-team')).toHaveTextContent('No team');
@@ -118,7 +119,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('current-team')).toHaveTextContent('Test Team');
@@ -140,7 +141,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('is-loading')).toHaveTextContent('loading');
@@ -162,7 +163,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('is-loading')).toHaveTextContent('not-loading');
@@ -182,7 +183,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('has-error')).toHaveTextContent('Failed to fetch teams');
@@ -208,7 +209,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('has-multiple')).toHaveTextContent('yes');
@@ -232,7 +233,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     await user.click(screen.getByTestId('switch-team-btn'));
@@ -256,7 +257,7 @@ describe('TeamProvider', () => {
     renderWithProviders(
       <TeamProvider>
         <TestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     await user.click(screen.getByTestId('refresh-teams-btn'));
@@ -300,7 +301,7 @@ describe('TeamInitializer', () => {
         <TeamInitializer>
           <InitializerTestComponent />
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('initialized-content')).toBeInTheDocument();
@@ -322,7 +323,7 @@ describe('TeamInitializer', () => {
         <TeamInitializer>
           <InitializerTestComponent />
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByText('Initializing team context...')).toBeInTheDocument();
@@ -346,7 +347,7 @@ describe('TeamInitializer', () => {
         <TeamInitializer>
           <InitializerTestComponent />
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByTestId('initialized-content')).toBeInTheDocument();
@@ -373,7 +374,7 @@ describe('TeamContext error handling', () => {
     renderWithProviders(<TestComponentOutsideProvider />);
 
     expect(screen.getByTestId('error-thrown')).toHaveTextContent(
-      'useTeamContext must be used within a TeamProvider'
+      'useTeamContext must be used within a TeamProvider',
     );
   });
 });
@@ -411,7 +412,7 @@ describe('TeamInitializer edge cases', () => {
         <TeamInitializer>
           <div data-testid="child">Content</div>
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(mockNavigate).toHaveBeenCalledWith('/team');
@@ -435,7 +436,7 @@ describe('TeamInitializer edge cases', () => {
         <TeamInitializer>
           <div data-testid="child">Content</div>
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(mockSwitchTeam).toHaveBeenCalledWith('team-1');
@@ -462,7 +463,7 @@ describe('TeamInitializer edge cases', () => {
         <TeamInitializer>
           <div data-testid="child">Content</div>
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByText('Select a Team')).toBeInTheDocument();
@@ -510,7 +511,7 @@ describe('TeamInitializer edge cases', () => {
     renderWithProviders(
       <TeamProvider>
         <SwitchErrorTestComponent />
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     await user.click(screen.getByTestId('switch-btn'));
@@ -539,7 +540,7 @@ describe('TeamInitializer edge cases', () => {
         <TeamInitializer>
           <div data-testid="child">Content</div>
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     expect(screen.getByText('Select a Team')).toBeInTheDocument();
@@ -586,7 +587,7 @@ describe('TeamInitializer team selection interactions', () => {
         <TeamInitializer>
           <div data-testid="child">Content</div>
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
   };
 
@@ -658,7 +659,7 @@ describe('TeamInitializer loading timeout', () => {
         <TeamInitializer>
           <div data-testid="child">Content</div>
         </TeamInitializer>
-      </TeamProvider>
+      </TeamProvider>,
     );
 
     // While loading (and before the timeout) the loading screen is shown.
@@ -669,7 +670,7 @@ describe('TeamInitializer loading timeout', () => {
     });
 
     expect(vi.mocked(logger.warn)).toHaveBeenCalledWith(
-      'Team context loading timeout - forcing completion'
+      'Team context loading timeout - forcing completion',
     );
     // The timeout forces the initializer to render its children.
     expect(screen.getByTestId('child')).toBeInTheDocument();

@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
-import { initTestI18n, i18nT } from '@/test-utils';
-
 import { LoadingState } from './LoadingState';
+
+import { initTestI18n, i18nT } from '@/test-utils';
 
 // Mock the CSS modules
 vi.mock('./LoadingState.module.css', () => ({
@@ -319,7 +319,7 @@ describe('LoadingState', () => {
 
     it('applies custom className to skeleton-text variant', () => {
       const { container } = render(
-        <LoadingState variant="skeleton-text" className="custom-class" />
+        <LoadingState variant="skeleton-text" className="custom-class" />,
       );
       const loader = getLoadingStateContainer(container, 'skeleton-text');
       expect(loader).toHaveClass('custom-class');
@@ -327,7 +327,7 @@ describe('LoadingState', () => {
 
     it('applies custom className to skeleton-card variant', () => {
       const { container } = render(
-        <LoadingState variant="skeleton-card" className="custom-class" />
+        <LoadingState variant="skeleton-card" className="custom-class" />,
       );
       const loader = getLoadingStateContainer(container, 'skeleton-card');
       expect(loader).toHaveClass('custom-class');
@@ -335,7 +335,7 @@ describe('LoadingState', () => {
 
     it('applies custom className to skeleton-list variant', () => {
       const { container } = render(
-        <LoadingState variant="skeleton-list" className="custom-class" />
+        <LoadingState variant="skeleton-list" className="custom-class" />,
       );
       const loader = getLoadingStateContainer(container, 'skeleton-list');
       expect(loader).toHaveClass('custom-class');
@@ -343,7 +343,7 @@ describe('LoadingState', () => {
 
     it('applies custom className to skeleton-chart variant', () => {
       const { container } = render(
-        <LoadingState variant="skeleton-chart" className="custom-class" />
+        <LoadingState variant="skeleton-chart" className="custom-class" />,
       );
       const loader = getLoadingStateContainer(container, 'skeleton-chart');
       expect(loader).toHaveClass('custom-class');

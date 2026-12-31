@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import { TaskStatus } from '../../../types';
 import type { TaskFormData, FormErrors } from '../SprintBoard.types';
 
@@ -67,7 +68,7 @@ describe('Form Validation Logic', () => {
           title: 'Valid Task',
           pbiId: 'pbi-1',
         }),
-        false
+        false,
       );
 
       expect(Object.keys(errors)).toHaveLength(0);
@@ -79,7 +80,7 @@ describe('Form Validation Logic', () => {
           title: '',
           pbiId: 'pbi-1',
         }),
-        false
+        false,
       );
 
       expect(errors.title).toBe('Task title is required');
@@ -91,7 +92,7 @@ describe('Form Validation Logic', () => {
           title: 'A'.repeat(101),
           pbiId: 'pbi-1',
         }),
-        false
+        false,
       );
 
       expect(errors.title).toBe('Title must be 100 characters or less');
@@ -103,7 +104,7 @@ describe('Form Validation Logic', () => {
           title: 'Task',
           pbiId: '',
         }),
-        false
+        false,
       );
 
       expect(errors.pbiId).toBe('Please select a parent backlog item');
@@ -116,7 +117,7 @@ describe('Form Validation Logic', () => {
           pbiId: 'pbi-1',
           description: '',
         }),
-        false
+        false,
       );
 
       expect(errors.description).toBeUndefined();
@@ -134,7 +135,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 8,
           remainingHours: 5,
         }),
-        true
+        true,
       );
 
       expect(Object.keys(errors)).toHaveLength(0);
@@ -149,7 +150,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 8,
           remainingHours: 5,
         }),
-        true
+        true,
       );
 
       expect(errors.title).toBe('Task title is required');
@@ -164,7 +165,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 8,
           remainingHours: 5,
         }),
-        true
+        true,
       );
 
       expect(errors.description).toBe('Description is required');
@@ -179,7 +180,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 8,
           remainingHours: 5,
         }),
-        true
+        true,
       );
 
       expect(errors.assigneeId).toBe('Assignee is required');
@@ -194,7 +195,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 0,
           remainingHours: 0,
         }),
-        true
+        true,
       );
 
       expect(errors.estimatedHours).toBe('Estimated hours must be greater than 0');
@@ -209,7 +210,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: -1,
           remainingHours: 0,
         }),
-        true
+        true,
       );
 
       expect(errors.estimatedHours).toBe('Estimated hours must be greater than 0');
@@ -224,7 +225,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 8,
           remainingHours: 0,
         }),
-        true
+        true,
       );
 
       expect(errors.remainingHours).toBe('Remaining hours must be greater than 0');
@@ -239,7 +240,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 5,
           remainingHours: 8,
         }),
-        true
+        true,
       );
 
       expect(errors.remainingHours).toBe('Remaining hours cannot exceed estimated hours');
@@ -254,7 +255,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 5,
           remainingHours: 5,
         }),
-        true
+        true,
       );
 
       expect(Object.keys(errors)).toHaveLength(0);
@@ -271,7 +272,7 @@ describe('Form Validation Logic', () => {
           estimatedHours: 0,
           remainingHours: 10,
         }),
-        true
+        true,
       );
 
       // Should not show remaining > estimated error when estimated is 0

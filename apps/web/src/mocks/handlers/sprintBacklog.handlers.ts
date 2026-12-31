@@ -64,7 +64,7 @@ function isRunning(sprint: Sprint): boolean {
  */
 function notifyProductOwners(change: BacklogChange, sprint: Sprint): void {
   const productOwners = membersOf(sprint.teamId).filter(
-    (member) => roleOf(member.userId, sprint.teamId) === 'PRODUCT_OWNER'
+    (member) => roleOf(member.userId, sprint.teamId) === 'PRODUCT_OWNER',
   );
 
   const pbiTitle = change.pbiTitle ?? '';
@@ -91,7 +91,7 @@ function notifyProductOwners(change: BacklogChange, sprint: Sprint): void {
         // The change carries its own instant; the fallback only satisfies the type,
         // and the handler that calls this always sets it.
         createdAt: change.createdAt ?? new Date().toISOString(),
-      })
+      }),
     );
   }
 }
@@ -99,7 +99,7 @@ function notifyProductOwners(change: BacklogChange, sprint: Sprint): void {
 function applyAdd(sprintId: string, pbiId: string): void {
   const db = database();
   const exists = db.sprintBacklogItems.some(
-    (entry) => entry.sprintId === sprintId && entry.pbiId === pbiId
+    (entry) => entry.sprintId === sprintId && entry.pbiId === pbiId,
   );
   if (exists) {
     return;
@@ -115,7 +115,7 @@ function applyAdd(sprintId: string, pbiId: string): void {
 function applyRemove(
   sprintId: string,
   pbiId: string,
-  taskAction: 'delete' | 'return_to_backlog' | 'keep_in_sprint'
+  taskAction: 'delete' | 'return_to_backlog' | 'keep_in_sprint',
 ): number {
   const db = database();
   const tasks = db.tasks.filter((task) => task.sprintId === sprintId && task.pbiId === pbiId);
@@ -129,7 +129,7 @@ function applyRemove(
   }
 
   db.sprintBacklogItems = db.sprintBacklogItems.filter(
-    (entry) => !(entry.sprintId === sprintId && entry.pbiId === pbiId)
+    (entry) => !(entry.sprintId === sprintId && entry.pbiId === pbiId),
   );
 
   return tasks.length;
@@ -188,7 +188,7 @@ export const sprintBacklogHandler: RequestHandler[] = [
       }
 
       const change = changesOf(sprintId).find(
-        (candidate) => candidate.id === String(params.changeId ?? '')
+        (candidate) => candidate.id === String(params.changeId ?? ''),
       );
       if (!change) {
         return problems.notFound('Backlog change');
@@ -229,7 +229,7 @@ export const sprintBacklogHandler: RequestHandler[] = [
       }
 
       return accepted({ change, sprint, applied: true });
-    }
+    },
   ),
 
   http.post(apiUrl('/sprints/:sprintId/backlog-items'), async ({ request, params }) => {
@@ -302,7 +302,7 @@ export const sprintBacklogHandler: RequestHandler[] = [
 
     applyAdd(sprintId, body.pbiId);
     const entry = database().sprintBacklogItems.find(
-      (candidate) => candidate.sprintId === sprintId && candidate.pbiId === body.pbiId
+      (candidate) => candidate.sprintId === sprintId && candidate.pbiId === body.pbiId,
     );
 
     const result: SprintBacklogChangeResult = {
@@ -363,7 +363,7 @@ export const sprintBacklogHandler: RequestHandler[] = [
       sprintGoalAtChange: sprint.sprintGoal,
       taskAction: body.taskAction,
       taskCount: database().tasks.filter(
-        (task) => task.sprintId === sprintId && task.pbiId === pbiId
+        (task) => task.sprintId === sprintId && task.pbiId === pbiId,
       ).length,
       changedBy: user.id,
       changedByName: `${user.firstName} ${user.lastName}`,

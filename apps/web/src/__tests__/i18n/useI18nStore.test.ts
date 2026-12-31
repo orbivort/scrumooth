@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act } from '@testing-library/react';
+import { DEFAULT_LOCALE, type Locale, type LocaleCookieOptions } from '@scrumooth/shared';
 
 import { useI18nStore, syncLocaleFromUser } from '@/i18n/useI18nStore';
-import { DEFAULT_LOCALE, type Locale, type LocaleCookieOptions } from '@scrumooth/shared';
 
 // Toggleable flag so we can exercise both the secure and non-secure
 // locale cookie branches inside setLocale().
@@ -12,7 +12,7 @@ vi.mock('@scrumooth/shared', async (importOriginal) => {
   const actual = (await importOriginal()) as {
     getLocaleCookieOptions: (
       runtime: 'node' | 'browser',
-      isProduction?: boolean
+      isProduction?: boolean,
     ) => LocaleCookieOptions;
   };
   return {

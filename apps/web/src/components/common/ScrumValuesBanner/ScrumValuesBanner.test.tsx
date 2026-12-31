@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 
-import { initTestI18n } from '@/test-utils';
-
 import { ScrumValuesBanner } from './ScrumValuesBanner';
+
+import { initTestI18n } from '@/test-utils';
 
 vi.mock('./ScrumValuesBanner.module.css', () => ({
   default: {

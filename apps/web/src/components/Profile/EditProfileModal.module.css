@@ -149,7 +149,7 @@
   background: var(--color-background-hover);
   padding: var(--space-0-5) var(--space-2);
   border-radius: var(--radius-full);
-  margin-left: var(--space-1);
+  margin-inline-start: var(--space-1);
 }
 
 /* Input Wrapper */
@@ -351,7 +351,7 @@
   height: var(--space-4);
   top: 50%;
   left: 50%;
-  margin-left: calc(var(--space-4) / -2);
+  margin-inline-start: calc(var(--space-4) / -2);
   margin-top: calc(var(--space-4) / -2);
   border: var(--border-width-2) solid transparent;
   border-top-color: var(--color-text-inverse);

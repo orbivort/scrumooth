@@ -133,7 +133,7 @@ export function useFormDraft<T extends Record<string, unknown>>({
         }
       }, debounceMs);
     },
-    [draftKey, timestampKey, debounceMs, isStorageAvailable]
+    [draftKey, timestampKey, debounceMs, isStorageAvailable],
   );
 
   const loadDraft = useCallback((): T | null => {

@@ -14,7 +14,7 @@ vi.mock('./DailyScrumSchedule.module.css', () => ({
     {},
     {
       get: (target, prop) => prop,
-    }
+    },
   ),
 }));
 
@@ -146,7 +146,7 @@ describe('DailyScrumSchedule Component', () => {
           startMinute: 615,
           location: 'Room 4',
           workingDays: [1, 2, 3, 4, 5],
-        })
+        }),
       );
     });
   });
@@ -247,7 +247,7 @@ describe('DailyScrumSchedule Component', () => {
     expect(apiService.saveDailyScrumSchedule).not.toHaveBeenCalled();
     await waitFor(() => {
       expect(screen.getByRole('status')).toHaveTextContent(
-        'Record a room, a meeting link, or both.'
+        'Record a room, a meeting link, or both.',
       );
     });
   });
@@ -260,19 +260,19 @@ describe('DailyScrumSchedule Component', () => {
     expect(apiService.getDailyScrumSchedule).toHaveBeenCalledWith('team-123');
     expect(apiService.getDailyScrumNonWorkingDays).toHaveBeenCalledWith(
       'team-123',
-      expect.objectContaining({ from: expect.any(String), to: expect.any(String) })
+      expect.objectContaining({ from: expect.any(String), to: expect.any(String) }),
     );
   });
 
   it('reports a commitment it could not read instead of showing an empty one', async () => {
     vi.mocked(apiService.getDailyScrumSchedule).mockRejectedValue(
-      new Error('Team context is required')
+      new Error('Team context is required'),
     );
 
     renderWithProviders(<DailyScrumSchedule />);
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Failed to load Daily Scrum Schedule.'
+      'Failed to load Daily Scrum Schedule.',
     );
     expect(screen.queryByRole('button', { name: /save schedule/i })).not.toBeInTheDocument();
   });
@@ -311,7 +311,7 @@ describe('DailyScrumSchedule Component', () => {
     renderWithProviders(<DailyScrumSchedule />);
 
     expect(
-      await screen.findByText(/select at least one working day to see when the team next meets/i)
+      await screen.findByText(/select at least one working day to see when the team next meets/i),
     ).toBeInTheDocument();
   });
 
@@ -329,7 +329,7 @@ describe('DailyScrumSchedule Component', () => {
 
     await waitFor(() => {
       expect(vi.mocked(apiService.getDailyScrumSchedule).mock.calls.length).toBeGreaterThan(
-        callsBefore
+        callsBefore,
       );
     });
   });
@@ -407,7 +407,7 @@ describe('DailyScrumSchedule Component', () => {
 
     expect(apiService.saveDailyScrumSchedule).not.toHaveBeenCalled();
     await waitFor(() =>
-      expect(screen.getByRole('status')).toHaveTextContent('Enter a valid start time.')
+      expect(screen.getByRole('status')).toHaveTextContent('Enter a valid start time.'),
     );
   });
 
@@ -433,8 +433,8 @@ describe('DailyScrumSchedule Component', () => {
     expect(apiService.saveDailyScrumSchedule).not.toHaveBeenCalled();
     await waitFor(() =>
       expect(screen.getByRole('status')).toHaveTextContent(
-        'Choose a time zone the system recognises.'
-      )
+        'Choose a time zone the system recognises.',
+      ),
     );
   });
 
@@ -454,7 +454,7 @@ describe('DailyScrumSchedule Component', () => {
     await user.click(save);
 
     await waitFor(() =>
-      expect(screen.getByRole('status')).toHaveTextContent('Could not save the schedule.')
+      expect(screen.getByRole('status')).toHaveTextContent('Could not save the schedule.'),
     );
   });
 
@@ -476,7 +476,7 @@ describe('DailyScrumSchedule Component', () => {
     renderWithProviders(<DailyScrumSchedule />);
 
     await user.click(
-      await screen.findByRole('button', { name: /remove the exception on 2026-12-25/i })
+      await screen.findByRole('button', { name: /remove the exception on 2026-12-25/i }),
     );
 
     await waitFor(() => expect(screen.getByText('Could not remove that day.')).toBeInTheDocument());

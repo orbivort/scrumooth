@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import { ConfirmDialog } from './ConfirmDialog';
 
@@ -45,7 +46,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
@@ -59,7 +60,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByRole('alertdialog')).toBeInTheDocument();
@@ -73,7 +74,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText('Delete Item')).toBeInTheDocument();
@@ -87,7 +88,7 @@ describe('ConfirmDialog Component', () => {
           message="This action cannot be undone."
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText('This action cannot be undone.')).toBeInTheDocument();
@@ -101,7 +102,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText('Confirm')).toBeInTheDocument();
@@ -118,7 +119,7 @@ describe('ConfirmDialog Component', () => {
           cancelLabel="Keep"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText('Delete')).toBeInTheDocument();
@@ -135,7 +136,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByRole('button', { name: /Confirm/i });
@@ -151,7 +152,7 @@ describe('ConfirmDialog Component', () => {
           variant="danger"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByRole('button', { name: /Confirm/i });
@@ -167,7 +168,7 @@ describe('ConfirmDialog Component', () => {
           variant="warning"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByRole('button', { name: /Confirm/i });
@@ -183,7 +184,7 @@ describe('ConfirmDialog Component', () => {
           variant="info"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByRole('button', { name: /Confirm/i });
@@ -201,7 +202,7 @@ describe('ConfirmDialog Component', () => {
           isLoading
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText('Confirm')).toBeInTheDocument();
@@ -216,7 +217,7 @@ describe('ConfirmDialog Component', () => {
           isLoading
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByRole('button', { name: /Confirm/i });
@@ -235,7 +236,7 @@ describe('ConfirmDialog Component', () => {
           isLoading
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByText('Confirm');
@@ -253,7 +254,7 @@ describe('ConfirmDialog Component', () => {
           isLoading
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       fireEvent.keyDown(document, { key: 'Escape' });
@@ -271,7 +272,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByText('Confirm');
@@ -288,7 +289,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const cancelButton = screen.getByText('Cancel');
@@ -305,7 +306,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       fireEvent.keyDown(document, { key: 'Escape' });
@@ -321,7 +322,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       fireEvent.keyDown(document, { key: 'Enter' });
@@ -338,7 +339,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const content = screen.getByText('Confirm Action').closest('.dialog-content');
@@ -359,7 +360,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByRole('alertdialog')).toBeInTheDocument();
@@ -373,7 +374,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByRole('alertdialog')).toHaveAttribute('aria-modal', 'true');
@@ -387,7 +388,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const dialog = screen.getByRole('alertdialog');
@@ -403,7 +404,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const dialog = screen.getByRole('alertdialog');
@@ -419,7 +420,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       await waitFor(() => {
@@ -440,7 +441,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText(longTitle)).toBeInTheDocument();
@@ -456,7 +457,7 @@ describe('ConfirmDialog Component', () => {
           message={longMessage}
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText(longMessage)).toBeInTheDocument();
@@ -470,7 +471,7 @@ describe('ConfirmDialog Component', () => {
           message='Are you sure you want to delete "this item"?'
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByText("Delete <item> & 'quotes'")).toBeInTheDocument();
@@ -485,7 +486,7 @@ describe('ConfirmDialog Component', () => {
           message=""
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       expect(screen.getByRole('alertdialog')).toBeInTheDocument();
@@ -502,7 +503,7 @@ describe('ConfirmDialog Component', () => {
           message="Are you sure?"
           onConfirm={mockOnConfirm}
           onCancel={mockOnCancel}
-        />
+        />,
       );
 
       const confirmButton = screen.getByText('Confirm');

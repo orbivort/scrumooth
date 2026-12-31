@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import { reportsService } from '../services/reports.service.js';
 import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
 
@@ -29,7 +30,7 @@ const teamIdOf = (req: Request): string | undefined => {
 const readTeamReport = async <T>(
   req: Request,
   res: Response,
-  read: (teamId: string, userId: string | undefined) => Promise<T>
+  read: (teamId: string, userId: string | undefined) => Promise<T>,
 ): Promise<void> => {
   const teamId = teamIdOf(req);
 
@@ -50,13 +51,13 @@ const readTeamReport = async <T>(
 
 export const getVelocityData = asyncHandler(async (req: Request, res: Response) => {
   await readTeamReport(req, res, (teamId, userId) =>
-    reportsService.getVelocityData(teamId, userId)
+    reportsService.getVelocityData(teamId, userId),
   );
 });
 
 export const getSprintHistory = asyncHandler(async (req: Request, res: Response) => {
   await readTeamReport(req, res, (teamId, userId) =>
-    reportsService.getSprintHistory(teamId, userId)
+    reportsService.getSprintHistory(teamId, userId),
   );
 });
 

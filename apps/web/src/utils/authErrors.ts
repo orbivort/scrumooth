@@ -97,7 +97,7 @@ export const formatValidationErrors = (details: ValidationErrorDetail[]): string
 export const getUserFriendlyErrorMessage = (
   backendMessage: string | undefined,
   context: 'login' | 'register',
-  errorDetails?: ErrorDetails
+  errorDetails?: ErrorDetails,
 ): string => {
   if (errorDetails?.details && errorDetails.details.length > 0) {
     return formatValidationErrors(errorDetails.details);
@@ -118,13 +118,13 @@ export const getUserFriendlyErrorMessage = (
     ) {
       return safeTranslate(
         'auth:register.emailAlreadyRegistered',
-        'This email address is already registered. Please use a different email or sign in if you already have an account.'
+        'This email address is already registered. Please use a different email or sign in if you already have an account.',
       );
     }
     if (lowerMessage.includes('password')) {
       return safeTranslate(
         'auth:validation.passwordRequirements',
-        'Password does not meet requirements. Please use at least 12 characters with uppercase, lowercase, numbers, and special characters.'
+        'Password does not meet requirements. Please use at least 12 characters with uppercase, lowercase, numbers, and special characters.',
       );
     }
     if (lowerMessage.includes('email')) {
@@ -139,19 +139,19 @@ export const getUserFriendlyErrorMessage = (
     ) {
       return safeTranslate(
         'auth:login.invalidCredentials',
-        'Invalid email or password. Please check your credentials and try again.'
+        'Invalid email or password. Please check your credentials and try again.',
       );
     }
     if (lowerMessage.includes('account not found') || lowerMessage.includes('user not found')) {
       return safeTranslate(
         'auth:login.accountNotFound',
-        'No account found with this email. Please check your email or create a new account.'
+        'No account found with this email. Please check your email or create a new account.',
       );
     }
     if (lowerMessage.includes('account locked') || lowerMessage.includes('account suspended')) {
       return safeTranslate(
         'auth:login.accountLocked',
-        'Your account has been locked. Please contact support for assistance.'
+        'Your account has been locked. Please contact support for assistance.',
       );
     }
   }
@@ -159,7 +159,7 @@ export const getUserFriendlyErrorMessage = (
   if (lowerMessage.includes('network') || lowerMessage.includes('connection')) {
     return safeTranslate(
       'auth:network.error',
-      'Network connection issue. Please check your internet connection and try again.'
+      'Network connection issue. Please check your internet connection and try again.',
     );
   }
   if (lowerMessage.includes('timeout')) {
@@ -168,7 +168,7 @@ export const getUserFriendlyErrorMessage = (
   if (lowerMessage.includes('server error')) {
     return safeTranslate(
       'auth:network.serverError',
-      'Server error occurred. Please try again later.'
+      'Server error occurred. Please try again later.',
     );
   }
 

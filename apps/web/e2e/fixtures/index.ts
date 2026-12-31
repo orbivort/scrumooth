@@ -210,6 +210,6 @@ export async function awaitMockWorker(page: Page, timeout = 15000): Promise<void
   await page.waitForFunction(
     () => document.documentElement.dataset.mockWorker === 'active',
     undefined,
-    { timeout }
+    { timeout },
   );
 }

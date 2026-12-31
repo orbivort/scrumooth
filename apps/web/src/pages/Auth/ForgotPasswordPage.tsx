@@ -41,7 +41,7 @@ export const ForgotPasswordPage: React.FC = () => {
         setIsLoading(false);
       }
     },
-    [email, t]
+    [email, t],
   );
 
   const clearError = () => {

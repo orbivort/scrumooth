@@ -1,6 +1,7 @@
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { vi, beforeAll } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { ProductGoalModal, type ProductGoalModalProps } from './ProductGoalModal';
 
@@ -100,7 +101,7 @@ describe('ProductGoalModal', () => {
 
       expect(screen.getByText('Create New Goal')).toBeInTheDocument();
       expect(
-        screen.getByText('Define a clear objective to guide your product development')
+        screen.getByText('Define a clear objective to guide your product development'),
       ).toBeInTheDocument();
     });
 
@@ -126,13 +127,13 @@ describe('ProductGoalModal', () => {
 
       expect(screen.getByLabelText((content) => content.includes('Title'))).toBeInTheDocument();
       expect(
-        screen.getByLabelText((content) => content.includes('Description'))
+        screen.getByLabelText((content) => content.includes('Description')),
       ).toBeInTheDocument();
       expect(
-        screen.getByLabelText((content) => content.includes('Target Date'))
+        screen.getByLabelText((content) => content.includes('Target Date')),
       ).toBeInTheDocument();
       expect(
-        screen.getByLabelText((content) => content.includes('Success Metrics'))
+        screen.getByLabelText((content) => content.includes('Success Metrics')),
       ).toBeInTheDocument();
       expect(screen.getByLabelText('Strategic Alignment (Optional)')).toBeInTheDocument();
     });
@@ -195,7 +196,7 @@ describe('ProductGoalModal', () => {
       render();
 
       const titleInput = screen.getByPlaceholderText(
-        'e.g., Launch mobile app v2.0 with offline sync capability'
+        'e.g., Launch mobile app v2.0 with offline sync capability',
       );
       fireEvent.change(titleInput, { target: { value: 'Test Goal' } });
 
@@ -208,7 +209,7 @@ describe('ProductGoalModal', () => {
       render();
 
       const titleInput = screen.getByPlaceholderText(
-        'e.g., Launch mobile app v2.0 with offline sync capability'
+        'e.g., Launch mobile app v2.0 with offline sync capability',
       );
       fireEvent.blur(titleInput);
 

@@ -11,6 +11,7 @@ import { I18nextProvider } from 'react-i18next';
 import i18n from 'i18next';
 
 import { MoSCoWPriority } from '../../../types';
+
 import { MoscowBadge } from './MoscowBadge';
 import styles from './MoscowBadge.module.css';
 
@@ -45,7 +46,7 @@ describe('MoscowBadge', () => {
     render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={MoSCoWPriority.MUST_HAVE} />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     expect(screen.getByText('Must Have')).toBeInTheDocument();
@@ -55,7 +56,7 @@ describe('MoscowBadge', () => {
     render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={MoSCoWPriority.SHOULD_HAVE} />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     expect(screen.getByText('Should Have')).toBeInTheDocument();
@@ -65,7 +66,7 @@ describe('MoscowBadge', () => {
     render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={MoSCoWPriority.COULD_HAVE} />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     expect(screen.getByText('Could Have')).toBeInTheDocument();
@@ -75,7 +76,7 @@ describe('MoscowBadge', () => {
     render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={MoSCoWPriority.WONT_HAVE} />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     expect(screen.getByText("Won't Have")).toBeInTheDocument();
@@ -85,7 +86,7 @@ describe('MoscowBadge', () => {
     render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={MoSCoWPriority.MUST_HAVE} compact />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     expect(screen.getByText('Must')).toBeInTheDocument();
@@ -95,7 +96,7 @@ describe('MoscowBadge', () => {
     const { container } = render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={MoSCoWPriority.MUST_HAVE} compact />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     const badge = container.querySelector(`.${styles.compact}`);
@@ -106,7 +107,7 @@ describe('MoscowBadge', () => {
     const { container } = render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={MoSCoWPriority.MUST_HAVE} />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     const badge = container.querySelector('span');
@@ -121,7 +122,7 @@ describe('MoscowBadge', () => {
     render(
       <I18nextProvider i18n={testI18n}>
         <MoscowBadge priority={undefined as any} />
-      </I18nextProvider>
+      </I18nextProvider>,
     );
 
     expect(screen.getByText('Could Have')).toBeInTheDocument();

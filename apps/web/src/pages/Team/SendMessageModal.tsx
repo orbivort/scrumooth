@@ -128,7 +128,7 @@ export const SendMessageModal: React.FC<SendMessageModalProps> = ({
         handleClose();
       }
     },
-    [handleClose]
+    [handleClose],
   );
 
   const handleUnsavedConfirm = useCallback(() => {

@@ -1,8 +1,9 @@
 import { type Request, type Response } from 'express';
+import { IMPEDIMENT_PRIORITIES, type ImpedimentPriority } from '@scrumooth/shared';
+
 import { impedimentService } from '../services/impediment.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
-import { IMPEDIMENT_PRIORITIES, type ImpedimentPriority } from '@scrumooth/shared';
 
 /** Read a priority from an untrusted body, refusing anything outside the known set. */
 const parsePriority = (value: unknown): ImpedimentPriority | undefined => {
@@ -36,7 +37,7 @@ export const getImpediments = asyncHandler(async (req: Request, res: Response) =
   }
   const impediments = await impedimentService.getImpedimentsByTeam(
     teamId,
-    typeof sprintId === 'string' && sprintId ? sprintId : undefined
+    typeof sprintId === 'string' && sprintId ? sprintId : undefined,
   );
   return res.json(createSuccessResponse(impediments));
 });

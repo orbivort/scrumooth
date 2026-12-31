@@ -63,7 +63,7 @@ export const TeamProvider: React.FC<{ children: React.ReactNode }> = ({ children
         throw err;
       }
     },
-    [stateSwitchTeam]
+    [stateSwitchTeam],
   );
 
   // Derive error from either React Query or local state

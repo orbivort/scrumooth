@@ -1,7 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
-import prisma from '../../utils/prisma.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -18,6 +16,9 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
 
 describe('E2E: Sprint Configuration', () => {
   const testEmails: string[] = [];
@@ -49,7 +50,7 @@ describe('E2E: Sprint Configuration', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Config Team ${uniqueTestId()}`;

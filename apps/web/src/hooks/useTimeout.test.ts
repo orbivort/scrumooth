@@ -165,7 +165,7 @@ describe('useTimeoutFn', () => {
 
     const { result, rerender } = renderHook(
       ({ callback, delay }) => useTimeoutFn(callback, delay),
-      { initialProps: { callback: callback1, delay: 1000 } }
+      { initialProps: { callback: callback1, delay: 1000 } },
     );
 
     rerender({ callback: callback2, delay: 1000 });

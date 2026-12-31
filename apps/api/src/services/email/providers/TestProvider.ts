@@ -5,16 +5,17 @@
  * Does NOT send real emails - instead logs them to console and/or saves to files.
  */
 
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+import { randomUUID } from 'node:crypto';
+
+import { logger } from '../../../utils/logger.js';
 import type {
   EmailAddress,
   EmailMessage,
   EmailResult,
   IEmailProvider,
 } from '../types/email.types.js';
-import { logger } from '../../../utils/logger.js';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
-import { randomUUID } from 'node:crypto';
 
 /**
  * Configuration for the Test Provider
@@ -173,7 +174,7 @@ export class TestProvider implements IEmailProvider {
    */
   async handleWebhook(
     _payload: unknown,
-    _headers?: Record<string, string>
+    _headers?: Record<string, string>,
   ): Promise<{ success: boolean }> {
     logger.debug('Test provider received webhook (no-op)');
     return { success: true };
@@ -281,7 +282,7 @@ export class TestProvider implements IEmailProvider {
       console.log('Attachments:');
       email.attachments.forEach((att) => {
         console.log(
-          `  - ${this.sanitizeForLog(att.filename)} (${this.sanitizeForLog(att.contentType ?? 'unknown')}, ${att.size} bytes)`
+          `  - ${this.sanitizeForLog(att.filename)} (${this.sanitizeForLog(att.contentType ?? 'unknown')}, ${att.size} bytes)`,
         );
       });
       console.log(sectionSeparator);

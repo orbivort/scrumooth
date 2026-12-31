@@ -479,7 +479,7 @@
 .attendance-controls {
   display: flex;
   gap: var(--space-2);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .status-btn {
@@ -728,7 +728,7 @@
     order: 3;
     width: 100%;
     justify-content: flex-end;
-    margin-left: 0;
+    margin-inline-start: 0;
     margin-top: var(--space-2);
   }
 
@@ -807,7 +807,7 @@
 }
 
 /* High contrast mode support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .attendee-card {
     border-width: 2px;
   }

@@ -40,7 +40,7 @@ export const ScrumValuesRadar: React.FC<ScrumValuesRadarProps> = ({ results }) =
         legend: { display: false },
       },
     }),
-    []
+    [],
   );
 
   const chartData = useMemo(() => {

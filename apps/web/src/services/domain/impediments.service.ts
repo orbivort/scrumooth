@@ -21,7 +21,7 @@ class ImpedimentsService {
 
   async updateImpediment(
     id: string,
-    updates: Partial<Impediment>
+    updates: Partial<Impediment>,
   ): Promise<ApiResponse<Impediment>> {
     const { data } = await this.api.put(`/impediments/${id}`, updates);
     return data;

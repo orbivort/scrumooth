@@ -43,13 +43,13 @@ export function authenticate(email, password) {
       email: email || config.testCredentials.email,
       password: password || config.testCredentials.password,
     }),
-    { headers, jar }
+    { headers, jar },
   );
 
   if (loginRes.status !== 200) {
     const errorBody = loginRes.json();
     console.error(
-      `Login failed for ${email}: status=${loginRes.status}, error=${JSON.stringify(errorBody)}`
+      `Login failed for ${email}: status=${loginRes.status}, error=${JSON.stringify(errorBody)}`,
     );
   }
 

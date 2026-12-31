@@ -5,15 +5,16 @@
  * breadth of the create-mutation error handling.
  */
 import React from 'react';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { vi, beforeAll } from 'vitest';
 
-import { IncrementCreate } from './IncrementCreate';
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { apiService } from '../../services';
 import { useTeamContext } from '../../contexts/TeamContext';
 import { useToast } from '../../hooks/useToast';
 import { useAuthStore } from '../../store';
 import { SprintStatus } from '../../types';
+
+import { IncrementCreate } from './IncrementCreate';
 
 vi.mock('../../services');
 vi.mock('../../contexts/TeamContext');
@@ -60,7 +61,7 @@ describe('IncrementCreate coverage', () => {
     renderComponent();
 
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: /create increment/i })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /create increment/i })).toBeInTheDocument(),
     );
 
     fireEvent.click(screen.getByRole('button', { name: /create increment/i }));
@@ -75,7 +76,7 @@ describe('IncrementCreate coverage', () => {
       data: [{ id: 'sprint-1', name: 'Sprint 1', status: SprintStatus.ACTIVE }],
     });
     (apiService.getEligiblePBIsForIncrement as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('nope')
+      new Error('nope'),
     );
 
     renderComponent();
@@ -84,7 +85,7 @@ describe('IncrementCreate coverage', () => {
     fireEvent.change(screen.getByLabelText(/sprint/i), { target: { value: 'sprint-1' } });
 
     await waitFor(() =>
-      expect(screen.getByText('Failed to load eligible PBIs')).toBeInTheDocument()
+      expect(screen.getByText('Failed to load eligible PBIs')).toBeInTheDocument(),
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Back to Increments' }));
@@ -141,8 +142,8 @@ describe('IncrementCreate coverage', () => {
 
     await waitFor(() =>
       expect(mockToast.error).toHaveBeenCalledWith(
-        'Validation failed: name: Name must be unique; sprintId: Sprint invalid'
-      )
+        'Validation failed: name: Name must be unique; sprintId: Sprint invalid',
+      ),
     );
   });
 
@@ -176,7 +177,7 @@ describe('IncrementCreate coverage', () => {
       data: [{ id: 'pbi-1', title: 'PBI 1', storyPoints: 5 }],
     });
     (apiService.createIncrement as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('Plain failure')
+      new Error('Plain failure'),
     );
 
     renderComponent();

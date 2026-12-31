@@ -1,10 +1,15 @@
 // Timebox Routes
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as timeboxController from '../controllers/timebox.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { requireTeamContext, requireTeamRoles } from '../middleware/teamContext.middleware.js';
-import { validateParams, validateQuery, validateBody } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
+import {
+  validateParams,
+  validateQuery,
+  validateBody,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -36,7 +41,7 @@ router.get(
   '/:eventType',
   validateParams(eventParamSchema),
   validateQuery(timeboxQuerySchema),
-  timeboxController.getTimebox
+  timeboxController.getTimebox,
 );
 
 router.post(
@@ -44,7 +49,7 @@ router.post(
   smOnly,
   validateParams(eventParamSchema),
   validateBody(timeboxBodySchema),
-  timeboxController.startTimebox
+  timeboxController.startTimebox,
 );
 
 router.post(
@@ -52,7 +57,7 @@ router.post(
   smOnly,
   validateParams(eventParamSchema),
   validateBody(timeboxBodySchema),
-  timeboxController.pauseTimebox
+  timeboxController.pauseTimebox,
 );
 
 router.post(
@@ -60,7 +65,7 @@ router.post(
   smOnly,
   validateParams(eventParamSchema),
   validateBody(timeboxBodySchema),
-  timeboxController.resetTimebox
+  timeboxController.resetTimebox,
 );
 
 router.post(
@@ -68,7 +73,7 @@ router.post(
   smOnly,
   validateParams(eventParamSchema),
   validateBody(timeboxBodySchema),
-  timeboxController.concludeTimebox
+  timeboxController.concludeTimebox,
 );
 
 export default router;

@@ -299,7 +299,7 @@ export const RetrospectiveList: React.FC = () => {
         // The Retrospective is the Sprint event that concludes the Sprint: it must be
         // reachable for an active/ending Sprint, not only after the Sprint is COMPLETED.
         .filter((sprint) =>
-          [SprintStatus.ACTIVE, SprintStatus.COMPLETED].includes(normalizeStatus(sprint.status))
+          [SprintStatus.ACTIVE, SprintStatus.COMPLETED].includes(normalizeStatus(sprint.status)),
         )
         .map((sprint) => {
           const sprintRetro = retrospectives.find((r) => r.sprintId === sprint.id);
@@ -318,10 +318,10 @@ export const RetrospectiveList: React.FC = () => {
   const { activeSprints, completedSprints } = useMemo(() => {
     return {
       activeSprints: retroReviewableSprints.filter(
-        (sprint) => normalizeStatus(sprint.status) === SprintStatus.ACTIVE
+        (sprint) => normalizeStatus(sprint.status) === SprintStatus.ACTIVE,
       ),
       completedSprints: retroReviewableSprints.filter(
-        (sprint) => normalizeStatus(sprint.status) === SprintStatus.COMPLETED
+        (sprint) => normalizeStatus(sprint.status) === SprintStatus.COMPLETED,
       ),
     };
   }, [retroReviewableSprints]);
@@ -395,7 +395,7 @@ export const RetrospectiveList: React.FC = () => {
             <span className={styles['stat-value']}>
               {
                 retroReviewableSprints.filter(
-                  (s) => s.retrospective?.status === RetrospectiveStatus.COMPLETED
+                  (s) => s.retrospective?.status === RetrospectiveStatus.COMPLETED,
                 ).length
               }
             </span>

@@ -3,6 +3,7 @@ import { act } from '@testing-library/react';
 import { type QueryClient } from '@tanstack/react-query';
 
 import { useAuthStore, useSessionStore, setQueryClient } from './index';
+
 import type { User } from '../types';
 
 // Mock services
@@ -205,7 +206,7 @@ describe('useAuthStore - Async Actions', () => {
 
       expect(useAuthStore.getState().deletionEligibility?.canDelete).toBe(false);
       expect(useAuthStore.getState().deletionEligibility?.blockedReason).toBe(
-        'Failed to check eligibility'
+        'Failed to check eligibility',
       );
     });
 

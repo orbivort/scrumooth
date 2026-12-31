@@ -11,12 +11,13 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, renderWithProviders, waitFor, act, initTestI18n } from '../../test-utils';
 
-import { SprintBoard } from './SprintBoard';
+import { screen, renderWithProviders, waitFor, act, initTestI18n } from '../../test-utils';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
 import { SprintStatus, TaskStatus } from '../../types';
+
+import { SprintBoard } from './SprintBoard';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -251,7 +252,7 @@ describe('SprintBoard - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<SprintBoard />);
@@ -271,7 +272,7 @@ describe('SprintBoard - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveTasks = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<SprintBoard />);
@@ -314,13 +315,13 @@ describe('SprintBoard - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintTasks.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveTasks = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<SprintBoard />);
@@ -404,7 +405,7 @@ describe('SprintBoard - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockSprint }), 10000);
-          })
+          }),
       );
 
       renderWithProviders(<SprintBoard />);
@@ -452,19 +453,19 @@ describe('SprintBoard - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintTasks.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveTasks = resolve;
-          })
+          }),
       );
       mockApiService.getTeam.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveTeam = resolve;
-          })
+          }),
       );
       mockApiService.getDefinitionOfDone.mockResolvedValue({ data: { items: [] } });
       mockApiService.getImpediments.mockResolvedValue({ data: [] });
@@ -566,7 +567,7 @@ describe('SprintBoard - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
 
       const { unmount } = renderWithProviders(<SprintBoard />);
@@ -625,13 +626,13 @@ describe('SprintBoard - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintTasks.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveTasks = resolve;
-          })
+          }),
       );
       mockApiService.getTeam.mockResolvedValue({ data: mockTeamData });
       mockApiService.getDefinitionOfDone.mockResolvedValue({ data: { items: [] } });

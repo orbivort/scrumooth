@@ -65,7 +65,7 @@ export const getTransitionErrorKey = (): string => {
 export const getTransitionErrorData = (
   from: ItemStatus,
   to: ItemStatus,
-  statusLabels: Record<ItemStatus, string>
+  statusLabels: Record<ItemStatus, string>,
 ): { current: string; target: string; allowed: string } => {
   const allowedStatuses = WORKFLOW_TRANSITIONS[from].allowed.map((s) => statusLabels[s]).join(', ');
   return {
@@ -88,7 +88,7 @@ export const requiresValidation = (from: ItemStatus, to: ItemStatus): boolean =>
  */
 export const validateTransition = (
   currentStatus: ItemStatus,
-  newStatus: ItemStatus
+  newStatus: ItemStatus,
 ): {
   valid: boolean;
   messageKey?: string;

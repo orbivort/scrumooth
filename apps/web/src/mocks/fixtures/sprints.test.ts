@@ -2,6 +2,7 @@ import { toIsoDate } from '@scrumooth/shared';
 import { describe, expect, it } from 'vitest';
 
 import { SprintStatus } from '../../types';
+
 import { sprintWindowsFor } from './cadence';
 import { FROZEN_DATE } from './clock';
 import { SPRINT_REVIEWS, RETROSPECTIVES, INCREMENTS } from './ceremonies';
@@ -49,7 +50,7 @@ function keyOf(sprintTeamId: string): TeamKey {
 function windowOf(sprint: (typeof SPRINTS_FIXTURE)[number]) {
   const start = toIsoDate(sprint.startDate);
   return sprintWindowsFor(2026, SPRINT_CADENCE_BY_TEAM[keyOf(sprint.teamId)]).find(
-    (candidate) => candidate.startDate === start
+    (candidate) => candidate.startDate === start,
   );
 }
 
@@ -73,7 +74,7 @@ describe('the demo’s Sprints', () => {
   it('gives each team one closed, one running and one queued Sprint', () => {
     for (const key of TEAM_KEYS) {
       const statuses = SPRINTS_FIXTURE.filter((sprint) => sprint.teamId === teamId(key)).map(
-        (sprint) => sprint.status
+        (sprint) => sprint.status,
       );
 
       expect(statuses.sort(), key).toEqual([
@@ -87,7 +88,7 @@ describe('the demo’s Sprints', () => {
   it('runs the Sprint each team is on when the demo’s clock stands still', () => {
     for (const key of TEAM_KEYS) {
       const active = SPRINTS_FIXTURE.find(
-        (sprint) => sprint.teamId === teamId(key) && sprint.status === SprintStatus.ACTIVE
+        (sprint) => sprint.teamId === teamId(key) && sprint.status === SprintStatus.ACTIVE,
       );
 
       expect(active, key).toBeDefined();

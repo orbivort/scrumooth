@@ -11,11 +11,12 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 
-import { Notifications } from './Notifications';
+import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useNotifications, useMarkAsRead, useMarkAllAsRead } from '../../hooks/useNotifications';
 import { NotificationType } from '../../types/notification.types';
+
+import { Notifications } from './Notifications';
 
 // Mock hooks
 vi.mock('../../hooks/useNotifications', () => ({

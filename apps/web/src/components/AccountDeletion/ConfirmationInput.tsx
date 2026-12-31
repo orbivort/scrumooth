@@ -57,7 +57,7 @@ export const ConfirmationInput: React.FC<ConfirmationInputProps> = ({
         onSubmit();
       }
     },
-    [isValid, onSubmit, disabled]
+    [isValid, onSubmit, disabled],
   );
 
   // Handle input change
@@ -65,7 +65,7 @@ export const ConfirmationInput: React.FC<ConfirmationInputProps> = ({
     (e: React.ChangeEvent<HTMLInputElement>) => {
       onChange(e.target.value);
     },
-    [onChange]
+    [onChange],
   );
 
   // Generate descriptive text for screen readers

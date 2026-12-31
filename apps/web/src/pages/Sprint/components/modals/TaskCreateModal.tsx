@@ -86,7 +86,7 @@ export const TaskCreateModal: React.FC<TaskCreateModalProps> = ({
   // Only developers can be assigned tasks. The role may be uppercase (backend
   // enum) or lowercase (mock data), so compare case-insensitively.
   const developerMembers = teamMembers.filter(
-    (member) => String(member.role).toLowerCase() === UserRole.DEVELOPERS
+    (member) => String(member.role).toLowerCase() === UserRole.DEVELOPERS,
   );
 
   const RequiredIndicator = () => (

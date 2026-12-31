@@ -41,7 +41,7 @@ class CrossFunctionalityService {
   }
 
   async createAssessment(
-    payload: AssessmentPayload
+    payload: AssessmentPayload,
   ): Promise<ApiResponse<CrossFunctionalityAssessment>> {
     const { data } = await this.api.post('/facilitation/cross-functionality', payload);
     return data;

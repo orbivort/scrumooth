@@ -183,12 +183,12 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
 
   const sprintItems: ProductBacklogItem[] = useMemo(
     () => sprintData?.data?.items ?? [],
-    [sprintData]
+    [sprintData],
   );
   const tasks: Task[] = useMemo(() => tasksData?.data ?? [], [tasksData]);
   const availablePBIs: ProductBacklogItem[] = useMemo(
     () => availablePBIsData?.data ?? [],
-    [availablePBIsData]
+    [availablePBIsData],
   );
   const recentChanges = useMemo(() => changesData?.data ?? [], [changesData]);
 
@@ -227,7 +227,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
     const totalEstimatedHours = tasks.reduce((sum, t) => sum + (t.estimatedHours ?? 0), 0);
     const totalRemainingHours = tasks.reduce(
       (sum, t) => sum + (t.remainingHours ?? t.estimatedHours ?? 0),
-      0
+      0,
     );
 
     return {
@@ -246,7 +246,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
     const query = searchQuery.toLowerCase();
     return availablePBIs.filter(
       (pbi) =>
-        pbi.title.toLowerCase().includes(query) || pbi.description?.toLowerCase().includes(query)
+        pbi.title.toLowerCase().includes(query) || pbi.description?.toLowerCase().includes(query),
     );
   }, [availablePBIs, searchQuery]);
 
@@ -256,7 +256,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
         sprintId,
         pbiId,
         addReason.trim(),
-        addGoalImpact ?? SPRINT_GOAL_IMPACTS.SUPPORTS_GOAL
+        addGoalImpact ?? SPRINT_GOAL_IMPACTS.SUPPORTS_GOAL,
       );
       return { ...result, pbiId };
     },
@@ -270,7 +270,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
         info(
           t('sprintBacklogManager.changePendingApproval', {
             item: availablePBIs.find((item) => item.id === pbiId)?.title ?? '',
-          })
+          }),
         );
         void queryClient.invalidateQueries({ queryKey: queryKeys.sprintBacklogChanges.all });
         setShowAddModal(false);
@@ -313,7 +313,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
         selectedItemForRemoval.pbiId,
         taskAction,
         removeReason.trim(),
-        removeGoalImpact ?? SPRINT_GOAL_IMPACTS.SUPPORTS_GOAL
+        removeGoalImpact ?? SPRINT_GOAL_IMPACTS.SUPPORTS_GOAL,
       );
     },
     onSuccess: (response, _variables, _context) => {
@@ -330,7 +330,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
         info(
           t('sprintBacklogManager.changePendingApproval', {
             item: selectedItemForRemoval?.pbiTitle ?? '',
-          })
+          }),
         );
         void queryClient.invalidateQueries({ queryKey: queryKeys.sprintBacklogChanges.all });
         closeModal();
@@ -375,7 +375,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
       success(
         variables.decision === 'APPROVE'
           ? t('sprintBacklogManager.changeApproved')
-          : t('sprintBacklogManager.changeRejected')
+          : t('sprintBacklogManager.changeRejected'),
       );
 
       setChangeUnderReview(null);
@@ -399,7 +399,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
       setRenegotiatedGoal(change.sprintGoalAtChange ?? sprintGoal ?? '');
       setReviewNote('');
     },
-    [sprintGoal]
+    [sprintGoal],
   );
 
   const confirmChangeReview = useCallback(() => {
@@ -414,7 +414,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
     (pbiId: string) => {
       addPBIMutation.mutate(pbiId);
     },
-    [addPBIMutation]
+    [addPBIMutation],
   );
 
   const handleRemoveClick = useCallback(
@@ -427,7 +427,7 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
       });
       setShowRemoveModal(true);
     },
-    [sprintBacklogItems]
+    [sprintBacklogItems],
   );
 
   const confirmRemove = useCallback(() => {
@@ -650,7 +650,9 @@ export const SprintBacklogManager: React.FC<SprintBacklogManagerProps> = ({
                             {formatTimeAgo(change.createdAt ?? change.changedAt)}
                           </span>
                           {change.reason && (
-                            <span className={styles['sbm-change-reason']}>"{change.reason}"</span>
+                            <span className={styles['sbm-change-reason']}>
+                              &quot;{change.reason}&quot;
+                            </span>
                           )}
                           {isPending && (
                             <span className={styles['sbm-change-pending']}>

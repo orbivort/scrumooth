@@ -9,10 +9,11 @@
  * closed block is about visibility, not about the node having been removed.
  */
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, renderWithProviders, initTestI18n } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 
 import { Disclosure } from './Disclosure';
+
+import { screen, renderWithProviders, initTestI18n } from '@/test-utils';
 
 vi.mock('./Disclosure.module.css', () => ({
   default: new Proxy({}, { get: (_target, key) => String(key) }),
@@ -27,7 +28,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope">
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     const trigger = screen.getByRole('button', { name: 'Scope' });
@@ -42,7 +43,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope">
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     const trigger = screen.getByRole('button', { name: 'Scope' });
@@ -62,7 +63,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope">
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     const trigger = screen.getByRole('button', { name: 'Scope' });
@@ -81,7 +82,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope">
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     const trigger = screen.getByRole('button', { name: 'Scope' });
@@ -95,7 +96,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope" bodyId="dor-practice-detail">
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     const body = document.getElementById('dor-practice-detail');
@@ -108,7 +109,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope" defaultOpen>
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     expect(screen.getByRole('button', { name: 'Scope' })).toHaveAttribute('aria-expanded', 'true');
@@ -122,7 +123,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope" open={false} onOpenChange={onOpenChange}>
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     const trigger = screen.getByRole('button', { name: 'Scope' });
@@ -138,7 +139,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope" icon={<svg data-testid="leading-icon" />}>
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     expect(screen.getByTestId('leading-icon')).toBeInTheDocument();
@@ -148,7 +149,7 @@ describe('Disclosure', () => {
     renderWithProviders(
       <Disclosure label="Scope" icon={<svg data-testid="leading-icon" />}>
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     // The name is the label alone, so the icon never becomes part of what is announced.
@@ -159,7 +160,7 @@ describe('Disclosure', () => {
     const { container } = renderWithProviders(
       <Disclosure label="Practice" variant="pill" tone="warning">
         <p>Detail</p>
-      </Disclosure>
+      </Disclosure>,
     );
 
     const root = container.querySelector('[data-variant]');

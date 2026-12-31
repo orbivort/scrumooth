@@ -121,7 +121,7 @@ export const PendingRetroActionItems: React.FC = () => {
   };
 
   const getStatusConfig = (
-    status: string
+    status: string,
   ): { label: string; icon: React.ReactNode; className: string } => {
     const configs: Record<string, { label: string; icon: React.ReactNode; className: string }> = {
       PENDING: {

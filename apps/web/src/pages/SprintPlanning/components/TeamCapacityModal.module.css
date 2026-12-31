@@ -646,7 +646,7 @@
 }
 
 /* High Contrast Mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .member-row,
   .notice-box,
   .total-card {

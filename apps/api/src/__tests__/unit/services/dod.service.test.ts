@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { definitionOfDoneService } from '../../../services/dod.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError, BadRequestError, InternalServerError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 vi.mock('../../../utils/prisma', () => ({
   default: {
@@ -74,7 +75,7 @@ const tx = {
  */
 const transactionMock = prisma.$transaction as unknown as {
   mockImplementation: (
-    implementation: (callback: (client: typeof tx) => Promise<unknown>) => Promise<unknown>
+    implementation: (callback: (client: typeof tx) => Promise<unknown>) => Promise<unknown>,
   ) => void;
 };
 
@@ -192,7 +193,7 @@ describe('DefinitionOfDoneService', () => {
 
       const result = await definitionOfDoneService.createDefaultDefinitionOfDone(
         'team-1',
-        'user-1'
+        'user-1',
       );
 
       expect(prisma.definitionOfDone.create).toHaveBeenCalledWith({
@@ -282,7 +283,7 @@ describe('DefinitionOfDoneService', () => {
             teamId: 'team-1',
             createdBy: undefined,
           }),
-        })
+        }),
       );
     });
   });
@@ -331,7 +332,7 @@ describe('DefinitionOfDoneService', () => {
       const result = await definitionOfDoneService.updateDefinitionOfDone(
         'team-1',
         items,
-        'user-1'
+        'user-1',
       );
 
       // The version being replaced is preserved before it is replaced...
@@ -405,7 +406,7 @@ describe('DefinitionOfDoneService', () => {
           { id: 'item-a', description: 'Peer review completed', isActive: true, order: 0 },
           { description: 'Added this Sprint', isActive: true, order: 1 },
         ],
-        'user-1'
+        'user-1',
       );
 
       // Only the criterion the payload dropped is deleted.
@@ -448,7 +449,7 @@ describe('DefinitionOfDoneService', () => {
       await definitionOfDoneService.updateDefinitionOfDone(
         'team-1',
         [{ description: 'New item', isActive: true, order: 0 }],
-        'user-1'
+        'user-1',
       );
 
       // The row lock plus the in-transaction read are what make the history append-only under
@@ -457,7 +458,7 @@ describe('DefinitionOfDoneService', () => {
       expect(tx.doDVersionSnapshot.upsert).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { dodId_version: { dodId: 'dod-1', version: 4 } },
-        })
+        }),
       );
     });
 
@@ -467,7 +468,7 @@ describe('DefinitionOfDoneService', () => {
       ];
 
       await expect(
-        definitionOfDoneService.updateDefinitionOfDone('team-1', items, 'user-1')
+        definitionOfDoneService.updateDefinitionOfDone('team-1', items, 'user-1'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_REQUIRED,
@@ -479,7 +480,7 @@ describe('DefinitionOfDoneService', () => {
 
     it('should refuse an empty Definition of Done, so the Done gate cannot be deleted away', async () => {
       await expect(
-        definitionOfDoneService.updateDefinitionOfDone('team-1', [], 'user-1')
+        definitionOfDoneService.updateDefinitionOfDone('team-1', [], 'user-1'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_REQUIRED,
@@ -523,7 +524,7 @@ describe('DefinitionOfDoneService', () => {
       const result = await definitionOfDoneService.updateDefinitionOfDone(
         'team-1',
         items,
-        'user-1'
+        'user-1',
       );
 
       expect(prisma.definitionOfDone.create).toHaveBeenCalled();
@@ -814,7 +815,7 @@ describe('DefinitionOfDoneService', () => {
       const result = await definitionOfDoneService.verifyDoDForPBI(
         'pbi-1',
         'user-1',
-        verifications
+        verifications,
       );
 
       expect(result).toHaveLength(1);
@@ -853,10 +854,10 @@ describe('DefinitionOfDoneService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(mockPBI as any);
       vi.mocked(prisma.definitionOfDone.findUnique).mockResolvedValue(mockDoD as any);
       vi.mocked(prisma.doDChecklistVerification.findUnique).mockResolvedValue(
-        existingVerification as any
+        existingVerification as any,
       );
       vi.mocked(prisma.doDChecklistVerification.update).mockResolvedValue(
-        updatedVerification as any
+        updatedVerification as any,
       );
 
       const verifications = [{ dodItemId: 'item-1', isVerified: true, notes: 'Now verified' }];
@@ -864,7 +865,7 @@ describe('DefinitionOfDoneService', () => {
       const result = await definitionOfDoneService.verifyDoDForPBI(
         'pbi-1',
         'user-1',
-        verifications
+        verifications,
       );
 
       expect(prisma.doDChecklistVerification.update).toHaveBeenCalledWith({
@@ -884,7 +885,7 @@ describe('DefinitionOfDoneService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as any);
 
       await expect(definitionOfDoneService.verifyDoDForPBI('pbi-1', 'user-1', [])).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -899,7 +900,7 @@ describe('DefinitionOfDoneService', () => {
       vi.mocked(prisma.definitionOfDone.findUnique).mockResolvedValue(null as any);
 
       await expect(definitionOfDoneService.verifyDoDForPBI('pbi-1', 'user-1', [])).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -917,7 +918,7 @@ describe('DefinitionOfDoneService', () => {
       await expect(
         definitionOfDoneService.verifyDoDForPBI('pbi-1', 'outsider', [
           { dodItemId: 'item-1', isVerified: true },
-        ])
+        ]),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DOD_TEAM_MEMBERS_ONLY,
@@ -946,7 +947,7 @@ describe('DefinitionOfDoneService', () => {
       const verifications = [{ dodItemId: 'invalid-item', isVerified: true }];
 
       await expect(
-        definitionOfDoneService.verifyDoDForPBI('pbi-1', 'user-1', verifications)
+        definitionOfDoneService.verifyDoDForPBI('pbi-1', 'user-1', verifications),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -971,7 +972,7 @@ describe('DefinitionOfDoneService', () => {
         teamId: 'team-123',
       } as never);
       vi.mocked(prisma.doDChecklistVerification.findMany).mockResolvedValue(
-        mockVerifications as any
+        mockVerifications as any,
       );
 
       const result = await definitionOfDoneService.getDoDVerificationsForPBI('pbi-1', 'user-1');
@@ -1009,7 +1010,7 @@ describe('DefinitionOfDoneService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null);
 
       await expect(
-        definitionOfDoneService.getDoDVerificationsForPBI('pbi-1', 'outsider')
+        definitionOfDoneService.getDoDVerificationsForPBI('pbi-1', 'outsider'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DOD_TEAM_MEMBERS_ONLY,
@@ -1022,11 +1023,11 @@ describe('DefinitionOfDoneService', () => {
   describe('Edge Cases and Error Handling', () => {
     it('should handle getDefinitionOfDone with database error', async () => {
       vi.mocked(prisma.definitionOfDone.findUnique).mockRejectedValue(
-        new Error('Connection failed')
+        new Error('Connection failed'),
       );
 
       await expect(definitionOfDoneService.getDefinitionOfDone('team-123')).rejects.toThrow(
-        'Connection failed'
+        'Connection failed',
       );
     });
 
@@ -1054,8 +1055,8 @@ describe('DefinitionOfDoneService', () => {
             { description: 'Retired', isActive: false, order: 0 },
             { description: 'Also retired', isActive: false, order: 1 },
           ],
-          'user-1'
-        )
+          'user-1',
+        ),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_REQUIRED,
@@ -1098,11 +1099,11 @@ describe('DefinitionOfDoneService', () => {
         teamId: 'team-123',
       } as never);
       vi.mocked(prisma.doDChecklistVerification.findMany).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await expect(
-        definitionOfDoneService.getDoDVerificationsForPBI('pbi-1', 'user-1')
+        definitionOfDoneService.getDoDVerificationsForPBI('pbi-1', 'user-1'),
       ).rejects.toThrow('Database error');
     });
 
@@ -1158,7 +1159,7 @@ describe('DefinitionOfDoneService', () => {
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue(null);
 
       await expect(
-        definitionOfDoneService.getDoDComplianceReport('non-existent-sprint', 'user-1')
+        definitionOfDoneService.getDoDComplianceReport('non-existent-sprint', 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -1204,7 +1205,7 @@ describe('DefinitionOfDoneService', () => {
       const result = await definitionOfDoneService.updateDefinitionOfDone(
         'team-123',
         items,
-        'user-1'
+        'user-1',
       );
 
       expect(result.items).toHaveLength(1);
@@ -1258,7 +1259,7 @@ describe('DefinitionOfDoneService', () => {
       vi.mocked(prisma.sprint.findUnique).mockRejectedValue(new Error('Unexpected error'));
 
       await expect(
-        definitionOfDoneService.getDoDComplianceReport('sprint-1', 'user-1')
+        definitionOfDoneService.getDoDComplianceReport('sprint-1', 'user-1'),
       ).rejects.toThrow(InternalServerError);
     });
 
@@ -1458,8 +1459,8 @@ describe('DefinitionOfDoneService', () => {
         definitionOfDoneService.updateDefinitionOfDone(
           'team-1',
           [{ description: 'Reviewed', isActive: true, order: 0 }],
-          'user-1'
-        )
+          'user-1',
+        ),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.DOD_GROUP_GOVERNED,
@@ -1496,7 +1497,7 @@ describe('DefinitionOfDoneService', () => {
       const result = await definitionOfDoneService.adoptDefinitionOfDoneAsOwn(
         'team-1',
         [{ description: 'Integrated', category: 'quality', isActive: true, order: 0 }],
-        'user-1'
+        'user-1',
       );
 
       // The write names the team scope directly, so it is the one path allowed behind the gate.

@@ -49,7 +49,7 @@ export function useModalFocus({ isOpen, onClose, initialFocusRef }: UseModalFocu
         }
       }
     },
-    [getFocusableElements]
+    [getFocusableElements],
   );
 
   const handleEscapeKey = useCallback(
@@ -58,7 +58,7 @@ export function useModalFocus({ isOpen, onClose, initialFocusRef }: UseModalFocu
         onClose();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   useEffect(() => {

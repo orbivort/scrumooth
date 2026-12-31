@@ -66,7 +66,7 @@ export function i18nMatcher(key: string, options?: Record<string, unknown>): str
 export function i18nMatchersForAllLocales(
   key: string,
   locales: Locale[],
-  options?: Record<string, unknown>
+  options?: Record<string, unknown>,
 ): Record<Locale, string> {
   const result = {} as Record<Locale, string>;
   for (const locale of locales) {
@@ -95,7 +95,7 @@ export function getAllByI18nText(key: string, options?: Record<string, unknown>)
  */
 export function queryByI18nText(
   key: string,
-  options?: Record<string, unknown>
+  options?: Record<string, unknown>,
 ): HTMLElement | null {
   return screen.queryByText(t(key, options));
 }
@@ -106,7 +106,7 @@ export function queryByI18nText(
 export function getByI18nRole(
   role: string,
   key: string,
-  options?: Record<string, unknown>
+  options?: Record<string, unknown>,
 ): HTMLElement {
   return screen.getByRole(role as 'button', { name: t(key, options) });
 }
@@ -123,7 +123,7 @@ export function getByI18nLabelText(key: string, options?: Record<string, unknown
  */
 export function getByI18nPlaceholderText(
   key: string,
-  options?: Record<string, unknown>
+  options?: Record<string, unknown>,
 ): HTMLElement {
   return screen.getByPlaceholderText(t(key, options));
 }

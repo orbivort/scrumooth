@@ -1,8 +1,9 @@
-import { renderHook, waitFor, initTestI18n, AllProviders } from '../test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-import { useRequireTeam, useTeamRole } from './useTeamContext';
+import { renderHook, waitFor, initTestI18n, AllProviders } from '../test-utils';
 import { useTeamContext } from '../contexts/TeamContext';
+
+import { useRequireTeam, useTeamRole } from './useTeamContext';
 
 vi.mock('../contexts/TeamContext', () => ({
   useTeamContext: vi.fn(),
@@ -25,7 +26,7 @@ vi.mock('../i18n/config', () => ({
       if (options) {
         return Object.entries(options).reduce(
           (result, [k, v]) => result.replace(`{{${k}}}`, String(v)),
-          fallback
+          fallback,
         );
       }
       return fallback;
@@ -103,7 +104,7 @@ describe('useRequireTeam', () => {
 
     const { result } = renderHook(
       () => useRequireTeam({ requireRoles: ['PRODUCT_OWNER', 'SCRUM_MASTER'] }),
-      { wrapper: AllProviders }
+      { wrapper: AllProviders },
     );
 
     await waitFor(() => {
@@ -123,7 +124,7 @@ describe('useRequireTeam', () => {
 
     const { result } = renderHook(
       () => useRequireTeam({ requireRoles: ['PRODUCT_OWNER', 'SCRUM_MASTER'] }),
-      { wrapper: AllProviders }
+      { wrapper: AllProviders },
     );
 
     await waitFor(() => {

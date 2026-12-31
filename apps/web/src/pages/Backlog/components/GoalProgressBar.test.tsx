@@ -9,6 +9,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
 
 import { ItemStatus, MoSCoWPriority } from '../../../types';
+
 import { GoalProgressBar } from './GoalProgressBar';
 
 /**
@@ -140,7 +141,7 @@ describe('GoalProgressBar', () => {
 
   it('should render SVG progress ring', () => {
     const { container } = render(
-      <GoalProgressBar goal={mockGoal} backlogItems={mockBacklogItems} />
+      <GoalProgressBar goal={mockGoal} backlogItems={mockBacklogItems} />,
     );
 
     const svg = container.querySelector('svg');
@@ -151,7 +152,7 @@ describe('GoalProgressBar', () => {
 
   it('should render two circles for progress ring', () => {
     const { container } = render(
-      <GoalProgressBar goal={mockGoal} backlogItems={mockBacklogItems} />
+      <GoalProgressBar goal={mockGoal} backlogItems={mockBacklogItems} />,
     );
 
     const circles = container.querySelectorAll('circle');

@@ -30,7 +30,7 @@ export interface MoscowBadgeProps {
  */
 const getMoscowTranslationKey = (
   priority: MoSCoWPriority,
-  compact: boolean
+  compact: boolean,
 ):
   | 'moscow.mustHave'
   | 'moscow.mustShort'

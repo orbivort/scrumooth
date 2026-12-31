@@ -1,10 +1,16 @@
 import React from 'react';
-import { screen, renderWithProviders, waitFor, fireEvent } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import {
+  screen,
+  renderWithProviders,
+  waitFor,
+  fireEvent,
+  createMockBacklogItem,
+  initTestI18n,
+} from '../../../test-utils';
 import { ItemStatus, MoSCoWPriority } from '../../../types';
-import { createMockBacklogItem, initTestI18n } from '../../../test-utils';
 import { BacklogProvider, useBacklogContext } from '../context/BacklogContext';
 
 import { ItemDetailModal } from './ItemDetailModal';
@@ -58,7 +64,7 @@ const renderDetailModal = (props = {}) => {
         isLoadingChildTasks={false}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 };
 
@@ -89,7 +95,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -202,7 +208,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -228,7 +234,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -253,7 +259,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -281,7 +287,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -307,7 +313,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -333,7 +339,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -382,7 +388,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(await screen.findByText('Status transition failed')).toBeInTheDocument();
@@ -413,7 +419,7 @@ describe('ItemDetailModal', () => {
             isUpdating={false}
             isLoadingChildTasks={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {

@@ -1,10 +1,11 @@
 import React from 'react';
-import { renderWithProviders, screen, initTestI18n } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
-import { DeleteConfirmModal, type DeleteConfirmModalProps } from './DeleteConfirmModal';
+import { renderWithProviders, screen, initTestI18n } from '../../../../test-utils';
 import { TaskStatus, type Task } from '../../../../types';
+
+import { DeleteConfirmModal, type DeleteConfirmModalProps } from './DeleteConfirmModal';
 
 const createMockTask = (overrides: Partial<Task> = {}): Task => ({
   id: 'task-1',
@@ -152,7 +153,7 @@ describe('DeleteConfirmModal', () => {
     it('should handle long task titles', () => {
       const longTitle = 'A'.repeat(100);
       renderWithProviders(
-        <DeleteConfirmModal {...defaultProps} task={createMockTask({ title: longTitle })} />
+        <DeleteConfirmModal {...defaultProps} task={createMockTask({ title: longTitle })} />,
       );
 
       expect(screen.getByText(new RegExp(longTitle))).toBeInTheDocument();
@@ -160,7 +161,7 @@ describe('DeleteConfirmModal', () => {
 
     it('should handle empty task title', () => {
       renderWithProviders(
-        <DeleteConfirmModal {...defaultProps} task={createMockTask({ title: '' })} />
+        <DeleteConfirmModal {...defaultProps} task={createMockTask({ title: '' })} />,
       );
 
       expect(screen.getByText(/Unknown Task/)).toBeInTheDocument();

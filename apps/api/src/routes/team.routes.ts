@@ -1,5 +1,8 @@
 // Team Routes
 import { Router, type Router as RouterType } from 'express';
+import { GATE_CODES, UserRole } from '@scrumooth/shared';
+import { z } from 'zod';
+
 import * as teamController from '../controllers/team.controller.js';
 import * as dodController from '../controllers/dod.controller.js';
 import * as dorController from '../controllers/dor.controller.js';
@@ -8,10 +11,8 @@ import * as teamGroupController from '../controllers/teamGroup.controller.js';
 import { authenticate, requireRoles } from '../middleware/auth.middleware.js';
 import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
 import { validateBody, validateParams } from '../middleware/validation.middleware.js';
-import { GATE_CODES, UserRole } from '@scrumooth/shared';
 import { definitionItemsSchema } from '../validations/definitionItem.validation.js';
 import { joinTeamGroupSchema } from '../validations/teamGroup.validation.js';
-import { z } from 'zod';
 
 const router: RouterType = Router();
 
@@ -112,7 +113,7 @@ router.put(
   '/:teamId',
   validateParams(teamIdSchema),
   validateBody(createTeamSchema.partial()),
-  teamController.updateTeam
+  teamController.updateTeam,
 );
 
 /**
@@ -131,7 +132,7 @@ router.post(
   '/:teamId/members',
   validateParams(teamIdSchema),
   validateBody(addMemberSchema),
-  teamController.addMember
+  teamController.addMember,
 );
 
 /**
@@ -142,7 +143,7 @@ router.post(
 router.delete(
   '/:teamId/members/:memberId',
   validateParams(memberIdSchema),
-  teamController.removeMember
+  teamController.removeMember,
 );
 
 /**
@@ -154,7 +155,7 @@ router.put(
   '/:teamId/members/:memberId',
   validateParams(memberIdSchema),
   validateBody(updateMemberSchema),
-  teamController.updateMemberRole
+  teamController.updateMemberRole,
 );
 
 /**
@@ -182,7 +183,7 @@ router.post(
   '/:teamId/group',
   validateParams(teamIdSchema),
   validateBody(joinTeamGroupSchema),
-  teamGroupController.joinTeamGroup
+  teamGroupController.joinTeamGroup,
 );
 
 /**
@@ -201,7 +202,7 @@ router.get(
   '/:teamId/definition-of-done',
   validateParams(teamIdSchema),
   requireDoDTeamContext,
-  dodController.getDefinitionOfDone
+  dodController.getDefinitionOfDone,
 );
 
 /**
@@ -216,7 +217,7 @@ router.put(
   validateParams(teamIdSchema),
   requireDoDTeamContext,
   validateBody(updateDoDSchema),
-  dodController.updateDefinitionOfDone
+  dodController.updateDefinitionOfDone,
 );
 
 /**
@@ -228,7 +229,7 @@ router.get(
   '/:teamId/definition-of-done/history',
   validateParams(teamIdSchema),
   requireDoDTeamContext,
-  dodController.getDoDHistory
+  dodController.getDoDHistory,
 );
 
 /**
@@ -240,7 +241,7 @@ router.get(
   '/:teamId/definition-of-ready',
   validateParams(teamIdSchema),
   requireDoRTeamContext,
-  dorController.getDefinitionOfReady
+  dorController.getDefinitionOfReady,
 );
 
 /**
@@ -256,7 +257,7 @@ router.put(
   validateParams(teamIdSchema),
   requireDoRTeamContext,
   validateBody(updateDoRSchema),
-  dorController.updateDefinitionOfReady
+  dorController.updateDefinitionOfReady,
 );
 
 /**
@@ -268,7 +269,7 @@ router.get(
   '/:teamId/definition-of-ready/history',
   validateParams(teamIdSchema),
   requireDoRTeamContext,
-  dorController.getDoRHistory
+  dorController.getDoRHistory,
 );
 
 /**
@@ -282,7 +283,7 @@ router.post(
   requireHealthCheckTeamContext,
   requireRoles(UserRole.SCRUM_MASTER),
   validateBody(z.object({ sprintId: z.string().uuid().optional().nullable() })),
-  healthCheckController.createHealthCheck
+  healthCheckController.createHealthCheck,
 );
 
 /**
@@ -294,7 +295,7 @@ router.get(
   '/:teamId/health-checks/latest',
   validateParams(teamIdSchema),
   requireHealthCheckTeamContext,
-  healthCheckController.getLatestStatus
+  healthCheckController.getLatestStatus,
 );
 
 /**
@@ -307,7 +308,7 @@ router.get(
   validateParams(teamIdSchema),
   requireHealthCheckTeamContext,
   requireRoles(UserRole.SCRUM_MASTER),
-  healthCheckController.getTrend
+  healthCheckController.getTrend,
 );
 
 export default router;

@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import { screen, renderWithProviders, initTestI18n, act } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 
-import { DataExportButton } from './DataExportButton';
+import { screen, renderWithProviders, initTestI18n, act } from '../../../../test-utils';
 import { useDataExport } from '../../../../hooks/useDataExport';
 import type { ExportStatus } from '../../../../types/dataExport.types';
+
+import { DataExportButton } from './DataExportButton';
 
 // Mock the CSS module
 vi.mock('./DataExport.module.css', () => ({
@@ -12,7 +13,7 @@ vi.mock('./DataExport.module.css', () => ({
     {},
     {
       get: () => 'mock-class',
-    }
+    },
   ),
 }));
 
@@ -45,7 +46,7 @@ describe('DataExportButton Component', () => {
       error: string | null;
       downloadUrl: string | null;
       expiresAt: string | null;
-    }> = {}
+    }> = {},
   ) => ({
     isLoading: false,
     isPolling: false,
@@ -86,7 +87,7 @@ describe('DataExportButton Component', () => {
   describe('Component Rendering', () => {
     it('should render with default Export My Data text when idle', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(
@@ -94,7 +95,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       expect(screen.getByRole('button')).toBeInTheDocument();
@@ -102,7 +103,7 @@ describe('DataExportButton Component', () => {
 
     it('should render with correct aria attributes', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(
@@ -110,7 +111,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -120,7 +121,7 @@ describe('DataExportButton Component', () => {
 
     it('should render Export My Data text with icon', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(
@@ -128,7 +129,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       expect(screen.getByText('Export My Data')).toBeInTheDocument();
@@ -139,7 +140,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ currentJobId: 'test-job-id', status: 'completed' }),
           canDownload: true,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -147,7 +148,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       expect(screen.getByText('Download Export')).toBeInTheDocument();
@@ -162,7 +163,7 @@ describe('DataExportButton Component', () => {
             isLoading: true,
           }),
           isActive: true,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -170,7 +171,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       expect(screen.getByText('Exporting...')).toBeInTheDocument();
@@ -178,7 +179,7 @@ describe('DataExportButton Component', () => {
 
     it('should render DataExportModal component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(
@@ -186,7 +187,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       expect(screen.getByTestId('data-export-modal')).toBeInTheDocument();
@@ -201,7 +202,7 @@ describe('DataExportButton Component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
         createMockHookReturn({
           initiateExport: mockInitiateExport,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -209,7 +210,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -226,7 +227,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ currentJobId: 'test-job-id', status: 'completed' }),
           canDownload: true,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -234,7 +235,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByText('Download Export').closest('button');
@@ -249,7 +250,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ isLoading: true }),
           isActive: true,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -257,7 +258,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -281,7 +282,7 @@ describe('DataExportButton Component', () => {
             isPolling: true,
           }),
           canDownload: false,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -289,7 +290,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       expect(screen.getByTestId('data-export-modal')).toBeInTheDocument();
@@ -301,7 +302,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       let button = screen.getByRole('button');
@@ -311,7 +312,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ isLoading: true }),
           isActive: true,
-        })
+        }),
       );
 
       rerender(
@@ -319,7 +320,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       button = screen.getByRole('button');
@@ -335,7 +336,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ error: 'Export failed' }),
           hasError: true,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -343,7 +344,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       expect(mockOnExportError).toHaveBeenCalledWith(mockError);
@@ -354,7 +355,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ error: 'Some error' }),
           hasError: true,
-        })
+        }),
       );
 
       expect(() => {
@@ -363,7 +364,7 @@ describe('DataExportButton Component', () => {
             onExportStart={mockOnExportStart}
             onExportComplete={mockOnExportComplete}
             onExportError={null}
-          />
+          />,
         );
       }).not.toThrow();
     });
@@ -372,7 +373,7 @@ describe('DataExportButton Component', () => {
   describe('Disabled State', () => {
     it('should disable button when disabled prop is true', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(
@@ -381,7 +382,7 @@ describe('DataExportButton Component', () => {
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
           disabled={true}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -393,7 +394,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ isLoading: true }),
           isActive: true,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -401,7 +402,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -412,7 +413,7 @@ describe('DataExportButton Component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
         createMockHookReturn({
           state: createMockState({ isLoading: true }),
-        })
+        }),
       );
 
       renderWithProviders(
@@ -420,7 +421,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -436,7 +437,7 @@ describe('DataExportButton Component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
         createMockHookReturn({
           initiateExport: mockInitiateExport,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -444,7 +445,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -471,7 +472,7 @@ describe('DataExportButton Component', () => {
               currentJobId: status === 'completed' ? 'job-123' : null,
             }),
             canDownload: status === 'completed',
-          })
+          }),
         );
 
         const { unmount } = renderWithProviders(
@@ -479,7 +480,7 @@ describe('DataExportButton Component', () => {
             onExportStart={mockOnExportStart}
             onExportComplete={mockOnExportComplete}
             onExportError={mockOnExportError}
-          />
+          />,
         );
 
         expect(screen.getByRole('button')).toBeInTheDocument();
@@ -491,7 +492,7 @@ describe('DataExportButton Component', () => {
   describe('Accessibility', () => {
     it('should have proper ARIA attributes when idle', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(
@@ -499,7 +500,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -514,7 +515,7 @@ describe('DataExportButton Component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
         createMockHookReturn({
           initiateExport: mockInitiateExport,
-        })
+        }),
       );
 
       renderWithProviders(
@@ -522,7 +523,7 @@ describe('DataExportButton Component', () => {
           onExportStart={mockOnExportStart}
           onExportComplete={mockOnExportComplete}
           onExportError={mockOnExportError}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -539,7 +540,7 @@ describe('DataExportButton Component', () => {
   describe('Props Validation', () => {
     it('should work without optional callback props', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       expect(() => {
@@ -554,7 +555,7 @@ describe('DataExportButton Component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
         createMockHookReturn({
           initiateExport: mockInitiateExport,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -569,7 +570,7 @@ describe('DataExportButton Component', () => {
   describe('Button Text Variations', () => {
     it('should show Export My Data in idle state', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -582,7 +583,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ isLoading: true }),
           isActive: true,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -595,7 +596,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ currentJobId: 'job-123', status: 'completed' }),
           canDownload: true,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -608,7 +609,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ isLoading: true }),
           isActive: true,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -624,7 +625,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ error: 'Some error' }),
           hasError: false,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -637,7 +638,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ error: null }),
           hasError: true,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -652,7 +653,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ isLoading: false }),
           isActive: true,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton disabled={false} />);
@@ -665,7 +666,7 @@ describe('DataExportButton Component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
         createMockHookReturn({
           state: createMockState({ isLoading: true }),
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton disabled={true} />);
@@ -687,7 +688,7 @@ describe('DataExportButton Component', () => {
             isPolling: true,
           }),
           canDownload: false,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -705,7 +706,7 @@ describe('DataExportButton Component', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
         createMockHookReturn({
           state: createMockState({ currentJobId: null }),
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -722,7 +723,7 @@ describe('DataExportButton Component', () => {
         createMockHookReturn({
           state: createMockState({ currentJobId: 'job-123', status: 'completed' }),
           canDownload: true,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -732,7 +733,7 @@ describe('DataExportButton Component', () => {
 
     it('should render download emoji (📥) in idle state', () => {
       (useDataExport as unknown as ReturnType<typeof vi.fn>).mockReturnValue(
-        createMockHookReturn()
+        createMockHookReturn(),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -750,7 +751,7 @@ describe('DataExportButton Component', () => {
           state: createMockState({ currentJobId: 'job-1', status: 'completed' }),
           canDownload: true,
           downloadExport: mockDownload,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton onExportComplete={mockOnExportComplete} />);
@@ -774,7 +775,7 @@ describe('DataExportButton Component', () => {
           isActive: true,
           cancelExport: mockCancel,
           reset: mockReset,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);
@@ -797,7 +798,7 @@ describe('DataExportButton Component', () => {
           state: createMockState({ currentJobId: null, status: null }),
           cancelExport: mockCancel,
           reset: mockReset,
-        })
+        }),
       );
 
       renderWithProviders(<DataExportButton />);

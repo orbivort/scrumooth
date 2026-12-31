@@ -142,7 +142,7 @@ describe('useVirtualScroll', () => {
       const estimateSize = 75;
 
       const { result } = renderHook(() =>
-        useVirtualScroll(items, estimateSize, 5, { enabled: false })
+        useVirtualScroll(items, estimateSize, 5, { enabled: false }),
       );
 
       result.current.virtualItems.forEach((virtualItem) => {
@@ -155,7 +155,7 @@ describe('useVirtualScroll', () => {
       const estimateSize = 50;
 
       const { result } = renderHook(() =>
-        useVirtualScroll(items, estimateSize, 5, { enabled: false })
+        useVirtualScroll(items, estimateSize, 5, { enabled: false }),
       );
 
       expect(result.current.virtualItems[0]?.start).toBe(0);
@@ -168,7 +168,7 @@ describe('useVirtualScroll', () => {
       const estimateSize = 50;
 
       const { result } = renderHook(() =>
-        useVirtualScroll(items, estimateSize, 5, { enabled: false })
+        useVirtualScroll(items, estimateSize, 5, { enabled: false }),
       );
 
       expect(result.current.virtualItems[0]?.end).toBe(50);
@@ -221,7 +221,7 @@ describe('useVirtualScroll', () => {
       // but totalSize comes from virtualizer which returns 0 when disabled
       const expectedVirtualItemsSize = result.current.virtualItems.reduce(
         (sum, item) => sum + item.size,
-        0
+        0,
       );
       expect(expectedVirtualItemsSize).toBe(1000); // 10 items * 100 estimateSize
       expect(result.current.virtualItems[0]?.size).toBe(100); // Each item should have estimateSize

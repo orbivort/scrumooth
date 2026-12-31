@@ -514,7 +514,7 @@
 }
 
 /* High Contrast Mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .section,
   .stat,
   .list-item,

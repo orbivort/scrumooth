@@ -65,7 +65,7 @@ export const useModalHandlers = (options: UseModalHandlersOptions): UseModalHand
     (data: Partial<TaskFormData>) => {
       formDispatch({ type: 'SET_FORM_DATA', payload: data });
     },
-    [formDispatch]
+    [formDispatch],
   );
 
   return {

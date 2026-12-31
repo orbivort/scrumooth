@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { reportsService } from './reports.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { reportsService } from './reports.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {

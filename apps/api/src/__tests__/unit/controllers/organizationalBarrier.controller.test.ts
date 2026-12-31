@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getBarriers,
   getBarrierStats,
@@ -13,7 +14,12 @@ import {
   getEscalatableImpediments,
 } from '../../../controllers/organizationalBarrier.controller.js';
 import { organizationalBarrierService } from '../../../services/organizationalBarrier.service.js';
-import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup.js';
+import {
+  createMockRequest,
+  createMockResponse,
+  createMockNext,
+  wait,
+} from '../../setup/testSetup.js';
 
 vi.mock('../../../services/organizationalBarrier.service', () => ({
   organizationalBarrierService: {
@@ -159,7 +165,7 @@ describe('Organizational Barrier Controller', () => {
 
       expect(service.createBarrier).toHaveBeenCalledWith(
         'user-123',
-        expect.objectContaining({ teamId: 'team-123', priority: 'HIGH' })
+        expect.objectContaining({ teamId: 'team-123', priority: 'HIGH' }),
       );
       expect(mockRes._status).toBe(201);
     });
@@ -187,7 +193,7 @@ describe('Organizational Barrier Controller', () => {
 
       expect(service.escalateImpediment).toHaveBeenCalledWith(
         'user-123',
-        expect.objectContaining({ teamId: 'team-123', impedimentId: 'imp-1' })
+        expect.objectContaining({ teamId: 'team-123', impedimentId: 'imp-1' }),
       );
       expect(mockRes._status).toBe(201);
     });
@@ -272,7 +278,7 @@ describe('Organizational Barrier Controller', () => {
       expect(service.addAction).toHaveBeenCalledWith(
         'barrier-123',
         'user-123',
-        expect.objectContaining({ description: 'Ask the vendor for the licence' })
+        expect.objectContaining({ description: 'Ask the vendor for the licence' }),
       );
       expect(mockRes._status).toBe(201);
     });

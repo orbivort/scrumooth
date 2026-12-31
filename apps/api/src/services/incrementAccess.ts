@@ -15,12 +15,14 @@
 //
 // The Definition of Ready is a complementary practice rather than a Guide artifact, but the same
 // argument applies to it: one predicate, one answer, shared by the gate and the editor.
-import prisma from '../utils/prisma.js';
-import { localizedError } from '../utils/errors.js';
-import { doDScopeWhere, resolveDoDScope } from './dodScope.js';
-import { assertTeamScrumMaster } from './teamRoleAccess.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { GateCode } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { localizedError } from '../utils/errors.js';
+
+import { doDScopeWhere, resolveDoDScope } from './dodScope.js';
+import { assertTeamScrumMaster } from './teamRoleAccess.js';
 
 /**
  * Why a Product Backlog item is not yet eligible for Done / Increment membership.
@@ -46,7 +48,7 @@ export type DoDEligibility =
 export async function assertTeamMember(
   userId: string,
   teamId: string,
-  refusal: { messageKey: string; gateCode: GateCode }
+  refusal: { messageKey: string; gateCode: GateCode },
 ): Promise<void> {
   const membership = await prisma.teamMember.findUnique({
     where: { teamId_userId: { teamId, userId } },
@@ -163,7 +165,7 @@ export async function checkDoDEligibility(pbiId: string, teamId: string): Promis
  */
 export async function getFullyDoDVerifiedPbiIds(
   pbiIds: string[],
-  teamId: string
+  teamId: string,
 ): Promise<Set<string>> {
   if (pbiIds.length === 0) {
     return new Set();
@@ -191,7 +193,7 @@ export async function getFullyDoDVerifiedPbiIds(
   }
 
   return new Set(
-    pbiIds.filter((pbiId) => (verifiedByPbi.get(pbiId)?.size ?? 0) === activeDodItemIds.length)
+    pbiIds.filter((pbiId) => (verifiedByPbi.get(pbiId)?.size ?? 0) === activeDodItemIds.length),
   );
 }
 

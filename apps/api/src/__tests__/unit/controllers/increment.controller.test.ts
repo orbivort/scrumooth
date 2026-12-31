@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getIncrements,
   getIncrementById,
@@ -54,7 +55,7 @@ describe('Increment Controller', () => {
       expect(incrementService.getIncrements).toHaveBeenCalledWith(
         'team-123',
         undefined,
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -74,7 +75,7 @@ describe('Increment Controller', () => {
       expect(incrementService.getIncrements).toHaveBeenCalledWith(
         'team-123',
         'sprint-456',
-        'user-123'
+        'user-123',
       );
     });
 
@@ -202,7 +203,7 @@ describe('Increment Controller', () => {
       expect(incrementService.updateIncrement).toHaveBeenCalledWith(
         'inc-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -249,7 +250,7 @@ describe('Increment Controller', () => {
         'inc-123',
         'user-123',
         'DEMO',
-        'Delivered via demo'
+        'Delivered via demo',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -311,7 +312,7 @@ describe('Increment Controller', () => {
       expect(incrementService.attestUsability).toHaveBeenCalledWith(
         'inc-123',
         'user-123',
-        'Deployed to staging and exercised'
+        'Deployed to staging and exercised',
       );
       expect(mockRes._json).toEqual({ success: true, data: mockIncrement });
     });
@@ -345,7 +346,7 @@ describe('Increment Controller', () => {
       expect(incrementService.reconcileSprintIncrement).toHaveBeenCalledWith(
         'team-123',
         'sprint-456',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({ success: true, data: mockResult });
     });

@@ -299,7 +299,7 @@
 .footer-right {
   display: flex;
   gap: var(--space-3);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .footer-spacer {
@@ -605,7 +605,7 @@
 .required-indicator {
   color: var(--color-error-500);
   font-weight: var(--font-weight-bold);
-  margin-left: var(--space-1);
+  margin-inline-start: var(--space-1);
 }
 
 .form-legend .required-indicator {

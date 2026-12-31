@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { systemParamsService } from './systemParams.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { systemParamsService } from './systemParams.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -135,7 +137,7 @@ describe('SystemParamsService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Invalid parameter'));
 
       await expect(
-        systemParamsService.updateSystemParameter('invalid_key', 'value')
+        systemParamsService.updateSystemParameter('invalid_key', 'value'),
       ).rejects.toThrow('Invalid parameter');
     });
 
@@ -143,7 +145,7 @@ describe('SystemParamsService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Unauthorized'));
 
       await expect(
-        systemParamsService.updateSystemParameter('max_team_members', '100')
+        systemParamsService.updateSystemParameter('max_team_members', '100'),
       ).rejects.toThrow('Unauthorized');
     });
   });

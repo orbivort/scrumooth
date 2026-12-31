@@ -34,7 +34,7 @@ class RetrospectiveService {
   }
 
   async createRetrospective(
-    retro: Partial<SprintRetrospective>
+    retro: Partial<SprintRetrospective>,
   ): Promise<ApiResponse<SprintRetrospective>> {
     const { data } = await this.api.post('/retrospectives', retro);
     return data;
@@ -42,7 +42,7 @@ class RetrospectiveService {
 
   async updateRetrospective(
     id: string,
-    updates: Partial<SprintRetrospective>
+    updates: Partial<SprintRetrospective>,
   ): Promise<ApiResponse<SprintRetrospective>> {
     const { data } = await this.api.put(`/retrospectives/${id}`, updates);
     return data;
@@ -50,7 +50,7 @@ class RetrospectiveService {
 
   async addRetrospectiveItem(
     retroId: string,
-    item: Partial<RetrospectiveItem>
+    item: Partial<RetrospectiveItem>,
   ): Promise<ApiResponse<RetrospectiveItem>> {
     const { data } = await this.api.post(`/retrospectives/${retroId}/items`, item);
     return data;
@@ -58,7 +58,7 @@ class RetrospectiveService {
 
   async voteRetrospectiveItem(
     retroId: string,
-    itemId: string
+    itemId: string,
   ): Promise<ApiResponse<RetrospectiveItem>> {
     const { data } = await this.api.post(`/retrospectives/${retroId}/items/${itemId}/vote`);
     return data;
@@ -66,7 +66,7 @@ class RetrospectiveService {
 
   async unvoteRetrospectiveItem(
     retroId: string,
-    itemId: string
+    itemId: string,
   ): Promise<ApiResponse<RetrospectiveItem>> {
     const { data } = await this.api.delete(`/retrospectives/${retroId}/items/${itemId}/vote`);
     return data;
@@ -75,7 +75,7 @@ class RetrospectiveService {
   async updateRetrospectiveItem(
     retroId: string,
     itemId: string,
-    updates: Partial<RetrospectiveItem>
+    updates: Partial<RetrospectiveItem>,
   ): Promise<ApiResponse<RetrospectiveItem>> {
     const { data } = await this.api.put(`/retrospectives/${retroId}/items/${itemId}`, updates);
     return data;
@@ -88,7 +88,7 @@ class RetrospectiveService {
 
   async addActionItem(
     retroId: string,
-    actionItem: Partial<RetroActionItem>
+    actionItem: Partial<RetroActionItem>,
   ): Promise<ApiResponse<RetroActionItem>> {
     const { data } = await this.api.post(`/retrospectives/${retroId}/action-items`, actionItem);
     return data;
@@ -97,25 +97,25 @@ class RetrospectiveService {
   async updateActionItem(
     retroId: string,
     actionItemId: string,
-    updates: Partial<RetroActionItem>
+    updates: Partial<RetroActionItem>,
   ): Promise<ApiResponse<RetroActionItem>> {
     const { data } = await this.api.put(
       `/retrospectives/${retroId}/action-items/${actionItemId}`,
-      updates
+      updates,
     );
     return data;
   }
 
   async deleteActionItem(retroId: string, actionItemId: string): Promise<ApiResponse<void>> {
     const { data } = await this.api.delete(
-      `/retrospectives/${retroId}/action-items/${actionItemId}`
+      `/retrospectives/${retroId}/action-items/${actionItemId}`,
     );
     return data;
   }
 
   async addRetroAttendee(
     retroId: string,
-    attendeeData: { name: string; email?: string; role: string; attended: boolean }
+    attendeeData: { name: string; email?: string; role: string; attended: boolean },
   ): Promise<ApiResponse<RetroAttendee>> {
     const { data } = await this.api.post(`/retrospectives/${retroId}/attendees`, attendeeData);
     return data;
@@ -123,7 +123,7 @@ class RetrospectiveService {
 
   async updateRetroAttendee(
     attendeeId: string,
-    attendeeData: { name?: string; email?: string; role?: string; attended?: boolean }
+    attendeeData: { name?: string; email?: string; role?: string; attended?: boolean },
   ): Promise<ApiResponse<RetroAttendee>> {
     const { data } = await this.api.put(`/retrospectives/attendees/${attendeeId}`, attendeeData);
     return data;
@@ -148,7 +148,7 @@ class RetrospectiveService {
   /** Carry an outstanding action item into the Product Backlog as a new, linked item. */
   async materializeActionItem(actionItemId: string): Promise<ApiResponse<RetroActionItem>> {
     const { data } = await this.api.post(
-      `/retrospectives/action-items/${actionItemId}/materialize`
+      `/retrospectives/action-items/${actionItemId}/materialize`,
     );
     return data;
   }
@@ -156,7 +156,7 @@ class RetrospectiveService {
   /** Record an existing Product Backlog item as the improvement an action item produced. */
   async linkActionItemToPbi(
     actionItemId: string,
-    pbiId: string
+    pbiId: string,
   ): Promise<ApiResponse<RetroActionItem>> {
     const { data } = await this.api.put(`/retrospectives/action-items/${actionItemId}/link`, {
       pbiId,

@@ -370,7 +370,7 @@ function toSprint(history: HistorySeed): Sprint {
       Number(firstDay.slice(0, 4)),
       history.sprintNumber,
       firstDay,
-      lastDay
+      lastDay,
     ),
     startDate: history.startDate,
     endDate: history.endDate,
@@ -395,7 +395,7 @@ export const DAILY_SCRUM_RECORD_SPRINTS: readonly Sprint[] = HISTORIES.map(toSpr
 function participantsFor(
   teamKey: TeamKey,
   date: string,
-  present: readonly ApiRole[]
+  present: readonly ApiRole[],
 ): DailyScrumParticipant[] {
   const id = teamId(teamKey);
 
@@ -427,7 +427,7 @@ function participantsFor(
 function adjustmentsFor(
   history: HistorySeed,
   date: string,
-  seed: RecordSeed
+  seed: RecordSeed,
 ): DailyScrumBacklogAdjustment[] {
   const adjustment = seed.adjustment;
   if (!adjustment) {
@@ -443,7 +443,7 @@ function adjustmentsFor(
       // really is in this Sprint rather than at an id nothing resolves.
       sprintBacklogItemId: fixtureId(
         'sprint-item',
-        `${history.teamKey}:${history.sprintNumber}:${adjustment.pbiKey}`
+        `${history.teamKey}:${history.sprintNumber}:${adjustment.pbiKey}`,
       ),
       pbiId: itemId,
       pbiTitleAtAdjustment: PRODUCT_BACKLOG_ITEMS.find((item) => item.id === itemId)?.title ?? null,
@@ -483,12 +483,12 @@ function toRecord(history: HistorySeed, seed: RecordSeed): DailyScrum {
  * said both, or neither, would be refused by the API.
  */
 export const DAILY_SCRUM_RECORDS: readonly DailyScrum[] = HISTORIES.flatMap((history) =>
-  history.records.map((seed) => toRecord(history, seed))
+  history.records.map((seed) => toRecord(history, seed)),
 );
 
 /** The record a Sprint holds for a given calendar date, or `undefined` when none. */
 export function dailyScrumRecordOn(sprint: string, date: string): DailyScrum | undefined {
   return DAILY_SCRUM_RECORDS.find(
-    (record) => record.sprintId === sprint && record.scrumDate === date
+    (record) => record.sprintId === sprint && record.scrumDate === date,
   );
 }

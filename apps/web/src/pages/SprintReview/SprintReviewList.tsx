@@ -79,7 +79,7 @@ const getStatusConfig = (status: string, t: any): { label: string; className: st
 const getReviewStatusConfig = (
   sprint: SprintWithReview,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TFunction signature varies by i18next version
-  t: any
+  t: any,
 ): {
   label: string;
   icon: React.ReactNode;
@@ -238,7 +238,7 @@ export const SprintReviewList: React.FC = () => {
         // The Sprint Review is the second-to-last Sprint event: it must be reachable for an
         // active/ending Sprint, not only after the Sprint is COMPLETED.
         .filter((sprint) =>
-          [SprintStatus.ACTIVE, SprintStatus.COMPLETED].includes(normalizeStatus(sprint.status))
+          [SprintStatus.ACTIVE, SprintStatus.COMPLETED].includes(normalizeStatus(sprint.status)),
         )
         .map((sprint) => {
           const sprintReviews = reviews.filter((r) => r.sprintId === sprint.id);
@@ -246,7 +246,7 @@ export const SprintReviewList: React.FC = () => {
           const sprintIncrements = increments.filter((inc) => inc.sprintId === sprint.id);
           const deliveredIncrement = sprintIncrements.find(
             (inc) =>
-              inc.status === IncrementStatus.DELIVERED || inc.status === IncrementStatus.VERIFIED
+              inc.status === IncrementStatus.DELIVERED || inc.status === IncrementStatus.VERIFIED,
           );
 
           return {
@@ -265,10 +265,10 @@ export const SprintReviewList: React.FC = () => {
   const { activeSprints, completedSprints } = useMemo(() => {
     return {
       activeSprints: reviewableSprints.filter(
-        (sprint) => normalizeStatus(sprint.status) === SprintStatus.ACTIVE
+        (sprint) => normalizeStatus(sprint.status) === SprintStatus.ACTIVE,
       ),
       completedSprints: reviewableSprints.filter(
-        (sprint) => normalizeStatus(sprint.status) === SprintStatus.COMPLETED
+        (sprint) => normalizeStatus(sprint.status) === SprintStatus.COMPLETED,
       ),
     };
   }, [reviewableSprints]);
@@ -277,7 +277,7 @@ export const SprintReviewList: React.FC = () => {
     (sprintId: string) => {
       void navigate(`/sprint-review/${sprintId}`);
     },
-    [navigate]
+    [navigate],
   );
 
   const handleCreateIncrement = useCallback(() => {

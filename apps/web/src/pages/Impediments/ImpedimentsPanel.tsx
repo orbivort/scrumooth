@@ -76,7 +76,7 @@ const EMPTY_IMPEDIMENT_FORM = {
   title: '',
   description: '',
   ownerId: '',
-  priority: DEFAULT_IMPEDIMENT_PRIORITY as ImpedimentPriority,
+  priority: DEFAULT_IMPEDIMENT_PRIORITY,
   targetDate: '',
 };
 
@@ -113,7 +113,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
   // The terminal status the pending resolution text will be saved with, or null when no
   // resolution is being collected. Lifting the Sprint-close gate has to be described either way.
   const [resolutionTargetStatus, setResolutionTargetStatus] = useState<ImpedimentStatus | null>(
-    null
+    null,
   );
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   /** The impediment being carried beyond the team, when the Scrum Master opened the dialog. */
@@ -149,7 +149,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
         (impediment.reportedById === currentUserId || impediment.ownerId === currentUserId)
       );
     },
-    [currentUserId, isScrumMaster]
+    [currentUserId, isScrumMaster],
   );
 
   const {
@@ -223,7 +223,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
       success(t('toast.updated'));
     },
     onError: (
-      error: Error & { response?: { status: number; data?: { error?: { message: string } } } }
+      error: Error & { response?: { status: number; data?: { error?: { message: string } } } },
     ) => {
       logger.error('Failed to update impediment', undefined, { error });
       if (error.response?.status === 400 && error.response.data?.error?.message) {
@@ -249,7 +249,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
       success(t('toast.created'));
     },
     onError: (
-      error: Error & { response?: { status: number; data?: { error?: { message: string } } } }
+      error: Error & { response?: { status: number; data?: { error?: { message: string } } } },
     ) => {
       logger.error('Failed to create impediment', undefined, { error });
       if (error.response?.status === 400 && error.response.data?.error?.message) {
@@ -274,7 +274,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
       success(t('toast.deleted'));
     },
     onError: (
-      error: Error & { response?: { status: number; data?: { error?: { message: string } } } }
+      error: Error & { response?: { status: number; data?: { error?: { message: string } } } },
     ) => {
       logger.error('Failed to delete impediment', undefined, { error });
       if (error.response?.status === 400 && error.response.data?.error?.message) {
@@ -312,7 +312,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
     }
 
     const sprintImpediments = impedimentsData.data.filter(
-      (imp) => imp.sprintId === activeSprint.id
+      (imp) => imp.sprintId === activeSprint.id,
     );
 
     return {
@@ -503,7 +503,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
 
   const handleInputChange = (
     field: 'title' | 'description' | 'ownerId' | 'targetDate',
-    value: string
+    value: string,
   ) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     if (formErrors[field]) {
@@ -539,7 +539,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
               setShowCreateModal(false);
               setFormData({ ...EMPTY_IMPEDIMENT_FORM });
               setFormErrors({});
-            })
+            }),
         );
         setShowUnsavedChangesModal(true);
       } else {
@@ -549,7 +549,7 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
         onClose?.();
       }
     },
-    [hasUnsavedChanges]
+    [hasUnsavedChanges],
   );
 
   const handleDiscardChanges = useCallback(() => {

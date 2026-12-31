@@ -3,10 +3,12 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import {
@@ -15,7 +17,6 @@ import {
   expectLocaleCookie,
   SUPPORTED_LOCALES,
 } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 import {
   ItemStatus,
   MoSCoWPriority,
@@ -30,7 +31,7 @@ describe('Cross-Feature Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -50,7 +51,7 @@ describe('Cross-Feature Integration Tests', () => {
 
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -83,7 +84,7 @@ describe('Cross-Feature Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -99,7 +100,7 @@ describe('Cross-Feature Integration Tests', () => {
   const createTestSprint = async (
     teamId: string,
     name: string,
-    status: SprintStatus = SprintStatus.ACTIVE
+    status: SprintStatus = SprintStatus.ACTIVE,
   ) => {
     const sprintId = generateUUIDv7();
     const startDate = new Date();
@@ -123,7 +124,7 @@ describe('Cross-Feature Integration Tests', () => {
     teamId: string,
     title: string = 'Test PBI',
     status: ItemStatus = ItemStatus.READY,
-    storyPoints: number = 5
+    storyPoints: number = 5,
   ) => {
     const pbiId = generateUUIDv7();
     const pbi = await prisma.productBacklogItem.create({

@@ -22,7 +22,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className = '',
       ...props
     },
-    ref
+    ref,
   ) => {
     const buttonClasses = [
       styles.button,
@@ -62,7 +62,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         <span className={loading ? styles['button-text'] : ''}>{children}</span>
       </button>
     );
-  }
+  },
 );
 
 Button.displayName = 'Button';

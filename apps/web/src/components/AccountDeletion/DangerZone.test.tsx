@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 
 import { DangerZone } from './DangerZone';
 
@@ -49,7 +50,7 @@ describe('DangerZone Component', () => {
       renderWithProviders(<DangerZone onDeleteClick={mockOnDeleteClick} />);
 
       expect(
-        screen.getByRole('button', { name: i18nT('deleteAccount.dangerZone.expand') })
+        screen.getByRole('button', { name: i18nT('deleteAccount.dangerZone.expand') }),
       ).toBeInTheDocument();
     });
 
@@ -63,7 +64,7 @@ describe('DangerZone Component', () => {
       renderWithProviders(<DangerZone onDeleteClick={mockOnDeleteClick} />);
 
       expect(
-        screen.queryByText(i18nT('deleteAccount.dangerZone.subtitle'))
+        screen.queryByText(i18nT('deleteAccount.dangerZone.subtitle')),
       ).not.toBeInTheDocument();
     });
 
@@ -91,7 +92,7 @@ describe('DangerZone Component', () => {
       renderWithProviders(<DangerZone onDeleteClick={mockOnDeleteClick} />);
 
       expect(
-        screen.getByText(i18nT('deleteAccount.dangerZone.deleteAccount.title'))
+        screen.getByText(i18nT('deleteAccount.dangerZone.deleteAccount.title')),
       ).toBeInTheDocument();
     });
   });
@@ -278,7 +279,7 @@ describe('DangerZone Component', () => {
       // When collapsed, title and subtitle should not be visible
       expect(screen.queryByText(i18nT('deleteAccount.dangerZone.title'))).not.toBeInTheDocument();
       expect(
-        screen.queryByText(i18nT('deleteAccount.dangerZone.subtitle'))
+        screen.queryByText(i18nT('deleteAccount.dangerZone.subtitle')),
       ).not.toBeInTheDocument();
 
       // After expanding, title and subtitle should be visible

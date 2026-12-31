@@ -4,10 +4,11 @@
 // caller this team's Scrum Master? The answer has to be the same everywhere, and it has to be
 // resolved from the resource's own team -- a role held in *some* team is not a role in *this* one.
 // The refusal is passed in so each module keeps its own localized message and stable gate code.
+import type { GateCode } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { localizedError } from '../utils/errors.js';
 import { UserRole } from '../generated/prisma/client.js';
-import type { GateCode } from '@scrumooth/shared';
 
 /** A module's localized refusal: the message it shows and the gate code it returns. */
 export interface TeamRoleRefusal {
@@ -23,7 +24,7 @@ export interface TeamRoleRefusal {
 export const assertTeamMembership = async (
   teamId: string,
   userId: string | undefined,
-  refusal: TeamRoleRefusal
+  refusal: TeamRoleRefusal,
 ): Promise<UserRole> => {
   const membership = userId
     ? await prisma.teamMember.findFirst({
@@ -43,7 +44,7 @@ export const assertTeamMembership = async (
 export const assertTeamScrumMaster = async (
   teamId: string,
   userId: string | undefined,
-  refusal: TeamRoleRefusal
+  refusal: TeamRoleRefusal,
 ): Promise<void> => {
   const membership = userId
     ? await prisma.teamMember.findFirst({

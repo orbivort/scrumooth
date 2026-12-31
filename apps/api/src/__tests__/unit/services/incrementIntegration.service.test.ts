@@ -24,11 +24,12 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { incrementIntegrationService } from '../../../services/incrementIntegration.service.js';
 import prisma from '../../../utils/prisma.js';
 import { generateUUIDv7 } from '../../../utils/uuid.js';
 import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const mockIncrement = (overrides: Record<string, unknown> = {}) => ({
   id: 'inc-current',
@@ -119,7 +120,7 @@ describe('IncrementIntegrationService', () => {
     it('should create without notes when notes omitted', async () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(mockIncrement() as never);
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'inc-prior', name: 'Prior' }) as never
+        mockIncrement({ id: 'inc-prior', name: 'Prior' }) as never,
       );
       vi.mocked(prisma.increment.findUnique).mockResolvedValue(mockIncrement() as never);
       vi.mocked(prisma.incrementIntegrationTest.findUnique).mockResolvedValueOnce(null as never);
@@ -149,11 +150,11 @@ describe('IncrementIntegrationService', () => {
       const existing = { id: 'existing-id' };
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(mockIncrement() as never);
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'inc-prior', name: 'Prior' }) as never
+        mockIncrement({ id: 'inc-prior', name: 'Prior' }) as never,
       );
       vi.mocked(prisma.increment.findUnique).mockResolvedValue(mockIncrement() as never);
       vi.mocked(prisma.incrementIntegrationTest.findUnique).mockResolvedValueOnce(
-        existing as never
+        existing as never,
       );
       vi.mocked(prisma.incrementIntegrationTest.update).mockImplementation((async (args: any) =>
         mockTestRecord({
@@ -191,7 +192,7 @@ describe('IncrementIntegrationService', () => {
     it('should use undefined notes when updating an existing test without notes', async () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(mockIncrement() as never);
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'inc-prior', name: 'Prior' }) as never
+        mockIncrement({ id: 'inc-prior', name: 'Prior' }) as never,
       );
       vi.mocked(prisma.increment.findUnique).mockResolvedValue(mockIncrement() as never);
       vi.mocked(prisma.incrementIntegrationTest.findUnique).mockResolvedValueOnce({
@@ -226,7 +227,7 @@ describe('IncrementIntegrationService', () => {
           currentIncrementId: 'missing',
           priorIncrementId: 'inc-prior',
           testResult: 'PASSED',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.incrementIntegrationTest.create).not.toHaveBeenCalled();
     });
@@ -240,17 +241,17 @@ describe('IncrementIntegrationService', () => {
           currentIncrementId: 'inc-current',
           priorIncrementId: 'missing',
           testResult: 'PASSED',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.incrementIntegrationTest.create).not.toHaveBeenCalled();
     });
 
     it('should throw BadRequestError when current and prior increment are the same', async () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'same' }) as never
+        mockIncrement({ id: 'same' }) as never,
       );
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'same' }) as never
+        mockIncrement({ id: 'same' }) as never,
       );
 
       await expect(
@@ -258,17 +259,17 @@ describe('IncrementIntegrationService', () => {
           currentIncrementId: 'same',
           priorIncrementId: 'same',
           testResult: 'PASSED',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
       expect(prisma.incrementIntegrationTest.create).not.toHaveBeenCalled();
     });
 
     it('should throw BadRequestError when increments belong to different teams', async () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'inc-current', teamId: 'team-1' }) as never
+        mockIncrement({ id: 'inc-current', teamId: 'team-1' }) as never,
       );
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'inc-prior', teamId: 'team-2', name: 'Prior' }) as never
+        mockIncrement({ id: 'inc-prior', teamId: 'team-2', name: 'Prior' }) as never,
       );
 
       await expect(
@@ -276,7 +277,7 @@ describe('IncrementIntegrationService', () => {
           currentIncrementId: 'inc-current',
           priorIncrementId: 'inc-prior',
           testResult: 'PASSED',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
       expect(prisma.incrementIntegrationTest.create).not.toHaveBeenCalled();
     });
@@ -285,7 +286,7 @@ describe('IncrementIntegrationService', () => {
       'should throw BadRequestError when current increment is %s (locked)',
       async (status) => {
         vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-          mockIncrement({ id: 'inc-current', status }) as never
+          mockIncrement({ id: 'inc-current', status }) as never,
         );
 
         await expect(
@@ -293,11 +294,11 @@ describe('IncrementIntegrationService', () => {
             currentIncrementId: 'inc-current',
             priorIncrementId: 'inc-prior',
             testResult: 'PASSED',
-          })
+          }),
         ).rejects.toThrow(BadRequestError);
         expect(prisma.incrementIntegrationTest.create).not.toHaveBeenCalled();
         expect(prisma.incrementIntegrationTest.update).not.toHaveBeenCalled();
-      }
+      },
     );
   });
 
@@ -316,7 +317,7 @@ describe('IncrementIntegrationService', () => {
 
       const result = await incrementIntegrationService.getTestsForIncrement(
         'inc-current',
-        'user-1'
+        'user-1',
       );
 
       expect(result).toHaveLength(2);
@@ -328,7 +329,7 @@ describe('IncrementIntegrationService', () => {
         expect.objectContaining({
           where: { currentIncrementId: 'inc-current' },
           orderBy: { testedAt: 'desc' },
-        })
+        }),
       );
     });
 
@@ -338,7 +339,7 @@ describe('IncrementIntegrationService', () => {
 
       const result = await incrementIntegrationService.getTestsForIncrement(
         'inc-current',
-        'user-1'
+        'user-1',
       );
 
       expect(result).toEqual([]);
@@ -348,7 +349,7 @@ describe('IncrementIntegrationService', () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(null as never);
 
       await expect(
-        incrementIntegrationService.getTestsForIncrement('missing', 'user-1')
+        incrementIntegrationService.getTestsForIncrement('missing', 'user-1'),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.incrementIntegrationTest.findMany).not.toHaveBeenCalled();
     });
@@ -358,7 +359,7 @@ describe('IncrementIntegrationService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null);
 
       await expect(
-        incrementIntegrationService.getTestsForIncrement('inc-current', 'outsider')
+        incrementIntegrationService.getTestsForIncrement('inc-current', 'outsider'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,
@@ -378,7 +379,7 @@ describe('IncrementIntegrationService', () => {
 
       const result = await incrementIntegrationService.getTestsForIncrement(
         'inc-current',
-        'user-1'
+        'user-1',
       );
 
       expect(result[0]!.priorIncrementName).toBeNull();
@@ -473,7 +474,7 @@ describe('IncrementIntegrationService', () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(null as never);
 
       await expect(
-        incrementIntegrationService.verifyIntegration('user-1', 'missing')
+        incrementIntegrationService.verifyIntegration('user-1', 'missing'),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.increment.update).not.toHaveBeenCalled();
     });
@@ -482,22 +483,22 @@ describe('IncrementIntegrationService', () => {
       'should throw BadRequestError when increment is %s (locked)',
       async (status) => {
         vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-          mockIncrement({ id: 'inc-current', status }) as never
+          mockIncrement({ id: 'inc-current', status }) as never,
         );
 
         await expect(
-          incrementIntegrationService.verifyIntegration('user-1', 'inc-current')
+          incrementIntegrationService.verifyIntegration('user-1', 'inc-current'),
         ).rejects.toThrow(BadRequestError);
         expect(prisma.increment.findMany).not.toHaveBeenCalled();
         expect(prisma.increment.update).not.toHaveBeenCalled();
-      }
+      },
     );
   });
 
   describe('getIncrementChain', () => {
     it('should return the increment chain newest first with test counts', async () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'inc-3' }) as never
+        mockIncrement({ id: 'inc-3' }) as never,
       );
       vi.mocked(prisma.increment.findMany).mockResolvedValueOnce([
         {
@@ -564,7 +565,7 @@ describe('IncrementIntegrationService', () => {
 
     it('should expose what each node’s verification rests on', async () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(
-        mockIncrement({ id: 'inc-2' }) as never
+        mockIncrement({ id: 'inc-2' }) as never,
       );
       vi.mocked(prisma.increment.findMany).mockResolvedValueOnce([
         {
@@ -604,7 +605,7 @@ describe('IncrementIntegrationService', () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValueOnce(null as never);
 
       await expect(
-        incrementIntegrationService.getIncrementChain('missing', 'user-1')
+        incrementIntegrationService.getIncrementChain('missing', 'user-1'),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.increment.findMany).not.toHaveBeenCalled();
     });
@@ -614,7 +615,7 @@ describe('IncrementIntegrationService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null);
 
       await expect(
-        incrementIntegrationService.getIncrementChain('inc-current', 'outsider')
+        incrementIntegrationService.getIncrementChain('inc-current', 'outsider'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,
@@ -745,7 +746,7 @@ describe('IncrementIntegrationService', () => {
         false,
         undefined,
         'PRIOR_INCREMENTS',
-        3
+        3,
       );
 
       const updateCall = vi.mocked(prisma.increment.update).mock.calls[0]?.[0] as {

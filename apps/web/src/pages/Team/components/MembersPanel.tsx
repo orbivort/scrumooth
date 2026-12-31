@@ -114,7 +114,7 @@ export const MembersPanel: React.FC<MembersPanelProps> = ({ teamId, team, isUnin
   const canDecideOnMembers = useCallback((): boolean => {
     if (!user || !teamId) return false;
     const userTeam = userTeamsWithRoles.find(
-      (entry: Team & { userRole: string }) => entry.id === teamId
+      (entry: Team & { userRole: string }) => entry.id === teamId,
     );
     const userRole = userTeam?.userRole.toLowerCase();
     return userRole === 'product_owner' || userRole === 'scrum_master';
@@ -154,7 +154,7 @@ export const MembersPanel: React.FC<MembersPanelProps> = ({ teamId, team, isUnin
       const query = searchQuery.toLowerCase().trim();
       members = members.filter((member) => {
         const name = member.user
-          ? `${member.user.firstName || ''} ${member.user.lastName || ''}`.trim().toLowerCase()
+          ? `${member.user.firstName} ${member.user.lastName}`.trim().toLowerCase()
           : '';
         const email = member.user?.email.toLowerCase() ?? '';
         return name.includes(query) || email.includes(query);
@@ -168,12 +168,8 @@ export const MembersPanel: React.FC<MembersPanelProps> = ({ teamId, team, isUnin
     members.sort((a, b) => {
       switch (sortBy) {
         case 'name': {
-          const nameA = a.user
-            ? `${a.user.firstName || ''} ${a.user.lastName || ''}`.trim().toLowerCase()
-            : '';
-          const nameB = b.user
-            ? `${b.user.firstName || ''} ${b.user.lastName || ''}`.trim().toLowerCase()
-            : '';
+          const nameA = a.user ? `${a.user.firstName} ${a.user.lastName}`.trim().toLowerCase() : '';
+          const nameB = b.user ? `${b.user.firstName} ${b.user.lastName}`.trim().toLowerCase() : '';
           return nameA.localeCompare(nameB);
         }
         case 'role': {
@@ -208,13 +204,13 @@ export const MembersPanel: React.FC<MembersPanelProps> = ({ teamId, team, isUnin
       setNewMemberRole('developers');
       setInviteError(null);
       const memberName = response.data?.user?.firstName
-        ? `${response.data.user.firstName} ${response.data.user.lastName || ''}`.trim()
+        ? `${response.data.user.firstName} ${response.data.user.lastName}`.trim()
         : (response.data?.user?.email ?? t('memberCard.unknownUser'));
       setInviteSuccess(
         t('inviteModal.addedSuccess', {
           name: memberName,
           role: t(ROLE_LABEL_KEYS[newMemberRole] as never),
-        })
+        }),
       );
     },
     onError: (error: Error | AxiosError<ApiResponse<never>>) => {
@@ -233,7 +229,7 @@ export const MembersPanel: React.FC<MembersPanelProps> = ({ teamId, team, isUnin
         setInviteError(
           t('inviteErrors.roleAlreadyTaken', {
             role: t(ROLE_LABEL_KEYS[newMemberRole] as never),
-          })
+          }),
         );
       } else if (errorMessage.includes('404') || errorMessage.includes('not found')) {
         setInviteError(t('inviteErrors.userNotFound'));

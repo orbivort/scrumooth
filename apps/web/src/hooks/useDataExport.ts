@@ -110,7 +110,7 @@ export function useDataExport(): UseDataExportReturn {
         }
       }, POLLING_INTERVAL);
     },
-    [stopPolling]
+    [stopPolling],
   );
 
   /**
@@ -141,7 +141,7 @@ export function useDataExport(): UseDataExportReturn {
         }));
       }
     },
-    [startPolling]
+    [startPolling],
   );
 
   /**
@@ -232,7 +232,7 @@ export function useDataExport(): UseDataExportReturn {
         }));
       }
     },
-    [stopPolling]
+    [stopPolling],
   );
 
   /**

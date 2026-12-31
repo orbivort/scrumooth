@@ -13,16 +13,17 @@
 //
 // `accumulatedMs` holds the elapsed time already banked before the current run;
 // while RUNNING, total elapsed = accumulatedMs + (now - startedAt).
-import prisma from '../utils/prisma.js';
-import { generateUUIDv7 } from '../utils/uuid.js';
-import { auditResourceEvent } from '../utils/auditLogger.js';
-import { logger } from '../utils/logger.js';
 import {
   timeboxFor,
   type ScrumEvent,
   type TimeboxState,
   type TimeboxStatus,
 } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { auditResourceEvent } from '../utils/auditLogger.js';
+import { logger } from '../utils/logger.js';
 
 interface TimeboxKey {
   teamId: string;
@@ -60,7 +61,7 @@ const resolveSprintId = async (sprintId: string | null): Promise<string | null> 
  * access so a GET always returns a usable state even before any control action.
  */
 const resolveTimebox = async (key: TimeboxKey) => {
-  const sprintId = await resolveSprintId(key.sprintId ?? null);
+  const sprintId = await resolveSprintId(key.sprintId);
   const date = new Date(key.date);
   date.setHours(0, 0, 0, 0);
 
@@ -169,7 +170,7 @@ const resolveSprintWeeks = async (sprintId: string | null): Promise<number> => {
 const toState = async (
   row: Awaited<ReturnType<typeof resolveTimebox>>['row'],
   eventType: ScrumEvent,
-  sprintKey: string | null
+  sprintKey: string | null,
 ): Promise<TimeboxState> => {
   const sprintWeeks = await resolveSprintWeeks(sprintKey);
 
@@ -216,7 +217,7 @@ export const timeboxService = {
       'START',
       'SUCCESS',
       { type: 'TIMEBOX', id: row.id, name: key.eventType },
-      { teamId: key.teamId, sprintId: row.sprintId }
+      { teamId: key.teamId, sprintId: row.sprintId },
     );
     logger.debug('Timebox started', { id: row.id, eventType: key.eventType });
     return toState(updated, key.eventType, key.sprintId);
@@ -248,7 +249,7 @@ export const timeboxService = {
       'PAUSE',
       'SUCCESS',
       { type: 'TIMEBOX', id: row.id, name: key.eventType },
-      { teamId: key.teamId, sprintId: row.sprintId, elapsedMs: accumulatedMs }
+      { teamId: key.teamId, sprintId: row.sprintId, elapsedMs: accumulatedMs },
     );
     logger.debug('Timebox paused', { id: row.id, eventType: key.eventType });
     return toState(updated, key.eventType, key.sprintId);
@@ -275,7 +276,7 @@ export const timeboxService = {
       'RESET',
       'SUCCESS',
       { type: 'TIMEBOX', id: row.id, name: key.eventType },
-      { teamId: key.teamId, sprintId: row.sprintId }
+      { teamId: key.teamId, sprintId: row.sprintId },
     );
     logger.debug('Timebox reset', { id: row.id, eventType: key.eventType });
     return toState(updated, key.eventType, key.sprintId);
@@ -309,7 +310,7 @@ export const timeboxService = {
       'CONCLUDE',
       'SUCCESS',
       { type: 'TIMEBOX', id: row.id, name: key.eventType },
-      { teamId: key.teamId, sprintId: row.sprintId, elapsedMs }
+      { teamId: key.teamId, sprintId: row.sprintId, elapsedMs },
     );
     logger.debug('Timebox concluded', { id: row.id, eventType: key.eventType, elapsedMs });
     return toState(updated, key.eventType, key.sprintId);

@@ -261,11 +261,11 @@ const itResources = {
 
 type LocaleResources = Record<string, Record<string, unknown>>;
 const resources: Record<string, LocaleResources> = {
-  en: enResources as unknown as LocaleResources,
-  de: deResources as unknown as LocaleResources,
-  fr: frResources as unknown as LocaleResources,
-  es: esResources as unknown as LocaleResources,
-  it: itResources as unknown as LocaleResources,
+  en: enResources,
+  de: deResources,
+  fr: frResources,
+  es: esResources,
+  it: itResources,
 };
 
 /**
@@ -335,7 +335,7 @@ export async function changeTestLanguage(locale: Locale): Promise<void> {
 export function getTranslationForKey(
   key: string,
   locale: Locale = DEFAULT_LOCALE,
-  options?: Record<string, unknown>
+  options?: Record<string, unknown>,
 ): string {
   const instance = getTestI18nInstance();
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- i18next's getFixedT has complex overloaded types

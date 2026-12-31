@@ -1,8 +1,9 @@
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as healthCheckController from '../controllers/teamHealthCheck.controller.js';
 import authenticate from '../middleware/auth.middleware.js';
 import { validateParams, validateBody } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
 
 const router: RouterType = Router();
 
@@ -17,7 +18,7 @@ const submitResponsesSchema = z.object({
         scrumValue: z.enum(['COMMITMENT', 'FOCUS', 'OPENNESS', 'RESPECT', 'COURAGE']),
         score: z.number().int().min(1).max(5),
         anonymous: z.boolean().default(false),
-      })
+      }),
     )
     .min(1)
     .max(5),
@@ -27,7 +28,7 @@ router.post(
   '/:id/responses',
   validateParams(idSchema),
   validateBody(submitResponsesSchema),
-  healthCheckController.submitResponses
+  healthCheckController.submitResponses,
 );
 
 /**

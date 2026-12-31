@@ -2,8 +2,10 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useDataExport } from './useDataExport';
+
 import { dataExportService } from '../services/domain/dataExport.service';
+
+import { useDataExport } from './useDataExport';
 
 // Mock the data export service
 vi.mock('../services/domain/dataExport.service', () => ({
@@ -51,7 +53,7 @@ describe('useDataExport', () => {
 
     it('should handle export initiation error', async () => {
       vi.mocked(dataExportService.initiateExport).mockRejectedValue(
-        new Error('Rate limit exceeded')
+        new Error('Rate limit exceeded'),
       );
 
       const { result } = renderHook(() => useDataExport());
@@ -277,7 +279,7 @@ describe('useDataExport', () => {
 
       // Trigger an error
       vi.mocked(dataExportService.initiateExport).mockRejectedValue(
-        new Error('Something went wrong')
+        new Error('Something went wrong'),
       );
 
       await act(async () => {

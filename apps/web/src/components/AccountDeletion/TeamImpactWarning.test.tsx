@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+
 import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
+import type { TeamMembership } from '../../types/auth.types';
 
 import { TeamImpactWarning } from './TeamImpactWarning';
-import type { TeamMembership } from '../../types/auth.types';
 
 vi.mock('./TeamImpactWarning.module.css', () => ({
   default: {
@@ -68,7 +69,7 @@ describe('TeamImpactWarning Component', () => {
       renderWithProviders(<TeamImpactWarning teams={teams} isBlocked={false} />);
 
       expect(
-        screen.getByText(i18nT('deleteAccount.teamImpact.description', { count: 3 }))
+        screen.getByText(i18nT('deleteAccount.teamImpact.description', { count: 3 })),
       ).toBeInTheDocument();
     });
 
@@ -78,7 +79,7 @@ describe('TeamImpactWarning Component', () => {
       renderWithProviders(<TeamImpactWarning teams={teams} isBlocked={false} />);
 
       expect(
-        screen.getByText(i18nT('deleteAccount.teamImpact.description', { count: 1 }))
+        screen.getByText(i18nT('deleteAccount.teamImpact.description', { count: 1 })),
       ).toBeInTheDocument();
     });
 
@@ -98,7 +99,7 @@ describe('TeamImpactWarning Component', () => {
       renderWithProviders(<TeamImpactWarning teams={teams} isBlocked={false} />);
 
       expect(
-        screen.getByText(i18nT('deleteAccount.teamImpact.regular.message'))
+        screen.getByText(i18nT('deleteAccount.teamImpact.regular.message')),
       ).toBeInTheDocument();
     });
   });
@@ -127,7 +128,7 @@ describe('TeamImpactWarning Component', () => {
       renderWithProviders(<TeamImpactWarning teams={teams} isBlocked />);
 
       expect(
-        screen.getByText(i18nT('deleteAccount.teamImpact.blocked.warning'))
+        screen.getByText(i18nT('deleteAccount.teamImpact.blocked.warning')),
       ).toBeInTheDocument();
     });
 
@@ -143,10 +144,10 @@ describe('TeamImpactWarning Component', () => {
           name: i18nT('deleteAccount.teamImpact.blocked.goToSettingsAria', {
             teamName: 'Blocked Team',
           }),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('deleteAccount.teamImpact.blocked.goToSettings'))
+        screen.getByText(i18nT('deleteAccount.teamImpact.blocked.goToSettings')),
       ).toBeInTheDocument();
     });
 
@@ -154,7 +155,7 @@ describe('TeamImpactWarning Component', () => {
       const teams: TeamMembership[] = [createMockTeam({ id: 'team-1', isLastPO: false })];
 
       const { container } = renderWithProviders(
-        <TeamImpactWarning teams={teams} isBlocked={false} />
+        <TeamImpactWarning teams={teams} isBlocked={false} />,
       );
 
       expect(container.querySelector('.team-impact-section-blocked')).not.toBeInTheDocument();
@@ -171,13 +172,13 @@ describe('TeamImpactWarning Component', () => {
       // Blocked team should show warning
       expect(screen.getByText('Blocked Team')).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('deleteAccount.teamImpact.blocked.warning'))
+        screen.getByText(i18nT('deleteAccount.teamImpact.blocked.warning')),
       ).toBeInTheDocument();
 
       // Regular team should show removal message
       expect(screen.getByText('Regular Team')).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('deleteAccount.teamImpact.regular.message'))
+        screen.getByText(i18nT('deleteAccount.teamImpact.regular.message')),
       ).toBeInTheDocument();
     });
   });
@@ -212,7 +213,7 @@ describe('TeamImpactWarning Component', () => {
       // This test documents the current behavior
       expect(() => {
         renderWithProviders(
-          <TeamImpactWarning teams={undefined as unknown as TeamMembership[]} isBlocked={false} />
+          <TeamImpactWarning teams={undefined as unknown as TeamMembership[]} isBlocked={false} />,
         );
       }).toThrow();
     });

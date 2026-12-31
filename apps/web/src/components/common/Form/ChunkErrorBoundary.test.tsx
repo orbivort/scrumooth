@@ -1,6 +1,7 @@
-import { screen, fireEvent, render, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { I18nextProvider, type i18n as I18nType } from 'react-i18next';
+
+import { screen, fireEvent, render, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { ChunkErrorBoundary } from './ChunkErrorBoundary';
 
@@ -25,7 +26,7 @@ describe('ChunkErrorBoundary', () => {
     renderWithProviders(
       <ChunkErrorBoundary>
         <div>Test content</div>
-      </ChunkErrorBoundary>
+      </ChunkErrorBoundary>,
     );
     expect(screen.getByText('Test content')).toBeInTheDocument();
   });
@@ -36,7 +37,7 @@ describe('ChunkErrorBoundary', () => {
     renderWithProviders(
       <ChunkErrorBoundary>
         <ThrowError error={chunkError} />
-      </ChunkErrorBoundary>
+      </ChunkErrorBoundary>,
     );
 
     expect(screen.getByText('Unable to load page')).toBeInTheDocument();
@@ -56,7 +57,7 @@ describe('ChunkErrorBoundary', () => {
     renderWithProviders(
       <ChunkErrorBoundary>
         <ThrowError error={chunkError} />
-      </ChunkErrorBoundary>
+      </ChunkErrorBoundary>,
     );
 
     fireEvent.click(screen.getByText('Reload'));
@@ -72,7 +73,7 @@ describe('ChunkErrorBoundary', () => {
     renderWithProviders(
       <ChunkErrorBoundary fallback={<div>Custom error</div>}>
         <ThrowError error={chunkError} />
-      </ChunkErrorBoundary>
+      </ChunkErrorBoundary>,
     );
 
     expect(screen.getByText('Custom error')).toBeInTheDocument();
@@ -86,7 +87,7 @@ describe('ChunkErrorBoundary', () => {
       renderWithProviders(
         <ChunkErrorBoundary>
           <ThrowError error={normalError} />
-        </ChunkErrorBoundary>
+        </ChunkErrorBoundary>,
       );
     }).toThrow('Some other error');
   });
@@ -105,7 +106,7 @@ describe('ChunkErrorBoundary', () => {
     renderWithProviders(
       <ChunkErrorBoundary>
         <ThrowError error={error} />
-      </ChunkErrorBoundary>
+      </ChunkErrorBoundary>,
     );
 
     expect(screen.getByText('Unable to load page')).toBeInTheDocument();
@@ -135,7 +136,7 @@ describe('ChunkErrorBoundary', () => {
           <ChunkErrorBoundary>
             <ThrowError error={new Error('Loading chunk 123 failed')} />
           </ChunkErrorBoundary>
-        </I18nextProvider>
+        </I18nextProvider>,
       );
 
       expect(screen.getByText('Page failed to load')).toBeInTheDocument();
@@ -152,7 +153,7 @@ describe('ChunkErrorBoundary', () => {
           <ChunkErrorBoundary>
             <ThrowError error={new Error('Loading chunk 123 failed')} />
           </ChunkErrorBoundary>
-        </I18nextProvider>
+        </I18nextProvider>,
       );
 
       expect(screen.getByText('Page failed to load')).toBeInTheDocument();

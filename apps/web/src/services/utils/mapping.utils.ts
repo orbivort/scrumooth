@@ -34,7 +34,7 @@ export function mapDurationToFrontend(duration: string): SprintDuration {
 }
 
 export function mapSprintResponse<T extends GeneratedSprint>(
-  response: ApiResponse<T>
+  response: ApiResponse<T>,
 ): ApiResponse<T> {
   if (response.data) {
     const statusStr = normalizeSprintStatus((response.data as { status?: string }).status);
@@ -50,7 +50,7 @@ export function mapSprintResponse<T extends GeneratedSprint>(
 }
 
 export function mapSprintsResponse<T extends GeneratedSprint>(
-  response: ApiResponse<T[]>
+  response: ApiResponse<T[]>,
 ): ApiResponse<T[]> {
   if (response.data) {
     const mappedSprints = response.data.map((sprint) => {
@@ -66,7 +66,7 @@ export function mapSprintsResponse<T extends GeneratedSprint>(
 }
 
 export function mapSprintConfigToBackend(
-  config: Partial<SprintConfiguration>
+  config: Partial<SprintConfiguration>,
 ): Record<string, unknown> {
   const payload: Record<string, unknown> = { ...config };
   if (config.duration) {
@@ -76,7 +76,7 @@ export function mapSprintConfigToBackend(
 }
 
 export function mapSprintConfigFromBackend(
-  response: ApiResponse<SprintConfiguration>
+  response: ApiResponse<SprintConfiguration>,
 ): ApiResponse<SprintConfiguration> {
   if (response.data) {
     const durationValue = (response.data as { duration?: string }).duration;
@@ -90,7 +90,7 @@ export function mapSprintConfigFromBackend(
 }
 
 export function mapSprintGenerationResponse(
-  response: ApiResponse<SprintGenerationResult>
+  response: ApiResponse<SprintGenerationResult>,
 ): ApiResponse<SprintGenerationResult> {
   if (response.data?.sprints) {
     const mappedSprints = response.data.sprints.map((sprint) => {

@@ -6,6 +6,7 @@ import { renderWithProviders, initTestI18n } from '../../../test-utils';
 import { apiService } from '../../../services';
 import { definitionService } from '../../../services/domain/definition.service';
 import { RetrospectiveStatus, type SprintRetrospective } from '../../../types';
+
 import { DodInspection } from './DodInspection';
 
 vi.mock('../../../services', () => ({
@@ -114,7 +115,7 @@ describe('DodInspection', () => {
 
       await userEvent.type(
         screen.getByLabelText('A criterion the team should add'),
-        'Deployed to staging'
+        'Deployed to staging',
       );
       await userEvent.click(screen.getByText('Add criterion'));
 
@@ -133,7 +134,7 @@ describe('DodInspection', () => {
       await userEvent.click(screen.getAllByRole('radio', { name: 'Retire' })[0]!);
       await userEvent.type(
         screen.getByLabelText(/What the team concluded/),
-        'Manual sign-off no longer catches anything'
+        'Manual sign-off no longer catches anything',
       );
       await userEvent.click(screen.getByText('Save reflection'));
 
@@ -146,7 +147,7 @@ describe('DodInspection', () => {
               expect.objectContaining({ dodItemId: 'dod-1', decision: 'RETIRE' }),
               expect.objectContaining({ dodItemId: 'dod-2', decision: 'KEEP' }),
             ],
-          })
+          }),
         );
       });
     });
@@ -194,7 +195,7 @@ describe('DodInspection', () => {
             dodVersionAtPush: 4,
           })}
           readOnly
-        />
+        />,
       );
 
       await waitFor(() => {

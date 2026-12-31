@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import { incrementService } from '../services/increment.service.js';
 import {
   asyncHandler,
@@ -33,7 +34,7 @@ export const getIncrements = asyncHandler(async (req: Request, res: Response) =>
   const increments = await incrementService.getIncrements(
     teamId as string,
     sprintId as string | undefined,
-    requireUserId(req)
+    requireUserId(req),
   );
   res.json(createSuccessResponse(increments));
 });
@@ -62,7 +63,7 @@ export const deliverIncrement = asyncHandler(async (req: Request, res: Response)
     id,
     requireUserId(req),
     deliveryMethod,
-    notes
+    notes,
   );
   res.json(createSuccessResponse(increment));
 });
@@ -87,7 +88,7 @@ export const reconcileSprintIncrement = asyncHandler(async (req: Request, res: R
   const result = await incrementService.reconcileSprintIncrement(
     teamId,
     sprintId,
-    requireUserId(req)
+    requireUserId(req),
   );
   res.json(createSuccessResponse(result));
 });

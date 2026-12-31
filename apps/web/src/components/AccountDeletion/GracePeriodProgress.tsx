@@ -26,7 +26,7 @@ export const GracePeriodProgress: React.FC<GracePeriodProgressProps> = ({ pendin
 
   const daysRemaining = Math.max(
     0,
-    Math.ceil((scheduledDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+    Math.ceil((scheduledDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)),
   );
 
   return (

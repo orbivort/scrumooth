@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getSprintConfiguration,
   createSprintConfiguration,
@@ -113,7 +114,7 @@ describe('SprintConfiguration Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintConfigurationService.createSprintConfiguration).toHaveBeenCalledWith(
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -166,7 +167,7 @@ describe('SprintConfiguration Controller', () => {
       expect(sprintConfigurationService.updateSprintConfiguration).toHaveBeenCalledWith(
         'config-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -230,7 +231,7 @@ describe('SprintConfiguration Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintConfigurationService.generateSprintsForYear).toHaveBeenCalledWith(
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -277,7 +278,7 @@ describe('SprintConfiguration Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintConfigurationService.getGeneratedSprints).toHaveBeenCalledWith(
         'team-123',
-        undefined
+        undefined,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -376,7 +377,7 @@ describe('SprintConfiguration Controller', () => {
       expect(sprintConfigurationService.updateGeneratedSprint).toHaveBeenCalledWith(
         'sprint-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,

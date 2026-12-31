@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { DEFAULT_LOCALE } from '@scrumooth/shared';
+
 import { localeResolver } from '../../../middleware/locale.middleware.js';
 import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
-import { DEFAULT_LOCALE } from '@scrumooth/shared';
 
 // Mock the requestContext module to avoid needing real AsyncLocalStorage setup
 const { mockUpdateRequestContext } = vi.hoisted(() => ({
@@ -44,7 +45,7 @@ describe('localeResolver middleware', () => {
           sameSite: 'strict',
           httpOnly: false,
           path: '/',
-        })
+        }),
       );
       expect(mockNext).toHaveBeenCalledWith();
     });
@@ -199,7 +200,7 @@ describe('localeResolver middleware', () => {
           sameSite: 'strict',
           httpOnly: false,
           path: '/',
-        })
+        }),
       );
     });
 
@@ -212,7 +213,7 @@ describe('localeResolver middleware', () => {
       expect(mockRes.cookie).toHaveBeenCalledWith(
         'scrumooth_locale',
         DEFAULT_LOCALE,
-        expect.any(Object)
+        expect.any(Object),
       );
     });
   });

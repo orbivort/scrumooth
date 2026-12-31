@@ -1,10 +1,12 @@
+import { DOR_DEFAULTS, GATE_CODES } from '@scrumooth/shared';
+import type { DoRVersionItem, DoRVersionSnapshot } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
-import { assertDoRScrumMaster, assertDoRTeamMember } from './incrementAccess.js';
-import { DOR_DEFAULTS, GATE_CODES } from '@scrumooth/shared';
-import type { DoRVersionItem, DoRVersionSnapshot } from '@scrumooth/shared';
 import type { DoRItem, DoRChecklistVerification, Prisma } from '../generated/prisma/client.js';
+
+import { assertDoRScrumMaster, assertDoRTeamMember } from './incrementAccess.js';
 
 type DefinitionOfReadyWithItems = Awaited<
   ReturnType<typeof prisma.definitionOfReady.findUnique>
@@ -85,12 +87,12 @@ class DefinitionOfReadyService {
       },
     });
 
-    return dor as DefinitionOfReadyWithItems | null;
+    return dor;
   }
 
   async createDefaultDefinitionOfReady(
     teamId: string,
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfReadyWithItems> {
     const dorId = generateUUIDv7();
 
@@ -121,7 +123,7 @@ class DefinitionOfReadyService {
       },
     });
 
-    return dor as DefinitionOfReadyWithItems;
+    return dor;
   }
 
   /**
@@ -143,7 +145,7 @@ class DefinitionOfReadyService {
   async updateDefinitionOfReady(
     teamId: string,
     items: DoRItemInput[],
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfReadyWithItems> {
     await assertDoRScrumMaster(userId ?? '', teamId);
 
@@ -177,7 +179,7 @@ class DefinitionOfReadyService {
   private async writeDefinitionOfReady(
     dorId: string,
     items: DoRItemInput[],
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfReadyWithItems> {
     const dor = await prisma.$transaction(async (tx) => {
       // The agreement's current criteria must be read and replaced atomically: two concurrent
@@ -214,7 +216,7 @@ class DefinitionOfReadyService {
           dorId,
           teamId: current.teamId,
           version: current.version,
-          items: supersededItems as unknown as Prisma.InputJsonValue,
+          items: supersededItems,
           createdBy: userId,
         },
         update: {},
@@ -291,7 +293,7 @@ class DefinitionOfReadyService {
       });
     });
 
-    return dor as DefinitionOfReadyWithItems;
+    return dor;
   }
 
   async getDoRItems(teamId: string): Promise<DoRItem[]> {
@@ -324,7 +326,7 @@ class DefinitionOfReadyService {
 
     // Resolve every author name in one lookup rather than one query per version.
     const authorIds = [...new Set([...snapshots.map((s) => s.createdBy), dor.updatedBy])].filter(
-      (id): id is string => typeof id === 'string'
+      (id): id is string => typeof id === 'string',
     );
 
     const authors =
@@ -335,7 +337,7 @@ class DefinitionOfReadyService {
           })
         : [];
     const authorNames = new Map(
-      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`])
+      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`]),
     );
 
     const current: DoRVersionSnapshot = {
@@ -381,7 +383,7 @@ class DefinitionOfReadyService {
   async verifyDoRForPBI(
     pbiId: string,
     userId: string,
-    verifications: DoRVerificationInput[]
+    verifications: DoRVerificationInput[],
   ): Promise<DoRChecklistVerification[]> {
     const pbi = await prisma.productBacklogItem.findUnique({
       where: { id: pbiId },
@@ -461,7 +463,7 @@ class DefinitionOfReadyService {
    */
   async getDoRVerificationsForPBI(
     pbiId: string,
-    userId: string
+    userId: string,
   ): Promise<DoRChecklistVerification[]> {
     const pbi = await prisma.productBacklogItem.findUnique({
       where: { id: pbiId },

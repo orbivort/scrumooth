@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import { requestLogger } from '../../../middleware/requestLogger.middleware.js';
 import { logRequest } from '../../../utils/logger.js';
 import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
@@ -43,7 +44,7 @@ describe('Request Logger Middleware', () => {
       '/api/users',
       200,
       expect.any(Number),
-      'req-123'
+      'req-123',
     );
   });
 
@@ -73,7 +74,7 @@ describe('Request Logger Middleware', () => {
       '/api/users',
       201,
       expect.any(Number),
-      'req-456'
+      'req-456',
     );
   });
 
@@ -91,7 +92,7 @@ describe('Request Logger Middleware', () => {
       '/api/users/123',
       404,
       expect.any(Number),
-      'req-789'
+      'req-789',
     );
   });
 

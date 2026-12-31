@@ -1,10 +1,15 @@
 // Product Goals Routes
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as goalsController from '../controllers/goals.controller.js';
 import * as productGoalSnapshotController from '../controllers/productGoalSnapshot.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -91,7 +96,7 @@ router.put(
   '/:id',
   validateParams(goalIdSchema),
   validateBody(updateGoalSchema),
-  goalsController.updateProductGoal
+  goalsController.updateProductGoal,
 );
 
 /**
@@ -109,7 +114,7 @@ router.delete('/:id', validateParams(goalIdSchema), goalsController.deleteProduc
 router.get(
   '/:id/status-history',
   validateParams(goalIdSchema),
-  goalsController.getProductGoalStatusHistory
+  goalsController.getProductGoalStatusHistory,
 );
 
 /**
@@ -120,7 +125,7 @@ router.get(
 router.get(
   '/:id/snapshots',
   validateParams(goalIdSchema),
-  productGoalSnapshotController.getGoalSnapshots
+  productGoalSnapshotController.getGoalSnapshots,
 );
 
 export default router;

@@ -19,7 +19,7 @@ const dateSchema = z
   .string()
   .refine(
     (value) => value === '' || !Number.isNaN(Date.parse(value)),
-    'Invalid date: expected an ISO date'
+    'Invalid date: expected an ISO date',
   )
   .nullish();
 
@@ -82,7 +82,7 @@ export const createAssessmentSchema = z.object({
         name: z.string().min(1, 'Skill name is required').max(120),
         coverage: skillCoverageSchema,
         note: z.string().max(500, 'Note must be 500 characters or less').nullish(),
-      })
+      }),
     )
     .min(1, 'At least one skill is required')
     .max(50, 'An assessment holds at most 50 skills'),

@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { impedimentsService } from './impediments.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { impedimentsService } from './impediments.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -221,7 +223,7 @@ describe('ImpedimentsService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Impediment not found'));
 
       await expect(impedimentsService.updateImpediment('invalid-id', updates)).rejects.toThrow(
-        'Impediment not found'
+        'Impediment not found',
       );
     });
   });
@@ -248,7 +250,7 @@ describe('ImpedimentsService', () => {
       vi.mocked(mockApi.delete).mockRejectedValue(new Error('Cannot delete resolved impediment'));
 
       await expect(impedimentsService.deleteImpediment('impediment-1', 'team-1')).rejects.toThrow(
-        'Cannot delete resolved impediment'
+        'Cannot delete resolved impediment',
       );
     });
 

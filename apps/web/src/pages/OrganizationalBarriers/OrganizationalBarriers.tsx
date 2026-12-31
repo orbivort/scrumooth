@@ -80,7 +80,7 @@ export const OrganizationalBarriers: React.FC = () => {
           ? `${member.user.firstName} ${member.user.lastName}`.trim()
           : member.userId,
       })),
-    [currentTeam?.members]
+    [currentTeam?.members],
   );
 
   const barriersQuery = useQuery({
@@ -205,7 +205,7 @@ export const OrganizationalBarriers: React.FC = () => {
     return rows.filter(
       (barrier) =>
         barrier.title.toLowerCase().includes(needle) ||
-        (barrier.ownerName ?? '').toLowerCase().includes(needle)
+        (barrier.ownerName ?? '').toLowerCase().includes(needle),
     );
   }, [barriersQuery.data?.data, search]);
 

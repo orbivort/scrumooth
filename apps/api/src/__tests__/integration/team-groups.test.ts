@@ -7,11 +7,12 @@
 // schema answers it.
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
-import { GATE_CODES } from '@scrumooth/shared';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, replaceCsrfCookie } from '../helpers/test-helpers.js';
 

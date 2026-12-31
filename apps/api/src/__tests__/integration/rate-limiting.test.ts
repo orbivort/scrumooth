@@ -1,9 +1,10 @@
 import request from 'supertest';
 import { describe, it, expect } from 'vitest';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import config from '../../config/index.js';
 import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 describe('Rate Limiting Integration', () => {
   const isTestEnv = process.env.NODE_ENV === 'test';

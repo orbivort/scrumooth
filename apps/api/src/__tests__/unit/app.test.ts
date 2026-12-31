@@ -79,7 +79,7 @@ describe('App', () => {
         p99: 45,
       });
       (checkHealth as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Database connection failed')
+        new Error('Database connection failed'),
       );
 
       const response = await request(app).get('/health');

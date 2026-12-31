@@ -36,8 +36,8 @@ export const useRequireTeam = (options: UseTeamContextOptions = {}) => {
           'Insufficient permissions. Required roles: {{roles}}',
           {
             roles: requireRoles.join(', '),
-          }
-        )
+          },
+        ),
       );
     } else {
       setError(null);

@@ -39,7 +39,7 @@ function exportPayloadOf(userId: string): Record<string, unknown> {
   const tasks = db.tasks.filter((task) => task.assigneeId === userId);
   const notifications = db.notifications.filter((notification) => notification.userId === userId);
   const barriers = db.barriers.filter(
-    (barrier) => barrier.ownerId === userId || barrier.raisedById === userId
+    (barrier) => barrier.ownerId === userId || barrier.raisedById === userId,
   );
 
   return {
@@ -148,7 +148,7 @@ export const privacyHandlers: RequestHandler[] = [
     }
 
     const job = database().exportJobs.find(
-      (candidate) => candidate.id === String(params.jobId ?? '')
+      (candidate) => candidate.id === String(params.jobId ?? ''),
     );
     if (job?.userId !== user.id) {
       return problems.notFound('Export job');
@@ -168,7 +168,7 @@ export const privacyHandlers: RequestHandler[] = [
     }
 
     const job = database().exportJobs.find(
-      (candidate) => candidate.id === String(params.jobId ?? '')
+      (candidate) => candidate.id === String(params.jobId ?? ''),
     );
     if (job?.userId !== user.id) {
       return problems.notFound('Export job');
@@ -181,7 +181,7 @@ export const privacyHandlers: RequestHandler[] = [
     // browser as a download.
     return blob(
       JSON.stringify(exportPayloadOf(user.id), null, 2),
-      `scrumooth-export-${job.id}.json`
+      `scrumooth-export-${job.id}.json`,
     );
   }),
 
@@ -221,7 +221,7 @@ export const privacyHandlers: RequestHandler[] = [
     // One export at a time: two jobs would produce two files with the same
     // content and leave the interface polling both.
     const running = myJobs(user.id).find(
-      (job) => job.status === 'pending' || job.status === 'processing'
+      (job) => job.status === 'pending' || job.status === 'processing',
     );
     if (running) {
       return problems.conflict('An export is already being prepared');

@@ -125,7 +125,7 @@ export const useDragAndDrop = (props: UseDragAndDropProps): UseDragAndDropReturn
       setDraggedItem(null);
       setDropIndicator(null);
     },
-    [onDrop]
+    [onDrop],
   );
 
   /**
@@ -150,7 +150,7 @@ export const useDragAndDrop = (props: UseDragAndDropProps): UseDragAndDropReturn
       setDraggedItem(null);
       setDropIndicator(null);
     },
-    [dropIndicator, onDrop]
+    [dropIndicator, onDrop],
   );
 
   /**
@@ -172,10 +172,10 @@ export const useDragAndDrop = (props: UseDragAndDropProps): UseDragAndDropReturn
       setDropIndicator((current) =>
         current?.itemId === targetItem.id && current.position === position
           ? current
-          : { itemId: targetItem.id, position }
+          : { itemId: targetItem.id, position },
       );
     },
-    [draggedItem?.id]
+    [draggedItem?.id],
   );
 
   /**

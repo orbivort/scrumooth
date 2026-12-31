@@ -8,6 +8,8 @@
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
+import { StakeholderActionStatus, type BarrierStakeholderAction } from '@scrumooth/shared';
+
 import {
   screen,
   within,
@@ -16,7 +18,6 @@ import {
   initTestI18n,
   i18nT,
 } from '../../../test-utils';
-import { StakeholderActionStatus, type BarrierStakeholderAction } from '@scrumooth/shared';
 
 import { StakeholderActionList } from './StakeholderActionList';
 
@@ -36,7 +37,7 @@ const MEMBERS = [
 ];
 
 const makeAction = (
-  overrides: Partial<BarrierStakeholderAction> = {}
+  overrides: Partial<BarrierStakeholderAction> = {},
 ): BarrierStakeholderAction => ({
   id: 'action-1',
   barrierId: 'barrier-1',
@@ -102,7 +103,7 @@ const renderList = (props: Partial<StakeholderActionListProps> = {}) => {
       onComplete={onComplete}
       onDelete={onDelete}
       {...props}
-    />
+    />,
   );
 
   return { onAdd, onComplete, onDelete };
@@ -118,7 +119,7 @@ describe('StakeholderActionList', () => {
       renderList();
 
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:detail.stakeholderActions') })
+        screen.getByRole('heading', { name: i18nT('barriers:detail.stakeholderActions') }),
       ).toBeInTheDocument();
     });
 
@@ -142,7 +143,7 @@ describe('StakeholderActionList', () => {
 
       const [first, second] = items() as [HTMLElement, HTMLElement];
       expect(
-        within(first).getByText('Meet the platform group to agree a standing staging slot')
+        within(first).getByText('Meet the platform group to agree a standing staging slot'),
       ).toBeInTheDocument();
       expect(within(first).getByText('Ada Lovelace')).toBeInTheDocument();
       expect(within(first).getByText(i18nT('barriers:actionStatus.open'))).toBeInTheDocument();
@@ -203,7 +204,7 @@ describe('StakeholderActionList', () => {
       renderList({ actions: [makeAction({ daysUntilDue: -3 })] });
 
       expect(items()[0]).toHaveTextContent(
-        `${i18nT('barriers:action.dueDate')}: 2026-10-01 · ${i18nT('barriers:action.overdue')}`
+        `${i18nT('barriers:action.dueDate')}: 2026-10-01 · ${i18nT('barriers:action.overdue')}`,
       );
     });
 
@@ -374,7 +375,7 @@ describe('StakeholderActionList', () => {
       renderList({ actions: [makeAction({ status: StakeholderActionStatus.DONE })] });
 
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:action.complete') })
+        screen.queryByRole('button', { name: i18nT('barriers:action.complete') }),
       ).not.toBeInTheDocument();
       expect(deleteButton()).toBeInTheDocument();
     });
@@ -399,17 +400,17 @@ describe('StakeholderActionList', () => {
       renderList({ canWrite: false, actions: [makeAction()] });
 
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:action.add') })
+        screen.queryByRole('button', { name: i18nT('barriers:action.add') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:action.complete') })
+        screen.queryByRole('button', { name: i18nT('barriers:action.complete') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:action.delete') })
+        screen.queryByRole('button', { name: i18nT('barriers:action.delete') }),
       ).not.toBeInTheDocument();
       // The agreements already recorded stay readable.
       expect(
-        screen.getByText('Meet the platform group to agree a standing staging slot')
+        screen.getByText('Meet the platform group to agree a standing staging slot'),
       ).toBeInTheDocument();
       expect(items()).toHaveLength(1);
     });

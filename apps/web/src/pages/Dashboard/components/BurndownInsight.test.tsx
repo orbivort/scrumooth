@@ -1,6 +1,7 @@
 import React from 'react';
-import { renderWithProviders, screen, initTestI18n } from '../../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
+import { renderWithProviders, screen, initTestI18n } from '../../../test-utils';
 
 import { BurndownInsight, type BurndownInsightProps } from './BurndownInsight';
 
@@ -82,7 +83,7 @@ describe('BurndownInsight', () => {
   describe('Trend Icon', () => {
     it('should show up arrow SVG when percentage is positive', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} status="ahead" percentage={10} />
+        <BurndownInsight {...defaultProps} status="ahead" percentage={10} />,
       );
       const svg = container.querySelector('svg');
       expect(svg).toBeInTheDocument();
@@ -90,7 +91,7 @@ describe('BurndownInsight', () => {
 
     it('should show down arrow SVG when percentage is negative', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} status="behind" percentage={-10} />
+        <BurndownInsight {...defaultProps} status="behind" percentage={-10} />,
       );
       const svg = container.querySelector('svg');
       expect(svg).toBeInTheDocument();
@@ -98,7 +99,7 @@ describe('BurndownInsight', () => {
 
     it('should show up arrow SVG when on track', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} status="on-track" percentage={0} />
+        <BurndownInsight {...defaultProps} status="on-track" percentage={0} />,
       );
       const svg = container.querySelector('svg');
       expect(svg).toBeInTheDocument();
@@ -108,21 +109,21 @@ describe('BurndownInsight', () => {
   describe('Size Variants', () => {
     it('should render with compact size class', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} size="compact" />
+        <BurndownInsight {...defaultProps} size="compact" />,
       );
       expect(container.firstChild?.className).toContain('compact');
     });
 
     it('should render with default size class', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} size="default" />
+        <BurndownInsight {...defaultProps} size="default" />,
       );
       expect(container.firstChild?.className).toContain('default');
     });
 
     it('should render with prominent size class', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} size="prominent" />
+        <BurndownInsight {...defaultProps} size="prominent" />,
       );
       expect(container.firstChild?.className).toContain('prominent');
     });
@@ -143,7 +144,7 @@ describe('BurndownInsight', () => {
       renderWithProviders(<BurndownInsight {...defaultProps} status="on-track" percentage={0} />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        'Burndown variance against the linear forecast: Tracking the forecast. Level with the forecast'
+        'Burndown variance against the linear forecast: Tracking the forecast. Level with the forecast',
       );
     });
 
@@ -151,7 +152,7 @@ describe('BurndownInsight', () => {
       renderWithProviders(<BurndownInsight {...defaultProps} status="ahead" percentage={15} />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        'Burndown variance against the linear forecast: Ahead of the forecast. 15% ahead'
+        'Burndown variance against the linear forecast: Ahead of the forecast. 15% ahead',
       );
     });
 
@@ -159,7 +160,7 @@ describe('BurndownInsight', () => {
       renderWithProviders(<BurndownInsight {...defaultProps} status="behind" percentage={-15} />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        'Burndown variance against the linear forecast: Behind the forecast. 15% behind'
+        'Burndown variance against the linear forecast: Behind the forecast. 15% behind',
       );
     });
 
@@ -194,7 +195,7 @@ describe('BurndownInsight', () => {
   describe('Component Composition', () => {
     it('should combine status and size classes', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} status="ahead" size="compact" percentage={10} />
+        <BurndownInsight {...defaultProps} status="ahead" size="compact" percentage={10} />,
       );
       expect(container.firstChild?.className).toContain('ahead');
       expect(container.firstChild?.className).toContain('compact');
@@ -202,7 +203,7 @@ describe('BurndownInsight', () => {
 
     it('should have proper class structure', () => {
       const { container } = renderWithProviders(
-        <BurndownInsight {...defaultProps} status="behind" percentage={-5} />
+        <BurndownInsight {...defaultProps} status="behind" percentage={-5} />,
       );
       expect(container.firstChild?.className).toContain('behind');
       expect(container.firstChild?.className).toContain('default');

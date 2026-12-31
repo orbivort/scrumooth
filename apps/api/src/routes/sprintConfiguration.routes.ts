@@ -1,8 +1,13 @@
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as sprintConfigController from '../controllers/sprintConfiguration.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -53,39 +58,39 @@ router.get('/', validateQuery(teamQuerySchema), sprintConfigController.getSprint
 router.post(
   '/',
   validateBody(createConfigSchema),
-  sprintConfigController.createSprintConfiguration
+  sprintConfigController.createSprintConfiguration,
 );
 
 router.put(
   '/:id',
   validateParams(configIdSchema),
   validateBody(updateConfigSchema),
-  sprintConfigController.updateSprintConfiguration
+  sprintConfigController.updateSprintConfiguration,
 );
 
 router.post(
   '/generate',
   validateBody(generateSprintsSchema),
-  sprintConfigController.generateSprintsForYear
+  sprintConfigController.generateSprintsForYear,
 );
 
 router.get(
   '/sprints',
   validateQuery(teamYearQuerySchema),
-  sprintConfigController.getGeneratedSprints
+  sprintConfigController.getGeneratedSprints,
 );
 
 router.put(
   '/sprints/:sprintId',
   validateParams(sprintIdSchema),
   validateBody(updateGeneratedSprintSchema),
-  sprintConfigController.updateGeneratedSprint
+  sprintConfigController.updateGeneratedSprint,
 );
 
 router.delete(
   '/sprints/:sprintId',
   validateParams(sprintIdSchema),
-  sprintConfigController.deleteGeneratedSprint
+  sprintConfigController.deleteGeneratedSprint,
 );
 
 export default router;

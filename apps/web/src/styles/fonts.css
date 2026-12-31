@@ -13,7 +13,7 @@
    (a variable weight range and the modern tech() src syntax), which the
    project's design-token lint rules do not permit outside of this file. */
 
-/* stylelint-disable font-family-name-quotes, declaration-property-value-allowed-list, at-rule-descriptor-value-no-unknown */
+/* stylelint-disable font-family-name-quotes, declaration-property-value-allowed-list, at-rule-descriptor-value-no-unknown -- @font-face requires raw font descriptors */
 @font-face {
   font-family: 'Inter';
   font-style: normal;

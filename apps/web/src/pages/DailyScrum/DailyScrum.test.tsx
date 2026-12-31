@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
-import { screen, waitFor, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 import { QueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 
+import { screen, waitFor, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
 import {
@@ -237,7 +237,7 @@ function setupMocks(
     sprintGoal?: string | null;
     impediments?: Impediment[];
     userRole?: string;
-  } = {}
+  } = {},
 ) {
   const mockNavigate = vi.fn();
   (useNavigate as Mock).mockReturnValue(mockNavigate);
@@ -405,7 +405,7 @@ describe('DailyScrum (goal-focused, team-level)', () => {
       const progressLabel = await screen.findByText('Progress toward Sprint Goal');
       expect(progressLabel).toBeInTheDocument();
       expect(
-        screen.getByText('Daily Scrum focus (Developers choose the structure)')
+        screen.getByText('Daily Scrum focus (Developers choose the structure)'),
       ).toBeInTheDocument();
       expect(screen.getByText('Impediment-first')).toBeInTheDocument();
       expect(screen.getByText('Pair-up plan')).toBeInTheDocument();
@@ -461,16 +461,16 @@ describe('DailyScrum (goal-focused, team-level)', () => {
       const submitButton = screen.getByText('Submit Daily Scrum').closest('button');
       expect(submitButton).toBeDisabled();
       expect(
-        screen.getByText('Add an actionable plan for the next day to save the Daily Scrum.')
+        screen.getByText('Add an actionable plan for the next day to save the Daily Scrum.'),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          'Declare whether the Sprint Backlog was adapted, or acknowledge that no adaptation was needed.'
-        )
+          'Declare whether the Sprint Backlog was adapted, or acknowledge that no adaptation was needed.',
+        ),
       ).toBeInTheDocument();
 
       const progressTextarea = screen.getByPlaceholderText(
-        "Describe the team's progress toward the Sprint Goal..."
+        "Describe the team's progress toward the Sprint Goal...",
       );
       fireEvent.change(progressTextarea, { target: { value: 'On track toward the goal' } });
 

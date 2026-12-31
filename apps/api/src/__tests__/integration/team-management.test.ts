@@ -3,15 +3,16 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import config from '../../config/index.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import { setLocaleHeader, expectLocaleCookie, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 // Helper to generate unique test identifier
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
@@ -22,7 +23,7 @@ describe('Team Management Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -43,7 +44,7 @@ describe('Team Management Integration Tests', () => {
   // Helper to login and get cookies
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -78,7 +79,7 @@ describe('Team Management Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({

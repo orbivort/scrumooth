@@ -1,9 +1,14 @@
-import { screen, renderWithProviders, fireEvent } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import {
+  screen,
+  renderWithProviders,
+  fireEvent,
+  createMockBacklogItem,
+  initTestI18n,
+} from '../../../test-utils';
 import { MoSCoWPriority, ItemStatus } from '../../../types';
-import { createMockBacklogItem, initTestI18n } from '../../../test-utils';
 
 import { BoardView } from './BoardView';
 
@@ -71,7 +76,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       const mustHaveElements = screen.getAllByText('Must Have');
@@ -95,7 +100,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       expect(screen.getByText('Must Have Feature')).toBeInTheDocument();
@@ -112,7 +117,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       const countElements = screen.getAllByText('1');
@@ -134,7 +139,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       const dropPlaceholders = screen.getAllByText('Drop items here');
@@ -151,7 +156,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       const cards = document.querySelectorAll('[draggable="true"]');
@@ -166,7 +171,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       const board = document.querySelector('[aria-label="MoSCoW priority board"]');
@@ -183,13 +188,13 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       await userEvent.click(screen.getByText('Must Have Feature'));
 
       expect(mockOnItemClick).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 'pbi-1', title: 'Must Have Feature' })
+        expect.objectContaining({ id: 'pbi-1', title: 'Must Have Feature' }),
       );
     });
   });
@@ -203,7 +208,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       expect(screen.getByText('Critical for delivery - Non-negotiable')).toBeInTheDocument();
@@ -223,7 +228,7 @@ describe('BoardView', () => {
               id: `pbi-must-${i}`,
               title: `Must Have Item ${i}`,
               priority: MoSCoWPriority.MUST_HAVE,
-            })
+            }),
           ),
         [MoSCoWPriority.SHOULD_HAVE]: [],
         [MoSCoWPriority.COULD_HAVE]: [],
@@ -237,7 +242,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       // All 10 items should be rendered (no virtualization)
@@ -254,7 +259,7 @@ describe('BoardView', () => {
             id: `pbi-must-${i}`,
             title: `Must Have Item ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
-          })
+          }),
         );
 
       const itemsByMoscowWithManyItems = {
@@ -271,7 +276,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       // Column should show correct count
@@ -287,7 +292,7 @@ describe('BoardView', () => {
             id: `pbi-must-${i}`,
             title: `Must Have Item ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
-          })
+          }),
         );
 
       const itemsByMoscowWithFewItems = {
@@ -304,7 +309,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       // Should still have draggable cards
@@ -320,7 +325,7 @@ describe('BoardView', () => {
             id: `pbi-must-${i}`,
             title: `Must Have Item ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
-          })
+          }),
         );
 
       const itemsByMoscowWithManyItems = {
@@ -337,7 +342,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       // Should have aria-label indicating item count
@@ -355,7 +360,7 @@ describe('BoardView', () => {
               id: `pbi-must-${i}`,
               title: `Must Have Item ${i}`,
               priority: MoSCoWPriority.MUST_HAVE,
-            })
+            }),
           ),
         [MoSCoWPriority.SHOULD_HAVE]: Array(5)
           .fill(null)
@@ -364,7 +369,7 @@ describe('BoardView', () => {
               id: `pbi-should-${i}`,
               title: `Should Have Item ${i}`,
               priority: MoSCoWPriority.SHOULD_HAVE,
-            })
+            }),
           ),
         [MoSCoWPriority.COULD_HAVE]: [],
         [MoSCoWPriority.WONT_HAVE]: [],
@@ -377,7 +382,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       // Both columns should show correct counts
@@ -395,7 +400,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       // One drop zone per card, addressed by the item it sits before/after.
@@ -412,11 +417,11 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       expect(screen.getAllByLabelText(/^Position \d+ in the Product Backlog$/).length).toBe(
-        mockItems.length
+        mockItems.length,
       );
     });
 
@@ -428,14 +433,14 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder={false}
-        />
+        />,
       );
 
       // Cards stay readable and clickable, but nothing is draggable and the lock is exposed so
       // the refusal is discoverable rather than implicit.
       expect(document.querySelectorAll('[draggable="true"]')).toHaveLength(0);
       expect(document.querySelectorAll('[data-order-locked="true"]')).toHaveLength(
-        mockItems.length
+        mockItems.length,
       );
     });
   });
@@ -456,7 +461,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       // Drop straight onto the column (empty space) -> band-only target.
@@ -486,7 +491,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       const cards = screen.getAllByRole('listitem');
@@ -508,7 +513,7 @@ describe('BoardView', () => {
           id: `pbi-must-${i}`,
           title: `Must Have Item ${i}`,
           priority: MoSCoWPriority.MUST_HAVE,
-        })
+        }),
       );
 
     it('should support drag start, drag end and click on virtualized cards', async () => {
@@ -524,7 +529,7 @@ describe('BoardView', () => {
           onReorder={mockOnReorder}
           onPriorityChange={mockOnPriorityChange}
           canOrder
-        />
+        />,
       );
 
       const cards = screen.getAllByRole('listitem');

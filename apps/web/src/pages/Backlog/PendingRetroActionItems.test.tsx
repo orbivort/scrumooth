@@ -3,9 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
 import { renderWithProviders, initTestI18n } from '../../test-utils';
-import { PendingRetroActionItems } from './PendingRetroActionItems';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
+
+import { PendingRetroActionItems } from './PendingRetroActionItems';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -131,7 +132,7 @@ describe('PendingRetroActionItems', () => {
     it('should surface a failure instead of silently doing nothing', async () => {
       mockItems([pendingItem]);
       (apiService.materializeActionItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('gate')
+        new Error('gate'),
       );
 
       renderWithProviders(<PendingRetroActionItems />);
@@ -144,7 +145,7 @@ describe('PendingRetroActionItems', () => {
 
       await waitFor(() => {
         expect(screen.getByRole('alert')).toHaveTextContent(
-          'The backlog item could not be created.'
+          'The backlog item could not be created.',
         );
       });
     });
@@ -296,7 +297,7 @@ describe('PendingRetroActionItems', () => {
     it('should surface a link failure', async () => {
       mockItems([pendingItem]);
       (apiService.linkActionItemToPbi as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('gate')
+        new Error('gate'),
       );
 
       renderWithProviders(<PendingRetroActionItems />);
@@ -315,7 +316,7 @@ describe('PendingRetroActionItems', () => {
     it('should surface a mark-added failure', async () => {
       mockItems([pendingItem]);
       (apiService.updateActionItem as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('gate')
+        new Error('gate'),
       );
 
       renderWithProviders(<PendingRetroActionItems />);
@@ -327,7 +328,7 @@ describe('PendingRetroActionItems', () => {
       await userEvent.click(screen.getByText('Mark Added'));
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
-        'The improvement could not be marked as added.'
+        'The improvement could not be marked as added.',
       );
     });
   });
@@ -336,7 +337,7 @@ describe('PendingRetroActionItems', () => {
     it('should show progress while materialising', async () => {
       mockItems([pendingItem]);
       (apiService.materializeActionItem as ReturnType<typeof vi.fn>).mockReturnValue(
-        new Promise(() => {})
+        new Promise(() => {}),
       );
 
       renderWithProviders(<PendingRetroActionItems />);
@@ -353,7 +354,7 @@ describe('PendingRetroActionItems', () => {
     it('should show progress while marking as added', async () => {
       mockItems([pendingItem]);
       (apiService.updateActionItem as ReturnType<typeof vi.fn>).mockReturnValue(
-        new Promise(() => {})
+        new Promise(() => {}),
       );
 
       renderWithProviders(<PendingRetroActionItems />);

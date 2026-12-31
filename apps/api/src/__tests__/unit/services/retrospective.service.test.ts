@@ -82,13 +82,14 @@ vi.mock('uuid', () => ({
   v4: vi.fn().mockReturnValue('test-uuid'),
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 // Now import the service and other dependencies
 import { retrospectiveService } from '../../../services/retrospective.service.js';
 import { definitionOfDoneService } from '../../../services/dod.service.js';
 import { productBacklogService } from '../../../services/backlog.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError, ForbiddenError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const USER_ID = 'user-1';
 const TEAM_ID = 'team-1';
@@ -137,7 +138,7 @@ describe('RetrospectiveService', () => {
         expect.objectContaining({
           where: { teamId },
           orderBy: { retroDate: 'desc' },
-        })
+        }),
       );
     });
 
@@ -145,14 +146,14 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.getRetrospectivesByTeam(TEAM_ID, USER_ID)
+        retrospectiveService.getRetrospectivesByTeam(TEAM_ID, USER_ID),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.sprintRetrospective.findMany).not.toHaveBeenCalled();
     });
 
     it('should refuse a caller with no session, rather than treating them as exempt', async () => {
       await expect(
-        retrospectiveService.getRetrospectivesByTeam(TEAM_ID, undefined)
+        retrospectiveService.getRetrospectivesByTeam(TEAM_ID, undefined),
       ).rejects.toBeInstanceOf(ForbiddenError);
       expect(prisma.sprintRetrospective.findMany).not.toHaveBeenCalled();
     });
@@ -179,7 +180,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
 
       const result = await retrospectiveService.getRetrospectiveById(retroId, USER_ID);
@@ -191,7 +192,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.getRetrospectiveById('non-existent', USER_ID)
+        retrospectiveService.getRetrospectiveById('non-existent', USER_ID),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -203,7 +204,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.getRetrospectiveById('retro-1', 'outsider')
+        retrospectiveService.getRetrospectiveById('retro-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
     });
 
@@ -253,7 +254,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
 
       const result = await retrospectiveService.getRetrospectiveBySprintId(sprintId, USER_ID);
@@ -278,7 +279,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.getRetrospectiveBySprintId('sprint-1', 'outsider')
+        retrospectiveService.getRetrospectiveBySprintId('sprint-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
     });
   });
@@ -308,7 +309,7 @@ describe('RetrospectiveService', () => {
           teamId: 'team-1',
           facilitatorId: 'user-1',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.sprintId).toBe('sprint-1');
@@ -329,8 +330,8 @@ describe('RetrospectiveService', () => {
             teamId: 'team-1',
             facilitatorId: 'user-1',
           },
-          USER_ID
-        )
+          USER_ID,
+        ),
       ).rejects.toThrow('A retrospective already exists for sprint');
     });
 
@@ -341,8 +342,8 @@ describe('RetrospectiveService', () => {
       await expect(
         retrospectiveService.createRetrospective(
           { sprintId: 'sprint-1', teamId: TEAM_ID, facilitatorId: USER_ID },
-          USER_ID
-        )
+          USER_ID,
+        ),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.sprintRetrospective.create).not.toHaveBeenCalled();
     });
@@ -353,8 +354,8 @@ describe('RetrospectiveService', () => {
       await expect(
         retrospectiveService.createRetrospective(
           { sprintId: 'sprint-1', teamId: TEAM_ID, facilitatorId: USER_ID },
-          'outsider'
-        )
+          'outsider',
+        ),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.sprintRetrospective.create).not.toHaveBeenCalled();
     });
@@ -375,7 +376,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.user.findUnique).mockResolvedValue({
         firstName: 'Jo',
@@ -393,7 +394,7 @@ describe('RetrospectiveService', () => {
           authorId: 'someone-else',
           authorName: 'Someone Else',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.content).toBe('Great teamwork!');
@@ -401,7 +402,7 @@ describe('RetrospectiveService', () => {
       expect(prisma.retrospectiveItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ authorId: USER_ID, authorName: 'Jo Doe' }),
-        })
+        }),
       );
     });
 
@@ -418,13 +419,13 @@ describe('RetrospectiveService', () => {
       await retrospectiveService.addItem(
         'retro-1',
         { category: 'WENT_WELL', content: 'Anonymous contribution' },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.retrospectiveItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ authorId: null, authorName: null }),
-        })
+        }),
       );
       expect(prisma.user.findUnique).not.toHaveBeenCalled();
     });
@@ -439,8 +440,8 @@ describe('RetrospectiveService', () => {
             category: 'WENT_WELL',
             content: 'Test',
           },
-          USER_ID
-        )
+          USER_ID,
+        ),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -456,8 +457,8 @@ describe('RetrospectiveService', () => {
         retrospectiveService.addItem(
           'retro-1',
           { category: 'WENT_WELL', content: 'Outsider' },
-          'outsider'
-        )
+          'outsider',
+        ),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.retrospectiveItem.create).not.toHaveBeenCalled();
     });
@@ -502,7 +503,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroItemVote.findUnique).mockResolvedValue({ id: 'vote-1' } as never);
 
       await expect(retrospectiveService.voteItem('retro-1', 'item-1', 'user-1')).rejects.toThrow(
-        'User has already voted for this item'
+        'User has already voted for this item',
       );
     });
 
@@ -513,7 +514,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.voteItem('retro-1', 'item-1', 'outsider')
+        retrospectiveService.voteItem('retro-1', 'item-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.retroItemVote.create).not.toHaveBeenCalled();
     });
@@ -555,7 +556,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroItemVote.findUnique).mockResolvedValue(null as never);
 
       await expect(retrospectiveService.unvoteItem('retro-1', 'item-1', 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -581,7 +582,7 @@ describe('RetrospectiveService', () => {
         {
           content: 'Updated content',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.content).toBe('Updated content');
@@ -603,7 +604,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retrospectiveItem.delete).mockResolvedValue(mockItem as never);
 
       await expect(
-        retrospectiveService.deleteItem('retro-1', 'item-1', USER_ID)
+        retrospectiveService.deleteItem('retro-1', 'item-1', USER_ID),
       ).resolves.not.toThrow();
     });
   });
@@ -632,7 +633,7 @@ describe('RetrospectiveService', () => {
           description: 'Set up automated testing',
           ownerId: 'user-1',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.title).toBe('Improve CI/CD');
@@ -664,7 +665,7 @@ describe('RetrospectiveService', () => {
           title: 'Updated Title',
           status: 'IN_PROGRESS',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.title).toBe('Updated Title');
@@ -693,7 +694,7 @@ describe('RetrospectiveService', () => {
         {
           status: 'COMPLETED',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.status).toBe('COMPLETED');
@@ -718,13 +719,13 @@ describe('RetrospectiveService', () => {
         'retro-1',
         'action-1',
         { relatedSprintId: 'sprint-999' },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.retroActionItem.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.not.objectContaining({ relatedSprintId: expect.anything() }),
-        })
+        }),
       );
     });
 
@@ -747,8 +748,8 @@ describe('RetrospectiveService', () => {
           'retro-1',
           'action-1',
           { addedToSprintBacklog: false },
-          USER_ID
-        )
+          USER_ID,
+        ),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED });
       expect(prisma.retroActionItem.update).not.toHaveBeenCalled();
     });
@@ -769,7 +770,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroActionItem.delete).mockResolvedValue(mockActionItem as never);
 
       await expect(
-        retrospectiveService.deleteActionItem('retro-1', 'action-1', USER_ID)
+        retrospectiveService.deleteActionItem('retro-1', 'action-1', USER_ID),
       ).resolves.not.toThrow();
     });
   });
@@ -786,7 +787,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprintRetrospective.update).mockResolvedValue(mockRetrospective as never);
 
@@ -796,7 +797,7 @@ describe('RetrospectiveService', () => {
           summary: 'Sprint summary',
           status: 'COMPLETED',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.summary).toBe('Sprint summary');
@@ -816,7 +817,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprintRetrospective.update).mockResolvedValue({
         ...mockRetrospective,
@@ -828,7 +829,7 @@ describe('RetrospectiveService', () => {
         {
           dodReflections: [{ dodItemId: 'dod-item-1', description: 'Reviewed', decision: 'KEEP' }],
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.sprintRetrospective.update).toHaveBeenCalledWith(
@@ -838,7 +839,7 @@ describe('RetrospectiveService', () => {
               { dodItemId: 'dod-item-1', description: 'Reviewed', decision: 'KEEP' },
             ],
           }),
-        })
+        }),
       );
     });
 
@@ -852,14 +853,14 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue({
         endDate: new Date(Date.now() + 86_400_000),
       } as never);
 
       await expect(
-        retrospectiveService.updateRetrospective('retro-1', { status: 'COMPLETED' }, USER_ID)
+        retrospectiveService.updateRetrospective('retro-1', { status: 'COMPLETED' }, USER_ID),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE });
       expect(prisma.sprintRetrospective.update).not.toHaveBeenCalled();
     });
@@ -881,7 +882,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue({
         endDate: endOfToday,
@@ -898,7 +899,7 @@ describe('RetrospectiveService', () => {
       const result = await retrospectiveService.updateRetrospective(
         'retro-1',
         { status: 'COMPLETED' },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.status).toBe('COMPLETED');
@@ -917,7 +918,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue({
         endDate: new Date(Date.now() + 86_400_000),
@@ -934,7 +935,7 @@ describe('RetrospectiveService', () => {
       const result = await retrospectiveService.updateRetrospective(
         'retro-1',
         { status: 'COMPLETED' },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.status).toBe('COMPLETED');
@@ -950,7 +951,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue({
         endDate: new Date(Date.now() - 86_400_000),
@@ -960,7 +961,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.updateRetrospective('retro-1', { status: 'COMPLETED' }, USER_ID)
+        retrospectiveService.updateRetrospective('retro-1', { status: 'COMPLETED' }, USER_ID),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_RETROSPECTIVE_REQUIRES_REVIEW });
       expect(prisma.sprintRetrospective.update).not.toHaveBeenCalled();
     });
@@ -978,7 +979,7 @@ describe('RetrospectiveService', () => {
 
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue({
         endDate: new Date(Date.now() - 86_400_000),
@@ -996,7 +997,7 @@ describe('RetrospectiveService', () => {
         {
           status: 'COMPLETED',
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.status).toBe('COMPLETED');
@@ -1011,7 +1012,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.updateRetrospective('retro-1', { summary: 'Outsider' }, 'outsider')
+        retrospectiveService.updateRetrospective('retro-1', { summary: 'Outsider' }, 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.sprintRetrospective.update).not.toHaveBeenCalled();
     });
@@ -1030,7 +1031,7 @@ describe('RetrospectiveService', () => {
     it('should refuse to apply an empty reflection', async () => {
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        reflectionRow([]) as never
+        reflectionRow([]) as never,
       );
 
       await expect(retrospectiveService.applyDodChanges('retro-1', USER_ID)).rejects.toMatchObject({
@@ -1052,7 +1053,7 @@ describe('RetrospectiveService', () => {
           },
           { dodItemId: 'dod-3', description: 'Manual sign-off', decision: 'RETIRE' },
           { dodItemId: null, description: 'Deployed to staging', decision: 'KEEP' },
-        ]) as never
+        ]) as never,
       );
       vi.mocked(definitionOfDoneService.getDefinitionOfDone).mockResolvedValue({
         items: [
@@ -1123,22 +1124,22 @@ describe('RetrospectiveService', () => {
           },
           { description: 'Deployed to staging', isActive: true, order: 3 },
         ],
-        USER_ID
+        USER_ID,
       );
       expect(prisma.sprintRetrospective.update).toHaveBeenCalledWith(
-        expect.objectContaining({ data: expect.objectContaining({ dodVersionAtPush: 4 }) })
+        expect.objectContaining({ data: expect.objectContaining({ dodVersionAtPush: 4 }) }),
       );
       expect(result.dodVersionAtPush).toBe(4);
     });
 
     it('should refuse a caller from another team', async () => {
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        reflectionRow([{ dodItemId: 'dod-1', description: 'X', decision: 'KEEP' }]) as never
+        reflectionRow([{ dodItemId: 'dod-1', description: 'X', decision: 'KEEP' }]) as never,
       );
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.applyDodChanges('retro-1', 'outsider')
+        retrospectiveService.applyDodChanges('retro-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(definitionOfDoneService.updateDefinitionOfDone).not.toHaveBeenCalled();
     });
@@ -1170,7 +1171,7 @@ describe('RetrospectiveService', () => {
           addedToSprintBacklog: true,
           relatedSprintId: 'sprint-next',
           productBacklogItem: { id: 'pbi-1', title: 'Improve CI/CD' },
-        }) as never
+        }) as never,
       );
 
       const result = await retrospectiveService.materializeActionItem('action-1', USER_ID);
@@ -1181,7 +1182,7 @@ describe('RetrospectiveService', () => {
           teamId: TEAM_ID,
           title: 'Improve CI/CD',
           labels: ['retro-action'],
-        })
+        }),
       );
       expect(prisma.retroActionItem.update).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -1190,7 +1191,7 @@ describe('RetrospectiveService', () => {
             addedToSprintBacklog: true,
             relatedSprintId: 'sprint-next',
           }),
-        })
+        }),
       );
       expect(result.productBacklogItemId).toBe('pbi-1');
     });
@@ -1201,11 +1202,11 @@ describe('RetrospectiveService', () => {
         actionItemRow({
           productBacklogItemId: 'pbi-1',
           productBacklogItem: { id: 'pbi-1', title: 'Improve CI/CD' },
-        }) as never
+        }) as never,
       );
 
       await expect(
-        retrospectiveService.materializeActionItem('action-1', USER_ID)
+        retrospectiveService.materializeActionItem('action-1', USER_ID),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED });
       expect(productBacklogService.createPBI).not.toHaveBeenCalled();
     });
@@ -1219,7 +1220,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.productBacklogItem.delete).mockResolvedValue({} as never);
 
       await expect(retrospectiveService.materializeActionItem('action-1', USER_ID)).rejects.toThrow(
-        'link failed'
+        'link failed',
       );
       expect(prisma.productBacklogItem.delete).toHaveBeenCalledWith({ where: { id: 'pbi-1' } });
     });
@@ -1248,7 +1249,7 @@ describe('RetrospectiveService', () => {
           productBacklogItemId: 'pbi-1',
           addedToSprintBacklog: true,
           relatedSprintId: 'sprint-next',
-        }) as never
+        }) as never,
       );
 
       const result = await retrospectiveService.linkActionItemToPbi('action-1', 'pbi-1', USER_ID);
@@ -1257,7 +1258,7 @@ describe('RetrospectiveService', () => {
       expect(prisma.retroActionItem.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ addedToSprintBacklog: true }),
-        })
+        }),
       );
     });
 
@@ -1270,7 +1271,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.linkActionItemToPbi('action-1', 'pbi-1', USER_ID)
+        retrospectiveService.linkActionItemToPbi('action-1', 'pbi-1', USER_ID),
       ).rejects.toThrow('must belong to the same team');
       expect(prisma.retroActionItem.update).not.toHaveBeenCalled();
     });
@@ -1278,11 +1279,11 @@ describe('RetrospectiveService', () => {
     it('should refuse an improvement that is already linked', async () => {
       grantMembership();
       vi.mocked(prisma.retroActionItem.findUnique).mockResolvedValue(
-        actionItemRow({ productBacklogItemId: 'pbi-0' }) as never
+        actionItemRow({ productBacklogItemId: 'pbi-0' }) as never,
       );
 
       await expect(
-        retrospectiveService.linkActionItemToPbi('action-1', 'pbi-1', USER_ID)
+        retrospectiveService.linkActionItemToPbi('action-1', 'pbi-1', USER_ID),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED });
     });
   });
@@ -1328,7 +1329,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.getPendingActionItemsByTeam(TEAM_ID, 'outsider')
+        retrospectiveService.getPendingActionItemsByTeam(TEAM_ID, 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.sprintRetrospective.findMany).not.toHaveBeenCalled();
     });
@@ -1359,7 +1360,7 @@ describe('RetrospectiveService', () => {
           role: 'DEVELOPERS',
           attended: true,
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.name).toBe('John Doe');
@@ -1389,7 +1390,7 @@ describe('RetrospectiveService', () => {
           name: 'Jane Doe',
           attended: false,
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(result.name).toBe('Jane Doe');
@@ -1407,7 +1408,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroAttendee.delete).mockResolvedValue(mockAttendee as never);
 
       await expect(
-        retrospectiveService.deleteAttendee('attendee-1', USER_ID)
+        retrospectiveService.deleteAttendee('attendee-1', USER_ID),
       ).resolves.not.toThrow();
     });
 
@@ -1422,7 +1423,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.deleteAttendee('attendee-1', 'outsider')
+        retrospectiveService.deleteAttendee('attendee-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY });
       expect(prisma.retroAttendee.delete).not.toHaveBeenCalled();
     });
@@ -1431,7 +1432,7 @@ describe('RetrospectiveService', () => {
   describe('guard clauses and serialization (branch coverage)', () => {
     it('createRetrospective should require sprint, team and facilitator ids', async () => {
       await expect(
-        retrospectiveService.createRetrospective({ sprintId: 'sprint-1' }, USER_ID)
+        retrospectiveService.createRetrospective({ sprintId: 'sprint-1' }, USER_ID),
       ).rejects.toThrow('Sprint ID, Team ID, and Facilitator ID are required');
       expect(prisma.sprint.findUnique).not.toHaveBeenCalled();
     });
@@ -1443,8 +1444,8 @@ describe('RetrospectiveService', () => {
       await expect(
         retrospectiveService.createRetrospective(
           { sprintId: 'sprint-x', teamId: TEAM_ID, facilitatorId: USER_ID },
-          USER_ID
-        )
+          USER_ID,
+        ),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.sprintRetrospective.create).not.toHaveBeenCalled();
     });
@@ -1458,7 +1459,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.addItem('retro-1', { category: 'WENT_WELL' }, USER_ID)
+        retrospectiveService.addItem('retro-1', { category: 'WENT_WELL' }, USER_ID),
       ).rejects.toThrow('Item content is required');
       expect(prisma.retrospectiveItem.create).not.toHaveBeenCalled();
     });
@@ -1477,13 +1478,13 @@ describe('RetrospectiveService', () => {
       await retrospectiveService.addItem(
         'retro-1',
         { category: 'WENT_WELL', content: 'x' },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.retrospectiveItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ authorId: USER_ID, authorName: null }),
-        })
+        }),
       );
     });
 
@@ -1498,7 +1499,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(retrospectiveService.unvoteItem('retro-1', 'item-1', USER_ID)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(prisma.retroItemVote.delete).not.toHaveBeenCalled();
     });
@@ -1514,7 +1515,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.updateItem('retro-1', 'item-1', { content: 'x' }, USER_ID)
+        retrospectiveService.updateItem('retro-1', 'item-1', { content: 'x' }, USER_ID),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.retrospectiveItem.update).not.toHaveBeenCalled();
     });
@@ -1530,7 +1531,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(retrospectiveService.deleteItem('retro-1', 'item-1', USER_ID)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(prisma.retrospectiveItem.delete).not.toHaveBeenCalled();
     });
@@ -1542,7 +1543,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.addActionItem('retro-1', { ownerId: USER_ID }, USER_ID)
+        retrospectiveService.addActionItem('retro-1', { ownerId: USER_ID }, USER_ID),
       ).rejects.toThrow('Action item title is required');
       expect(prisma.retroActionItem.create).not.toHaveBeenCalled();
     });
@@ -1554,7 +1555,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.addActionItem('retro-1', { title: 'Improve CI' }, USER_ID)
+        retrospectiveService.addActionItem('retro-1', { title: 'Improve CI' }, USER_ID),
       ).rejects.toThrow('Action item owner is required');
       expect(prisma.retroActionItem.create).not.toHaveBeenCalled();
     });
@@ -1570,7 +1571,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.updateActionItem('retro-1', 'action-1', { title: 'x' }, USER_ID)
+        retrospectiveService.updateActionItem('retro-1', 'action-1', { title: 'x' }, USER_ID),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.retroActionItem.update).not.toHaveBeenCalled();
     });
@@ -1588,7 +1589,7 @@ describe('RetrospectiveService', () => {
         'retro-1',
         'action-1',
         { description: 'Details', dueDate: new Date('2024-05-01'), addedToSprintBacklog: true },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.retroActionItem.update).toHaveBeenCalledWith(
@@ -1598,7 +1599,7 @@ describe('RetrospectiveService', () => {
             dueDate: new Date('2024-05-01'),
             addedToSprintBacklog: true,
           }),
-        })
+        }),
       );
     });
 
@@ -1615,13 +1616,13 @@ describe('RetrospectiveService', () => {
         'retro-1',
         'action-1',
         { description: null, dueDate: null },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.retroActionItem.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ dueDate: null }),
-        })
+        }),
       );
     });
 
@@ -1636,7 +1637,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(
-        retrospectiveService.deleteActionItem('retro-1', 'action-1', USER_ID)
+        retrospectiveService.deleteActionItem('retro-1', 'action-1', USER_ID),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.retroActionItem.delete).not.toHaveBeenCalled();
     });
@@ -1645,7 +1646,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroActionItem.findUnique).mockResolvedValue(null as never);
 
       await expect(retrospectiveService.materializeActionItem('missing', USER_ID)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(productBacklogService.createPBI).not.toHaveBeenCalled();
     });
@@ -1677,7 +1678,7 @@ describe('RetrospectiveService', () => {
       expect(prisma.retroActionItem.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ relatedSprintId: null }),
-        })
+        }),
       );
     });
 
@@ -1701,7 +1702,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.productBacklogItem.delete).mockRejectedValue(new Error('cleanup failed'));
 
       await expect(retrospectiveService.materializeActionItem('action-1', USER_ID)).rejects.toThrow(
-        'link failed'
+        'link failed',
       );
       expect(prisma.productBacklogItem.delete).toHaveBeenCalledWith({ where: { id: 'pbi-1' } });
     });
@@ -1710,7 +1711,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroActionItem.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.linkActionItemToPbi('missing', 'pbi-1', USER_ID)
+        retrospectiveService.linkActionItemToPbi('missing', 'pbi-1', USER_ID),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.productBacklogItem.findUnique).not.toHaveBeenCalled();
     });
@@ -1727,7 +1728,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.linkActionItemToPbi('action-1', 'pbi-1', USER_ID)
+        retrospectiveService.linkActionItemToPbi('action-1', 'pbi-1', USER_ID),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.retroActionItem.update).not.toHaveBeenCalled();
     });
@@ -1757,7 +1758,7 @@ describe('RetrospectiveService', () => {
       expect(prisma.retroActionItem.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ relatedSprintId: null }),
-        })
+        }),
       );
     });
 
@@ -1773,7 +1774,7 @@ describe('RetrospectiveService', () => {
       };
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprintRetrospective.update).mockResolvedValue(mockRetrospective as never);
 
@@ -1782,7 +1783,7 @@ describe('RetrospectiveService', () => {
       expect(prisma.sprintRetrospective.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ dodReflections: expect.anything() }),
-        })
+        }),
       );
     });
 
@@ -1790,7 +1791,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(null as never);
 
       await expect(retrospectiveService.applyDodChanges('missing', USER_ID)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(definitionOfDoneService.updateDefinitionOfDone).not.toHaveBeenCalled();
     });
@@ -1831,7 +1832,7 @@ describe('RetrospectiveService', () => {
           { id: 'dod-1', description: 'Peer reviewed', isActive: true, order: 0 },
           { description: 'Deployed', isActive: true, order: 1 },
         ],
-        USER_ID
+        USER_ID,
       );
     });
 
@@ -1842,8 +1843,8 @@ describe('RetrospectiveService', () => {
         retrospectiveService.addAttendee(
           'missing',
           { name: 'X', role: 'DEVELOPERS', attended: true },
-          USER_ID
-        )
+          USER_ID,
+        ),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.retroAttendee.create).not.toHaveBeenCalled();
     });
@@ -1852,7 +1853,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroAttendee.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.updateAttendee('missing', { name: 'X' }, USER_ID)
+        retrospectiveService.updateAttendee('missing', { name: 'X' }, USER_ID),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -1873,13 +1874,13 @@ describe('RetrospectiveService', () => {
       await retrospectiveService.updateAttendee(
         'attendee-1',
         { email: 'new@test.com', role: 'SCRUM_MASTER' },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.retroAttendee.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ email: 'new@test.com', role: 'SCRUM_MASTER' }),
-        })
+        }),
       );
     });
 
@@ -1887,7 +1888,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.retroAttendee.findUnique).mockResolvedValue(null as never);
 
       await expect(retrospectiveService.deleteAttendee('missing', USER_ID)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(prisma.retroAttendee.delete).not.toHaveBeenCalled();
     });
@@ -2083,7 +2084,7 @@ describe('RetrospectiveService', () => {
       } as never);
 
       await expect(retrospectiveService.voteItem('retro-1', 'item-1', USER_ID)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(prisma.retroItemVote.create).not.toHaveBeenCalled();
     });
@@ -2112,13 +2113,13 @@ describe('RetrospectiveService', () => {
           facilitatorId: USER_ID,
           retroDate: '2024-02-01' as never,
         },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.sprintRetrospective.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ retroDate: new Date('2024-02-01') }),
-        })
+        }),
       );
     });
 
@@ -2137,13 +2138,13 @@ describe('RetrospectiveService', () => {
       await retrospectiveService.addActionItem(
         'retro-1',
         { title: 'Improve CI', ownerId: USER_ID },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.retroActionItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ description: undefined, dueDate: null }),
-        })
+        }),
       );
     });
 
@@ -2151,7 +2152,7 @@ describe('RetrospectiveService', () => {
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        retrospectiveService.updateRetrospective('missing', { summary: 'x' }, USER_ID)
+        retrospectiveService.updateRetrospective('missing', { summary: 'x' }, USER_ID),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -2167,20 +2168,20 @@ describe('RetrospectiveService', () => {
       };
       grantMembership();
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(
-        mockRetrospective as never
+        mockRetrospective as never,
       );
       vi.mocked(prisma.sprintRetrospective.update).mockResolvedValue(mockRetrospective as never);
 
       await retrospectiveService.updateRetrospective(
         'retro-1',
         { dodEvolutionNotes: 'We tightened testing' },
-        USER_ID
+        USER_ID,
       );
 
       expect(prisma.sprintRetrospective.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ dodEvolutionNotes: 'We tightened testing' }),
-        })
+        }),
       );
     });
   });

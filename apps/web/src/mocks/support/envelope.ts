@@ -56,7 +56,7 @@ export async function fail(
   status: number,
   code: string,
   message: string,
-  details?: Array<{ field: string; message: string }>
+  details?: Array<{ field: string; message: string }>,
 ): Promise<Response> {
   await awaitSimulatedLatency();
   const body: ApiResponse<never> = {
@@ -69,7 +69,7 @@ export async function fail(
 /** A paginated response: `{ success: true, data, pagination }`. */
 export async function paginated<T>(
   items: readonly T[],
-  pagination: { page: number; limit: number; total: number; totalPages: number }
+  pagination: { page: number; limit: number; total: number; totalPages: number },
 ): Promise<Response> {
   await awaitSimulatedLatency();
   const body: PaginatedResponse<T> = {
@@ -131,7 +131,7 @@ export async function blob(body: string, filename: string): Promise<Response> {
 export function gate(
   code: GateCode,
   message: string,
-  details?: Array<{ field: string; message: string }>
+  details?: Array<{ field: string; message: string }>,
 ): Promise<Response> {
   return fail(GATE_DEFINITIONS[code].httpStatus, code, message, details);
 }

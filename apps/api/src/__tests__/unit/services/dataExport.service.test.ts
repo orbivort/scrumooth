@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
+
 import { dataExportService } from '../../../services/dataExport.service.js';
 import { NotFoundError, ForbiddenError, ConflictError } from '../../../utils/errors.js';
 
@@ -76,7 +77,7 @@ describe('DataExportService', () => {
 
     it('should throw NotFoundError when job not found', async () => {
       await expect(dataExportService.getExportStatus('nonexistent', 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -84,7 +85,7 @@ describe('DataExportService', () => {
       const job = await dataExportService.initiateExport('user-1');
 
       await expect(dataExportService.getExportStatus(job.id, 'other-user')).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
   });
@@ -92,7 +93,7 @@ describe('DataExportService', () => {
   describe('downloadExport', () => {
     it('should throw NotFoundError when job not found', async () => {
       await expect(dataExportService.downloadExport('nonexistent', 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -100,7 +101,7 @@ describe('DataExportService', () => {
       const job = await dataExportService.initiateExport('user-1');
 
       await expect(dataExportService.downloadExport(job.id, 'other-user')).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
 
@@ -108,7 +109,7 @@ describe('DataExportService', () => {
       const job = await dataExportService.initiateExport('user-1');
 
       await expect(dataExportService.downloadExport(job.id, 'user-1')).rejects.toThrow(
-        ConflictError
+        ConflictError,
       );
     });
   });
@@ -121,13 +122,13 @@ describe('DataExportService', () => {
 
       // Should throw NotFoundError after cancellation
       await expect(dataExportService.getExportStatus(job.id, 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
     it('should throw NotFoundError when job not found', async () => {
       await expect(dataExportService.cancelExport('nonexistent', 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -135,7 +136,7 @@ describe('DataExportService', () => {
       const job = await dataExportService.initiateExport('user-1');
 
       await expect(dataExportService.cancelExport(job.id, 'other-user')).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
   });
@@ -284,7 +285,7 @@ describe('DataExportService', () => {
       const job = await dataExportService.initiateExport('user-1');
 
       await expect(dataExportService.downloadExport(job.id, 'user-1')).rejects.toThrow(
-        ConflictError
+        ConflictError,
       );
     });
   });
@@ -497,7 +498,7 @@ describe('DataExportService', () => {
 
       expect(activeExports.length).toBeGreaterThan(0);
       const delta = Math.abs(
-        activeExports[0]!.startedAt.getTime() - activeExports[0]!.createdAt.getTime()
+        activeExports[0]!.startedAt.getTime() - activeExports[0]!.createdAt.getTime(),
       );
       expect(delta).toBeLessThanOrEqual(100);
     });
@@ -541,7 +542,7 @@ describe('DataExportService', () => {
       // The file exists in storage but is expired
       // downloadExport should check expiresAt and throw ConflictError
       await expect(dataExportService.downloadExport(job.id, 'user-1')).rejects.toThrow(
-        ConflictError
+        ConflictError,
       );
     });
   });
@@ -590,7 +591,7 @@ describe('DataExportService', () => {
 
       // The job was also deleted from jobQueue because it's old and expired
       await expect(dataExportService.getExportStatus(job.id, 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -613,7 +614,7 @@ describe('DataExportService', () => {
 
       // The job should be gone from the queue
       await expect(dataExportService.getExportStatus(job.id, 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 

@@ -27,13 +27,13 @@ export class ImpedimentsPage extends BasePage {
     this.impedimentList = page.locator('[class*="impediment-list"], [class*="impediments-list"]');
     this.impedimentCard = page.locator('[class*="impediment-card"], [class*="impediment-item"]');
     this.createModal = page.locator(
-      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))'
+      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))',
     );
     this.editModal = page.locator(
-      '[class*="edit-modal"], [class*="modal"]:has(h2:has-text("Edit"))'
+      '[class*="edit-modal"], [class*="modal"]:has(h2:has-text("Edit"))',
     );
     this.detailModal = page.locator(
-      '[class*="detail-modal"], [class*="modal"]:has(h2:has-text("Detail"))'
+      '[class*="detail-modal"], [class*="modal"]:has(h2:has-text("Detail"))',
     );
     this.titleInput = page.locator('#title, [name="title"]');
     this.descriptionInput = page.locator('#description, [name="description"]');

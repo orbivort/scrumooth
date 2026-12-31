@@ -1090,7 +1090,7 @@
   content: '*';
   color: var(--color-error-500);
   font-weight: var(--font-weight-bold);
-  margin-left: var(--space-0-5);
+  margin-inline-start: var(--space-0-5);
 }
 
 .optional-badge {
@@ -1100,7 +1100,7 @@
   background: var(--color-background-hover);
   padding: var(--space-0-5) var(--space-2);
   border-radius: var(--radius-full);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* Form Inputs - Enhanced */
@@ -2250,7 +2250,7 @@
    HIGH CONTRAST MODE
    ======================================== */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .stat-card,
   .impediment-card,
   .empty-state,

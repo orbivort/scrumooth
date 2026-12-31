@@ -71,7 +71,7 @@ export const validateFormData = (
   context: ValidationContext,
   t: TranslateFunction,
   isEditMode: boolean = false,
-  canSize: boolean = true
+  canSize: boolean = true,
 ): ValidationResult => {
   const errors: FormErrors = {};
   let workflowError: string | undefined;
@@ -216,7 +216,7 @@ export const validateFormData = (
 export const validateStatusTransition = (
   currentStatus: ItemStatus,
   newStatus: ItemStatus,
-  t: TranslateFunction
+  t: TranslateFunction,
 ): StatusTransitionValidation => {
   const validTransitions: Record<ItemStatus, ItemStatus[]> = {
     [ItemStatus.NEW]: [ItemStatus.REFINED],
@@ -269,7 +269,7 @@ export const validateStatusTransition = (
 export const validateItemForStatusChange = (
   item: ProductBacklogItem,
   targetStatus: ItemStatus,
-  t: TranslateFunction
+  t: TranslateFunction,
 ): ItemValidationResult => {
   const missingFields: string[] = [];
   const requiresFullValidation = targetStatus !== ItemStatus.NEW;

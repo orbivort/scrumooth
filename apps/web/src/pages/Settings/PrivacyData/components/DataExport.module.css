@@ -603,7 +603,7 @@
 /* ========================================
    ACCESSIBILITY: HIGH CONTRAST
    ======================================== */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .modal-content,
   .error-container,
   .info-container,

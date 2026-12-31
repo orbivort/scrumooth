@@ -1,7 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
-import prisma from '../../utils/prisma.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -22,6 +20,9 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
 
 describe('E2E: Product Backlog Management', () => {
   const testEmails: string[] = [];
@@ -53,7 +54,7 @@ describe('E2E: Product Backlog Management', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Backlog Team ${uniqueTestId()}`;
@@ -67,7 +68,7 @@ describe('E2E: Product Backlog Management', () => {
     const goal = await createTestProductGoalInDb(
       team.id,
       `Active Goal ${uniqueTestId()}`,
-      'ACTIVE'
+      'ACTIVE',
     );
 
     return { user, team, goal };
@@ -115,7 +116,7 @@ describe('E2E: Product Backlog Management', () => {
 
       expect(response.body.success).toBe(true);
       expect(
-        response.body.data.every((pbi: { status: string }) => pbi.status === PBI_STATUSES.READY)
+        response.body.data.every((pbi: { status: string }) => pbi.status === PBI_STATUSES.READY),
       ).toBe(true);
     });
 

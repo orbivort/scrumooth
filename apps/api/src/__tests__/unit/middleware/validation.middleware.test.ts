@@ -1,4 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { z } from 'zod';
+
 import {
   validateBody,
   validateParams,
@@ -7,7 +9,6 @@ import {
 import { ValidationError } from '../../../utils/errors.js';
 import { logger } from '../../../utils/logger.js';
 import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
-import { z } from 'zod';
 
 vi.mock('../../../utils/logger', () => ({
   logger: {

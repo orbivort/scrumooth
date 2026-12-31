@@ -1,6 +1,7 @@
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 
 import { CreateSprintReviewModal } from './CreateSprintReviewModal';
 
@@ -73,7 +74,7 @@ describe('CreateSprintReviewModal', () => {
         .getAllByRole('button')
         .find(
           (button) =>
-            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel')
+            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel'),
         );
       expect(closeButton).toBeInTheDocument();
     });
@@ -109,7 +110,7 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '2026-02-15', summary: '' }}
-        />
+        />,
       );
 
       // LocaleDateInput displays dates in locale format (dd/MM/yyyy for en)
@@ -121,7 +122,7 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '', summary: 'My sprint review summary' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Summary/i)).toHaveValue('My sprint review summary');
@@ -132,7 +133,7 @@ describe('CreateSprintReviewModal', () => {
     it('should call setCreateReviewData when review date changes', () => {
       const setCreateReviewData = vi.fn();
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />
+        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />,
       );
 
       const dateInput = screen.getByLabelText(/Review Date/i);
@@ -148,7 +149,7 @@ describe('CreateSprintReviewModal', () => {
     it('should call setCreateReviewData when summary changes', () => {
       const setCreateReviewData = vi.fn();
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />
+        <CreateSprintReviewModal {...defaultProps} setCreateReviewData={setCreateReviewData} />,
       );
 
       const textarea = screen.getByLabelText(/Summary/i);
@@ -168,7 +169,7 @@ describe('CreateSprintReviewModal', () => {
         .getAllByRole('button')
         .find(
           (button) =>
-            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel')
+            button.getAttribute('aria-label') === i18nT('sprint-review:createModal.cancel'),
         );
       fireEvent.click(closeButton!);
 
@@ -183,7 +184,7 @@ describe('CreateSprintReviewModal', () => {
           {...defaultProps}
           onClose={onClose}
           setFormErrors={setFormErrors}
-        />
+        />,
       );
 
       fireEvent.click(screen.getByText(i18nT('sprint-review:createModal.cancel')));
@@ -208,7 +209,7 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           formErrors={{ reviewDate: 'Review date is required' }}
-        />
+        />,
       );
 
       expect(screen.getByRole('alert')).toHaveTextContent('Review date is required');
@@ -219,7 +220,7 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           formErrors={{ reviewDate: 'Review date is required' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Review Date/i)).toHaveAttribute('aria-invalid', 'true');
@@ -237,7 +238,7 @@ describe('CreateSprintReviewModal', () => {
           {...defaultProps}
           isError={true}
           error={new Error('Network error occurred')}
-        />
+        />,
       );
 
       expect(screen.getByText('Network error occurred')).toBeInTheDocument();
@@ -245,21 +246,21 @@ describe('CreateSprintReviewModal', () => {
 
     it('should display default error message when isError is true and error is not Error instance', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} isError={true} error={null} />
+        <CreateSprintReviewModal {...defaultProps} isError={true} error={null} />,
       );
 
       expect(
-        screen.getByText('Failed to create sprint review. Please try again.')
+        screen.getByText('Failed to create sprint review. Please try again.'),
       ).toBeInTheDocument();
     });
 
     it('should not display error message when isError is false', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} isError={false} error={null} />
+        <CreateSprintReviewModal {...defaultProps} isError={false} error={null} />,
       );
 
       expect(
-        screen.queryByText('Failed to create sprint review. Please try again.')
+        screen.queryByText('Failed to create sprint review. Please try again.'),
       ).not.toBeInTheDocument();
     });
   });
@@ -293,7 +294,7 @@ describe('CreateSprintReviewModal', () => {
 
     it('should enable Create Review button when hasIncrement is true and not pending', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} hasIncrement={true} isPending={false} />
+        <CreateSprintReviewModal {...defaultProps} hasIncrement={true} isPending={false} />,
       );
 
       expect(screen.getByRole('button', { name: /Create Review/i })).not.toBeDisabled();
@@ -304,7 +305,7 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           formErrors={{ increment: 'No delivered increment found' }}
-        />
+        />,
       );
 
       expect(screen.getByText('No delivered increment found')).toBeInTheDocument();
@@ -331,12 +332,12 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           formErrors={{ reviewDate: 'Date is required' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Review Date/i)).toHaveAttribute(
         'aria-describedby',
-        'review-date-error'
+        'review-date-error',
       );
     });
   });
@@ -347,7 +348,7 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '', summary: '' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Review Date/i)).toHaveValue('');
@@ -360,7 +361,7 @@ describe('CreateSprintReviewModal', () => {
         <CreateSprintReviewModal
           {...defaultProps}
           createReviewData={{ reviewDate: '', summary: longSummary }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Summary/i)).toHaveValue(longSummary);
@@ -368,7 +369,7 @@ describe('CreateSprintReviewModal', () => {
 
     it('should handle both isPending and hasIncrement false', () => {
       renderWithProviders(
-        <CreateSprintReviewModal {...defaultProps} isPending={true} hasIncrement={false} />
+        <CreateSprintReviewModal {...defaultProps} isPending={true} hasIncrement={false} />,
       );
 
       expect(screen.getByRole('button', { name: /Creating/i })).toBeDisabled();

@@ -99,8 +99,8 @@ export const EventTimebox: React.FC<EventTimeboxProps> = ({
   // (via query param on GET, body on control actions) to authorize the request.
   // Other domain services do the same, so we carry `currentTeamId` here too.
   const query: TimeboxQuery = useMemo(
-    () => ({ teamId: currentTeamId ?? undefined, sprintId: sprintId ?? undefined, date }),
-    [currentTeamId, sprintId, date]
+    () => ({ teamId: currentTeamId ?? undefined, sprintId, date }),
+    [currentTeamId, sprintId, date],
   );
 
   const queryKey = queryKeys.timebox.get(event, sprintId ?? '', date);
@@ -236,7 +236,7 @@ export const EventTimebox: React.FC<EventTimeboxProps> = ({
             </span>
           ) : (
             <span key={idx}>{seg.value}</span>
-          )
+          ),
         )}
       </span>
       <span className={styles.status}>

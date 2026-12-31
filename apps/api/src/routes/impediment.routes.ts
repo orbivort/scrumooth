@@ -1,5 +1,7 @@
 import { Router, type Router as RouterType } from 'express';
 import { z } from 'zod';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import {
   getImpediments,
   getImpedimentById,
@@ -10,8 +12,11 @@ import {
 } from '../controllers/impediment.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { GATE_CODES } from '@scrumooth/shared';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -25,7 +30,7 @@ router.use(
   createRequireTeamContext({
     messageKey: 'errors:impediment.teamMembersOnly',
     gateCode: GATE_CODES.IMPEDIMENT_TEAM_MEMBERS_ONLY,
-  })
+  }),
 );
 
 const impedimentStatusSchema = z.enum(['OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED']);
@@ -36,7 +41,7 @@ const targetDateSchema = z
   .string()
   .refine(
     (value) => value === '' || !Number.isNaN(Date.parse(value)),
-    'Invalid target date: expected an ISO date'
+    'Invalid target date: expected an ISO date',
   )
   .nullish();
 
@@ -77,20 +82,20 @@ router.get(
   '/:id',
   validateParams(impedimentIdSchema),
   validateQuery(teamQuerySchema),
-  getImpedimentById
+  getImpedimentById,
 );
 router.post('/', validateBody(createImpedimentBodySchema), createImpediment);
 router.put(
   '/:id',
   validateParams(impedimentIdSchema),
   validateBody(updateImpedimentBodySchema),
-  updateImpediment
+  updateImpediment,
 );
 router.delete(
   '/:id',
   validateParams(impedimentIdSchema),
   validateQuery(teamQuerySchema),
-  deleteImpediment
+  deleteImpediment,
 );
 
 export default router;

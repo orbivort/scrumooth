@@ -12,13 +12,9 @@
  * 3. Legacy object: { "en": "Sprint", "de": "Sprint" } - backward compatibility
  */
 
-import { readFileSync, readdirSync, existsSync } from 'fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dirname } from 'node:path';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
 const GLOSSARY_PATH = join(process.cwd(), 'packages/shared/i18n/glossary.json');
 const LOCALES_DIRS = [
@@ -106,7 +102,8 @@ function compareJsonValues(enObj, localeObj, locale, glossary, path = '') {
         if (!expectedTranslation) continue;
 
         // Get base term for comparison
-        const baseTerm = typeof termValue === 'string' ? termValue : (termValue._base || termValue.en);
+        const baseTerm =
+          typeof termValue === 'string' ? termValue : termValue._base || termValue.en;
         if (!baseTerm) continue;
 
         // Only check if the English value EXACTLY matches the glossary term
@@ -116,12 +113,17 @@ function compareJsonValues(enObj, localeObj, locale, glossary, path = '') {
           // Check if locale value differs from expected translation
           if (localeValue !== expectedTranslation) {
             violations.push(
-              `${currentPath}: "${localeValue}" → should be "${expectedTranslation}" (EN: "${enValue}")`
+              `${currentPath}: "${localeValue}" → should be "${expectedTranslation}" (EN: "${enValue}")`,
             );
           }
         }
       }
-    } else if (typeof enValue === 'object' && typeof localeValue === 'object' && enValue !== null && localeValue !== null) {
+    } else if (
+      typeof enValue === 'object' &&
+      typeof localeValue === 'object' &&
+      enValue !== null &&
+      localeValue !== null
+    ) {
       // Recursively check nested objects
       violations.push(...compareJsonValues(enValue, localeValue, locale, glossary, currentPath));
     }

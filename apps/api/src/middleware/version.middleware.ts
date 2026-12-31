@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
+
 import { API_VERSIONS } from '../config/versions.js';
 import type { VersionInfo } from '../types/version.types.js';
 import { BadRequestError } from '../utils/errors.js';
@@ -64,7 +65,7 @@ export const versionMiddleware = (req: Request, res: Response, next: NextFunctio
       if (daysUntilSunset <= SUNSET_WARNING_THRESHOLD_DAYS) {
         res.setHeader(
           'Warning',
-          `299 - "API version v${version} will be sunset in ${daysUntilSunset} days"`
+          `299 - "API version v${version} will be sunset in ${daysUntilSunset} days"`,
         );
       }
     }

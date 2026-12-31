@@ -344,7 +344,7 @@ export function rememberSignedUpAccount(signup: MockSignup): void {
 export function signedUpCredential(email: string): string | null {
   const wanted = email.trim().toLowerCase();
   const signup = signedUpAccounts().find(
-    (candidate) => candidate.user.email.toLowerCase() === wanted
+    (candidate) => candidate.user.email.toLowerCase() === wanted,
   );
 
   return signup?.password ?? null;
@@ -522,7 +522,7 @@ export function groupGovernanceOf(teamId: string): {
   groupJoinedAt: string | null;
 } | null {
   const fixture = db.teamGroups.find((candidate) =>
-    candidate.teams.some((team) => team.id === teamId && team.adoptedDodVersion !== null)
+    candidate.teams.some((team) => team.id === teamId && team.adoptedDodVersion !== null),
   );
   if (!fixture) {
     return null;

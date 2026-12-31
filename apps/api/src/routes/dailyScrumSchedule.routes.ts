@@ -1,10 +1,15 @@
 // Daily Scrum Schedule Routes
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as dailyScrumScheduleController from '../controllers/dailyScrumSchedule.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { requireTeamContext, requireTeamRoles } from '../middleware/teamContext.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -61,7 +66,7 @@ router.put(
   '/',
   smOnly,
   validateBody(scheduleBodySchema),
-  dailyScrumScheduleController.saveSchedule
+  dailyScrumScheduleController.saveSchedule,
 );
 
 /**
@@ -72,7 +77,7 @@ router.put(
 router.get(
   '/non-working-days',
   validateQuery(nonWorkingDayQuerySchema),
-  dailyScrumScheduleController.listNonWorkingDays
+  dailyScrumScheduleController.listNonWorkingDays,
 );
 
 /**
@@ -84,7 +89,7 @@ router.post(
   '/non-working-days',
   smOnly,
   validateBody(nonWorkingDayBodySchema),
-  dailyScrumScheduleController.addNonWorkingDay
+  dailyScrumScheduleController.addNonWorkingDay,
 );
 
 /**
@@ -96,7 +101,7 @@ router.delete(
   '/non-working-days/:id',
   smOnly,
   validateParams(nonWorkingDayParamSchema),
-  dailyScrumScheduleController.deleteNonWorkingDay
+  dailyScrumScheduleController.deleteNonWorkingDay,
 );
 
 export default router;

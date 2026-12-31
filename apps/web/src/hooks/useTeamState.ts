@@ -124,7 +124,7 @@ export const useTeamState = (): UseTeamStateReturn => {
     async (teamId: string): Promise<void> => {
       await switchTeamMutation.mutateAsync(teamId);
     },
-    [switchTeamMutation]
+    [switchTeamMutation],
   );
 
   /**

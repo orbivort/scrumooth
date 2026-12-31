@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import { screen, renderWithProviders, waitFor, initTestI18n, i18nT } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 
+import { screen, renderWithProviders, waitFor, initTestI18n, i18nT } from '../../test-utils';
 import { useTeamStore } from '../../store';
 import {
   createMockTask,
@@ -268,13 +268,13 @@ describe('SprintBoard Integration Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('heading', { name: i18nT('sprint:taskStatus.todo') })
+          screen.getByRole('heading', { name: i18nT('sprint:taskStatus.todo') }),
         ).toBeInTheDocument();
         expect(
-          screen.getByRole('heading', { name: i18nT('sprint:taskStatus.inProgress') })
+          screen.getByRole('heading', { name: i18nT('sprint:taskStatus.inProgress') }),
         ).toBeInTheDocument();
         expect(
-          screen.getByRole('heading', { name: i18nT('sprint:taskStatus.done') })
+          screen.getByRole('heading', { name: i18nT('sprint:taskStatus.done') }),
         ).toBeInTheDocument();
       });
     });

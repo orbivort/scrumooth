@@ -14,7 +14,7 @@ describe('useScrollbarDetection', () => {
         if (event === 'resize') {
           resizeListeners.push(handler as (event: Event) => void);
         }
-      }
+      },
     );
 
     vi.spyOn(window, 'removeEventListener').mockImplementation(
@@ -22,13 +22,13 @@ describe('useScrollbarDetection', () => {
         if (event === 'resize') {
           resizeListeners = resizeListeners.filter((l) => l !== handler);
         }
-      }
+      },
     );
 
     // Mock ResizeObserver
     global.ResizeObserver = vi.fn(function (
       this: ResizeObserver,
-      callback: ResizeObserverCallback
+      callback: ResizeObserverCallback,
     ) {
       this.observe = vi.fn();
       this.disconnect = vi.fn();

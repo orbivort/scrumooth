@@ -115,7 +115,7 @@ export const SMNotes: React.FC<SMNotesProps> = ({
       }
       return null;
     },
-    [t]
+    [t],
   );
 
   const handleChange = useCallback((next: string) => {

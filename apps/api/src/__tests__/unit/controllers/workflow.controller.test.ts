@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getWorkflowByEntityType,
   getWorkflowStates,
@@ -94,7 +95,7 @@ describe('Workflow Controller', () => {
       mockReq.params = { entityType: 'ProductBacklogItem' };
 
       (workflowService.getWorkflowByEntityType as any).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await getWorkflowByEntityType(mockReq as any, mockRes as any);
@@ -176,7 +177,7 @@ describe('Workflow Controller', () => {
       mockReq.params = { entityType: 'ProductBacklogItem' };
 
       (workflowService.getWorkflowTransitions as any).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await getWorkflowTransitions(mockReq as any, mockRes as any);
@@ -256,7 +257,7 @@ describe('Workflow Controller', () => {
       mockReq.user = { id: 'user-123' };
 
       (workflowService.validateTransition as any).mockRejectedValue(
-        new Error('Unexpected failure')
+        new Error('Unexpected failure'),
       );
 
       await validateTransition(mockReq as any, mockRes as any);
@@ -323,7 +324,7 @@ describe('Workflow Controller', () => {
       expect(workflowService.executeStatusChange).toHaveBeenCalledWith(
         expect.objectContaining({
           userRoles: ['DEVELOPERS'],
-        })
+        }),
       );
     });
 
@@ -355,7 +356,7 @@ describe('Workflow Controller', () => {
       mockReq.user = { id: 'user-123' };
 
       (workflowService.executeStatusChange as any).mockRejectedValue(
-        new Error('Unexpected failure')
+        new Error('Unexpected failure'),
       );
 
       await executeStatusChange(mockReq as any, mockRes as any);
@@ -378,7 +379,7 @@ describe('Workflow Controller', () => {
         'ProductBacklogItem',
         'pbi-123',
         10,
-        0
+        0,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -397,7 +398,7 @@ describe('Workflow Controller', () => {
         'ProductBacklogItem',
         'pbi-123',
         50,
-        0
+        0,
       );
     });
 
@@ -413,7 +414,7 @@ describe('Workflow Controller', () => {
       mockReq.params = { entityType: 'ProductBacklogItem', entityId: 'pbi-123' };
 
       (workflowService.getStatusChangeHistory as any).mockRejectedValue(
-        new Error('Database error')
+        new Error('Database error'),
       );
 
       await getStatusChangeHistory(mockReq as any, mockRes as any);
@@ -477,7 +478,7 @@ describe('Workflow Controller', () => {
         'ProductBacklogItem',
         'NEW',
         'user-123',
-        ['DEVELOPERS', 'PRODUCT_OWNER']
+        ['DEVELOPERS', 'PRODUCT_OWNER'],
       );
     });
 
@@ -498,7 +499,7 @@ describe('Workflow Controller', () => {
         'ProductBacklogItem',
         'NEW',
         'user-123',
-        []
+        [],
       );
       expect(mockRes._json).toEqual({ success: true, data: [] });
     });
@@ -567,7 +568,7 @@ describe('Workflow Controller', () => {
         'Custom Workflow',
         null,
         'DRAFT',
-        'user-123'
+        'user-123',
       );
     });
 
@@ -645,7 +646,7 @@ describe('Workflow Controller', () => {
         null,
         null,
         undefined,
-        undefined
+        undefined,
       );
     });
 
@@ -712,7 +713,7 @@ describe('Workflow Controller', () => {
         'IN_PROGRESS',
         undefined,
         [],
-        []
+        [],
       );
     });
 
@@ -732,7 +733,7 @@ describe('Workflow Controller', () => {
       mockReq.body = { workflowId: 'wf-123', fromStateName: 'NEW', toStateName: 'IN_PROGRESS' };
 
       (workflowService.addWorkflowTransition as any).mockRejectedValue(
-        new Error('Unexpected failure')
+        new Error('Unexpected failure'),
       );
 
       await addWorkflowTransition(mockReq as any, mockRes as any);

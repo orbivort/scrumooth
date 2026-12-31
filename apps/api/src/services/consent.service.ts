@@ -78,7 +78,7 @@ export const consentService = {
   async withdrawConsent(
     userId: string,
     ipAddress?: string,
-    userAgent?: string
+    userAgent?: string,
   ): Promise<ConsentRecord> {
     const record = await prisma.consentRecord.create({
       data: {

@@ -1,6 +1,7 @@
 export const uniqueTestId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
 
 import request from 'supertest';
+
 import app from '../../../app.js';
 import { CSRF_CONSTANTS } from '../../../middleware/csrf.middleware.js';
 
@@ -58,7 +59,7 @@ export function extractCsrfFromCookies(cookies: string[]): {
 
 export function replaceCsrfCookie(
   cookies: string[],
-  newCsrf: { csrfCookie: string; csrfToken: string }
+  newCsrf: { csrfCookie: string; csrfToken: string },
 ): string[] {
   const filtered = cookies.filter((c) => !c.startsWith(`${CSRF_CONSTANTS.COOKIE_NAME}=`));
   return [...filtered, newCsrf.csrfCookie];

@@ -63,7 +63,7 @@ vi.mock('../../../utils/prisma', () => {
   prismaMock.$transaction = vi.fn(async (arg: unknown) =>
     typeof arg === 'function'
       ? (arg as (tx: unknown) => unknown)(prismaMock)
-      : Promise.all(arg as readonly unknown[])
+      : Promise.all(arg as readonly unknown[]),
   );
 
   return { default: prismaMock };
@@ -99,11 +99,11 @@ vi.mock('../../../utils/auditLogger', () => ({
 }));
 
 const mockNotificationCreate = vi.hoisted(() =>
-  vi.fn().mockResolvedValue({ id: 'notification-id' })
+  vi.fn().mockResolvedValue({ id: 'notification-id' }),
 );
 
 const mockNotificationCreateLocalized = vi.hoisted(() =>
-  vi.fn().mockResolvedValue({ id: 'notification-id' })
+  vi.fn().mockResolvedValue({ id: 'notification-id' }),
 );
 
 vi.mock('../../../services/notification.service', () => ({
@@ -113,11 +113,12 @@ vi.mock('../../../services/notification.service', () => ({
   },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 // Now import the service and other dependencies
 import { sprintReviewService } from '../../../services/sprintReview.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError, BadRequestError, ForbiddenError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { auditResourceEvent } from '../../../utils/auditLogger.js';
 
 describe('SprintReviewService', () => {
@@ -284,7 +285,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(null as any);
 
       await expect(sprintReviewService.getSprintReviewById(reviewId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -340,7 +341,7 @@ describe('SprintReviewService', () => {
           sprintId: 'non-existent-sprint',
           teamId: 'team-id',
           reviewDate: new Date(),
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -362,7 +363,7 @@ describe('SprintReviewService', () => {
           sprintId: 'sprint-1',
           teamId: 'team-id',
           reviewDate: new Date(),
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -384,7 +385,7 @@ describe('SprintReviewService', () => {
           sprintId: 'sprint-1',
           teamId: 'team-id',
           reviewDate: new Date(),
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -512,7 +513,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(existingReview as any);
 
       await expect(
-        sprintReviewService.updateSprintReview(reviewId, undefined, { summary: 'New summary' })
+        sprintReviewService.updateSprintReview(reviewId, undefined, { summary: 'New summary' }),
       ).rejects.toThrow(ForbiddenError);
       expect(prisma.sprintReview.update).not.toHaveBeenCalled();
     });
@@ -534,7 +535,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(null);
 
       await expect(
-        sprintReviewService.updateSprintReview(reviewId, 'outsider-id', { summary: 'New summary' })
+        sprintReviewService.updateSprintReview(reviewId, 'outsider-id', { summary: 'New summary' }),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY });
     });
 
@@ -570,7 +571,7 @@ describe('SprintReviewService', () => {
       } as any);
 
       await expect(
-        sprintReviewService.updateSprintReview('review-1', 'user-id', { status: 'completed' })
+        sprintReviewService.updateSprintReview('review-1', 'user-id', { status: 'completed' }),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE });
       expect(prisma.sprintReview.update).not.toHaveBeenCalled();
     });
@@ -788,7 +789,7 @@ describe('SprintReviewService', () => {
             action: 'ADD',
           },
           createdBy: userId,
-        })
+        }),
       );
 
       mockGetById.mockRestore();
@@ -843,7 +844,7 @@ describe('SprintReviewService', () => {
           messageParams: expect.objectContaining({
             description: expect.stringContaining('...'),
           }),
-        })
+        }),
       );
       const callArg = mockNotificationCreateLocalized.mock.calls[0]![0];
       const expectedTruncated = `${longDescription.substring(0, 100)}...`;
@@ -859,7 +860,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        sprintReviewService.updateSprintReview(reviewId, userId, { summary: 'New summary' })
+        sprintReviewService.updateSprintReview(reviewId, userId, { summary: 'New summary' }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -907,13 +908,13 @@ describe('SprintReviewService', () => {
 
     it('refuses a verdict when the Sprint has no Sprint Goal', async () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(
-        existingReview({ sprintGoal: null }) as any
+        existingReview({ sprintGoal: null }) as any,
       );
 
       await expect(
         sprintReviewService.updateSprintReview('review-1', 'user-id', {
           sprintGoalOutcome: 'ACHIEVED',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_NOT_APPLICABLE,
@@ -937,7 +938,7 @@ describe('SprintReviewService', () => {
           teamId: 'team-id',
           reviewDate: new Date(),
           sprintGoalOutcome: 'ACHIEVED',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_NOT_APPLICABLE,
@@ -951,7 +952,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue({ endDate: pastEnd } as any);
 
       await expect(
-        sprintReviewService.updateSprintReview('review-1', 'user-id', { status: 'completed' })
+        sprintReviewService.updateSprintReview('review-1', 'user-id', { status: 'completed' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_REQUIRED,
@@ -988,7 +989,7 @@ describe('SprintReviewService', () => {
 
     it('completes a Review of a Sprint without a Goal without asking for a verdict', async () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(
-        existingReview({ sprintGoal: null }) as any
+        existingReview({ sprintGoal: null }) as any,
       );
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue({
         endDate: pastEnd,
@@ -1070,7 +1071,7 @@ describe('SprintReviewService', () => {
           data: expect.objectContaining({
             category: 'POSITIVE',
           }),
-        })
+        }),
       );
       expect(result.category).toBe('positive');
     });
@@ -1121,7 +1122,7 @@ describe('SprintReviewService', () => {
             category: 'negative',
           },
           createdBy: userId,
-        })
+        }),
       );
     });
 
@@ -1164,7 +1165,7 @@ describe('SprintReviewService', () => {
           messageParams: expect.objectContaining({
             content: expect.stringContaining('...'),
           }),
-        })
+        }),
       );
       const callArg = mockNotificationCreateLocalized.mock.calls[0]![0];
       const expectedTruncated = `${longContent.substring(0, 100)}...`;
@@ -1182,7 +1183,7 @@ describe('SprintReviewService', () => {
           authorName: 'John Doe',
           content: 'Great work!',
           category: 'positive',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -1210,7 +1211,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(null);
 
       await expect(
-        sprintReviewService.deleteSprintReview(reviewId, 'outsider-id')
+        sprintReviewService.deleteSprintReview(reviewId, 'outsider-id'),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY });
       expect(prisma.sprintReview.delete).not.toHaveBeenCalled();
     });
@@ -1221,7 +1222,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(null as any);
 
       await expect(sprintReviewService.deleteSprintReview(reviewId, 'user-id')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -1291,7 +1292,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.backlogAdjustment.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        sprintReviewService.markAdjustmentImplemented(adjustmentId, userId)
+        sprintReviewService.markAdjustmentImplemented(adjustmentId, userId),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -1368,7 +1369,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.stakeholderFeedback.findUnique).mockResolvedValue(null as any);
 
       await expect(sprintReviewService.markFeedbackAddressed(feedbackId, userId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -1412,7 +1413,7 @@ describe('SprintReviewService', () => {
           name: 'Jane Doe',
           role: 'Developer',
           attended: true,
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -1453,7 +1454,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.reviewAttendee.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        sprintReviewService.updateAttendee(attendeeId, userId, { attended: false })
+        sprintReviewService.updateAttendee(attendeeId, userId, { attended: false }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -1485,7 +1486,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.reviewAttendee.findUnique).mockResolvedValue(null as any);
 
       await expect(sprintReviewService.deleteAttendee(attendeeId, 'user-id')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -1547,7 +1548,7 @@ describe('SprintReviewService', () => {
           name: 'Jane Doe',
           role: 'stakeholder',
           attended: true,
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -1675,7 +1676,7 @@ describe('SprintReviewService', () => {
           attendees: [
             { id: 'someone-elses-attendee', name: 'X', role: 'stakeholder', attended: true },
           ],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -1714,13 +1715,13 @@ describe('SprintReviewService', () => {
           teamId: 'team-id',
           title: 'Add SSO login',
           description: 'Reason: Requested by stakeholders',
-        })
+        }),
       );
       expect(prisma.backlogAdjustment.update).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: adjustmentId },
           data: expect.objectContaining({ createdPbiId: 'pbi-1', implemented: true }),
-        })
+        }),
       );
       expect(result.pbi.id).toBe('pbi-1');
     });
@@ -1740,7 +1741,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.backlogAdjustment.findUnique).mockResolvedValue(mockAdjustment as any);
 
       await expect(
-        sprintReviewService.materializeAdjustment(adjustmentId, 'user-id')
+        sprintReviewService.materializeAdjustment(adjustmentId, 'user-id'),
       ).rejects.toThrow(BadRequestError);
       expect(mockCreatePBI).not.toHaveBeenCalled();
     });
@@ -1760,7 +1761,7 @@ describe('SprintReviewService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(null);
 
       await expect(
-        sprintReviewService.materializeAdjustment(adjustmentId, 'outsider-id')
+        sprintReviewService.materializeAdjustment(adjustmentId, 'outsider-id'),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY });
       expect(mockCreatePBI).not.toHaveBeenCalled();
     });
@@ -1795,7 +1796,7 @@ describe('SprintReviewService', () => {
         expect.objectContaining({
           where: { id: adjustmentId },
           data: expect.objectContaining({ createdPbiId: 'pbi-1', implemented: true }),
-        })
+        }),
       );
     });
 
@@ -1815,7 +1816,7 @@ describe('SprintReviewService', () => {
       } as any);
 
       await expect(
-        sprintReviewService.linkAdjustmentToPbi(adjustmentId, 'pbi-1', 'user-id')
+        sprintReviewService.linkAdjustmentToPbi(adjustmentId, 'pbi-1', 'user-id'),
       ).rejects.toThrow(BadRequestError);
       expect(prisma.backlogAdjustment.update).not.toHaveBeenCalled();
     });
@@ -1827,7 +1828,7 @@ describe('SprintReviewService', () => {
         vi.mocked(prisma.sprint.findUnique).mockResolvedValue(null as never);
 
         await expect(sprintReviewService.assertSprintEnded('missing')).rejects.toThrow(
-          NotFoundError
+          NotFoundError,
         );
       });
 
@@ -1937,7 +1938,7 @@ describe('SprintReviewService', () => {
             sprintId: 'sprint-1',
             teamId: 'team-id',
             reviewDate: new Date(),
-          })
+          }),
         ).rejects.toThrow('Sprint does not belong to the specified team');
         expect(prisma.sprintReview.create).not.toHaveBeenCalled();
       });
@@ -1970,7 +1971,7 @@ describe('SprintReviewService', () => {
           expect.anything(),
           expect.anything(),
           expect.objectContaining({ type: 'SPRINT_REVIEW_GOAL_OUTCOME', id: 'test-uuid' }),
-          expect.objectContaining({ teamId: 'team-id', sprintId: 'sprint-1', outcome: 'ACHIEVED' })
+          expect.objectContaining({ teamId: 'team-id', sprintId: 'sprint-1', outcome: 'ACHIEVED' }),
         );
       });
     });
@@ -2013,7 +2014,7 @@ describe('SprintReviewService', () => {
               role: 'stakeholder',
               attended: false,
             },
-          ]
+          ],
         );
 
         expect(result[0]!.userId).toBe('linked-user');
@@ -2093,7 +2094,7 @@ describe('SprintReviewService', () => {
         });
 
         expect(prisma.stakeholderFeedback.update).toHaveBeenCalledWith(
-          expect.objectContaining({ where: { id: 'f-1' } })
+          expect.objectContaining({ where: { id: 'f-1' } }),
         );
         expect(prisma.stakeholderFeedback.create).toHaveBeenCalled();
         expect(prisma.stakeholderFeedback.deleteMany).toHaveBeenCalledWith({
@@ -2224,7 +2225,7 @@ describe('SprintReviewService', () => {
         vi.mocked(prisma.backlogAdjustment.findUnique).mockResolvedValue(null as never);
 
         await expect(
-          sprintReviewService.materializeAdjustment('missing', 'user-id')
+          sprintReviewService.materializeAdjustment('missing', 'user-id'),
         ).rejects.toThrow(NotFoundError);
         expect(mockCreatePBI).not.toHaveBeenCalled();
       });
@@ -2239,7 +2240,7 @@ describe('SprintReviewService', () => {
         } as never);
 
         await expect(sprintReviewService.materializeAdjustment('adj-1', 'user-id')).rejects.toThrow(
-          'A backlog item needs a title'
+          'A backlog item needs a title',
         );
         expect(mockCreatePBI).not.toHaveBeenCalled();
       });
@@ -2257,7 +2258,7 @@ describe('SprintReviewService', () => {
         vi.mocked(prisma.productBacklogItem.delete).mockRejectedValue(new Error('cleanup failed'));
 
         await expect(sprintReviewService.materializeAdjustment('adj-1', 'user-id')).rejects.toThrow(
-          'link failed'
+          'link failed',
         );
         expect(prisma.productBacklogItem.delete).toHaveBeenCalledWith({ where: { id: 'pbi-1' } });
       });
@@ -2268,7 +2269,7 @@ describe('SprintReviewService', () => {
         vi.mocked(prisma.backlogAdjustment.findUnique).mockResolvedValue(null as never);
 
         await expect(
-          sprintReviewService.linkAdjustmentToPbi('missing', 'pbi-1', 'user-id')
+          sprintReviewService.linkAdjustmentToPbi('missing', 'pbi-1', 'user-id'),
         ).rejects.toThrow(NotFoundError);
       });
 
@@ -2280,7 +2281,7 @@ describe('SprintReviewService', () => {
         vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as never);
 
         await expect(
-          sprintReviewService.linkAdjustmentToPbi('adj-1', 'pbi-1', 'user-id')
+          sprintReviewService.linkAdjustmentToPbi('adj-1', 'pbi-1', 'user-id'),
         ).rejects.toThrow(NotFoundError);
         expect(prisma.backlogAdjustment.update).not.toHaveBeenCalled();
       });
@@ -2345,7 +2346,7 @@ describe('SprintReviewService', () => {
         await sprintReviewService.updateAttendee('attendee-1', 'user-id', { userId: null });
 
         expect(prisma.reviewAttendee.update).toHaveBeenCalledWith(
-          expect.objectContaining({ data: expect.objectContaining({ userId: null }) })
+          expect.objectContaining({ data: expect.objectContaining({ userId: null }) }),
         );
       });
     });

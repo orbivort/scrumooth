@@ -1,4 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+import { useAuthStore, useTeamStore } from '../store';
+
 import {
   ConsoleErrorReporter,
   SentryErrorReporter,
@@ -8,7 +11,6 @@ import {
 } from './errorReporter';
 import type { ErrorReporter } from './errorReporter';
 import { logger } from './logger';
-import { useAuthStore, useTeamStore } from '../store';
 
 const mockEnv = (env: Record<string, string | boolean | undefined>) => {
   vi.stubGlobal('import.meta', {
@@ -685,7 +687,7 @@ describe('context enrichment from stores', () => {
     expect(errorSpy).toHaveBeenCalledWith(
       expect.any(String),
       expect.objectContaining({ userId: 'user-123' }),
-      expect.anything()
+      expect.anything(),
     );
   });
 
@@ -697,7 +699,7 @@ describe('context enrichment from stores', () => {
     expect(errorSpy).toHaveBeenCalledWith(
       expect.any(String),
       expect.objectContaining({ teamId: 'team-123' }),
-      expect.anything()
+      expect.anything(),
     );
   });
 
@@ -709,7 +711,7 @@ describe('context enrichment from stores', () => {
     expect(errorSpy).toHaveBeenCalledWith(
       expect.any(String),
       expect.objectContaining({ userId: 'explicit-user' }),
-      expect.anything()
+      expect.anything(),
     );
   });
 });
@@ -739,7 +741,7 @@ describe('SentryErrorReporter with configured DSN', () => {
     expect(debugSpy).toHaveBeenCalledWith(
       '[SentryErrorReporter] Exception captured for Sentry',
       expect.anything(),
-      expect.anything()
+      expect.anything(),
     );
     debugSpy.mockRestore();
   });
@@ -754,7 +756,7 @@ describe('SentryErrorReporter with configured DSN', () => {
     expect(debugSpy).toHaveBeenCalledWith(
       '[SentryErrorReporter] Message captured for Sentry',
       expect.anything(),
-      expect.anything()
+      expect.anything(),
     );
     debugSpy.mockRestore();
   });

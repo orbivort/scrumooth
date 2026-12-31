@@ -1,5 +1,6 @@
 // Auth Validation Tests - Comprehensive Test Suite
 import { describe, it, expect } from 'vitest';
+
 import {
   registerSchema,
   loginSchema,
@@ -590,7 +591,7 @@ describe('Auth Validation', () => {
         expect(result.success).toBe(false);
         if (!result.success) {
           expect(result.error.issues[0]?.message).toBe(
-            'validation:auth.scheduleDeletionConfirmation'
+            'validation:auth.scheduleDeletionConfirmation',
           );
         }
       });

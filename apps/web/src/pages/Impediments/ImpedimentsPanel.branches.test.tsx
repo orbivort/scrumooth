@@ -8,6 +8,8 @@
  * decision points are what is under test - delete rights, deep links, the optional card and detail
  * sections, form validation, the unsaved-changes guard and the mutation error fallbacks.
  */
+import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
+
 import {
   screen,
   within,
@@ -16,8 +18,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../test-utils';
-import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
-
 import { apiService } from '../../services';
 import { useAuthStore, useTeamStore } from '../../store';
 import { logger } from '../../utils/logger';
@@ -176,13 +176,13 @@ describe('ImpedimentsPanel branch coverage', () => {
 
     expect(
       screen.getByText(
-        'Only the reporter, the owner, or the Scrum Master can delete this impediment.'
-      )
+        'Only the reporter, the owner, or the Scrum Master can delete this impediment.',
+      ),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Delete$/i })).toBeDisabled();
     // The escalation entry point belongs to the Scrum Master; a developer is not offered it.
     expect(
-      screen.queryByRole('button', { name: /Escalate to a barrier/i })
+      screen.queryByRole('button', { name: /Escalate to a barrier/i }),
     ).not.toBeInTheDocument();
   });
 
@@ -200,8 +200,8 @@ describe('ImpedimentsPanel branch coverage', () => {
 
     expect(
       screen.queryByText(
-        'Only the reporter, the owner, or the Scrum Master can delete this impediment.'
-      )
+        'Only the reporter, the owner, or the Scrum Master can delete this impediment.',
+      ),
     ).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Delete$/i })).toBeEnabled();
   });
@@ -237,7 +237,7 @@ describe('ImpedimentsPanel branch coverage', () => {
 
     // A reporter without a first and last name falls back to the email address.
     expect(
-      within(screen.getByRole('button', { name: /Alpha/ })).getByText('fallback@example.com')
+      within(screen.getByRole('button', { name: /Alpha/ })).getByText('fallback@example.com'),
     ).toBeInTheDocument();
 
     const beta = screen.getByRole('button', { name: /Beta/ });
@@ -247,7 +247,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     expect(within(beta).getByText('Unknown')).toBeInTheDocument();
 
     expect(
-      within(screen.getByRole('button', { name: /Gamma/ })).getByText('owner@example.com')
+      within(screen.getByRole('button', { name: /Gamma/ })).getByText('owner@example.com'),
     ).toBeInTheDocument();
 
     // Half-named reporters and owners fall back to the email as well.
@@ -279,14 +279,14 @@ describe('ImpedimentsPanel branch coverage', () => {
     expect(within(dialog).getByText('Sprint 1')).toBeInTheDocument();
     expect(
       within(dialog).getByText(
-        'This impediment aged past the escalation threshold, so the Scrum Master has been notified.'
-      )
+        'This impediment aged past the escalation threshold, so the Scrum Master has been notified.',
+      ),
     ).toBeInTheDocument();
     expect(within(dialog).getByText('Jane Smith')).toBeInTheDocument();
 
     // An impediment that already carries a resolution does not ask for a second one.
     expect(
-      screen.queryByPlaceholderText(/Describe how this impediment was resolved/i)
+      screen.queryByPlaceholderText(/Describe how this impediment was resolved/i),
     ).not.toBeInTheDocument();
 
     // Clearing the date sends an explicit null rather than an empty string.
@@ -374,7 +374,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     });
 
     expect(
-      screen.queryByPlaceholderText(/Describe how this impediment was resolved/i)
+      screen.queryByPlaceholderText(/Describe how this impediment was resolved/i),
     ).not.toBeInTheDocument();
     expect(updateImpedimentSpy).not.toHaveBeenCalled();
   });
@@ -456,7 +456,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create Impediment' }));
 
     expect(
-      await screen.findByText('Failed to create impediment. Please try again.')
+      await screen.findByText('Failed to create impediment. Please try again.'),
     ).toBeInTheDocument();
 
     // A 400 that names the team is a form error rather than a toast: the dialog stays open so the
@@ -497,7 +497,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     });
 
     expect(
-      await screen.findByText('Failed to update impediment. Please try again.')
+      await screen.findByText('Failed to update impediment. Please try again.'),
     ).toBeInTheDocument();
     expect(loggerErrorSpy).toHaveBeenCalled();
   });
@@ -514,7 +514,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     fireEvent.click(screen.getByRole('button', { name: /Delete Impediment/i }));
 
     expect(
-      await screen.findByText('Failed to delete impediment. Please try again.')
+      await screen.findByText('Failed to delete impediment. Please try again.'),
     ).toBeInTheDocument();
 
     // A 400 that names the team gets the more specific message.
@@ -526,7 +526,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     fireEvent.click(screen.getByRole('button', { name: /Delete Impediment/i }));
 
     expect(
-      await screen.findByText('Team ID is required. Please select a team first.')
+      await screen.findByText('Team ID is required. Please select a team first.'),
     ).toBeInTheDocument();
   });
 
@@ -558,7 +558,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     // An unnamed sprint falls back to the generic copy in both the heading and the description.
     expect(await screen.findByText('No Impediments for Active Sprint')).toBeInTheDocument();
     expect(
-      screen.getByText('Great! No impediments reported for the current active sprint "Unknown".')
+      screen.getByText('Great! No impediments reported for the current active sprint "Unknown".'),
     ).toBeInTheDocument();
     // With no filter applied there is nothing to clear.
     expect(screen.queryByRole('button', { name: 'Clear Filter' })).not.toBeInTheDocument();
@@ -575,8 +575,8 @@ describe('ImpedimentsPanel branch coverage', () => {
     expect(await screen.findByText('No Closed Impediments')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'There are no closed impediments in "Sprint 1". Try selecting a different status filter.'
-      )
+        'There are no closed impediments in "Sprint 1". Try selecting a different status filter.',
+      ),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Clear Filter' }));
@@ -614,7 +614,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     });
 
     const textarea = await screen.findByPlaceholderText(
-      /Describe how this impediment was resolved/i
+      /Describe how this impediment was resolved/i,
     );
     // Nothing is submitted until the resolution is written.
     expect(screen.getByRole('button', { name: 'Save Resolution' })).toBeDisabled();
@@ -652,7 +652,7 @@ describe('ImpedimentsPanel branch coverage', () => {
       target: { value: 'LOW' },
     });
     expect(
-      await screen.findByText('Failed to update impediment. Please try again.')
+      await screen.findByText('Failed to update impediment. Please try again.'),
     ).toBeInTheDocument();
   });
 
@@ -665,7 +665,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     createImpedimentSpy.mockRejectedValue({ response: { status: 400, data: {} } } as never);
     fireEvent.click(screen.getByRole('button', { name: 'Create Impediment' }));
     expect(
-      await screen.findByText('Failed to create impediment. Please try again.')
+      await screen.findByText('Failed to create impediment. Please try again.'),
     ).toBeInTheDocument();
 
     // Close the dirty form so the detail dialog is reachable.
@@ -680,7 +680,7 @@ describe('ImpedimentsPanel branch coverage', () => {
     fireEvent.click(screen.getByRole('button', { name: /Delete Impediment/i }));
 
     expect(
-      await screen.findByText('Failed to delete impediment. Please try again.')
+      await screen.findByText('Failed to delete impediment. Please try again.'),
     ).toBeInTheDocument();
   });
 

@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
 import { renderHook, waitFor, initTestI18n, AllProviders } from '../test-utils';
+import { definitionService } from '../services';
 
 import { useDefinitionOfDoneHistory, useDefinitionOfReadyHistory } from './useDefinitionHistory';
-import { definitionService } from '../services';
 
 vi.mock('../services', () => ({
   definitionService: {

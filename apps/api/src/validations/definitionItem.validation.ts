@@ -43,7 +43,7 @@ export const definitionItemSchema = z.object({
     .min(1, 'Description is required')
     .max(
       DESCRIPTION_MAX_LENGTH,
-      `Description must be ${DESCRIPTION_MAX_LENGTH} characters or less`
+      `Description must be ${DESCRIPTION_MAX_LENGTH} characters or less`,
     ),
   category: z
     .string()

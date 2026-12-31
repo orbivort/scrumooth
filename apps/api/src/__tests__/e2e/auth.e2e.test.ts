@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
 import {
   uniqueTestId,
   getCookiesAsArray,
@@ -15,6 +14,8 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
 
 describe('E2E: Authentication Flow', () => {
   const testEmails: string[] = [];

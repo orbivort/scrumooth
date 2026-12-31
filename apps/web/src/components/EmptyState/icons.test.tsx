@@ -351,7 +351,7 @@ describe('EmptyState Icons', () => {
       const { container } = render(
         <span aria-hidden="true">
           <UsersIcon />
-        </span>
+        </span>,
       );
       const span = container.querySelector('span');
       expect(span).toHaveAttribute('aria-hidden', 'true');

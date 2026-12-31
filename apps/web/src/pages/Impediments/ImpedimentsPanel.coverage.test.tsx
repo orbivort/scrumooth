@@ -5,6 +5,8 @@
  * affordances. The panel is rendered directly so its own callbacks are exercised.
  */
 import React from 'react';
+import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
+
 import {
   screen,
   within,
@@ -13,8 +15,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../test-utils';
-import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
-
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
 import type * as Services from '../../services';
@@ -301,7 +301,7 @@ describe('ImpedimentsPanel handler coverage', () => {
     });
 
     const resolution = await screen.findByPlaceholderText(
-      /Describe how this impediment was resolved/i
+      /Describe how this impediment was resolved/i,
     );
     fireEvent.change(resolution, { target: { value: 'Resolved by rolling back' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save Resolution' }));
@@ -337,7 +337,7 @@ describe('ImpedimentsPanel handler coverage', () => {
 
     await waitFor(() => {
       expect(
-        screen.queryByPlaceholderText(/Describe how this impediment was resolved/i)
+        screen.queryByPlaceholderText(/Describe how this impediment was resolved/i),
       ).not.toBeInTheDocument();
     });
   });
@@ -472,7 +472,7 @@ describe('ImpedimentsPanel handler coverage', () => {
     });
 
     expect(
-      await screen.findByText('Team ID is required. Please select a team first.')
+      await screen.findByText('Team ID is required. Please select a team first.'),
     ).toBeInTheDocument();
   });
 

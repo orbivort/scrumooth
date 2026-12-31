@@ -54,7 +54,7 @@ class ReportsService {
     entityType: string,
     entityId: string,
     limit: number = 50,
-    offset: number = 0
+    offset: number = 0,
   ): Promise<ApiResponse<StatusChangeHistoryItem[]>> {
     const { data } = await this.api.get(`/workflows/${entityType}/${entityId}/history`, {
       params: { limit, offset },

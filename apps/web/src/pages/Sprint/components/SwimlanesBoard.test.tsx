@@ -1,9 +1,8 @@
 import React from 'react';
-import { screen, renderWithProviders, initTestI18n, fireEvent } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
-import { SwimlanesBoard, type SwimlanesBoardProps } from './SwimlanesBoard';
+import { screen, renderWithProviders, initTestI18n, fireEvent } from '../../../test-utils';
 import {
   TaskStatus,
   type Task,
@@ -11,6 +10,8 @@ import {
   type TeamMember,
   type ProductBacklogItem,
 } from '../../../types';
+
+import { SwimlanesBoard, type SwimlanesBoardProps } from './SwimlanesBoard';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -32,7 +33,7 @@ const createMockTask = (overrides: Partial<Task> = {}): Task => ({
 });
 
 const createMockTeamMember = (
-  overrides: Partial<TeamMember & { user?: User }> = {}
+  overrides: Partial<TeamMember & { user?: User }> = {},
 ): TeamMember & { user?: User } => ({
   id: 'tm-1',
   teamId: 'team-1',
@@ -98,20 +99,20 @@ describe('SwimlanesBoard', () => {
   describe('Rendering - No Grouping', () => {
     it('should render empty state when swimlaneGroup is none', () => {
       renderWithProviders(
-        <SwimlanesBoard {...defaultProps} swimlaneGroup="none" groupedBySwimlane={null} />
+        <SwimlanesBoard {...defaultProps} swimlaneGroup="none" groupedBySwimlane={null} />,
       );
 
       expect(screen.getByText('No Grouping Selected')).toBeInTheDocument();
       expect(
         screen.getByText(
-          'Select a grouping option from the dropdown above to view tasks in swimlanes.'
-        )
+          'Select a grouping option from the dropdown above to view tasks in swimlanes.',
+        ),
       ).toBeInTheDocument();
     });
 
     it('should render empty state when groupedBySwimlane is null', () => {
       renderWithProviders(
-        <SwimlanesBoard {...defaultProps} swimlaneGroup="none" groupedBySwimlane={null} />
+        <SwimlanesBoard {...defaultProps} swimlaneGroup="none" groupedBySwimlane={null} />,
       );
 
       expect(screen.getByText('No Grouping Selected')).toBeInTheDocument();
@@ -119,7 +120,7 @@ describe('SwimlanesBoard', () => {
 
     it('should have proper role attributes for empty state', () => {
       renderWithProviders(
-        <SwimlanesBoard {...defaultProps} swimlaneGroup="none" groupedBySwimlane={null} />
+        <SwimlanesBoard {...defaultProps} swimlaneGroup="none" groupedBySwimlane={null} />,
       );
 
       expect(screen.getByRole('status')).toBeInTheDocument();
@@ -177,7 +178,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getAllByText('TO DO').length).toBeGreaterThan(0);
@@ -193,7 +194,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getAllByText('John Doe').length).toBeGreaterThan(0);
@@ -208,7 +209,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       const labels = screen.getAllByText(/John Doe|Jane Smith|Unassigned/);
@@ -222,7 +223,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getAllByText('developers').length).toBeGreaterThan(0);
@@ -235,7 +236,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getByText('Task 1')).toBeInTheDocument();
@@ -287,7 +288,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="pbi"
           groupedBySwimlane={mockGroupedByPBI}
           sprintItems={mockSprintItems}
-        />
+        />,
       );
 
       expect(screen.getByText('PBI 1')).toBeInTheDocument();
@@ -301,7 +302,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="pbi"
           groupedBySwimlane={mockGroupedByPBI}
           sprintItems={mockSprintItems}
-        />
+        />,
       );
 
       expect(screen.getByText('5 story points')).toBeInTheDocument();
@@ -320,7 +321,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="pbi"
           groupedBySwimlane={unorderedPBIGroup}
           sprintItems={mockSprintItems}
-        />
+        />,
       );
 
       const pbiLabels = screen.getAllByText(/PBI/);
@@ -335,7 +336,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByPBI}
           sprintItems={mockSprintItems}
           readyToDonePbiIds={['pbi-1']}
-        />
+        />,
       );
 
       // Only PBI 1 (all tasks done) shows the shortcut; PBI 2 does not.
@@ -354,7 +355,7 @@ describe('SwimlanesBoard', () => {
           sprintItems={mockSprintItems}
           readyToDonePbiIds={['pbi-1']}
           onOpenPbiPreview={onOpenPbiPreview}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /All tasks done/ }));
@@ -372,7 +373,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByPBI}
           sprintItems={mockSprintItems}
           onOpenPbiPreview={onOpenPbiPreview}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /Open the PBI preview for PBI 1/i }));
@@ -390,7 +391,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByPBI}
           sprintItems={mockSprintItems}
           onOpenPbiPreview={onOpenPbiPreview}
-        />
+        />,
       );
 
       const header = screen.getByRole('button', { name: /Open the PBI preview for PBI 1/i });
@@ -412,11 +413,11 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={assigneeGroup}
           teamMembers={[createMockTeamMember({ id: 'tm-1', userId: 'user-1' })]}
           onOpenPbiPreview={vi.fn()}
-        />
+        />,
       );
 
       expect(
-        screen.queryByRole('button', { name: /Open the PBI preview/i })
+        screen.queryByRole('button', { name: /Open the PBI preview/i }),
       ).not.toBeInTheDocument();
     });
 
@@ -428,7 +429,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByPBI}
           sprintItems={mockSprintItems}
           readyToDonePbiIds={[]}
-        />
+        />,
       );
 
       expect(screen.queryByRole('button', { name: /All tasks done/ })).not.toBeInTheDocument();
@@ -445,7 +446,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={assigneeGroup}
           readyToDonePbiIds={['pbi-1']}
-        />
+        />,
       );
 
       expect(screen.queryByRole('button', { name: /All tasks done/ })).not.toBeInTheDocument();
@@ -485,7 +486,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getAllByText(/TO DO/).length).toBeGreaterThan(0);
@@ -511,7 +512,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={noHoursTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.queryByText(/h \/ h/)).not.toBeInTheDocument();
@@ -531,7 +532,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       const taskCard = screen.getByText('Task 1').closest('[draggable]');
@@ -547,7 +548,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           onDragStart={onDragStart}
-        />
+        />,
       );
 
       const taskCard = screen.getByText('Task 1').closest('[draggable]');
@@ -567,7 +568,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           onDragEnd={onDragEnd}
-        />
+        />,
       );
 
       const taskCard = screen.getByText('Task 1').closest('[draggable]');
@@ -593,7 +594,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           dropTargetColumn={TaskStatus.TODO}
-        />
+        />,
       );
 
       expect(container.querySelector('[class*="drop-target"]')).toBeTruthy();
@@ -608,7 +609,7 @@ describe('SwimlanesBoard', () => {
           teamMembers={mockTeamMembers}
           keyboardGrabState="grabbed"
           keyboardDropTargetStatus={TaskStatus.TODO}
-        />
+        />,
       );
 
       expect(container.querySelector('[class*="keyboard-drop-target"]')).toBeTruthy();
@@ -631,7 +632,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           onTaskClick={onTaskClick}
-        />
+        />,
       );
 
       await user.click(screen.getByText('Task 1'));
@@ -648,7 +649,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           onKeyDown={onKeyDown}
-        />
+        />,
       );
 
       const taskElement = screen.getByText('Task 1');
@@ -666,7 +667,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           onFocus={onFocus}
-        />
+        />,
       );
 
       const taskElement = screen.getByText('Task 1');
@@ -684,7 +685,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           onBlur={onBlur}
-        />
+        />,
       );
 
       const taskElement = screen.getByText('Task 1');
@@ -707,7 +708,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getAllByText('—').length).toBeGreaterThan(0);
@@ -720,7 +721,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       const emptyCells = document.querySelectorAll('[aria-hidden="true"]');
@@ -736,12 +737,12 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={{}}
           teamMembers={[]}
-        />
+        />,
       );
 
       expect(screen.getByText('No Tasks Found')).toBeInTheDocument();
       expect(
-        screen.getByText('There are no tasks to display in swimlanes view.')
+        screen.getByText('There are no tasks to display in swimlanes view.'),
       ).toBeInTheDocument();
     });
   });
@@ -759,7 +760,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       const columnHeaders = screen.getAllByRole('columnheader');
@@ -775,7 +776,7 @@ describe('SwimlanesBoard', () => {
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
           keyboardGrabState="grabbed"
-        />
+        />,
       );
 
       const todoHeader = container.querySelector('[aria-dropeffect="move"]');
@@ -796,7 +797,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getByRole('table')).toBeInTheDocument();
@@ -809,7 +810,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getByRole('table')).toHaveAttribute('aria-label', 'Swimlanes view');
@@ -822,7 +823,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       const columnHeaders = screen.getAllByRole('columnheader');
@@ -837,7 +838,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mockGroupedByAssignee}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       const cells = screen.getAllByRole('cell');
@@ -858,7 +859,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={unknownUserTask}
           teamMembers={[]}
-        />
+        />,
       );
 
       expect(screen.getByText('Unknown User')).toBeInTheDocument();
@@ -875,7 +876,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="pbi"
           groupedBySwimlane={unknownPBI}
           sprintItems={[]}
-        />
+        />,
       );
 
       expect(screen.getByText('Unknown Item')).toBeInTheDocument();
@@ -901,7 +902,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={memberWithoutUser}
           teamMembers={teamMembers}
-        />
+        />,
       );
 
       expect(screen.getByText('Unknown User')).toBeInTheDocument();
@@ -921,7 +922,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={noHoursTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.queryByText(/h \/ h/)).not.toBeInTheDocument();
@@ -954,7 +955,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={tasks}
           teamMembers={members}
-        />
+        />,
       );
 
       expect(screen.getByText('John Doe')).toBeInTheDocument();
@@ -986,7 +987,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={tasks}
           teamMembers={members}
-        />
+        />,
       );
 
       expect(screen.getByText('developers')).toBeInTheDocument();
@@ -1046,7 +1047,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={tasks}
           teamMembers={members}
-        />
+        />,
       );
 
       const rows = screen.getAllByRole('row');
@@ -1069,7 +1070,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="pbi"
           groupedBySwimlane={tasks}
           sprintItems={items}
-        />
+        />,
       );
 
       const labels = screen.getAllByText(/Alpha|Beta/);
@@ -1089,7 +1090,7 @@ describe('SwimlanesBoard', () => {
               id: `task-${i}`,
               title: `Task ${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
       };
 
@@ -1099,7 +1100,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={fewTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       // All tasks should be rendered
@@ -1117,7 +1118,7 @@ describe('SwimlanesBoard', () => {
               id: `task-${i}`,
               title: `Task ${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
       };
 
@@ -1127,7 +1128,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={manyTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       // Swimlane label should be present
@@ -1144,7 +1145,7 @@ describe('SwimlanesBoard', () => {
               id: `task-${i}`,
               title: `Task ${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
       };
 
@@ -1154,7 +1155,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={fewTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       // Should still have draggable cards
@@ -1171,7 +1172,7 @@ describe('SwimlanesBoard', () => {
               id: `task-${i}`,
               title: `Task ${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
       };
 
@@ -1183,7 +1184,7 @@ describe('SwimlanesBoard', () => {
           teamMembers={mockTeamMembers}
           keyboardGrabState="grabbed"
           keyboardDropTargetStatus={TaskStatus.TODO}
-        />
+        />,
       );
 
       // Should still indicate drop target
@@ -1199,7 +1200,7 @@ describe('SwimlanesBoard', () => {
               id: `task-${i}`,
               title: `Task ${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
       };
 
@@ -1209,7 +1210,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={manyTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       // Should have virtualized styles (overflow auto on cells)
@@ -1228,7 +1229,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={emptyTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       // Should show empty placeholders
@@ -1244,7 +1245,7 @@ describe('SwimlanesBoard', () => {
               id: `task-${i}`,
               title: `Task ${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
       };
 
@@ -1254,7 +1255,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={manyTasks}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       // Should have aria-labels on cells
@@ -1273,7 +1274,7 @@ describe('SwimlanesBoard', () => {
               id: `task-1-${i}`,
               title: `Task 1-${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
         'user-2': Array(5)
           .fill(null)
@@ -1282,7 +1283,7 @@ describe('SwimlanesBoard', () => {
               id: `task-2-${i}`,
               title: `Task 2-${i}`,
               status: TaskStatus.TODO,
-            })
+            }),
           ),
       };
 
@@ -1319,7 +1320,7 @@ describe('SwimlanesBoard', () => {
           swimlaneGroup="assignee"
           groupedBySwimlane={mixedTasks}
           teamMembers={members}
-        />
+        />,
       );
 
       // Both swimlanes should be rendered

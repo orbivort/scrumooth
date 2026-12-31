@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { retrospectiveService } from './retrospective.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { retrospectiveService } from './retrospective.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -292,7 +294,7 @@ describe('RetrospectiveService', () => {
       const result = await retrospectiveService.updateRetrospectiveItem(
         'retro-1',
         'item-1',
-        updates
+        updates,
       );
 
       expect(mockApi.put).toHaveBeenCalledWith('/retrospectives/retro-1/items/item-1', updates);
@@ -365,7 +367,7 @@ describe('RetrospectiveService', () => {
 
       expect(mockApi.put).toHaveBeenCalledWith(
         '/retrospectives/retro-1/action-items/action-1',
-        updates
+        updates,
       );
       expect(result.success).toBe(true);
       expect(result.data?.status).toBe('IN_PROGRESS');
@@ -435,7 +437,7 @@ describe('RetrospectiveService', () => {
 
       expect(mockApi.put).toHaveBeenCalledWith(
         '/retrospectives/attendees/attendee-1',
-        attendeeData
+        attendeeData,
       );
       expect(result.success).toBe(true);
       expect(result.data?.attended).toBe(false);

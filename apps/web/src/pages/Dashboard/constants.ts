@@ -43,7 +43,7 @@ export const DASHBOARD_TAB_IDS: readonly DashboardTab[] = ['overview', 'facilita
  */
 export const readDashboardTab = (
   params: URLSearchParams,
-  hasFacilitation: boolean
+  hasFacilitation: boolean,
 ): DashboardTab =>
   hasFacilitation && params.get(DASHBOARD_TAB_PARAM) === 'facilitation'
     ? 'facilitation'

@@ -6,8 +6,9 @@
  * rendered here and both actions are driven.
  */
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { vi, beforeAll } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { TeamWelcome } from './TeamWelcome';
 

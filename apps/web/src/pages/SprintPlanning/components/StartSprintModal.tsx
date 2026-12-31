@@ -70,7 +70,7 @@ export interface StartSprintModalProps {
 const getFriendlyErrorFromCode = (
   code: string,
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TFunction signature varies by i18next version
-  t: any
+  t: any,
 ): { title: string; message: string } | null => {
   if (code === GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY) {
     return {
@@ -263,7 +263,7 @@ export const StartSprintModal: React.FC<StartSprintModalProps> = ({
 
       if (event.key === 'Tab') {
         const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
 
         if (!focusableElements || focusableElements.length === 0) return;

@@ -681,7 +681,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .card,
   .stat {
     border-width: var(--border-width-2);

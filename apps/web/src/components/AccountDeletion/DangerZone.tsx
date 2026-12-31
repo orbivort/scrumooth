@@ -31,7 +31,7 @@ export const DangerZone: React.FC<DangerZoneProps> = ({ onDeleteClick }) => {
         handleToggle();
       }
     },
-    [handleToggle]
+    [handleToggle],
   );
 
   const handleDeleteKeyDown = useCallback(
@@ -41,7 +41,7 @@ export const DangerZone: React.FC<DangerZoneProps> = ({ onDeleteClick }) => {
         onDeleteClick();
       }
     },
-    [onDeleteClick]
+    [onDeleteClick],
   );
 
   return (
@@ -56,7 +56,7 @@ export const DangerZone: React.FC<DangerZoneProps> = ({ onDeleteClick }) => {
         aria-controls="danger-zone-content"
         id="danger-zone-header"
         aria-label={t(
-          isExpanded ? 'deleteAccount.dangerZone.collapse' : 'deleteAccount.dangerZone.expand'
+          isExpanded ? 'deleteAccount.dangerZone.collapse' : 'deleteAccount.dangerZone.expand',
         )}
       >
         {isExpanded ? (

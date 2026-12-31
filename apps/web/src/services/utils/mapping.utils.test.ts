@@ -1,4 +1,5 @@
 import { SprintDuration } from '../../types';
+
 import {
   mapDurationToFrontend,
   mapDurationToBackend,

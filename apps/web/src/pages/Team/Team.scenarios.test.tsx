@@ -216,10 +216,10 @@ describe('TeamManagement Component - Data Scenarios', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('DoD item 1: Comprehensive testing and validation requirement')
+          screen.getByText('DoD item 1: Comprehensive testing and validation requirement'),
         ).toBeInTheDocument();
         expect(
-          screen.getByText('DoD item 55: Comprehensive testing and validation requirement')
+          screen.getByText('DoD item 55: Comprehensive testing and validation requirement'),
         ).toBeInTheDocument();
       });
     });

@@ -1,10 +1,11 @@
 import React from 'react';
-import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
-import { TaskDetailModal, type TaskDetailModalProps } from './TaskDetailModal';
+import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { TaskStatus, type Task } from '../../../../types';
+
+import { TaskDetailModal, type TaskDetailModalProps } from './TaskDetailModal';
 
 // Mock the StatusHistorySection to avoid QueryClient issues
 vi.mock('../../../../components/StatusHistorySection', () => ({
@@ -83,7 +84,7 @@ describe('TaskDetailModal', () => {
     it('should render the parent PBI as a preview button', () => {
       const onOpenPbiPreview = vi.fn();
       renderWithProviders(
-        <TaskDetailModal {...defaultProps} onOpenPbiPreview={onOpenPbiPreview} />
+        <TaskDetailModal {...defaultProps} onOpenPbiPreview={onOpenPbiPreview} />,
       );
 
       const pbiLink = screen.getByRole('button', { name: /View parent PBI/i });
@@ -95,7 +96,7 @@ describe('TaskDetailModal', () => {
       const onOpenPbiPreview = vi.fn();
       const user = userEvent.setup();
       renderWithProviders(
-        <TaskDetailModal {...defaultProps} onOpenPbiPreview={onOpenPbiPreview} />
+        <TaskDetailModal {...defaultProps} onOpenPbiPreview={onOpenPbiPreview} />,
       );
 
       await user.click(screen.getByRole('button', { name: /View parent PBI/i }));
@@ -158,7 +159,7 @@ describe('TaskDetailModal', () => {
   describe('Workflow Error', () => {
     it('should display workflow error when present', () => {
       renderWithProviders(
-        <TaskDetailModal {...defaultProps} workflowError="Invalid status transition" />
+        <TaskDetailModal {...defaultProps} workflowError="Invalid status transition" />,
       );
 
       expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -174,7 +175,7 @@ describe('TaskDetailModal', () => {
           {...defaultProps}
           workflowError="Error message"
           onClearWorkflowError={onClearWorkflowError}
-        />
+        />,
       );
 
       const closeErrorButton = screen.getByLabelText('Close error message');
@@ -208,7 +209,7 @@ describe('TaskDetailModal', () => {
       const user = userEvent.setup();
 
       const { container } = renderWithProviders(
-        <TaskDetailModal {...defaultProps} onClose={onClose} />
+        <TaskDetailModal {...defaultProps} onClose={onClose} />,
       );
 
       const overlay = container.querySelector('[role="dialog"]');
@@ -330,7 +331,7 @@ describe('TaskDetailModal', () => {
           task={reviewTask}
           currentUserId="user-1"
           getAvailableTransitions={() => [TaskStatus.DONE, TaskStatus.IN_PROGRESS]}
-        />
+        />,
       );
 
       const trigger = screen.getByRole('button', { name: /review/i });
@@ -354,7 +355,7 @@ describe('TaskDetailModal', () => {
           task={reviewTask}
           currentUserId="user-2"
           getAvailableTransitions={() => [TaskStatus.DONE, TaskStatus.IN_PROGRESS]}
-        />
+        />,
       );
 
       const trigger = screen.getByRole('button', { name: /review/i });
@@ -378,7 +379,7 @@ describe('TaskDetailModal', () => {
           task={unassignedReviewTask}
           currentUserId="user-1"
           getAvailableTransitions={() => [TaskStatus.DONE]}
-        />
+        />,
       );
 
       const trigger = screen.getByRole('button', { name: /review/i });

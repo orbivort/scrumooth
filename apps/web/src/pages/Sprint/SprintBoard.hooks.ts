@@ -108,7 +108,7 @@ export interface UseSprintBoardDataReturn {
 // ============================================
 
 export const useSprintBoardData = (
-  options: UseSprintBoardDataOptions
+  options: UseSprintBoardDataOptions,
 ): UseSprintBoardDataReturn => {
   const { teamId, showBurndown, filterAssignee, filterPbi, debouncedSearchQuery, swimlaneGroup } =
     options;
@@ -198,7 +198,7 @@ export const useSprintBoardData = (
   // `PENDING` means the change was declared as endangering the Sprint Goal and is deliberately
   // not applied until the Product Owner acknowledges it.
   const pendingBacklogChangeCount = (backlogChangesData?.data ?? []).filter(
-    (change) => change.approvalStatus === 'PENDING'
+    (change) => change.approvalStatus === 'PENDING',
   ).length;
 
   // ============================================
@@ -241,7 +241,7 @@ export const useSprintBoardData = (
       review: filteredTasks.filter((t) => t.status === TaskStatusEnum.REVIEW),
       done: filteredTasks.filter((t) => t.status === TaskStatusEnum.DONE),
     }),
-    [filteredTasks]
+    [filteredTasks],
   );
 
   // Sprint statistics
@@ -466,15 +466,15 @@ export const useFocusTrap = (isActive: boolean, modalRef: RefObject<HTMLElement 
         if (!modalRef.current) return [];
         return Array.from(
           modalRef.current.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          )
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          ),
         ).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
       };
 
       const focusableElements = getFocusableElements();
       if (focusableElements.length > 0) {
         const closeButton = modalRef.current.querySelector(
-          '[data-modal-close]'
+          '[data-modal-close]',
         ) as HTMLElement | null;
         if (closeButton) {
           closeButton.focus();
@@ -560,7 +560,7 @@ export interface UseKeyboardNavigationOptions {
   validateAndPrepareTransition: (
     task: Task,
     newStatus: TaskStatus,
-    options?: TransitionOptions
+    options?: TransitionOptions,
   ) => TransitionValidationResult;
   /** Callback when a task is moved */
   onMoveTask: (taskId: string, updates: Partial<Task>) => void;
@@ -612,7 +612,7 @@ export interface UseKeyboardNavigationReturn {
  * @returns Keyboard navigation state and handlers
  */
 export const useKeyboardNavigation = (
-  options: UseKeyboardNavigationOptions
+  options: UseKeyboardNavigationOptions,
 ): UseKeyboardNavigationReturn => {
   const {
     filteredTasks,
@@ -643,7 +643,7 @@ export const useKeyboardNavigation = (
       [TaskStatusEnum.REVIEW]: t('taskStatus.review'),
       [TaskStatusEnum.DONE]: t('taskStatus.done'),
     }),
-    [t]
+    [t],
   );
 
   // ============================================
@@ -675,7 +675,7 @@ export const useKeyboardNavigation = (
       }
       return null;
     },
-    []
+    [],
   );
 
   /**
@@ -685,7 +685,7 @@ export const useKeyboardNavigation = (
     (status: TaskStatus): Task[] => {
       return filteredTasks.filter((t) => t.status === status);
     },
-    [filteredTasks]
+    [filteredTasks],
   );
 
   /**
@@ -706,7 +706,7 @@ export const useKeyboardNavigation = (
           return Infinity;
       }
     },
-    [wipLimits]
+    [wipLimits],
   );
 
   // ============================================
@@ -721,10 +721,10 @@ export const useKeyboardNavigation = (
       const statusLabel = TASK_STATUS_LABELS[task.status];
       announce(
         `Task ${task.title} grabbed. Current status: ${statusLabel}. Use ArrowLeft or ArrowRight to change status. Escape to cancel, Enter to drop.`,
-        'assertive'
+        'assertive',
       );
     },
-    [announce, TASK_STATUS_LABELS]
+    [announce, TASK_STATUS_LABELS],
   );
 
   /**
@@ -735,7 +735,7 @@ export const useKeyboardNavigation = (
       const statusLabel = TASK_STATUS_LABELS[newStatus];
       announce(`Task ${task.title} moved to ${statusLabel}.`, 'polite');
     },
-    [announce, TASK_STATUS_LABELS]
+    [announce, TASK_STATUS_LABELS],
   );
 
   /**
@@ -746,7 +746,7 @@ export const useKeyboardNavigation = (
       const statusLabel = TASK_STATUS_LABELS[task.status];
       announce(`Drag cancelled. Task remains in ${statusLabel}.`, 'polite');
     },
-    [announce, TASK_STATUS_LABELS]
+    [announce, TASK_STATUS_LABELS],
   );
 
   /**
@@ -756,7 +756,7 @@ export const useKeyboardNavigation = (
     (message: string) => {
       announce(message, 'assertive');
     },
-    [announce]
+    [announce],
   );
 
   /**
@@ -770,10 +770,10 @@ export const useKeyboardNavigation = (
       const wipInfo = wipLimit < Infinity ? ` WIP limit: ${wipLimit}.` : '';
       announce(
         `Target status: ${statusLabel}. ${taskCount} tasks currently in this column.${wipInfo}`,
-        'polite'
+        'polite',
       );
     },
-    [announce, getTasksInStatus, getWIPLimitForStatus, TASK_STATUS_LABELS]
+    [announce, getTasksInStatus, getWIPLimitForStatus, TASK_STATUS_LABELS],
   );
 
   // ============================================
@@ -876,7 +876,7 @@ export const useKeyboardNavigation = (
               onMoveTask(task.id, result.updates);
               announceDropped(
                 { ...task, status: keyboardDropTargetStatus },
-                keyboardDropTargetStatus
+                keyboardDropTargetStatus,
               );
             }
             // Reset grab state
@@ -1093,7 +1093,7 @@ export const useKeyboardNavigation = (
       onOpenDetail,
       canMutate,
       t,
-    ]
+    ],
   );
 
   return {
@@ -1296,7 +1296,7 @@ export interface UseDragAndDropOptions {
   validateAndPrepareTransition: (
     task: Task,
     newStatus: TaskStatus,
-    options?: TransitionOptions
+    options?: TransitionOptions,
   ) => TransitionValidationResult;
   onMoveTask: (taskId: string, updates: Partial<Task>) => void;
   showToast: (type: 'success' | 'error' | 'warning' | 'info', message: string) => void;
@@ -1384,7 +1384,7 @@ export const useDragAndDrop = (options: UseDragAndDropOptions): UseDragAndDropRe
       validateAndPrepareTransition,
       onSetWorkflowError,
       t,
-    ]
+    ],
   );
 
   // Handle drag over
@@ -1433,12 +1433,12 @@ export interface UseTaskFormValidationReturn {
   validateForm: () => boolean;
   validateTaskStatusTransition: (
     currentStatus: TaskStatus,
-    newStatus: TaskStatus
+    newStatus: TaskStatus,
   ) => { valid: boolean; message?: string };
   validateAndPrepareTransition: (
     task: Task,
     newStatus: TaskStatus,
-    options?: TransitionOptions
+    options?: TransitionOptions,
   ) => TransitionValidationResult;
   getAvailableTransitions: (currentStatus: TaskStatus) => TaskStatus[];
 }
@@ -1456,7 +1456,7 @@ export interface UseTaskFormValidationReturn {
  * @returns Validation functions
  */
 export const useTaskFormValidation = (
-  options: UseTaskFormValidationOptions
+  options: UseTaskFormValidationOptions,
 ): UseTaskFormValidationReturn => {
   const { formData, selectedTask, onSetFormErrors, currentUserId } = options;
   const { t } = useTranslation('sprint');
@@ -1469,7 +1469,7 @@ export const useTaskFormValidation = (
       [TaskStatusEnum.REVIEW]: t('taskStatus.review'),
       [TaskStatusEnum.DONE]: t('taskStatus.done'),
     }),
-    [t]
+    [t],
   );
 
   // ============================================
@@ -1505,7 +1505,7 @@ export const useTaskFormValidation = (
 
       return { valid: true };
     },
-    [t, TASK_STATUS_LABELS]
+    [t, TASK_STATUS_LABELS],
   );
 
   const getAvailableTransitions = useCallback((currentStatus: TaskStatus): TaskStatus[] => {
@@ -1526,7 +1526,7 @@ export const useTaskFormValidation = (
     (
       task: Task,
       newStatus: TaskStatus,
-      options?: TransitionOptions
+      options?: TransitionOptions,
     ): TransitionValidationResult => {
       // Step 1: Validate status transition
       const validationResult = validateTaskStatusTransition(task.status, newStatus);
@@ -1604,7 +1604,7 @@ export const useTaskFormValidation = (
 
       return { valid: true, updates };
     },
-    [validateTaskStatusTransition, t, currentUserId]
+    [validateTaskStatusTransition, t, currentUserId],
   );
 
   // ============================================

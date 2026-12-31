@@ -1,4 +1,5 @@
 import { expect } from 'vitest';
+
 import { isValidUUID, isUUIDv7 } from './src/utils/uuid.js';
 
 // Set test environment before any imports

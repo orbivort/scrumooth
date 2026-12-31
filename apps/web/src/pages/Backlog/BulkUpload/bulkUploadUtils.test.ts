@@ -1,5 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
+import { MoSCoWPriority, type ProductBacklogItem } from '../../../types';
+
 import {
   parseCSV,
   validateItem,
@@ -12,7 +14,6 @@ import {
   isValidFileType,
   type BulkUploadItem,
 } from './bulkUploadUtils';
-import { MoSCoWPriority, type ProductBacklogItem } from '../../../types';
 
 vi.mock('../../../services', () => ({
   apiService: {},
@@ -553,11 +554,11 @@ Test Item,Test Description,8,13,Must Have,"frontend,backend",Test criteria`;
 
           // The third example has a description with commas that should be quoted
           expect(template).toContain(
-            '"Configure email notifications for sprint start, sprint end, and critical impediments"'
+            '"Configure email notifications for sprint start, sprint end, and critical impediments"',
           );
           // First description doesn't have commas so it's not quoted
           expect(template).toContain(
-            'Implement OAuth2 login with Google and GitHub providers for secure user authentication'
+            'Implement OAuth2 login with Google and GitHub providers for secure user authentication',
           );
         });
       });

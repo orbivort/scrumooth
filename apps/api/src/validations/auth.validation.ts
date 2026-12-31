@@ -1,7 +1,8 @@
 // Auth Validation Schemas
 import { z } from 'zod';
-import { sanitizeString } from '../utils/sanitization.js';
 import { VALIDATION, PASSWORD_REGEX, SUPPORTED_LOCALES } from '@scrumooth/shared';
+
+import { sanitizeString } from '../utils/sanitization.js';
 
 const passwordMinLength = VALIDATION.PASSWORD.MIN_LENGTH;
 

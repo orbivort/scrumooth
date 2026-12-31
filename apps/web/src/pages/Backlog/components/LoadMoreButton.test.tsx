@@ -1,7 +1,8 @@
 import React from 'react';
-import { screen, renderWithProviders, i18nT, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeAll, vi } from 'vitest';
+
+import { screen, renderWithProviders, i18nT, initTestI18n } from '../../../test-utils';
 
 import { LoadMoreButton } from './LoadMoreButton';
 
@@ -14,7 +15,7 @@ const renderButton = (props: Partial<React.ComponentProps<typeof LoadMoreButton>
       loadedCount={10}
       totalCount={25}
       {...props}
-    />
+    />,
   );
 
 describe('LoadMoreButton', () => {

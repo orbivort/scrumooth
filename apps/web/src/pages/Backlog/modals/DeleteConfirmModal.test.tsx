@@ -38,7 +38,7 @@ const renderDeleteModal = (props = {}) => {
         isDeleting={false}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 };
 
@@ -64,7 +64,7 @@ describe('DeleteConfirmModal', () => {
             onConfirm={mockOnConfirm}
             isDeleting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(screen.queryByText(/delete backlog item/i)).not.toBeInTheDocument();
@@ -83,7 +83,7 @@ describe('DeleteConfirmModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/this action is permanent and cannot be undone/i)
+          screen.getByText(/this action is permanent and cannot be undone/i),
         ).toBeInTheDocument();
       });
     });
@@ -142,7 +142,7 @@ describe('DeleteConfirmModal', () => {
             onConfirm={mockOnConfirm}
             isDeleting={true}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -183,7 +183,7 @@ describe('DeleteConfirmModal', () => {
             onConfirm={mockOnConfirm}
             isDeleting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(await screen.findByText('Delete failed')).toBeInTheDocument();
@@ -207,7 +207,7 @@ describe('DeleteConfirmModal', () => {
             onConfirm={mockOnConfirm}
             isDeleting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(await screen.findByText(/Unknown Item/)).toBeInTheDocument();
@@ -229,7 +229,7 @@ describe('DeleteConfirmModal', () => {
             onConfirm={mockOnConfirm}
             isDeleting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(await screen.findByText(/1 story point/)).toBeInTheDocument();
@@ -251,7 +251,7 @@ describe('DeleteConfirmModal', () => {
             onConfirm={mockOnConfirm}
             isDeleting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(await screen.findByText(/Blank status item/)).toBeInTheDocument();

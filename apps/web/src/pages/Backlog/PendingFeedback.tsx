@@ -41,7 +41,7 @@ export const PendingFeedback: React.FC<PendingFeedbackProps> = ({ onCreateWorkIt
   const queryClient = useQueryClient();
   const [isExpanded, setIsExpanded] = useState(true);
   const [filter, setFilter] = useState<'all' | 'positive' | 'negative' | 'suggestion' | 'question'>(
-    'all'
+    'all',
   );
 
   const { data: feedbackData, isLoading } = useQuery({
@@ -70,7 +70,7 @@ export const PendingFeedback: React.FC<PendingFeedbackProps> = ({ onCreateWorkIt
   };
 
   const getCategoryConfig = (
-    category: string
+    category: string,
   ): { label: string; icon: React.ReactNode; className: string } => {
     const configs: Record<string, { label: string; icon: React.ReactNode; className: string }> = {
       positive: {
@@ -140,7 +140,7 @@ export const PendingFeedback: React.FC<PendingFeedbackProps> = ({ onCreateWorkIt
             </button>
             {['positive', 'negative', 'suggestion', 'question'].map((category) => {
               const count = feedback.filter(
-                (f: StakeholderFeedback) => f.category === category
+                (f: StakeholderFeedback) => f.category === category,
               ).length;
               if (count === 0) return null;
               const config = getCategoryConfig(category);

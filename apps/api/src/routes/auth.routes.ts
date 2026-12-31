@@ -1,5 +1,6 @@
 // Auth Routes
 import { Router, type Router as RouterType } from 'express';
+
 import * as authController from '../controllers/auth.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { validateBody, validateParams } from '../middleware/validation.middleware.js';
@@ -40,20 +41,20 @@ router.post(
   '/forgot-password',
   forgotPasswordRateLimit,
   validateBody(forgotPasswordSchema),
-  authController.forgotPassword
+  authController.forgotPassword,
 );
 
 router.get(
   '/reset-password/:token',
   validateParams(validateResetTokenSchema),
-  authController.validateResetToken
+  authController.validateResetToken,
 );
 
 router.post(
   '/reset-password',
   resetPasswordRateLimit,
   validateBody(resetPasswordSchema),
-  authController.resetPassword
+  authController.resetPassword,
 );
 
 // Logout uses cookie-based authentication - no body validation needed
@@ -75,14 +76,14 @@ router.put(
   '/me/profile',
   authenticate,
   validateBody(updateProfileSchema),
-  authController.updateProfile
+  authController.updateProfile,
 );
 
 router.put(
   '/me/password',
   authenticate,
   validateBody(changePasswordSchema),
-  authController.changePassword
+  authController.changePassword,
 );
 
 router.get('/me/deletion-check', authenticate, authController.checkDeletionEligibility);
@@ -93,7 +94,7 @@ router.post(
   '/me/schedule-deletion',
   authenticate,
   validateBody(scheduleDeletionSchema),
-  authController.scheduleDeletion
+  authController.scheduleDeletion,
 );
 
 router.delete('/me/schedule-deletion', authenticate, authController.cancelScheduledDeletion);
@@ -102,7 +103,7 @@ router.post(
   '/me/force-delete',
   authenticate,
   validateBody(forceDeleteSchema),
-  authController.forceDeleteAccount
+  authController.forceDeleteAccount,
 );
 
 router.get('/me/deletion-status', authenticate, authController.getDeletionStatus);

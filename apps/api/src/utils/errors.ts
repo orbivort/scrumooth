@@ -1,5 +1,7 @@
 // Custom Error Classes and Error Handling Utilities
 
+import type { Request, Response, NextFunction } from 'express';
+
 import { t as reqT } from '../i18n/requestT.js';
 
 // Base Application Error
@@ -14,7 +16,7 @@ export class AppError extends Error {
     statusCode: number = 500,
     code: string = 'INTERNAL_ERROR',
     details?: Array<{ field: string; message: string }>,
-    isOperational: boolean = true
+    isOperational: boolean = true,
   ) {
     super(message);
     this.statusCode = statusCode;
@@ -32,7 +34,7 @@ export class BadRequestError extends AppError {
   constructor(
     message: string = 'Bad Request',
     details?: Array<{ field: string; message: string }>,
-    code: string = 'BAD_REQUEST'
+    code: string = 'BAD_REQUEST',
   ) {
     super(message, 400, code, details);
   }
@@ -111,7 +113,7 @@ export class AccountDeletionBlockedError extends ForbiddenError {
 
   constructor(
     teams: Array<{ id: string; name: string }>,
-    guidance: string = 'Account deletion is blocked. You are the only Product Owner for one or more teams.'
+    guidance: string = 'Account deletion is blocked. You are the only Product Owner for one or more teams.',
   ) {
     super(guidance);
     this.teams = teams;
@@ -130,7 +132,7 @@ export class EmailError extends AppError {
   constructor(
     message: string = 'Email error',
     code: string = 'EMAIL_ERROR',
-    details?: Array<{ field: string; message: string }>
+    details?: Array<{ field: string; message: string }>,
   ) {
     super(message, 500, code, details);
   }
@@ -181,7 +183,7 @@ export class EmailTemplateError extends AppError {
 export class EmailValidationError extends BadRequestError {
   constructor(
     message: string = 'Invalid email address',
-    details?: Array<{ field: string; message: string }>
+    details?: Array<{ field: string; message: string }>,
   ) {
     super(message, details);
   }
@@ -210,7 +212,7 @@ export type ApiResponse<T> = SuccessResponse<T> | ErrorResponse;
 export const createErrorResponse = (
   code: string,
   message: string,
-  details?: Array<{ field: string; message: string }>
+  details?: Array<{ field: string; message: string }>,
 ): ErrorResponse => ({
   success: false,
   error: { code, message, details },
@@ -222,11 +224,9 @@ export const createSuccessResponse = <T>(data: T): SuccessResponse<T> => ({
   data,
 });
 
-import type { Request, Response, NextFunction } from 'express';
-
 // Async handler wrapper
 export const asyncHandler = <T>(
-  fn: (req: Request, res: Response, next: NextFunction) => Promise<T>
+  fn: (req: Request, res: Response, next: NextFunction) => Promise<T>,
 ): ((req: Request, res: Response, next: NextFunction) => void) => {
   return (req: Request, res: Response, next: NextFunction) => {
     Promise.resolve(fn(req, res, next)).catch(next);
@@ -235,7 +235,7 @@ export const asyncHandler = <T>(
 
 // Validation error formatter
 export const formatValidationErrors = (
-  errors: Array<{ path: string; message: string }>
+  errors: Array<{ path: string; message: string }>,
 ): Array<{ field: string; message: string }> => {
   return errors.map((error) => ({
     field: error.path,
@@ -265,7 +265,7 @@ export function localizedError(
   key: string,
   params: Record<string, unknown> = {},
   statusCode = 400,
-  code = 'BAD_REQUEST'
+  code = 'BAD_REQUEST',
 ): AppError {
   const message = reqT(key, params);
 

@@ -1,9 +1,9 @@
 import React from 'react';
-import { screen, renderWithProviders } from '@/test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
-import { initTestI18n } from '@/test-utils';
 import { DailyScrumSummary, type DailyScrumSummaryProps } from './DailyScrumSummary';
+
+import { screen, renderWithProviders, initTestI18n } from '@/test-utils';
 
 const mockDailyScrum = {
   id: 'scrum-1',
@@ -80,7 +80,7 @@ describe('DailyScrumSummary Component', () => {
         <DailyScrumSummary
           dailyScrum={{ ...mockDailyScrum, progressNotes: null, adaptationsNotes: null }}
           nonParticipants={[]}
-        />
+        />,
       );
 
       expect(screen.getByText('Finish logout and start testing.')).toBeInTheDocument();

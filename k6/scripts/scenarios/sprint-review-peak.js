@@ -136,7 +136,7 @@ export default function sprintReviewPeak() {
         content: `Feedback from user ${userNum} during sprint review`,
         type: 'POSITIVE',
       }),
-      { headers, jar, tags: { operation: 'addFeedback' } }
+      { headers, jar, tags: { operation: 'addFeedback' } },
     );
 
     check(feedbackRes, {

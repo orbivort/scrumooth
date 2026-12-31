@@ -1,19 +1,21 @@
-import { screen, renderWithProviders, waitFor } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach, beforeAll, afterEach } from 'vitest';
 
-import { useTeamStore } from '../../store';
-import { apiService } from '../../services';
 import {
+  screen,
+  renderWithProviders,
+  waitFor,
   createMockBacklogItem,
   createMockTeam,
   createMockProductGoal,
   initTestI18n,
 } from '../../test-utils';
+import { useTeamStore } from '../../store';
+import { apiService } from '../../services';
 import { ItemStatus, MoSCoWPriority, TaskStatus } from '../../types';
+import * as teamContextModule from '../../contexts/TeamContext';
 
 import { ProductBacklog } from './Backlog';
-import * as teamContextModule from '../../contexts/TeamContext';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -391,9 +393,9 @@ describe('Backlog Integration Tests', () => {
                     pagination: { page: 1, totalPages: 1, total: mockBacklogItems.length },
                   });
                 }, 100);
-              })
+              }),
           ),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -416,7 +418,7 @@ describe('Backlog Integration Tests', () => {
             data: [],
             pagination: { page: 1, totalPages: 1, total: 0 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -433,7 +435,7 @@ describe('Backlog Integration Tests', () => {
         apiService,
         setupApiMocks({
           getProductBacklog: vi.fn().mockRejectedValue(new Error('API Error')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -505,7 +507,7 @@ describe('Backlog Integration Tests', () => {
             data: samePriorityItems,
             pagination: { page: 1, totalPages: 1, total: samePriorityItems.length },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -562,7 +564,7 @@ describe('Backlog Integration Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -589,7 +591,7 @@ describe('Backlog Integration Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -615,7 +617,7 @@ describe('Backlog Integration Tests', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -712,7 +714,7 @@ describe('Backlog Integration Tests', () => {
               { id: 'task-2', title: 'Task 2', status: TaskStatus.DONE },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -740,7 +742,7 @@ describe('Backlog Integration Tests', () => {
             data: [itemWithLabels],
             pagination: { page: 1, totalPages: 1, total: 1 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -761,7 +763,7 @@ describe('Backlog Integration Tests', () => {
             data: mockBacklogItems,
             pagination: { page: 1, totalPages: 2, total: 8 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);

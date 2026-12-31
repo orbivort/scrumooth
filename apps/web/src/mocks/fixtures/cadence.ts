@@ -82,7 +82,7 @@ export function sprintName(
   year: number,
   number: number,
   startDate: string,
-  endDate: string
+  endDate: string,
 ): string {
   const { label } = CADENCE[cadence];
   const sequence = String(number).padStart(2, '0');
@@ -127,9 +127,9 @@ export function sprintWindowsFor(year: number, cadence: SprintCadence): SprintWi
  */
 export function sprintWindowContaining(
   date: string,
-  cadence: SprintCadence
+  cadence: SprintCadence,
 ): SprintWindow | undefined {
   return sprintWindowsFor(Number(date.slice(0, 4)), cadence).find(
-    (window) => window.startDate <= date && date <= window.endDate
+    (window) => window.startDate <= date && date <= window.endDate,
   );
 }

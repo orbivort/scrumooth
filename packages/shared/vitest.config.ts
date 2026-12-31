@@ -1,6 +1,7 @@
-import { defineConfig, configDefaults, coverageConfigDefaults } from 'vitest/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { defineConfig, configDefaults, coverageConfigDefaults } from 'vitest/config';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

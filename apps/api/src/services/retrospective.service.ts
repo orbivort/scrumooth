@@ -1,17 +1,9 @@
 import { v4 as uuidv4 } from 'uuid';
-import prisma from '../utils/prisma.js';
-import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { DodReflection } from '@scrumooth/shared';
-import {
-  isRetrospectiveScrumMaster,
-  assertRetrospectiveAccess,
-  assertRetrospectiveTeamMember,
-  type RetrospectiveMembership,
-} from './retrospectiveAccess.js';
-import { definitionOfDoneService } from './dod.service.js';
-import { productBacklogService } from './backlog.service.js';
-import { sprintReviewService } from './sprintReview.service.js';
+
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors.js';
 import { logger } from '../utils/logger.js';
 import {
   auditResourceEvent,
@@ -31,6 +23,16 @@ import {
   type RetroItemVote,
   type ActionItemStatus,
 } from '../generated/prisma/client.js';
+
+import {
+  isRetrospectiveScrumMaster,
+  assertRetrospectiveAccess,
+  assertRetrospectiveTeamMember,
+  type RetrospectiveMembership,
+} from './retrospectiveAccess.js';
+import { definitionOfDoneService } from './dod.service.js';
+import { productBacklogService } from './backlog.service.js';
+import { sprintReviewService } from './sprintReview.service.js';
 
 export interface RetrospectiveItem {
   id: string;
@@ -124,7 +126,7 @@ export const RETRO_ACTION_ITEM_LABEL = 'retro-action';
 class RetrospectiveService {
   async getRetrospectivesByTeam(
     teamId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<SprintRetrospective[]> {
     const membership = await assertRetrospectiveTeamMember(userId, teamId);
 
@@ -226,7 +228,7 @@ class RetrospectiveService {
 
   async getRetrospectiveBySprintId(
     sprintId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<SprintRetrospective | null> {
     const retrospective = await prisma.sprintRetrospective.findUnique({
       where: { sprintId },
@@ -298,7 +300,7 @@ class RetrospectiveService {
 
   async createRetrospective(
     data: Partial<SprintRetrospective>,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<SprintRetrospective> {
     const sprintId = data.sprintId;
     const teamId = data.teamId;
@@ -328,7 +330,7 @@ class RetrospectiveService {
         'errors:retrospective.teamMembersOnly',
         {},
         403,
-        GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY
+        GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY,
       );
     }
 
@@ -340,7 +342,7 @@ class RetrospectiveService {
     if (existingRetrospective) {
       throw new ConflictError(
         `A retrospective already exists for sprint ${sprintId}`,
-        'RETROSPECTIVE_ALREADY_EXISTS'
+        'RETROSPECTIVE_ALREADY_EXISTS',
       );
     }
 
@@ -369,7 +371,7 @@ class RetrospectiveService {
   async addItem(
     retrospectiveId: string,
     item: Partial<RetrospectiveItem>,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetrospectiveItem> {
     const retrospective = await prisma.sprintRetrospective.findUnique({
       where: { id: retrospectiveId },
@@ -429,7 +431,7 @@ class RetrospectiveService {
   async voteItem(
     retrospectiveId: string,
     itemId: string,
-    userId: string
+    userId: string,
   ): Promise<RetrospectiveItem> {
     await assertRetrospectiveAccess(userId, retrospectiveId);
 
@@ -477,7 +479,7 @@ class RetrospectiveService {
   async unvoteItem(
     retrospectiveId: string,
     itemId: string,
-    userId: string
+    userId: string,
   ): Promise<RetrospectiveItem> {
     await assertRetrospectiveAccess(userId, retrospectiveId);
 
@@ -526,7 +528,7 @@ class RetrospectiveService {
     retrospectiveId: string,
     itemId: string,
     updates: Partial<RetrospectiveItem>,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetrospectiveItem> {
     await assertRetrospectiveAccess(userId, retrospectiveId);
 
@@ -557,7 +559,7 @@ class RetrospectiveService {
   async deleteItem(
     retrospectiveId: string,
     itemId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<void> {
     await assertRetrospectiveAccess(userId, retrospectiveId);
 
@@ -577,7 +579,7 @@ class RetrospectiveService {
   async addActionItem(
     retrospectiveId: string,
     actionItem: Partial<RetroActionItem>,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetroActionItem> {
     await assertRetrospectiveAccess(userId, retrospectiveId);
 
@@ -612,7 +614,7 @@ class RetrospectiveService {
     retrospectiveId: string,
     actionItemId: string,
     updates: Partial<RetroActionItem>,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetroActionItem> {
     await assertRetrospectiveAccess(userId, retrospectiveId);
 
@@ -643,7 +645,7 @@ class RetrospectiveService {
         'errors:retrospective.actionItemLinked',
         { title: actionItem.productBacklogItem?.title ?? '' },
         409,
-        GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED
+        GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED,
       );
     }
 
@@ -654,7 +656,7 @@ class RetrospectiveService {
       updateData.description = updates.description ?? undefined;
     }
     if (updates.status !== undefined) {
-      updateData.status = updates.status as ActionItemStatus;
+      updateData.status = updates.status;
     }
     if (updates.dueDate !== undefined) {
       updateData.dueDate = updates.dueDate ? new Date(updates.dueDate) : null;
@@ -681,7 +683,7 @@ class RetrospectiveService {
   async deleteActionItem(
     retrospectiveId: string,
     actionItemId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<void> {
     await assertRetrospectiveAccess(userId, retrospectiveId);
 
@@ -717,7 +719,7 @@ class RetrospectiveService {
    */
   async materializeActionItem(
     actionItemId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetroActionItem> {
     const actionItem = await prisma.retroActionItem.findUnique({
       where: { id: actionItemId },
@@ -738,7 +740,7 @@ class RetrospectiveService {
         'errors:unauthorized',
         {},
         403,
-        GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY
+        GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY,
       );
     }
 
@@ -747,7 +749,7 @@ class RetrospectiveService {
         'errors:retrospective.actionItemLinked',
         { title: actionItem.productBacklogItem?.title ?? '' },
         409,
-        GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED
+        GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED,
       );
     }
 
@@ -793,14 +795,14 @@ class RetrospectiveService {
           teamId: actionItem.retrospective.teamId,
           pbiId: pbi.id,
           relatedSprintId: targetSprint?.id,
-        }
+        },
       );
 
       return this.formatActionItem(linked);
     } catch (error) {
       logger.error(
         'Failed to link the materialised backlog item to the action item; removing the item',
-        { error, actionItemId, pbiId: pbi.id }
+        { error, actionItemId, pbiId: pbi.id },
       );
       await prisma.productBacklogItem.delete({ where: { id: pbi.id } }).catch((cleanupError) => {
         logger.error('Failed to remove the orphaned backlog item', {
@@ -822,7 +824,7 @@ class RetrospectiveService {
   async linkActionItemToPbi(
     actionItemId: string,
     pbiId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetroActionItem> {
     const actionItem = await prisma.retroActionItem.findUnique({
       where: { id: actionItemId },
@@ -843,7 +845,7 @@ class RetrospectiveService {
         'errors:retrospective.actionItemLinked',
         { title: actionItem.productBacklogItem?.title ?? '' },
         409,
-        GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED
+        GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED,
       );
     }
 
@@ -858,7 +860,7 @@ class RetrospectiveService {
 
     if (pbi.teamId !== actionItem.retrospective.teamId) {
       throw new BadRequestError(
-        'The backlog item must belong to the same team as the retrospective'
+        'The backlog item must belong to the same team as the retrospective',
       );
     }
 
@@ -883,7 +885,7 @@ class RetrospectiveService {
       AuditActions.ASSIGN,
       AuditResults.SUCCESS,
       { type: 'RETRO_ACTION_ITEM_LINKED', id: actionItemId },
-      { teamId: actionItem.retrospective.teamId, pbiId: pbi.id, relatedSprintId: targetSprint?.id }
+      { teamId: actionItem.retrospective.teamId, pbiId: pbi.id, relatedSprintId: targetSprint?.id },
     );
 
     return this.formatActionItem(linked);
@@ -908,7 +910,7 @@ class RetrospectiveService {
         } | null;
       } | null;
     },
-    membership: RetrospectiveMembership
+    membership: RetrospectiveMembership,
   ): SprintRetrospective {
     const participants =
       retro.sprint?.team?.members?.map((member) => ({
@@ -954,7 +956,7 @@ class RetrospectiveService {
       teamId: retro.teamId,
       retroDate: retro.retroDate,
       facilitatorId: retro.facilitatorId,
-      status: retro.status as SprintRetrospective['status'],
+      status: retro.status,
       isAnonymous: retro.isAnonymous,
       summary: retro.summary ?? undefined,
       // The Scrum Master's notes are coaching observations about the event, so they are serialized
@@ -964,7 +966,7 @@ class RetrospectiveService {
         : undefined,
       dodEvolutionNotes: retro.dodEvolutionNotes ?? undefined,
       dodReflections: (retro.dodReflections as unknown as DodReflection[] | null) ?? null,
-      dodVersionAtPush: retro.dodVersionAtPush ?? null,
+      dodVersionAtPush: retro.dodVersionAtPush,
       createdAt: retro.createdAt,
       updatedAt: retro.updatedAt,
       items,
@@ -981,7 +983,7 @@ class RetrospectiveService {
     action: PrismaRetroActionItem & {
       owner?: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'> | null;
       productBacklogItem?: Pick<{ id: string; title: string }, 'id' | 'title'> | null;
-    }
+    },
   ): RetroActionItem {
     return {
       id: action.id,
@@ -1017,7 +1019,7 @@ class RetrospectiveService {
       dodReflections?: DodReflection[] | null;
       status?: 'DRAFT' | 'IN_PROGRESS' | 'COMPLETED';
     },
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<SprintRetrospective> {
     const retrospective = await prisma.sprintRetrospective.findUnique({
       where: { id },
@@ -1048,7 +1050,7 @@ class RetrospectiveService {
           'errors:sprintReview.retrospectiveRequiresReview',
           {},
           400,
-          GATE_CODES.SPRINT_RETROSPECTIVE_REQUIRES_REVIEW
+          GATE_CODES.SPRINT_RETROSPECTIVE_REQUIRES_REVIEW,
         );
       }
     }
@@ -1136,7 +1138,7 @@ class RetrospectiveService {
         'errors:retrospective.dodChangesMissing',
         {},
         400,
-        GATE_CODES.RETROSPECTIVE_DOD_CHANGES_MISSING
+        GATE_CODES.RETROSPECTIVE_DOD_CHANGES_MISSING,
       );
     }
 
@@ -1145,7 +1147,7 @@ class RetrospectiveService {
     const reflectionByDodItemId = new Map(
       reflections
         .filter((reflection) => reflection.dodItemId)
-        .map((r) => [r.dodItemId as string, r])
+        .map((r) => [r.dodItemId as string, r]),
     );
 
     const resultingItems: Array<{
@@ -1211,7 +1213,7 @@ class RetrospectiveService {
     const updatedDod = await definitionOfDoneService.updateDefinitionOfDone(
       retrospective.teamId,
       resultingItems,
-      userId
+      userId,
     );
 
     const updated = await prisma.sprintRetrospective.update({
@@ -1238,7 +1240,7 @@ class RetrospectiveService {
         retiredCount: reflections.filter((r) => r.decision === 'RETIRE').length,
         changedCount: reflections.filter((r) => r.decision === 'CHANGE').length,
         addedCount: reflections.filter((r) => !r.dodItemId).length,
-      }
+      },
     );
 
     return this.formatRetrospective(updated, membership);
@@ -1246,7 +1248,7 @@ class RetrospectiveService {
 
   async getPendingActionItemsByTeam(
     teamId: string,
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetroActionItem[]> {
     await assertRetrospectiveTeamMember(userId, teamId);
 
@@ -1300,7 +1302,7 @@ class RetrospectiveService {
   async addAttendee(
     retrospectiveId: string,
     data: { name: string; email?: string; role: string; attended: boolean },
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetroAttendee> {
     const retrospective = await prisma.sprintRetrospective.findUnique({
       where: { id: retrospectiveId },
@@ -1337,7 +1339,7 @@ class RetrospectiveService {
       role?: string;
       attended?: boolean;
     },
-    userId: string | undefined
+    userId: string | undefined,
   ): Promise<RetroAttendee> {
     const attendee = await prisma.retroAttendee.findUnique({
       where: { id: attendeeId },

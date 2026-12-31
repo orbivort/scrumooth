@@ -52,7 +52,7 @@ export const Impediments: React.FC = () => {
       { id: 'impediments' as const, label: t('tabs.impediments'), Icon: AlertTriangleIcon },
       { id: 'barriers' as const, label: t('tabs.barriers'), Icon: FlagIcon },
     ],
-    [t]
+    [t],
   );
 
   const selectTab = useCallback(
@@ -73,7 +73,7 @@ export const Impediments: React.FC = () => {
 
       setSearchParams(nextParams);
     },
-    [searchParams, setSearchParams]
+    [searchParams, setSearchParams],
   );
 
   const showBarriers = useCallback(() => {
@@ -126,7 +126,7 @@ export const Impediments: React.FC = () => {
       // The strip is a single tab stop, so moving the selection has to carry focus with it.
       document.getElementById(`${nextTab}-tab`)?.focus();
     },
-    [activeTab, selectTab]
+    [activeTab, selectTab],
   );
 
   // The module is meaningless without a team, and neither register can be read without one.

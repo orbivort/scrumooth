@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import { ItemStatus, TaskStatus } from '../../types';
 
 const MOSCOW_PRIORITY_CONFIG: Record<string, { label: string; shortLabel: string }> = {
@@ -117,7 +118,7 @@ interface ProductBacklogItem {
 }
 
 const checkItemReadiness = (
-  item: ProductBacklogItem
+  item: ProductBacklogItem,
 ): { isReady: boolean; checklist: ReadyChecklistItem[] } => {
   const checklist = DEFAULT_READY_CHECKLIST.map((c) => ({ ...c }));
 
@@ -143,7 +144,7 @@ describe('SprintPlanning Utility Functions', () => {
 
       const result = getSprintTimeCategory(
         `${startDate.toISOString().split('T')[0]}T00:00:00.000Z`,
-        `${endDate.toISOString().split('T')[0]}T23:59:59.999Z`
+        `${endDate.toISOString().split('T')[0]}T23:59:59.999Z`,
       );
       expect(result).toBe('current');
     });
@@ -156,7 +157,7 @@ describe('SprintPlanning Utility Functions', () => {
 
       const result = getSprintTimeCategory(
         `${futureStart.toISOString().split('T')[0]}T00:00:00.000Z`,
-        `${futureEnd.toISOString().split('T')[0]}T23:59:59.999Z`
+        `${futureEnd.toISOString().split('T')[0]}T23:59:59.999Z`,
       );
       expect(result).toBe('future');
     });
@@ -169,7 +170,7 @@ describe('SprintPlanning Utility Functions', () => {
 
       const result = getSprintTimeCategory(
         `${pastStart.toISOString().split('T')[0]}T00:00:00.000Z`,
-        `${pastEnd.toISOString().split('T')[0]}T23:59:59.999Z`
+        `${pastEnd.toISOString().split('T')[0]}T23:59:59.999Z`,
       );
       expect(result).toBe('past');
     });
@@ -183,7 +184,7 @@ describe('SprintPlanning Utility Functions', () => {
 
       const result = getSprintTimeCategory(
         `${startDate.toISOString().split('T')[0]}T00:00:00.000Z`,
-        `${endDate.toISOString().split('T')[0]}T23:59:59.999Z`
+        `${endDate.toISOString().split('T')[0]}T23:59:59.999Z`,
       );
       expect(result).toBe('current');
     });

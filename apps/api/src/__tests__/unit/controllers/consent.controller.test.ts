@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   recordConsent,
   getConsentHistory,
@@ -102,7 +103,7 @@ describe('Consent Controller', () => {
       expect(consentService.recordConsent).toHaveBeenCalledWith(
         expect.objectContaining({
           userId: undefined,
-        })
+        }),
       );
     });
 
@@ -136,7 +137,7 @@ describe('Consent Controller', () => {
       await new Promise((resolve) => setTimeout(resolve, 0));
 
       expect(consentService.recordConsent).toHaveBeenCalledWith(
-        expect.objectContaining({ ipAddress: '10.0.0.9' })
+        expect.objectContaining({ ipAddress: '10.0.0.9' }),
       );
     });
   });
@@ -302,7 +303,7 @@ describe('Consent Controller', () => {
       expect(consentService.withdrawConsent).toHaveBeenCalledWith(
         'user-123',
         '192.168.1.1',
-        'Test Agent'
+        'Test Agent',
       );
       expect(mockRes._json.success).toBe(true);
       expect(mockRes._json.data.message).toBe('Consent withdrawn successfully');
@@ -347,7 +348,7 @@ describe('Consent Controller', () => {
       expect(consentService.withdrawConsent).toHaveBeenCalledWith(
         'user-123',
         '10.0.0.9',
-        undefined
+        undefined,
       );
     });
   });

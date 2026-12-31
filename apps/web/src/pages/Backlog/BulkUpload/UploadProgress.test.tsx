@@ -1,6 +1,7 @@
-import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, vi, beforeAll } from 'vitest';
+
+import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { UploadProgress } from './UploadProgress';
 
@@ -83,7 +84,7 @@ describe('UploadProgress', () => {
       renderWithProviders(<UploadProgress {...defaultProps} isCancelling={true} />);
 
       expect(
-        screen.getByText('Please wait while we stop the import process...')
+        screen.getByText('Please wait while we stop the import process...'),
       ).toBeInTheDocument();
     });
 

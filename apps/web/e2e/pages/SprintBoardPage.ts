@@ -36,16 +36,16 @@ export class SprintBoardPage extends BasePage {
       .locator('button:has-text("New Task"), button:has-text("Add Task")')
       .first();
     this.completeSprintButton = page.locator(
-      'button:has-text("Complete Sprint"), button:has-text("End Sprint")'
+      'button:has-text("Complete Sprint"), button:has-text("End Sprint")',
     );
     this.toggleBurndownButton = page.locator(
-      'button:has-text("Burndown"), [aria-label*="burndown" i]'
+      'button:has-text("Burndown"), [aria-label*="burndown" i]',
     );
     this.keyboardHelpButton = page.locator(
-      'button:has-text("Keyboard"), [aria-label*="keyboard" i]'
+      'button:has-text("Keyboard"), [aria-label*="keyboard" i]',
     );
     this.backlogManagerButton = page.locator(
-      'button:has-text("Backlog"), [aria-label*="backlog" i]'
+      'button:has-text("Backlog"), [aria-label*="backlog" i]',
     );
     this.kanbanBoard = page.locator('#kanban-board, [class*="kanban-board"]');
     this.todoColumn = page
@@ -66,12 +66,12 @@ export class SprintBoardPage extends BasePage {
     this.searchInput = page.locator('input[type="search"], input[placeholder*="search" i]');
     this.viewModeToggle = page.locator('[class*="view-mode"], button[aria-label*="view" i]');
     this.taskDetailModal = page.locator(
-      '[class*="task-detail-modal"], [class*="modal"]:has(h2:has-text("Task"))'
+      '[class*="task-detail-modal"], [class*="modal"]:has(h2:has-text("Task"))',
     );
     this.taskEditModal = page.locator('[class*="task-edit-modal"]');
     this.taskCreateModal = page.locator('[class*="task-create-modal"]');
     this.deleteModal = page.locator(
-      '[class*="delete-modal"], [class*="modal"]:has(h2:has-text("Delete"))'
+      '[class*="delete-modal"], [class*="modal"]:has(h2:has-text("Delete"))',
     );
     this.completeSprintModal = page.locator('[class*="complete-sprint-modal"]');
     this.burndownChart = page.locator('[class*="burndown-chart"], [class*="chart"]').first();
@@ -119,7 +119,7 @@ export class SprintBoardPage extends BasePage {
   async getTaskByTitle(title: string): Promise<Locator> {
     return this.page
       .locator(
-        `[class*="task-card"]:has-text("${title}"), [class*="task-item"]:has-text("${title}")`
+        `[class*="task-card"]:has-text("${title}"), [class*="task-item"]:has-text("${title}")`,
       )
       .first();
   }
@@ -131,7 +131,7 @@ export class SprintBoardPage extends BasePage {
 
   async dragTask(
     fromTitle: string,
-    toStatus: 'todo' | 'in_progress' | 'review' | 'done'
+    toStatus: 'todo' | 'in_progress' | 'review' | 'done',
   ): Promise<void> {
     const task = await this.getTaskByTitle(fromTitle);
     const targetColumn =

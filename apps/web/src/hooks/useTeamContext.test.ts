@@ -20,7 +20,7 @@ vi.mock('../i18n/config', () => ({
       if (options) {
         return Object.entries(options).reduce(
           (result, [k, v]) => result.replace(`{{${k}}}`, String(v)),
-          fallback
+          fallback,
         );
       }
       return fallback;

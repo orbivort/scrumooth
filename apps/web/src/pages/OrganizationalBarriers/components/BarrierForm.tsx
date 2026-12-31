@@ -79,7 +79,7 @@ export const BarrierForm: React.FC<BarrierFormProps> = ({
       setValues((previous) => ({ ...previous, [key]: value }));
       setError(null);
     },
-    []
+    [],
   );
 
   const handleSubmit = useCallback(() => {

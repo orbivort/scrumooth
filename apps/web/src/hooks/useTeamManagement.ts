@@ -26,7 +26,7 @@ export const useTeams = (query?: TeamQuery) => {
             teams: result.data,
             pagination: { page: 1, limit: 10, total: result.data.length, totalPages: 1 },
           },
-        } as { success: boolean; data: TeamsResponse };
+        };
       }
       return result;
     },

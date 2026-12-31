@@ -1,9 +1,10 @@
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as smDashboardController from '../controllers/smDashboard.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { requireTeamContext, requireTeamRoles } from '../middleware/teamContext.middleware.js';
 import { validateQuery } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
 
 const router: RouterType = Router();
 
@@ -21,7 +22,7 @@ router.get(
   '/scrum-master',
   smOnly,
   validateQuery(dashboardQuerySchema),
-  smDashboardController.getSmDashboard
+  smDashboardController.getSmDashboard,
 );
 
 router.get('/scrum-master/schedule', smOnly, smDashboardController.getEventSchedule);

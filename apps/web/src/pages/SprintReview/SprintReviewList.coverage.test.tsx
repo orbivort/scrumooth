@@ -6,6 +6,8 @@
  * variant is produced.
  */
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   waitFor,
@@ -14,12 +16,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
-
-import { SprintReviewList } from './SprintReviewList';
 import { SprintStatus, IncrementStatus } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as teamStoreModule from '../../store';
+
+import { SprintReviewList } from './SprintReviewList';
 
 vi.mock('./SprintReviewList.module.css', () => ({ default: {} }));
 
@@ -129,16 +130,16 @@ describe('SprintReviewList coverage', () => {
 
     // Review completed, review in progress, increment required and ready for review.
     expect(
-      screen.getByText(i18nT('sprint-review:list.reviewStatus.completed'))
+      screen.getByText(i18nT('sprint-review:list.reviewStatus.completed')),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(i18nT('sprint-review:list.reviewStatus.inProgress'))
+      screen.getByText(i18nT('sprint-review:list.reviewStatus.inProgress')),
     ).toBeInTheDocument();
     expect(
-      screen.getAllByText(i18nT('sprint-review:list.reviewStatus.incrementRequired')).length
+      screen.getAllByText(i18nT('sprint-review:list.reviewStatus.incrementRequired')).length,
     ).toBeGreaterThan(0);
     expect(
-      screen.getAllByText(i18nT('sprint-review:list.reviewStatus.readyForReview')).length
+      screen.getAllByText(i18nT('sprint-review:list.reviewStatus.readyForReview')).length,
     ).toBeGreaterThan(0);
   });
 
@@ -147,8 +148,8 @@ describe('SprintReviewList coverage', () => {
 
     await waitFor(() =>
       expect(screen.getAllByText(i18nT('sprint-review:list.createReview')).length).toBeGreaterThan(
-        0
-      )
+        0,
+      ),
     );
 
     fireEvent.click(screen.getAllByText(i18nT('sprint-review:list.createReview'))[0]);
@@ -157,13 +158,13 @@ describe('SprintReviewList coverage', () => {
     fireEvent.change(dateInput, { target: { value: '' } });
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('sprint-review:createModal.createReview') })
+      screen.getByRole('button', { name: i18nT('sprint-review:createModal.createReview') }),
     );
 
     await waitFor(() =>
       expect(
-        screen.getByText(i18nT('sprint-review:createModal.reviewDate').replace(' *', ''))
-      ).toBeInTheDocument()
+        screen.getByText(i18nT('sprint-review:createModal.reviewDate').replace(' *', '')),
+      ).toBeInTheDocument(),
     );
   });
 });

@@ -9,6 +9,7 @@ import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
 import { renderWithProviders, initTestI18n } from '../../../test-utils';
 import { apiService } from '../../../services';
+
 import { StatusChangeHistoryTimeline } from './StatusChangeHistoryTimeline';
 
 // Mock the apiService
@@ -83,7 +84,7 @@ describe('StatusChangeHistoryTimeline', () => {
         'BacklogItem',
         'item-1',
         20,
-        0
+        0,
       );
     });
   });
@@ -169,7 +170,7 @@ describe('StatusChangeHistoryTimeline', () => {
       () => {
         expect(screen.getAllByText('John Doe').length).toBeGreaterThan(0);
       },
-      { timeout: 3000 }
+      { timeout: 3000 },
     );
 
     // Collapse

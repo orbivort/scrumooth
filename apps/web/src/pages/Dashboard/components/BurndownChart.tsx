@@ -28,7 +28,7 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
-  Filler
+  Filler,
 );
 
 interface BurndownChartProps {
@@ -68,7 +68,7 @@ export const BurndownChart: React.FC<BurndownChartProps> = ({ data }) => {
         },
       },
     }),
-    [t]
+    [t],
   );
 
   const chartData = useMemo(() => {
@@ -105,7 +105,7 @@ export const BurndownChart: React.FC<BurndownChartProps> = ({ data }) => {
 
     if (dates.length !== ideal.length || dates.length !== actual.length) {
       logger.warn(
-        `Burndown chart data validation failed: Array length mismatch - dates: ${dates.length}, ideal: ${ideal.length}, actual: ${actual.length}`
+        `Burndown chart data validation failed: Array length mismatch - dates: ${dates.length}, ideal: ${ideal.length}, actual: ${actual.length}`,
       );
       return {
         labels: [],

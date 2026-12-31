@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -20,6 +19,8 @@ import {
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
 import { GATE_CODES } from '@scrumooth/shared';
+
+import app from '../../app.js';
 
 describe('E2E: Reports', () => {
   const testEmails: string[] = [];
@@ -51,7 +52,7 @@ describe('E2E: Reports', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Reports Team ${uniqueTestId()}`;
@@ -300,7 +301,7 @@ describe('E2E: Reports', () => {
         await createTestSprintInDb(
           team.id,
           `Sprint ${i} ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
       }
 

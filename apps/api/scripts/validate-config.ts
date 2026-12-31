@@ -78,7 +78,7 @@ class ConfigValidator {
 
     if (nodeEnv === 'development') {
       this.addWarning(
-        'NODE_ENV is set to "development". Use "production" for production deployments.'
+        'NODE_ENV is set to "development". Use "production" for production deployments.',
       );
     }
   }
@@ -91,7 +91,7 @@ class ConfigValidator {
       this.addError(
         `JWT_SECRET is too short (${jwtSecret.length} characters). ` +
           `Must be at least 64 characters for production security. ` +
-          `Generate with: openssl rand -hex 64`
+          `Generate with: openssl rand -hex 64`,
       );
     }
 
@@ -99,7 +99,7 @@ class ConfigValidator {
     const weakSecrets = ['secret', 'password', 'jwt-secret', 'change-me', 'your-secret-key'];
     if (weakSecrets.some((weak) => jwtSecret.toLowerCase().includes(weak))) {
       this.addError(
-        'JWT_SECRET appears to contain a weak or placeholder value. Use a strong, random secret.'
+        'JWT_SECRET appears to contain a weak or placeholder value. Use a strong, random secret.',
       );
     }
   }
@@ -113,7 +113,7 @@ class ConfigValidator {
 
       if (!url.protocol.startsWith('postgresql:') && !url.protocol.startsWith('postgres:')) {
         this.addError(
-          `Invalid DATABASE_URL protocol: ${url.protocol}. Must be postgresql:// or postgres://`
+          `Invalid DATABASE_URL protocol: ${url.protocol}. Must be postgresql:// or postgres://`,
         );
       }
 
@@ -128,7 +128,7 @@ class ConfigValidator {
       // Check for placeholder values
       if (url.hostname === 'localhost' && this.env.NODE_ENV === 'production') {
         this.addWarning(
-          'DATABASE_URL uses localhost in production. Ensure this is correct for your deployment.'
+          'DATABASE_URL uses localhost in production. Ensure this is correct for your deployment.',
         );
       }
     } catch {
@@ -156,11 +156,11 @@ class ConfigValidator {
             if (this.env.ALLOW_LOCALHOST_ORIGINS === 'true') {
               this.addWarning(
                 `CORS_ORIGIN contains localhost in production: ${origin} ` +
-                  '(allowed by ALLOW_LOCALHOST_ORIGINS=true). Use a production domain for public deployments.'
+                  '(allowed by ALLOW_LOCALHOST_ORIGINS=true). Use a production domain for public deployments.',
               );
             } else {
               this.addError(
-                `CORS_ORIGIN contains localhost in production: ${origin}. This is a security risk.`
+                `CORS_ORIGIN contains localhost in production: ${origin}. This is a security risk.`,
               );
             }
           }
@@ -177,14 +177,14 @@ class ConfigValidator {
 
     if (emailProvider && !['smtp', 'sendgrid', 'ses'].includes(emailProvider)) {
       this.addError(
-        `Invalid EMAIL_PROVIDER: ${emailProvider}. Must be one of: smtp, sendgrid, ses`
+        `Invalid EMAIL_PROVIDER: ${emailProvider}. Must be one of: smtp, sendgrid, ses`,
       );
     }
 
     if (emailTestMode === 'true' && this.env.NODE_ENV === 'production') {
       this.addError(
         'EMAIL_TEST_MODE is set to "true" in production. ' +
-          'Emails will NOT be sent. Set EMAIL_TEST_MODE=false for production.'
+          'Emails will NOT be sent. Set EMAIL_TEST_MODE=false for production.',
       );
     }
 

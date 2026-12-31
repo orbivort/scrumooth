@@ -1,8 +1,6 @@
 // SM Facilitation Dashboard Service
 // Aggregates Scrum event compliance, impediment health, DoD adherence trends,
 // Sprint Goal achievement, and retrospective action item completion for the SM role.
-import prisma from '../utils/prisma.js';
-import { teamHealthCheckService } from './teamHealthCheck.service.js';
 import {
   IMPEDIMENT_PRIORITIES,
   evaluateAdaptationReflection,
@@ -16,6 +14,10 @@ import {
   type SprintGoalAttainmentRecord,
   type SprintGoalOutcome,
 } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+
+import { teamHealthCheckService } from './teamHealthCheck.service.js';
 import {
   dailyScrumScheduleService,
   resolveCadenceWindow,
@@ -67,7 +69,7 @@ const evaluateStoredAdjustment = (adjustment: {
 }): AdaptationReflection => {
   // The item's own view of its PBI is authoritative while the item exists; the denormalised
   // relation is what remains once it has left the Sprint Backlog.
-  const pbi = adjustment.sprintBacklogItem?.pbi ?? adjustment.pbi ?? null;
+  const pbi = adjustment.sprintBacklogItem?.pbi ?? adjustment.pbi;
 
   return evaluateAdaptationReflection(
     {
@@ -83,7 +85,7 @@ const evaluateStoredAdjustment = (adjustment: {
       pbiStatus: pbi?.status ?? null,
       itemUpdatedAt: adjustment.sprintBacklogItem?.updatedAt.toISOString() ?? null,
       pbiUpdatedAt: pbi?.updatedAt.toISOString() ?? null,
-    }
+    },
   ).reflection;
 };
 
@@ -137,7 +139,7 @@ export const smDashboardService = {
     // with, so a Sprint's expected number cannot differ between the page and this report.
     const { calendar } = await dailyScrumScheduleService.resolveCalendar(
       teamId,
-      resolveCadenceWindow(sprints.flatMap((sprint) => [sprint.startDate, sprint.endDate]))
+      resolveCadenceWindow(sprints.flatMap((sprint) => [sprint.startDate, sprint.endDate])),
     );
 
     const config = await prisma.sprintConfiguration.findUnique({ where: { teamId } });
@@ -162,7 +164,7 @@ export const smDashboardService = {
       const recordedDates = new Set(
         sprint.dailyScrums
           .map((record) => toIsoDate(record.scrumDate))
-          .filter((iso): iso is string => iso !== null)
+          .filter((iso): iso is string => iso !== null),
       );
       // Only days that have already happened can have been missed; a Sprint still running has
       // not failed to hold tomorrow's Daily Scrum.
@@ -170,7 +172,7 @@ export const smDashboardService = {
       const missedDates = dueDates.filter((date) => !recordedDates.has(date));
 
       const verdicts = sprint.dailyScrums.flatMap((record) =>
-        record.backlogAdjustments.map(evaluateStoredAdjustment)
+        record.backlogAdjustments.map(evaluateStoredAdjustment),
       );
       const adaptationReflected = verdicts.filter((verdict) => verdict === 'REFLECTED').length;
 
@@ -216,12 +218,12 @@ export const smDashboardService = {
 
     for (const imp of impediments) {
       if (imp.status in byStatus) {
-        byStatus[imp.status as keyof typeof byStatus] += 1;
+        byStatus[imp.status] += 1;
       }
     }
 
     const resolved = impediments.filter(
-      (i) => (i.status === 'RESOLVED' || i.status === 'CLOSED') && i.resolvedAt
+      (i) => (i.status === 'RESOLVED' || i.status === 'CLOSED') && i.resolvedAt,
     );
     const averageResolutionDays =
       resolved.length > 0
@@ -234,7 +236,7 @@ export const smDashboardService = {
               return sum + (end - start) / (1000 * 60 * 60 * 24);
             }, 0) /
               resolved.length) *
-              10
+              10,
           ) / 10
         : 0;
 
@@ -314,7 +316,7 @@ export const smDashboardService = {
           totalItems,
           metItems,
         };
-      })
+      }),
     );
 
     return trend;
@@ -375,7 +377,7 @@ export const smDashboardService = {
           sprintId: sprint.id,
           sprintName: sprint.name,
           sprintGoal,
-          outcome: review.sprintGoalOutcome as SprintGoalOutcome,
+          outcome: review.sprintGoalOutcome,
           note: review.sprintGoalNote,
           reviewDate: review.reviewDate.toISOString(),
         },
@@ -417,7 +419,7 @@ export const smDashboardService = {
     const pending = actionItems.filter((a) => a.status === 'PENDING').length;
     const now = Date.now();
     const overdue = actionItems.filter(
-      (a) => a.status !== 'COMPLETED' && a.dueDate && new Date(a.dueDate).getTime() < now
+      (a) => a.status !== 'COMPLETED' && a.dueDate && new Date(a.dueDate).getTime() < now,
     ).length;
     const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
 

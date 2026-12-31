@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getUserTeams,
   getTeamById,
@@ -377,7 +378,7 @@ describe('Team Controller', () => {
         'team-123',
         'user-123',
         'member-456',
-        'SCRUM_MASTER'
+        'SCRUM_MASTER',
       );
       expect(mockRes._json).toEqual({
         success: true,

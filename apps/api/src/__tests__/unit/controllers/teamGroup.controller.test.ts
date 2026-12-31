@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   listTeamGroups,
   getTeamGroup,
@@ -219,7 +220,7 @@ describe('Team Group Controller', () => {
       expect(teamGroupService.updateGroup).toHaveBeenCalledWith(
         'group-1',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({ success: true, data: group });
     });
@@ -381,7 +382,7 @@ describe('Team Group Controller', () => {
       expect(teamGroupService.updateSharedDefinitionOfDone).toHaveBeenCalledWith(
         'group-1',
         'user-123',
-        items
+        items,
       );
       expect(mockRes._json).toEqual({ success: true, data: dod });
     });
@@ -401,7 +402,7 @@ describe('Team Group Controller', () => {
       expect(teamGroupService.updateSharedDefinitionOfDone).toHaveBeenCalledWith(
         'group-1',
         'user-123',
-        []
+        [],
       );
     });
 

@@ -1,10 +1,15 @@
-import { type NotificationType, type Notification, type Prisma } from '../generated/prisma/client.js';
+import type { Locale } from '@scrumooth/shared';
+import { DEFAULT_LOCALE } from '@scrumooth/shared';
+
+import {
+  type NotificationType,
+  type Notification,
+  type Prisma,
+} from '../generated/prisma/client.js';
 import prisma from '../utils/prisma.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import config from '../config/index.js';
 import { NotFoundError } from '../utils/errors.js';
-import type { Locale } from '@scrumooth/shared';
-import { DEFAULT_LOCALE } from '@scrumooth/shared';
 import { i18nInstance } from '../i18n/config.js';
 
 export interface CreateNotificationInput {
@@ -73,7 +78,7 @@ export class NotificationService {
 
     const t = i18nInstance.getFixedT(
       (user?.locale as Locale | undefined) ?? DEFAULT_LOCALE,
-      'notifications'
+      'notifications',
     );
     const title = t(input.titleKey, input.titleParams);
     const message = input.messageKey ? t(input.messageKey, input.messageParams) : undefined;
@@ -101,7 +106,7 @@ export class NotificationService {
 
   async findByUserId(
     userId: string,
-    filters: NotificationFilters = {}
+    filters: NotificationFilters = {},
   ): Promise<{
     notifications: Notification[];
     pagination: {

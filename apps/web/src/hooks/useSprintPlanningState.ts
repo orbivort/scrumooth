@@ -59,7 +59,7 @@ interface ToastMessage {
 }
 
 const checkItemReadiness = (
-  item: ProductBacklogItem
+  item: ProductBacklogItem,
 ): { isReady: boolean; checklist: ReadyChecklistItem[] } => {
   const checklist: ReadyChecklistItem[] = [
     {
@@ -183,7 +183,7 @@ export const useSprintPlanningState = () => {
 
       showToast('success', `"${item.title}" added to sprint backlog`);
     },
-    [state.sprint.selectedId, state.sprint.backlogItems, showToast]
+    [state.sprint.selectedId, state.sprint.backlogItems, showToast],
   );
 
   const removeFromSprintBacklog = useCallback(
@@ -204,7 +204,7 @@ export const useSprintPlanningState = () => {
 
       showToast('info', `"${item.title}" removed from sprint backlog`);
     },
-    [state.sprint.backlogItems, showToast]
+    [state.sprint.backlogItems, showToast],
   );
 
   const openTaskModal = useCallback((itemId: string) => {

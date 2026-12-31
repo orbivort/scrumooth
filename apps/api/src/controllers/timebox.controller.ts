@@ -1,9 +1,10 @@
 // Timebox Controller
 import { type Request, type Response } from 'express';
+import { type ScrumEvent } from '@scrumooth/shared';
+
 import { timeboxService } from '../services/timebox.service.js';
 import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
-import { type ScrumEvent } from '@scrumooth/shared';
 
 interface TimeboxKeyInput {
   eventType: ScrumEvent;
@@ -29,9 +30,9 @@ export const getTimebox = asyncHandler(async (req: Request, res: Response) => {
   const state = await timeboxService.getTimebox(
     buildKey(req, {
       eventType,
-      sprintId: (query.sprintId as string | undefined) ?? null,
-      date: query.date as string | undefined,
-    })
+      sprintId: query.sprintId ?? null,
+      date: query.date,
+    }),
   );
   res.json(createSuccessResponse(state));
 });
@@ -41,7 +42,7 @@ export const startTimebox = asyncHandler(async (req: Request, res: Response) => 
   const body = (req.validatedBody ?? {}) as TimeboxKeyInput;
   const state = await timeboxService.start(
     buildKey(req, { eventType, sprintId: body.sprintId, date: body.date }),
-    req.userId as string
+    req.userId as string,
   );
   res.json(createSuccessResponse(state));
 });
@@ -51,7 +52,7 @@ export const pauseTimebox = asyncHandler(async (req: Request, res: Response) => 
   const body = (req.validatedBody ?? {}) as TimeboxKeyInput;
   const state = await timeboxService.pause(
     buildKey(req, { eventType, sprintId: body.sprintId, date: body.date }),
-    req.userId as string
+    req.userId as string,
   );
   res.json(createSuccessResponse(state));
 });
@@ -61,7 +62,7 @@ export const resetTimebox = asyncHandler(async (req: Request, res: Response) => 
   const body = (req.validatedBody ?? {}) as TimeboxKeyInput;
   const state = await timeboxService.reset(
     buildKey(req, { eventType, sprintId: body.sprintId, date: body.date }),
-    req.userId as string
+    req.userId as string,
   );
   res.json(createSuccessResponse(state));
 });
@@ -71,7 +72,7 @@ export const concludeTimebox = asyncHandler(async (req: Request, res: Response) 
   const body = (req.validatedBody ?? {}) as TimeboxKeyInput;
   const state = await timeboxService.conclude(
     buildKey(req, { eventType, sprintId: body.sprintId, date: body.date }),
-    req.userId as string
+    req.userId as string,
   );
   res.json(createSuccessResponse(state));
 });

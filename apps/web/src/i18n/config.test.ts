@@ -63,7 +63,7 @@ const PENDING_GUARD_PROCESSOR = (() => {
       arg !== null &&
       typeof arg === 'object' &&
       (arg as { type?: string }).type === 'postProcessor' &&
-      (arg as { name?: string }).name === 'pendingGuard'
+      (arg as { name?: string }).name === 'pendingGuard',
   );
   if (!processor) {
     throw new Error('pendingGuard post-processor was not registered via i18n.use()');
@@ -90,7 +90,7 @@ type PendingGuardProcessor = {
     value: string,
     key: string | string[],
     options: Record<string, unknown>,
-    translator: { translate: (k: string, o?: unknown) => string }
+    translator: { translate: (k: string, o?: unknown) => string },
   ) => string;
 };
 
@@ -127,7 +127,7 @@ describe('i18n config', () => {
       const types = useArgs.map((a) =>
         a && typeof a === 'object' && 'type' in (a as object)
           ? (a as { type: string }).type
-          : 'module'
+          : 'module',
       );
       // 4 .use() calls: HttpBackend, LanguageDetector, initReactI18next, pendingGuard
       expect(useArgs).toHaveLength(4);
@@ -176,7 +176,7 @@ describe('i18n config', () => {
         '__pending__',
         ['common:foo', 'common:bar'],
         { lng: 'de' },
-        FAKE_TRANSLATOR
+        FAKE_TRANSLATOR,
       );
       expect(FAKE_TRANSLATOR.translate).toHaveBeenCalledWith('common:translationPending', {
         lng: 'de',
@@ -238,7 +238,7 @@ describe('i18n config', () => {
       vi.stubEnv('VITE_BASE_PATH', '/scrumooth/');
       await initI18n();
       expect((initOptions as { backend: { loadPath: string } }).backend.loadPath).toBe(
-        '/scrumooth/locales/{{lng}}/{{ns}}.json'
+        '/scrumooth/locales/{{lng}}/{{ns}}.json',
       );
       vi.stubEnv('VITE_BASE_PATH', '/');
     });
@@ -247,7 +247,7 @@ describe('i18n config', () => {
       vi.stubEnv('VITE_BASE_PATH', '');
       await initI18n();
       expect((initOptions as { backend: { loadPath: string } }).backend.loadPath).toBe(
-        '/locales/{{lng}}/{{ns}}.json'
+        '/locales/{{lng}}/{{ns}}.json',
       );
       vi.stubEnv('VITE_BASE_PATH', '/');
     });
@@ -313,7 +313,7 @@ describe('i18n config', () => {
       await initI18n();
       expect((initOptions as { fallbackLng: string }).fallbackLng).toBe(DEFAULT_LOCALE);
       expect((initOptions as { nonExplicitSupportedLngs: boolean }).nonExplicitSupportedLngs).toBe(
-        true
+        true,
       );
       expect((initOptions as { load: string }).load).toBe('currentOnly');
       expect((initOptions as { defaultNS: string }).defaultNS).toBe('common');
@@ -321,7 +321,7 @@ describe('i18n config', () => {
       expect((initOptions as { returnEmptyString: boolean }).returnEmptyString).toBe(false);
       expect((initOptions as { postProcess: string[] }).postProcess).toEqual(['pendingGuard']);
       expect(
-        (initOptions as { interpolation: { escapeValue: boolean } }).interpolation.escapeValue
+        (initOptions as { interpolation: { escapeValue: boolean } }).interpolation.escapeValue,
       ).toBe(false);
       expect((initOptions as { react: { useSuspense: boolean } }).react.useSuspense).toBe(true);
     });

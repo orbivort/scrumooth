@@ -183,7 +183,7 @@ describe('useModalFocus', () => {
         'div',
         { ref: modalRef },
         React.createElement('button', { id: 'first' }, 'First'),
-        React.createElement('button', { id: 'last' }, 'Last')
+        React.createElement('button', { id: 'last' }, 'Last'),
       );
     }
 
@@ -208,7 +208,7 @@ describe('useModalFocus', () => {
         'div',
         { ref: modalRef },
         React.createElement('button', { id: 'first' }, 'First'),
-        React.createElement('button', { id: 'last' }, 'Last')
+        React.createElement('button', { id: 'last' }, 'Last'),
       );
     }
 
@@ -233,7 +233,7 @@ describe('useModalFocus', () => {
         'div',
         { ref: modalRef },
         React.createElement('button', { id: 'first' }, 'First'),
-        React.createElement('button', { id: 'last' }, 'Last')
+        React.createElement('button', { id: 'last' }, 'Last'),
       );
     }
 
@@ -262,7 +262,7 @@ describe('useModalFocus', () => {
         'div',
         { ref: modalRef },
         React.createElement('button', { id: 'first' }, 'First'),
-        React.createElement('button', { id: 'last' }, 'Last')
+        React.createElement('button', { id: 'last' }, 'Last'),
       );
     }
 

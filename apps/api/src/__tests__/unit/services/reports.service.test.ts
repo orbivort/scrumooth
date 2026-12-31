@@ -130,11 +130,11 @@ describe('ReportsService', () => {
       await reportsService.getVelocityData(TEAM, MEMBER);
 
       (assertReportsTeamMember as any).mockRejectedValueOnce(
-        Object.assign(new Error('not a member'), { statusCode: 403 })
+        Object.assign(new Error('not a member'), { statusCode: 403 }),
       );
 
       await expect(reportsService.getVelocityData(TEAM, 'outsider')).rejects.toThrow(
-        'not a member'
+        'not a member',
       );
       expect(prisma.sprint.findMany).toHaveBeenCalledTimes(1);
     });
@@ -149,7 +149,7 @@ describe('ReportsService', () => {
         'VIEW',
         'SUCCESS',
         { type: 'REPORT', name: 'velocity' },
-        { teamId: TEAM }
+        { teamId: TEAM },
       );
     });
   });
@@ -478,7 +478,7 @@ describe('ReportsService', () => {
 
       expect(insights.map((insight) => insight.id)).toEqual(['sprint-goal-verdicts']);
       expect(insights[0]?.description).toContain(
-        'reports:insights.sprintGoalVerdicts.noneRecorded'
+        'reports:insights.sprintGoalVerdicts.noneRecorded',
       );
     });
   });

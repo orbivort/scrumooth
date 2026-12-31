@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-import { initTestI18n, i18nT } from '@/test-utils';
-
 import { LoadingSpinner } from './LoadingSpinner';
+
+import { initTestI18n, i18nT } from '@/test-utils';
 
 // Mock CSS modules - use kebab-case to match the actual CSS module exports
 vi.mock('./LoadingSpinner.module.css', () => ({

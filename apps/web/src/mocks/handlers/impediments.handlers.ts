@@ -97,7 +97,7 @@ export const impedimentHandlers: RequestHandler[] = [
     }
 
     const impediment = database().impediments.find(
-      (candidate) => candidate.id === String(params.id ?? '')
+      (candidate) => candidate.id === String(params.id ?? ''),
     );
     if (!impediment) {
       return problems.notFound('Impediment');

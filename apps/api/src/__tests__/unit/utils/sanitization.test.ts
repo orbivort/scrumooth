@@ -1,5 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
-import { sanitizeString, sanitizedStringSchema, sanitizeBody } from '../../../utils/sanitization.js';
+
+import {
+  sanitizeString,
+  sanitizedStringSchema,
+  sanitizeBody,
+} from '../../../utils/sanitization.js';
 
 describe('Sanitization Utility', () => {
   describe('sanitizeString', () => {

@@ -42,7 +42,7 @@ class TeamGroupService {
 
   async updateGroup(
     groupId: string,
-    payload: UpdateTeamGroupInput
+    payload: UpdateTeamGroupInput,
   ): Promise<ApiResponse<TeamGroupDetail>> {
     const { data } = await this.api.put(`/team-groups/${groupId}`, payload);
     return data;
@@ -61,11 +61,11 @@ class TeamGroupService {
 
   async updateSharedDefinitionOfDone(
     groupId: string,
-    payload: UpdateSharedDoDInput
+    payload: UpdateSharedDoDInput,
   ): Promise<ApiResponse<SharedDefinitionOfDone>> {
     const { data } = await this.api.put(
       `/team-groups/${groupId}/shared-definition-of-done`,
-      payload
+      payload,
     );
     return data;
   }
@@ -73,7 +73,7 @@ class TeamGroupService {
   /** A team adopts the group's shared Definition of Done, naming the version it adopts. */
   async joinGroup(
     teamId: string,
-    payload: JoinTeamGroupInput
+    payload: JoinTeamGroupInput,
   ): Promise<ApiResponse<TeamGroupSummary>> {
     const { data } = await this.api.post(`/teams/${teamId}/group`, payload);
     return data;

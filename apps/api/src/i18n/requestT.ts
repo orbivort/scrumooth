@@ -1,7 +1,9 @@
-import { i18nInstance } from './config.js';
-import { getRequestLocale } from '../utils/requestContext.js';
 import { DEFAULT_LOCALE } from '@scrumooth/shared';
+
+import { getRequestLocale } from '../utils/requestContext.js';
 import { logger } from '../utils/logger.js';
+
+import { i18nInstance } from './config.js';
 
 /**
  * Request-scoped translator. Reads the locale from AsyncLocalStorage

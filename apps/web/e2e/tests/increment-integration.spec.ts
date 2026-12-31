@@ -17,12 +17,12 @@ import { TEAM_SEEDS } from '../../src/mocks/fixtures/personas';
 const TEAM = TEAM_SEEDS[0];
 
 const UNDER_TEST = INCREMENTS.filter(
-  (increment) => increment.teamId === TEAM?.id && increment.status === IncrementStatus.DRAFT
+  (increment) => increment.teamId === TEAM?.id && increment.status === IncrementStatus.DRAFT,
 ).sort((left, right) => right.createdAt.localeCompare(left.createdAt))[0];
 
 if (!UNDER_TEST) {
   throw new Error(
-    `The demo universe holds no open Increment for ${TEAM?.name ?? 'the first team'}`
+    `The demo universe holds no open Increment for ${TEAM?.name ?? 'the first team'}`,
   );
 }
 
@@ -92,7 +92,7 @@ test.describe('Increment Integration Verification', () => {
 
     await test.step('Verify integration verification panel is displayed', async () => {
       const panel = page.locator(
-        '[class*="integrity-panel"], section:has-text("Integration Tests")'
+        '[class*="integrity-panel"], section:has-text("Integration Tests")',
       );
       const section = page.locator('text=Increment Chain').first();
       const hasPanel =

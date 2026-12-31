@@ -265,7 +265,7 @@ const AttendeeCard: React.FC<AttendeeCardProps> = ({
       if (isCompleted || isUpdating) return;
       onToggleAttendance(attendee.id, attended);
     },
-    [attendee.id, isCompleted, isUpdating, onToggleAttendance]
+    [attendee.id, isCompleted, isUpdating, onToggleAttendance],
   );
 
   return (
@@ -387,7 +387,7 @@ const AttendeeForm: React.FC<AttendeeFormProps> = ({
 
   const linkableUsers = useMemo(
     () => teamMembers.filter((member) => !!member.userId),
-    [teamMembers]
+    [teamMembers],
   );
 
   const [formData, setFormData] = useState<AttendeeFormData>({
@@ -462,7 +462,7 @@ const AttendeeForm: React.FC<AttendeeFormProps> = ({
         role: member.role ? member.role.toLowerCase() : current.role,
       }));
     },
-    [linkableUsers]
+    [linkableUsers],
   );
 
   useEffect(() => {
@@ -507,7 +507,7 @@ const AttendeeForm: React.FC<AttendeeFormProps> = ({
 
     const submissionData: AttendeeFormData = {
       ...formData,
-      email: formData.email?.trim() ?? undefined,
+      email: formData.email?.trim(),
     };
 
     if (isEditing) {
@@ -737,10 +737,10 @@ export const AttendeesSection: React.FC<AttendeesSectionProps> = ({
     const guests: Attendee[] = [];
 
     const teamMemberNames = new Set(
-      teamMembers.map((m) => `${m.user?.firstName} ${m.user?.lastName}`.toLowerCase().trim())
+      teamMembers.map((m) => `${m.user?.firstName} ${m.user?.lastName}`.toLowerCase().trim()),
     );
     const teamMemberEmails = new Set(
-      teamMembers.map((m) => m.user?.email?.toLowerCase()).filter(Boolean)
+      teamMembers.map((m) => m.user?.email?.toLowerCase()).filter(Boolean),
     );
 
     attendees.forEach((attendee) => {
@@ -814,7 +814,7 @@ export const AttendeesSection: React.FC<AttendeesSectionProps> = ({
         );
       });
     },
-    [teamMembers]
+    [teamMembers],
   );
 
   // Handle filter change with useCallback
@@ -828,7 +828,7 @@ export const AttendeesSection: React.FC<AttendeesSectionProps> = ({
       if (isCompleted) return;
       onAddTeamMember(member, attended);
     },
-    [isCompleted, onAddTeamMember]
+    [isCompleted, onAddTeamMember],
   );
 
   // Form handlers
@@ -844,7 +844,7 @@ export const AttendeesSection: React.FC<AttendeesSectionProps> = ({
       setEditingAttendee(attendee);
       setShowForm(true);
     },
-    [isCompleted]
+    [isCompleted],
   );
 
   const handleFormClose = useCallback(() => {

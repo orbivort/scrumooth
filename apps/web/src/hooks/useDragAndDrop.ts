@@ -141,7 +141,7 @@ export function useDragAndDrop({
 
       return { valid: true };
     },
-    [tasks, wipLimits, sprintItems, getAvailableTransitions]
+    [tasks, wipLimits, sprintItems, getAvailableTransitions],
   );
 
   /**
@@ -229,7 +229,7 @@ export function useDragAndDrop({
       setDropTargetColumn(null);
       setIsDragging(false);
     },
-    [draggedTaskId, tasks, validateTransition, onStatusChange, onValidationError]
+    [draggedTaskId, tasks, validateTransition, onStatusChange, onValidationError],
   );
 
   /**
@@ -284,7 +284,7 @@ export function useDragAndDrop({
         setIsDragging(false);
       }
     },
-    [getAvailableTransitions, validateTransition, onStatusChange, onValidationError, isDragging]
+    [getAvailableTransitions, validateTransition, onStatusChange, onValidationError, isDragging],
   );
 
   /**

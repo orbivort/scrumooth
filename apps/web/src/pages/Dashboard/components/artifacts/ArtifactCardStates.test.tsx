@@ -18,12 +18,12 @@ describe('ArtifactErrorState', () => {
         onRetry={vi.fn()}
         retryLabel="Retry"
         retryAriaLabel="Retry loading Product Goal"
-      />
+      />,
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Unable to load Product Goal.');
     expect(screen.getByRole('button', { name: 'Retry loading Product Goal' })).toHaveTextContent(
-      'Retry'
+      'Retry',
     );
   });
 
@@ -35,7 +35,7 @@ describe('ArtifactErrorState', () => {
         onRetry={onRetry}
         retryLabel="Retry"
         retryAriaLabel="Retry loading Product Goal"
-      />
+      />,
     );
 
     screen.getByRole('button', { name: 'Retry loading Product Goal' }).click();
@@ -50,7 +50,7 @@ describe('ArtifactErrorState', () => {
         onRetry={vi.fn()}
         retryLabel="Retry"
         retryAriaLabel="Retry loading Product Goal"
-      />
+      />,
     );
 
     const refreshIcon = container.querySelector('button svg');
@@ -70,7 +70,7 @@ describe('ArtifactEmptyState', () => {
         icon={<GoalIcon size={22} />}
         title="No active Product Goal"
         text="Set a goal to align the backlog around a single objective."
-      />
+      />,
     );
 
     const status = screen.getByRole('status');
@@ -84,7 +84,7 @@ describe('ArtifactEmptyState', () => {
         icon={<GoalIcon size={22} />}
         title="No active Product Goal"
         text="Text"
-      />
+      />,
     );
 
     const iconWrapper = container.querySelector('span[aria-hidden="true"]');
@@ -98,12 +98,12 @@ describe('ArtifactEmptyState', () => {
         title="No active Product Goal"
         text="Text"
         action={<a href="/product-goals">Set a Product Goal</a>}
-      />
+      />,
     );
 
     expect(screen.getByRole('link', { name: 'Set a Product Goal' })).toHaveAttribute(
       'href',
-      '/product-goals'
+      '/product-goals',
     );
   });
 
@@ -113,7 +113,7 @@ describe('ArtifactEmptyState', () => {
         icon={<GoalIcon size={22} />}
         title="No active Product Goal"
         text="Text"
-      />
+      />,
     );
 
     expect(screen.queryByRole('link')).not.toBeInTheDocument();

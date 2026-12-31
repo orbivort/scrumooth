@@ -144,7 +144,7 @@
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
   line-height: var(--line-height-normal);
-  padding-left: calc(var(--space-8) + var(--space-3));
+  padding-inline-start: calc(var(--space-8) + var(--space-3));
 }
 
 .metrics {
@@ -223,6 +223,6 @@
   }
 
   .description {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }

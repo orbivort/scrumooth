@@ -1,3 +1,9 @@
+import {
+  DEFAULT_IMPEDIMENT_PRIORITY,
+  GATE_CODES,
+  type ImpedimentPriority,
+} from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import {
   ImpedimentStatus,
@@ -5,14 +11,10 @@ import {
   UserRole,
   type Prisma,
 } from '../generated/prisma/client.js';
-import { NotificationService } from './notification.service.js';
 import { ForbiddenError, NotFoundError, localizedError } from '../utils/errors.js';
-import {
-  DEFAULT_IMPEDIMENT_PRIORITY,
-  GATE_CODES,
-  type ImpedimentPriority,
-} from '@scrumooth/shared';
 import { t as requestT } from '../i18n/requestT.js';
+
+import { NotificationService } from './notification.service.js';
 
 const notificationService = new NotificationService();
 
@@ -116,7 +118,7 @@ class ImpedimentService {
         'errors:impediment.teamMembersOnly',
         {},
         403,
-        GATE_CODES.IMPEDIMENT_TEAM_MEMBERS_ONLY
+        GATE_CODES.IMPEDIMENT_TEAM_MEMBERS_ONLY,
       );
     }
 
@@ -171,7 +173,7 @@ class ImpedimentService {
   /** Tell an assigned owner that an impediment is now theirs to remove. */
   private async notifyAssignedOwner(
     impediment: { id: string; teamId: string; title: string; ownerId: string | null },
-    actorId: string
+    actorId: string,
   ): Promise<void> {
     if (!impediment.ownerId || impediment.ownerId === actorId) {
       return;
@@ -266,7 +268,7 @@ class ImpedimentService {
     id: string,
     teamId: string,
     userId: string,
-    updates: UpdateImpedimentInput
+    updates: UpdateImpedimentInput,
   ) {
     await this.assertTeamMember(teamId, userId);
 
@@ -312,7 +314,7 @@ class ImpedimentService {
             'errors:impediment.terminalResolutionRequired',
             {},
             400,
-            GATE_CODES.IMPEDIMENT_TERMINAL_RESOLUTION_REQUIRED
+            GATE_CODES.IMPEDIMENT_TERMINAL_RESOLUTION_REQUIRED,
           );
         }
 
@@ -379,10 +381,10 @@ class ImpedimentService {
       open: impediments.filter((i: { status: string }) => i.status === ImpedimentStatus.OPEN)
         .length,
       inProgress: impediments.filter(
-        (i: { status: string }) => i.status === ImpedimentStatus.IN_PROGRESS
+        (i: { status: string }) => i.status === ImpedimentStatus.IN_PROGRESS,
       ).length,
       resolved: impediments.filter(
-        (i: { status: string }) => i.status === ImpedimentStatus.RESOLVED
+        (i: { status: string }) => i.status === ImpedimentStatus.RESOLVED,
       ).length,
       closed: impediments.filter((i: { status: string }) => i.status === ImpedimentStatus.CLOSED)
         .length,
@@ -437,7 +439,7 @@ class ImpedimentService {
       }
 
       const ageDays = Math.floor(
-        (now.getTime() - impediment.createdAt.getTime()) / MILLISECONDS_PER_DAY
+        (now.getTime() - impediment.createdAt.getTime()) / MILLISECONDS_PER_DAY,
       );
 
       await notificationService.createLocalized({

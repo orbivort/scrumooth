@@ -1,4 +1,7 @@
 import React from 'react';
+import userEvent from '@testing-library/user-event';
+import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -7,11 +10,9 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-
 import { apiService } from '../../services';
 import { useTeamStore } from '../../store';
+
 import { SprintBacklogManager, type SprintBacklogManagerProps } from './SprintBacklogManager';
 
 beforeAll(async () => {
@@ -110,7 +111,7 @@ describe('SprintBacklogManager', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByLabelText(i18nT('sprint:sprintBacklogManager.cancel'))
+          screen.getByLabelText(i18nT('sprint:sprintBacklogManager.cancel')),
         ).toBeInTheDocument();
       });
     });
@@ -163,7 +164,7 @@ describe('SprintBacklogManager', () => {
       // announced is marked rather than left to be found in the list.
       expect(screen.getByText('Feature A').closest('[data-highlighted]')).toHaveAttribute(
         'data-highlighted',
-        'true'
+        'true',
       );
     });
 
@@ -179,7 +180,7 @@ describe('SprintBacklogManager', () => {
 
     it('should leave every change unmarked when the named change is not in the list', async () => {
       const { container } = renderWithProviders(
-        <SprintBacklogManager {...defaultProps} highlightChangeId="change-not-listed" />
+        <SprintBacklogManager {...defaultProps} highlightChangeId="change-not-listed" />,
       );
 
       await waitFor(() => {
@@ -239,7 +240,7 @@ describe('SprintBacklogManager', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByLabelText(i18nT('sprint:sprintBacklogManager.cancel'))
+          screen.getByLabelText(i18nT('sprint:sprintBacklogManager.cancel')),
         ).toBeInTheDocument();
       });
 
@@ -454,7 +455,7 @@ describe('SprintBacklogManager', () => {
         (btn) =>
           btn.textContent?.includes('Return') ||
           btn.textContent?.includes('Remove') ||
-          btn.textContent?.includes('Confirm')
+          btn.textContent?.includes('Confirm'),
       );
       if (confirmButton) {
         await user.click(confirmButton);
@@ -655,7 +656,7 @@ describe('SprintBacklogManager', () => {
     it('should use fallback message when add PBI error has no details', async () => {
       const user = userEvent.setup();
       (apiService.addPBIToSprint as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network error')
+        new Error('Network error'),
       );
 
       renderWithProviders(<SprintBacklogManager {...defaultProps} />);
@@ -699,7 +700,7 @@ describe('SprintBacklogManager', () => {
         (btn) =>
           btn.textContent?.includes('Return') ||
           btn.textContent?.includes('Remove') ||
-          btn.textContent?.includes('Confirm')
+          btn.textContent?.includes('Confirm'),
       );
       if (confirmButton) {
         await user.click(confirmButton);
@@ -708,7 +709,7 @@ describe('SprintBacklogManager', () => {
 
     it('should handle sprint data fetch error', async () => {
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network error')
+        new Error('Network error'),
       );
 
       renderWithProviders(<SprintBacklogManager {...defaultProps} />);
@@ -732,7 +733,7 @@ describe('SprintBacklogManager', () => {
     it('should show loading in add modal', async () => {
       const user = userEvent.setup();
       (apiService.getAvailablePBIsForSprint as ReturnType<typeof vi.fn>).mockImplementation(
-        () => new Promise(() => {})
+        () => new Promise(() => {}),
       );
 
       renderWithProviders(<SprintBacklogManager {...defaultProps} />);
@@ -1057,10 +1058,10 @@ describe('SprintBacklogManager', () => {
       // before it can be confirmed.
       await user.type(
         screen.getByPlaceholderText('Why are you adding this item?'),
-        'New priority requirement'
+        'New priority requirement',
       );
       await user.click(
-        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports'))
+        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports')),
       );
 
       // Click the first "Add" button in the available items list
@@ -1072,7 +1073,7 @@ describe('SprintBacklogManager', () => {
           'sprint-1',
           'pbi-3',
           'New priority requirement',
-          'SUPPORTS_GOAL'
+          'SUPPORTS_GOAL',
         );
       });
 
@@ -1104,12 +1105,12 @@ describe('SprintBacklogManager', () => {
 
       await user.type(
         screen.getByPlaceholderText('Why are you adding this item?'),
-        'New priority requirement'
+        'New priority requirement',
       );
       expect(addButton).toBeDisabled();
 
       await user.click(
-        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports'))
+        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports')),
       );
       expect(addButton).toBeEnabled();
     });
@@ -1134,10 +1135,10 @@ describe('SprintBacklogManager', () => {
 
       await user.type(
         screen.getByPlaceholderText('Why are you adding this item?'),
-        'Scope grew mid-Sprint'
+        'Scope grew mid-Sprint',
       );
       await user.click(
-        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactEndangers'))
+        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactEndangers')),
       );
       await user.click(screen.getAllByRole('button', { name: 'Add' })[0]);
 
@@ -1146,7 +1147,7 @@ describe('SprintBacklogManager', () => {
           'sprint-1',
           'pbi-3',
           'Scope grew mid-Sprint',
-          'ENDANGERS_GOAL'
+          'ENDANGERS_GOAL',
         );
       });
 
@@ -1178,10 +1179,10 @@ describe('SprintBacklogManager', () => {
 
       await user.type(
         screen.getByPlaceholderText('Why are you adding this item?'),
-        'Supports the goal'
+        'Supports the goal',
       );
       await user.click(
-        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports'))
+        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports')),
       );
       await user.click(screen.getAllByRole('button', { name: 'Add' })[0]);
 
@@ -1190,8 +1191,8 @@ describe('SprintBacklogManager', () => {
           screen.getByText(
             i18nT('sprint:sprintBacklogManager.pbiAddedToSprint', {
               taskInfo: i18nT('sprint:sprintBacklogManager.withDraftTasks', { count: 2 }),
-            })
-          )
+            }),
+          ),
         ).toBeInTheDocument();
       });
 
@@ -1220,7 +1221,7 @@ describe('SprintBacklogManager', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint:sprintBacklogManager.awaitingProductOwner'))
+          screen.getByText(i18nT('sprint:sprintBacklogManager.awaitingProductOwner')),
         ).toBeInTheDocument();
       });
     });
@@ -1244,14 +1245,14 @@ describe('SprintBacklogManager', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint:sprintBacklogManager.awaitingProductOwner'))
+          screen.getByText(i18nT('sprint:sprintBacklogManager.awaitingProductOwner')),
         ).toBeInTheDocument();
       });
 
       expect(
         screen.queryByRole('button', {
           name: i18nT('sprint:sprintBacklogManager.approveChange'),
-        })
+        }),
       ).not.toBeInTheDocument();
     });
 
@@ -1279,22 +1280,22 @@ describe('SprintBacklogManager', () => {
       // A decided change keeps its audit trail visible: the outcome, its author and the moment.
       expect(
         await screen.findByText(
-          i18nT('sprint:sprintBacklogManager.approvedByName', { name: 'Jane Smith' })
-        )
+          i18nT('sprint:sprintBacklogManager.approvedByName', { name: 'Jane Smith' }),
+        ),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(new RegExp(i18nT('sprint:sprintBacklogManager.hoursAgo', { count: 1 })))
+        screen.getByText(new RegExp(i18nT('sprint:sprintBacklogManager.hoursAgo', { count: 1 }))),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
           i18nT('sprint:sprintBacklogManager.decisionNote', {
             note: 'Renegotiated the goal with the team',
-          })
-        )
+          }),
+        ),
       ).toBeInTheDocument();
       // The decision replaces the pending state.
       expect(
-        screen.queryByText(i18nT('sprint:sprintBacklogManager.awaitingProductOwner'))
+        screen.queryByText(i18nT('sprint:sprintBacklogManager.awaitingProductOwner')),
       ).not.toBeInTheDocument();
     });
 
@@ -1319,13 +1320,13 @@ describe('SprintBacklogManager', () => {
 
       expect(
         await screen.findByText(
-          i18nT('sprint:sprintBacklogManager.rejectedByName', { name: 'Jane Smith' })
-        )
+          i18nT('sprint:sprintBacklogManager.rejectedByName', { name: 'Jane Smith' }),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.queryByText(
-          i18nT('sprint:sprintBacklogManager.approvedByName', { name: 'Jane Smith' })
-        )
+          i18nT('sprint:sprintBacklogManager.approvedByName', { name: 'Jane Smith' }),
+        ),
       ).not.toBeInTheDocument();
     });
 
@@ -1348,12 +1349,12 @@ describe('SprintBacklogManager', () => {
 
       // No decision was required, so no approver is invented for it.
       expect(
-        await screen.findByText(i18nT('sprint:sprintBacklogManager.appliedToBacklog'))
+        await screen.findByText(i18nT('sprint:sprintBacklogManager.appliedToBacklog')),
       ).toBeInTheDocument();
       expect(
         screen.queryByText(
-          i18nT('sprint:sprintBacklogManager.approvedByName', { name: 'Jane Smith' })
-        )
+          i18nT('sprint:sprintBacklogManager.approvedByName', { name: 'Jane Smith' }),
+        ),
       ).not.toBeInTheDocument();
     });
 
@@ -1391,7 +1392,7 @@ describe('SprintBacklogManager', () => {
 
       // The goal restatement is pre-filled with the goal that was in force.
       const goalInput = await screen.findByLabelText(
-        i18nT('sprint:sprintBacklogManager.renegotiatedGoalLabel')
+        i18nT('sprint:sprintBacklogManager.renegotiatedGoalLabel'),
       );
       expect(goalInput).toHaveValue('Complete authentication');
 
@@ -1410,7 +1411,7 @@ describe('SprintBacklogManager', () => {
           expect.objectContaining({
             decision: 'APPROVE',
             sprintGoal: 'Ship the checkout flow',
-          })
+          }),
         );
       });
     });
@@ -1420,20 +1421,20 @@ describe('SprintBacklogManager', () => {
     const fillRemoveForm = async (user: ReturnType<typeof userEvent.setup>) => {
       await user.type(
         screen.getByPlaceholderText('Why are you removing this item?'),
-        'No longer needed'
+        'No longer needed',
       );
       await user.click(
-        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports'))
+        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports')),
       );
     };
 
     const fillAddForm = async (user: ReturnType<typeof userEvent.setup>) => {
       await user.type(
         screen.getByPlaceholderText('Why are you adding this item?'),
-        'New requirement'
+        'New requirement',
       );
       await user.click(
-        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports'))
+        screen.getByLabelText(i18nT('sprint:sprintBacklogManager.goalImpactSupports')),
       );
     };
 
@@ -1449,7 +1450,7 @@ describe('SprintBacklogManager', () => {
       await user.click(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintBacklogManager.returnToBacklogAction'),
-        })
+        }),
       );
 
       await waitFor(() => {
@@ -1458,7 +1459,7 @@ describe('SprintBacklogManager', () => {
           'pbi-1',
           'return_to_backlog',
           'No longer needed',
-          'SUPPORTS_GOAL'
+          'SUPPORTS_GOAL',
         );
       });
     });
@@ -1478,7 +1479,7 @@ describe('SprintBacklogManager', () => {
       await user.click(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintBacklogManager.returnToBacklogAction'),
-        })
+        }),
       );
 
       await waitFor(() => expect(apiService.removePBIFromSprint).toHaveBeenCalled());
@@ -1499,7 +1500,7 @@ describe('SprintBacklogManager', () => {
       await user.click(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintBacklogManager.returnToBacklogAction'),
-        })
+        }),
       );
 
       await waitFor(() => expect(apiService.removePBIFromSprint).toHaveBeenCalled());
@@ -1553,8 +1554,8 @@ describe('SprintBacklogManager', () => {
       fireEvent.click(overlay);
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('sprint:sprintBacklogManager.returnItemToBacklog'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('sprint:sprintBacklogManager.returnItemToBacklog')),
+        ).not.toBeInTheDocument(),
       );
 
       // Close control.
@@ -1564,8 +1565,8 @@ describe('SprintBacklogManager', () => {
       await user.click(closeButtons[closeButtons.length - 1]!);
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('sprint:sprintBacklogManager.returnItemToBacklog'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('sprint:sprintBacklogManager.returnItemToBacklog')),
+        ).not.toBeInTheDocument(),
       );
     });
   });
@@ -1611,8 +1612,8 @@ describe('SprintBacklogManager', () => {
 
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('sprint:sprintBacklogManager.reviewAddsItem'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('sprint:sprintBacklogManager.reviewAddsItem')),
+        ).not.toBeInTheDocument(),
       );
     });
 
@@ -1627,8 +1628,8 @@ describe('SprintBacklogManager', () => {
       fireEvent.click(overlay);
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('sprint:sprintBacklogManager.reviewAddsItem'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('sprint:sprintBacklogManager.reviewAddsItem')),
+        ).not.toBeInTheDocument(),
       );
 
       // Close control.
@@ -1638,15 +1639,15 @@ describe('SprintBacklogManager', () => {
       await user.click(closeButtons[closeButtons.length - 1]!);
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('sprint:sprintBacklogManager.reviewAddsItem'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('sprint:sprintBacklogManager.reviewAddsItem')),
+        ).not.toBeInTheDocument(),
       );
     });
 
     it('records a review note and reports a failed acknowledgement', async () => {
       const user = userEvent.setup();
       (apiService.acknowledgeSprintBacklogChange as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Refused.')
+        new Error('Refused.'),
       );
       renderWithProviders(<SprintBacklogManager {...defaultProps} />);
 
@@ -1654,7 +1655,7 @@ describe('SprintBacklogManager', () => {
 
       await user.type(
         screen.getByLabelText(i18nT('sprint:sprintBacklogManager.reviewNoteLabel')),
-        'Rejected: scope too large'
+        'Rejected: scope too large',
       );
 
       const confirmButtons = screen.getAllByRole('button', {
@@ -1666,7 +1667,7 @@ describe('SprintBacklogManager', () => {
         expect(apiService.acknowledgeSprintBacklogChange).toHaveBeenCalledWith(
           'sprint-1',
           'change-pending',
-          expect.objectContaining({ decision: 'REJECT' })
+          expect.objectContaining({ decision: 'REJECT' }),
         );
       });
     });
@@ -1681,7 +1682,7 @@ describe('SprintBacklogManager', () => {
 
       try {
         renderWithProviders(
-          <SprintBacklogManager {...defaultProps} highlightChangeId="change-1" />
+          <SprintBacklogManager {...defaultProps} highlightChangeId="change-1" />,
         );
 
         await waitFor(() => expect(screen.getByText('Feature A')).toBeInTheDocument());

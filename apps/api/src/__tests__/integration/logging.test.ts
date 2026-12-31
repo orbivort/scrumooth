@@ -1,13 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import request from 'supertest';
 import express from 'express';
+import type { Locale } from '@scrumooth/shared';
+
 import { contextMiddleware } from '../../middleware/context.middleware.js';
 import { requestId } from '../../middleware/requestId.middleware.js';
 import { getRequestContext, updateRequestContext } from '../../utils/requestContext.js';
 import { logger } from '../../utils/logger.js';
 import { localeResolver } from '../../middleware/locale.middleware.js';
 import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 vi.mock('../../utils/logger', () => ({
   logger: {
@@ -95,7 +96,7 @@ describe('Logging Integration', () => {
   describe('Concurrent Request Isolation', () => {
     it('should isolate context between concurrent requests', async () => {
       const requests = Array.from({ length: 5 }, (_, i) =>
-        request(app).get('/test-auth-context').set('X-Test-User', `user-${i}`)
+        request(app).get('/test-auth-context').set('X-Test-User', `user-${i}`),
       );
 
       const responses = await Promise.all(requests);
@@ -352,7 +353,7 @@ describe('i18n Locale Support', () => {
 
       // Make concurrent requests with different locales
       const requests = SUPPORTED_LOCALES.map((locale) =>
-        request(app).get('/concurrent-test').set(setLocaleHeader(locale))
+        request(app).get('/concurrent-test').set(setLocaleHeader(locale)),
       );
 
       const responses = await Promise.all(requests);

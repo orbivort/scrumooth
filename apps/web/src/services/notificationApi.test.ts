@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 import { notificationApi } from './notificationApi';
+
 import { apiService } from './index';
 
 vi.mock('./index', () => ({

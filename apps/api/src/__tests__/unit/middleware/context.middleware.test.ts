@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { Request, Response } from 'express';
+
 import { contextMiddleware } from '../../../middleware/context.middleware.js';
 import { getRequestContext } from '../../../utils/requestContext.js';
-import type { Request, Response } from 'express';
 
 describe('contextMiddleware', () => {
   let mockReq: Partial<Request>;

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getDailyScrum,
   getDailyScrums,
@@ -47,7 +48,7 @@ describe('DailyScrum Controller', () => {
       const mockScrum = { id: 'scrum-1', sprintId: 'sprint-123' };
 
       (dailyScrumService.getDailyScrum as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrum
+        mockScrum,
       );
 
       getDailyScrum(mockReq as never, mockRes as never, mockNext);
@@ -63,7 +64,7 @@ describe('DailyScrum Controller', () => {
       const mockScrum = { id: 'scrum-1', sprintId: 'sprint-123' };
 
       (dailyScrumService.getDailyScrum as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrum
+        mockScrum,
       );
 
       getDailyScrum(mockReq as never, mockRes as never, mockNext);
@@ -90,7 +91,7 @@ describe('DailyScrum Controller', () => {
       const mockScrums = [{ id: 'scrum-1' }, { id: 'scrum-2' }];
 
       (dailyScrumService.getDailyScrums as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrums
+        mockScrums,
       );
 
       getDailyScrums(mockReq as never, mockRes as never, mockNext);
@@ -105,7 +106,7 @@ describe('DailyScrum Controller', () => {
       const mockScrums = [{ id: 'scrum-1' }];
 
       (dailyScrumService.getDailyScrums as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrums
+        mockScrums,
       );
 
       getDailyScrums(mockReq as never, mockRes as never, mockNext);
@@ -177,7 +178,7 @@ describe('DailyScrum Controller', () => {
       const mockScrum = { id: 'scrum-1' };
 
       (dailyScrumService.createDailyScrum as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrum
+        mockScrum,
       );
 
       createDailyScrum(mockReq as never, mockRes as never, mockNext);
@@ -204,7 +205,7 @@ describe('DailyScrum Controller', () => {
       const mockScrum = { id: 'scrum-1' };
 
       (dailyScrumService.createDailyScrum as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrum
+        mockScrum,
       );
 
       createDailyScrum(mockReq as never, mockRes as never, mockNext);
@@ -235,7 +236,7 @@ describe('DailyScrum Controller', () => {
       const mockScrum = { id: 'scrum-1' };
 
       (dailyScrumService.createDailyScrum as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrum
+        mockScrum,
       );
 
       createDailyScrum(mockReq as never, mockRes as never, mockNext);
@@ -284,7 +285,7 @@ describe('DailyScrum Controller', () => {
       const mockScrum = { id: 'scrum-1' };
 
       (dailyScrumService.updateDailyScrum as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrum
+        mockScrum,
       );
 
       updateDailyScrum(mockReq as never, mockRes as never, mockNext);
@@ -306,7 +307,7 @@ describe('DailyScrum Controller', () => {
       const mockScrum = { id: 'scrum-1' };
 
       (dailyScrumService.updateDailyScrum as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        mockScrum
+        mockScrum,
       );
 
       updateDailyScrum(mockReq as never, mockRes as never, mockNext);
@@ -395,7 +396,7 @@ describe('DailyScrum Controller', () => {
       };
 
       (dailyScrumService.getParticipation as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        result
+        result,
       );
 
       getParticipation(mockReq as never, mockRes as never, mockNext);
@@ -415,7 +416,7 @@ describe('DailyScrum Controller', () => {
       expect(mockRes.json).toHaveBeenCalledWith(
         expect.objectContaining({
           data: { dailyScrum: null, participants: [], nonParticipants: [] },
-        })
+        }),
       );
     });
 
@@ -514,7 +515,7 @@ describe('DailyScrum Controller', () => {
       const result = { sentCount: 3, message: 'Signal sent' };
 
       (dailyScrumService.sendTeamSignal as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
-        result
+        result,
       );
 
       sendTeamSignal(mockReq as never, mockRes as never, mockNext);

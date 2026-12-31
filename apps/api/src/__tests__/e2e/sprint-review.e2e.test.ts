@@ -1,7 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
-import prisma from '../../utils/prisma.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -26,6 +24,9 @@ import {
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
 import { GATE_CODES } from '@scrumooth/shared';
+
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
 
 describe('E2E: Sprint Review Management', () => {
   const testEmails: string[] = [];
@@ -55,7 +56,7 @@ describe('E2E: Sprint Review Management', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Review Team ${uniqueTestId()}`;
@@ -74,7 +75,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -101,12 +102,12 @@ describe('E2E: Sprint Review Management', () => {
       const sprint1 = await createTestSprintInDb(
         team.id,
         `Sprint 1 ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const sprint2 = await createTestSprintInDb(
         team.id,
         `Sprint 2 ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const increment1 = await createTestIncrementInDb(sprint1.id, team.id);
@@ -125,7 +126,7 @@ describe('E2E: Sprint Review Management', () => {
 
       expect(response.body.success).toBe(true);
       expect(response.body.data.every((r: { sprintId: string }) => r.sprintId === sprint1.id)).toBe(
-        true
+        true,
       );
     });
 
@@ -202,7 +203,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -245,13 +246,13 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(
         sprint.id,
         team.id,
         'Test Increment',
-        'DELIVERED'
+        'DELIVERED',
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -282,7 +283,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -356,7 +357,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -409,7 +410,7 @@ describe('E2E: Sprint Review Management', () => {
         `Sprint ${uniqueTestId()}`,
         SPRINT_STATUSES.COMPLETED,
         new Date(now - 28 * day),
-        new Date(now - 14 * day)
+        new Date(now - 14 * day),
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -448,7 +449,7 @@ describe('E2E: Sprint Review Management', () => {
         `Sprint ${uniqueTestId()}`,
         SPRINT_STATUSES.COMPLETED,
         new Date(now - 28 * day),
-        new Date(now - 14 * day)
+        new Date(now - 14 * day),
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
       const review = await createTestSprintReviewInDb(sprint.id, team.id, increment.id, user.id);
@@ -476,7 +477,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -517,7 +518,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -558,7 +559,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -598,7 +599,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -628,7 +629,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -666,7 +667,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -718,7 +719,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -750,7 +751,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -782,7 +783,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -813,7 +814,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -822,7 +823,7 @@ describe('E2E: Sprint Review Management', () => {
           review.id,
           'Stakeholder',
           'Pending feedback',
-          'SUGGESTION'
+          'SUGGESTION',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -862,7 +863,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -871,7 +872,7 @@ describe('E2E: Sprint Review Management', () => {
           review.id,
           'Stakeholder',
           'Feedback to address',
-          'QUESTION'
+          'QUESTION',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -898,7 +899,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -931,7 +932,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -966,7 +967,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -998,7 +999,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -1006,7 +1007,7 @@ describe('E2E: Sprint Review Management', () => {
         const attendee = await createTestReviewAttendeeInDb(
           review.id,
           'Original Name',
-          'developers'
+          'developers',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -1037,7 +1038,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -1103,7 +1104,7 @@ describe('E2E: Sprint Review Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
         const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -1143,7 +1144,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -1174,7 +1175,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id, 'Test', 'DELIVERED');
 
@@ -1205,7 +1206,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -1242,7 +1243,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id, 'Test', 'DELIVERED');
 
@@ -1272,7 +1273,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id, 'Test', 'DELIVERED');
 
@@ -1302,7 +1303,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
 
@@ -1332,7 +1333,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
       const review = await createTestSprintReviewInDb(sprint.id, team.id, increment.id, user.id);
@@ -1359,7 +1360,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
       const review = await createTestSprintReviewInDb(sprint.id, team.id, increment.id, user.id);
@@ -1385,7 +1386,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
       const review = await createTestSprintReviewInDb(sprint.id, team.id, increment.id, user.id);
@@ -1421,7 +1422,7 @@ describe('E2E: Sprint Review Management', () => {
         `Sprint ${uniqueTestId()}`,
         SPRINT_STATUSES.COMPLETED,
         new Date(now - 28 * day),
-        new Date(now - 14 * day)
+        new Date(now - 14 * day),
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id, 'Delivered', 'DELIVERED');
       // `pending` adjustments are read from completed Reviews, so complete it up-front.
@@ -1431,7 +1432,7 @@ describe('E2E: Sprint Review Management', () => {
         increment.id,
         user.id,
         undefined,
-        'completed'
+        'completed',
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -1484,7 +1485,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
       const review = await createTestSprintReviewInDb(sprint.id, team.id, increment.id, user.id);
@@ -1533,7 +1534,7 @@ describe('E2E: Sprint Review Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const increment = await createTestIncrementInDb(sprint.id, team.id);
       const review = await createTestSprintReviewInDb(sprint.id, team.id, increment.id, user.id);

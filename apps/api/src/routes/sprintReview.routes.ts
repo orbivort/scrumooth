@@ -1,10 +1,15 @@
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as sprintReviewController from '../controllers/sprintReview.controller.js';
 import * as smDashboardController from '../controllers/smDashboard.controller.js';
 import * as productGoalSnapshotController from '../controllers/productGoalSnapshot.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -54,7 +59,7 @@ const updateReviewSchema = z.object({
         email: z.string().email().optional(),
         role: z.string(),
         attended: z.boolean(),
-      })
+      }),
     )
     .optional(),
   feedback: z
@@ -69,7 +74,7 @@ const updateReviewSchema = z.object({
         actionRequired: z.boolean().optional(),
         actionTaken: z.boolean().optional(),
         ownerId: z.string().uuid().nullable().optional(),
-      })
+      }),
     )
     .optional(),
   backlogAdjustments: z
@@ -82,7 +87,7 @@ const updateReviewSchema = z.object({
         pbiId: z.string().uuid().nullable().optional(),
         implemented: z.boolean().optional(),
         ownerId: z.string().uuid().nullable().optional(),
-      })
+      }),
     )
     .optional(),
 });
@@ -135,39 +140,39 @@ router.get('/', validateQuery(teamQuerySchema), sprintReviewController.getSprint
 router.get(
   '/adjustments/pending',
   validateQuery(z.object({ teamId: z.string().uuid('Invalid team ID') })),
-  sprintReviewController.getPendingAdjustments
+  sprintReviewController.getPendingAdjustments,
 );
 
 router.put(
   '/adjustments/:id/implement',
   validateParams(z.object({ id: z.string().uuid('Invalid adjustment ID') })),
-  sprintReviewController.markAdjustmentImplemented
+  sprintReviewController.markAdjustmentImplemented,
 );
 
 router.post(
   '/adjustments/:id/materialize',
   validateParams(z.object({ id: z.string().uuid('Invalid adjustment ID') })),
   validateBody(materializeAdjustmentSchema),
-  sprintReviewController.materializeAdjustment
+  sprintReviewController.materializeAdjustment,
 );
 
 router.put(
   '/adjustments/:id/link',
   validateParams(z.object({ id: z.string().uuid('Invalid adjustment ID') })),
   validateBody(linkAdjustmentSchema),
-  sprintReviewController.linkAdjustmentToPbi
+  sprintReviewController.linkAdjustmentToPbi,
 );
 
 router.get(
   '/feedback/pending',
   validateQuery(z.object({ teamId: z.string().uuid('Invalid team ID') })),
-  sprintReviewController.getPendingFeedback
+  sprintReviewController.getPendingFeedback,
 );
 
 router.put(
   '/feedback/:id/address',
   validateParams(z.object({ id: z.string().uuid('Invalid feedback ID') })),
-  sprintReviewController.markFeedbackAddressed
+  sprintReviewController.markFeedbackAddressed,
 );
 
 router.get('/:id', validateParams(reviewIdSchema), sprintReviewController.getSprintReviewById);
@@ -178,41 +183,41 @@ router.put(
   '/:id',
   validateParams(reviewIdSchema),
   validateBody(updateReviewSchema),
-  sprintReviewController.updateSprintReview
+  sprintReviewController.updateSprintReview,
 );
 
 router.post(
   '/:id/feedback',
   validateParams(reviewIdSchema),
   validateBody(addFeedbackSchema),
-  sprintReviewController.addStakeholderFeedback
+  sprintReviewController.addStakeholderFeedback,
 );
 
 router.post(
   '/:reviewId/attendees',
   validateParams(z.object({ reviewId: z.string().uuid('Invalid review ID') })),
   validateBody(addAttendeeSchema),
-  sprintReviewController.addAttendee
+  sprintReviewController.addAttendee,
 );
 
 router.put(
   '/attendees/:id',
   validateParams(z.object({ id: z.string().uuid('Invalid attendee ID') })),
   validateBody(updateAttendeeSchema),
-  sprintReviewController.updateAttendee
+  sprintReviewController.updateAttendee,
 );
 
 router.delete(
   '/attendees/:id',
   validateParams(z.object({ id: z.string().uuid('Invalid attendee ID') })),
-  sprintReviewController.deleteAttendee
+  sprintReviewController.deleteAttendee,
 );
 
 router.patch(
   '/:id/sm-notes',
   validateParams(reviewIdSchema),
   validateBody(z.object({ smNotes: z.string().max(5000).optional().default('') })),
-  smDashboardController.updateSprintReviewSmNotes
+  smDashboardController.updateSprintReviewSmNotes,
 );
 
 /**
@@ -223,14 +228,14 @@ router.patch(
 router.get(
   '/:id/sm-notes/revisions',
   validateParams(reviewIdSchema),
-  smDashboardController.getSprintReviewSmNotesRevisions
+  smDashboardController.getSprintReviewSmNotesRevisions,
 );
 
 // Product Goal integration at Sprint Review
 router.get(
   '/:id/product-goal',
   validateParams(reviewIdSchema),
-  productGoalSnapshotController.getProductGoalForReview
+  productGoalSnapshotController.getProductGoalForReview,
 );
 
 router.post(
@@ -248,10 +253,10 @@ router.post(
         (value) =>
           (value.assessment?.trim().length ?? 0) > 0 ||
           Object.keys(value.successMetricValues ?? {}).length > 0,
-        { message: 'errors:productGoal.snapshotEvidenceRequired' }
-      )
+        { message: 'errors:productGoal.snapshotEvidenceRequired' },
+      ),
   ),
-  productGoalSnapshotController.submitProductGoalAssessment
+  productGoalSnapshotController.submitProductGoalAssessment,
 );
 
 router.delete('/:id', validateParams(reviewIdSchema), sprintReviewController.deleteSprintReview);

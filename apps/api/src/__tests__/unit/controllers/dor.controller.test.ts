@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getDefinitionOfReady,
   updateDefinitionOfReady,
@@ -71,7 +72,7 @@ describe('DoR Controller', () => {
 
       expect(definitionOfReadyService.createDefaultDefinitionOfReady).toHaveBeenCalledWith(
         'team-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -130,7 +131,7 @@ describe('DoR Controller', () => {
       expect(definitionOfReadyService.updateDefinitionOfReady).toHaveBeenCalledWith(
         'team-123',
         mockReq.body.items,
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -300,7 +301,7 @@ describe('DoR Controller', () => {
       expect(definitionOfReadyService.verifyDoRForPBI).toHaveBeenCalledWith(
         'pbi-123',
         'user-123',
-        mockReq.body.verifications
+        mockReq.body.verifications,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -394,7 +395,7 @@ describe('DoR Controller', () => {
       ];
 
       (definitionOfReadyService.getDoRVerificationsForPBI as any).mockResolvedValue(
-        mockVerifications
+        mockVerifications,
       );
 
       getDoRVerificationsForPBI(mockReq as any, mockRes as any, mockNext);
@@ -405,7 +406,7 @@ describe('DoR Controller', () => {
       // the team is not in the path, so the service is where the rule can be applied.
       expect(definitionOfReadyService.getDoRVerificationsForPBI).toHaveBeenCalledWith(
         'pbi-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,

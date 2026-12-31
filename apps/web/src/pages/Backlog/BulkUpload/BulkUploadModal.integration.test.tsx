@@ -1,11 +1,11 @@
-import { screen, renderWithProviders, waitFor, fireEvent } from '../../../test-utils';
 import { describe, it, expect, beforeEach, beforeAll, vi, afterEach } from 'vitest';
 
-import { BulkUploadModal } from './BulkUploadModal';
+import { screen, renderWithProviders, waitFor, fireEvent, initTestI18n } from '../../../test-utils';
 import { apiService } from '../../../services';
 import { BacklogProvider } from '../context/BacklogContext';
-import { initTestI18n } from '../../../test-utils';
 import * as teamContextModule from '../../../contexts/TeamContext';
+
+import { BulkUploadModal } from './BulkUploadModal';
 
 vi.mock('../../../services', () => ({
   apiService: {
@@ -33,7 +33,7 @@ const renderBulkUploadModal = (props = {}) => {
         existingItems={[]}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 };
 
@@ -308,7 +308,7 @@ Feature A,Description A,MUST_HAVE,5`;
 
     it('should handle network error during upload', async () => {
       (apiService.bulkCreateProductBacklogItems as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network error')
+        new Error('Network error'),
       );
 
       const csvContent = `title,description,priority,storyPoints
@@ -350,7 +350,7 @@ Feature A,Description A,MUST_HAVE,5`;
               });
             }
           });
-        }
+        },
       );
 
       const csvContent = `title,description,priority,storyPoints
@@ -403,7 +403,7 @@ Feature A,Description A,MUST_HAVE,5`;
             success: true,
             data: { successful: 1, failed: 0, errors: [], createdItems: [] },
           };
-        }
+        },
       );
 
       const csvContent = `title,description,priority,storyPoints

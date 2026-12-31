@@ -3,14 +3,15 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import { setLocaleHeader, SUPPORTED_LOCALES, createI18nTestUser } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
 
@@ -19,7 +20,7 @@ describe('Increments Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -39,7 +40,7 @@ describe('Increments Integration Tests', () => {
 
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -72,7 +73,7 @@ describe('Increments Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -88,7 +89,7 @@ describe('Increments Integration Tests', () => {
   const createTestSprint = async (
     teamId: string,
     name: string,
-    status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'COMPLETED'
+    status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'COMPLETED',
   ) => {
     const sprintId = generateUUIDv7();
     const startDate = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
@@ -113,7 +114,7 @@ describe('Increments Integration Tests', () => {
     teamId: string,
     name: string = 'Test Increment',
     status: 'DRAFT' | 'VERIFIED' | 'DELIVERED' | 'ARCHIVED' = 'DRAFT',
-    verification: { integrationVerified?: boolean; usabilityVerified?: boolean } = {}
+    verification: { integrationVerified?: boolean; usabilityVerified?: boolean } = {},
   ) => {
     const incrementId = generateUUIDv7();
     const increment = await prisma.increment.create({
@@ -843,7 +844,7 @@ describe('Increments Integration Tests', () => {
           sprint.id,
           team.id,
           'Already Delivered',
-          'DELIVERED'
+          'DELIVERED',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -976,7 +977,7 @@ describe('Increments Integration Tests', () => {
             sprint.id,
             team.id,
             `Increment ${locale}`,
-            'DRAFT'
+            'DRAFT',
           );
 
           const cookies = await loginAndGetCookies(email);

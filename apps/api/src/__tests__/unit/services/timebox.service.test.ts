@@ -21,9 +21,10 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
+import type { TimeboxStatus } from '@scrumooth/shared';
+
 import prisma from '../../../utils/prisma.js';
 import { timeboxService } from '../../../services/timebox.service.js';
-import type { TimeboxStatus } from '@scrumooth/shared';
 
 const p = prisma as unknown as {
   timebox: {
@@ -56,7 +57,7 @@ const makeRow = (
     concludedAt: Date | null;
     concludedElapsedMs: number | null;
     version: number;
-  }> = {}
+  }> = {},
 ) => ({
   id: 'tb-1',
   teamId: 'team-1',
@@ -220,7 +221,7 @@ describe('timeboxService', () => {
 
     it('returns accumulatedMs only when RUNNING but startedAt is null', async () => {
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ status: 'RUNNING', startedAt: null, accumulatedMs: 7000 })
+        makeRow({ status: 'RUNNING', startedAt: null, accumulatedMs: 7000 }),
       );
 
       const result = await timeboxService.getTimebox(baseKey);
@@ -235,7 +236,7 @@ describe('timeboxService', () => {
 
       const startedAt = new Date(now - 3000); // started 3s ago
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ status: 'RUNNING', startedAt, accumulatedMs: 2000 })
+        makeRow({ status: 'RUNNING', startedAt, accumulatedMs: 2000 }),
       );
 
       const result = await timeboxService.getTimebox(baseKey);
@@ -262,7 +263,7 @@ describe('timeboxService', () => {
       const end = new Date('2026-08-15T00:00:00.000Z'); // 14 days => 2 weeks
       p.sprint.findUnique.mockResolvedValue({ startDate: start, endDate: end });
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ eventType: 'sprintPlanning', sprintId: 'sprint-1' })
+        makeRow({ eventType: 'sprintPlanning', sprintId: 'sprint-1' }),
       );
 
       const result = await timeboxService.getTimebox({
@@ -284,7 +285,7 @@ describe('timeboxService', () => {
         endDate: end,
       });
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ eventType: 'retrospective', sprintId: 'gen-1' })
+        makeRow({ eventType: 'retrospective', sprintId: 'gen-1' }),
       );
 
       const result = await timeboxService.getTimebox({
@@ -302,7 +303,7 @@ describe('timeboxService', () => {
       const end = new Date('2026-12-01T00:00:00.000Z'); // far longer than 4 weeks
       p.sprint.findUnique.mockResolvedValue({ startDate: start, endDate: end });
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ eventType: 'sprintReview', sprintId: 'sprint-1' })
+        makeRow({ eventType: 'sprintReview', sprintId: 'sprint-1' }),
       );
 
       const result = await timeboxService.getTimebox({
@@ -319,7 +320,7 @@ describe('timeboxService', () => {
       p.sprint.findUnique.mockResolvedValue(null);
       p.generatedSprint.findUnique.mockResolvedValue(null);
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ eventType: 'sprintPlanning', sprintId: 'unknown' })
+        makeRow({ eventType: 'sprintPlanning', sprintId: 'unknown' }),
       );
 
       const result = await timeboxService.getTimebox({
@@ -335,7 +336,7 @@ describe('timeboxService', () => {
     it('falls back to default 4 weeks when sprint has no date range', async () => {
       p.sprint.findUnique.mockResolvedValue({ startDate: null, endDate: null });
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ eventType: 'sprintPlanning', sprintId: 'sprint-1' })
+        makeRow({ eventType: 'sprintPlanning', sprintId: 'sprint-1' }),
       );
 
       const result = await timeboxService.getTimebox({
@@ -352,7 +353,7 @@ describe('timeboxService', () => {
       const end = new Date('2026-08-02T00:00:00.000Z'); // 1 day
       p.sprint.findUnique.mockResolvedValue({ startDate: start, endDate: end });
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ eventType: 'sprintPlanning', sprintId: 'sprint-1' })
+        makeRow({ eventType: 'sprintPlanning', sprintId: 'sprint-1' }),
       );
 
       const result = await timeboxService.getTimebox({
@@ -413,7 +414,7 @@ describe('timeboxService', () => {
       const startedAt = new Date(now - 4000);
 
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ status: 'RUNNING', startedAt, accumulatedMs: 1000 })
+        makeRow({ status: 'RUNNING', startedAt, accumulatedMs: 1000 }),
       );
       const updated = makeRow({
         status: 'PAUSED',
@@ -457,7 +458,7 @@ describe('timeboxService', () => {
   describe('reset', () => {
     it('returns the timebox to IDLE with zeroed counters', async () => {
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ status: 'PAUSED', accumulatedMs: 12345, version: 4 })
+        makeRow({ status: 'PAUSED', accumulatedMs: 12345, version: 4 }),
       );
       const updated = makeRow({
         status: 'IDLE',
@@ -498,7 +499,7 @@ describe('timeboxService', () => {
       const startedAt = new Date(now - 6000);
 
       p.timebox.findFirst.mockResolvedValue(
-        makeRow({ status: 'RUNNING', startedAt, accumulatedMs: 0 })
+        makeRow({ status: 'RUNNING', startedAt, accumulatedMs: 0 }),
       );
       const updated = makeRow({
         status: 'PAUSED',

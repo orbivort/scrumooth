@@ -148,7 +148,7 @@ const createLogEntry = (
   level: LogLevel,
   message: string,
   context?: LogContext,
-  data?: Record<string, unknown>
+  data?: Record<string, unknown>,
 ): StructuredLogEntry => {
   return {
     timestamp: new Date().toISOString(),
@@ -213,13 +213,13 @@ export interface Logger {
     level: LogLevel,
     message: string,
     context?: LogContext,
-    data?: Record<string, unknown>
+    data?: Record<string, unknown>,
   ) => void;
   getStructuredEntry: (
     level: LogLevel,
     message: string,
     context?: LogContext,
-    data?: Record<string, unknown>
+    data?: Record<string, unknown>,
   ) => StructuredLogEntry;
 }
 
@@ -229,7 +229,7 @@ const createLogger = (): Logger => {
     level: LogLevel,
     message: string,
     context?: LogContext,
-    data?: Record<string, unknown>
+    data?: Record<string, unknown>,
   ): void => {
     if (!shouldLog(level)) {
       return;

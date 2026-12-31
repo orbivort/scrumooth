@@ -100,10 +100,10 @@ export function hasAnyRole(userRole: string | null, roles?: string[]): boolean {
  */
 export function isNavItemActive(pathname: string, item: NavItem): boolean {
   const candidates = [item.path, ...(item.activePrefixes ?? [])].sort(
-    (left, right) => right.length - left.length
+    (left, right) => right.length - left.length,
   );
   return candidates.some(
-    (candidate) => pathname === candidate || pathname.startsWith(`${candidate}/`)
+    (candidate) => pathname === candidate || pathname.startsWith(`${candidate}/`),
   );
 }
 
@@ -230,7 +230,7 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
 
 export function getFilteredSettingsGroups(
   groups: SettingsGroup[],
-  userRole: string | null
+  userRole: string | null,
 ): SettingsGroup[] {
   return groups
     .map((group) => ({
@@ -242,7 +242,7 @@ export function getFilteredSettingsGroups(
 
 export function getFilteredNavSections(
   sections: NavSection[],
-  userRole: string | null
+  userRole: string | null,
 ): NavSection[] {
   return sections
     .map((section) => ({

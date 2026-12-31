@@ -6,10 +6,20 @@
 // and therefore needs someone with organizational authority. This service is that register: it is
 // readable by the team, written by its Scrum Master, and it keeps the actions taken with
 // stakeholders so the work of removing a barrier is inspectable rather than asserted.
+import {
+  DEFAULT_IMPEDIMENT_PRIORITY,
+  GATE_CODES,
+  daysUntil,
+  isBarrierOverdue,
+  summarizeBarriers,
+  wholeDaysBetween,
+  type BarrierPriority,
+  type BarrierStats,
+} from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
-import { NotificationService } from './notification.service.js';
 import {
   AuditEventTypes,
   AuditActions,
@@ -24,17 +34,9 @@ import {
   type UserRole,
   type Prisma,
 } from '../generated/prisma/client.js';
-import {
-  DEFAULT_IMPEDIMENT_PRIORITY,
-  GATE_CODES,
-  daysUntil,
-  isBarrierOverdue,
-  summarizeBarriers,
-  wholeDaysBetween,
-  type BarrierPriority,
-  type BarrierStats,
-} from '@scrumooth/shared';
 import { t as requestT } from '../i18n/requestT.js';
+
+import { NotificationService } from './notification.service.js';
 import {
   assertTeamMembership,
   assertTeamScrumMaster,
@@ -113,7 +115,7 @@ const formatAction = (
     createdAt: Date;
     updatedAt: Date;
   },
-  now: Date
+  now: Date,
 ) => ({
   id: action.id,
   barrierId: action.barrierId,
@@ -145,7 +147,7 @@ const formatBarrier = (
     updatedAt: Date;
     actions?: Parameters<typeof formatAction>[0][];
   } & BarrierRelations,
-  now: Date
+  now: Date,
 ) => ({
   id: barrier.id,
   teamId: barrier.teamId,
@@ -250,7 +252,7 @@ class OrganizationalBarrierService {
   /** Notify a barrier's owner that a barrier outside the team is now theirs to remove. */
   private async notifyOwner(
     barrier: { id: string; teamId: string; title: string; ownerId: string | null },
-    actorId: string
+    actorId: string,
   ): Promise<void> {
     if (!barrier.ownerId || barrier.ownerId === actorId) {
       return;
@@ -272,7 +274,7 @@ class OrganizationalBarrierService {
   async getBarriers(
     teamId: string,
     actorUserId: string | undefined,
-    filters: { status?: BarrierStatus; priority?: BarrierPriority } = {}
+    filters: { status?: BarrierStatus; priority?: BarrierPriority } = {},
   ) {
     await this.assertTeamMember(teamId, actorUserId);
 
@@ -356,7 +358,7 @@ class OrganizationalBarrierService {
       AuditActions.CREATE,
       AuditResults.SUCCESS,
       { type: 'ORGANIZATIONAL_BARRIER', id: barrier.id, name: barrier.title },
-      { teamId: barrier.teamId, priority: barrier.priority }
+      { teamId: barrier.teamId, priority: barrier.priority },
     );
 
     await this.notifyOwner(barrier, userId);
@@ -395,7 +397,7 @@ class OrganizationalBarrierService {
         'errors:organizationalBarrier.sourceNotOfTeam',
         {},
         403,
-        GATE_CODES.ORGANIZATIONAL_BARRIER_SOURCE_NOT_OF_TEAM
+        GATE_CODES.ORGANIZATIONAL_BARRIER_SOURCE_NOT_OF_TEAM,
       );
     }
 
@@ -407,7 +409,7 @@ class OrganizationalBarrierService {
         'errors:organizationalBarrier.alreadyEscalated',
         { title: impediment.escalatedBarrier.title },
         409,
-        GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED
+        GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED,
       );
     }
 
@@ -452,7 +454,7 @@ class OrganizationalBarrierService {
         AuditActions.CREATE,
         AuditResults.SUCCESS,
         { type: 'ORGANIZATIONAL_BARRIER_ESCALATION', id: barrier.id, name: barrier.title },
-        { teamId: barrier.teamId, impedimentId: impediment.id }
+        { teamId: barrier.teamId, impedimentId: impediment.id },
       );
 
       await this.notifyOwner(barrier, userId);
@@ -475,7 +477,7 @@ class OrganizationalBarrierService {
           'errors:organizationalBarrier.alreadyEscalated',
           { title: existing?.title ?? impediment.title },
           409,
-          GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED
+          GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED,
         );
       }
 
@@ -507,7 +509,7 @@ class OrganizationalBarrierService {
           'errors:organizationalBarrier.resolutionRequired',
           {},
           400,
-          GATE_CODES.ORGANIZATIONAL_BARRIER_RESOLUTION_REQUIRED
+          GATE_CODES.ORGANIZATIONAL_BARRIER_RESOLUTION_REQUIRED,
         );
       }
     }
@@ -544,7 +546,7 @@ class OrganizationalBarrierService {
         teamId: barrier.teamId,
         status: barrier.status,
         resolutionLength: barrier.resolution?.length ?? 0,
-      }
+      },
     );
 
     return formatBarrier(barrier, new Date());
@@ -563,7 +565,7 @@ class OrganizationalBarrierService {
       AuditActions.DELETE,
       AuditResults.SUCCESS,
       { type: 'ORGANIZATIONAL_BARRIER', id, name: existing.title },
-      { teamId: existing.teamId }
+      { teamId: existing.teamId },
     );
 
     return { id };
@@ -573,7 +575,7 @@ class OrganizationalBarrierService {
   async addAction(
     barrierId: string,
     userId: string | undefined,
-    data: { description: string; ownerId?: string | null; dueDate?: string | Date | null }
+    data: { description: string; ownerId?: string | null; dueDate?: string | Date | null },
   ) {
     const barrier = await this.findBarrierOrThrow(barrierId);
 
@@ -606,7 +608,7 @@ class OrganizationalBarrierService {
       status?: StakeholderActionStatus;
       ownerId?: string | null;
       dueDate?: string | Date | null;
-    }
+    },
   ) {
     const existing = await prisma.barrierStakeholderAction.findUnique({
       where: { id: actionId },

@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type { Request, Response } from 'express';
+
 import { versionMiddleware } from '../../../middleware/version.middleware.js';
 import { API_VERSIONS } from '../../../config/versions.js';
 import { BadRequestError } from '../../../utils/errors.js';
@@ -45,7 +46,7 @@ describe('Version Middleware', () => {
       expect(mockReq.apiVersion).toBe(API_VERSIONS.CURRENT);
       expect(mockRes.setHeader).toHaveBeenCalledWith(
         'X-API-Version',
-        API_VERSIONS.CURRENT.toString()
+        API_VERSIONS.CURRENT.toString(),
       );
       expect(mockNext).toHaveBeenCalled();
     });
@@ -99,7 +100,7 @@ describe('Version Middleware', () => {
     it('should add deprecation headers for deprecated versions', () => {
       (API_VERSIONS.VERSION_INFO[1] as { status: string }).status = 'deprecated';
       (API_VERSIONS.VERSION_INFO[1] as { sunsetDate: Date | null }).sunsetDate = new Date(
-        '2027-12-31'
+        '2027-12-31',
       );
       API_VERSIONS.DEPRECATED_VERSIONS.push(1);
 
@@ -134,7 +135,7 @@ describe('Version Middleware', () => {
 
       expect(mockRes.setHeader).toHaveBeenCalledWith(
         'Warning',
-        expect.stringContaining('will be sunset in')
+        expect.stringContaining('will be sunset in'),
       );
     });
 
@@ -152,7 +153,7 @@ describe('Version Middleware', () => {
 
       const calls = (mockRes.setHeader as ReturnType<typeof vi.fn>).mock.calls;
       const warningCalls = calls.filter(
-        (call: Array<unknown>) => typeof call[0] === 'string' && call[0] === 'Warning'
+        (call: Array<unknown>) => typeof call[0] === 'string' && call[0] === 'Warning',
       );
       expect(warningCalls).toHaveLength(0);
     });

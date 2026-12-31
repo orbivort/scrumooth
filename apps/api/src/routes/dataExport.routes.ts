@@ -1,6 +1,7 @@
 // Data Export Routes for GDPR Article 20 Compliance
 
 import { Router, type Router as RouterType } from 'express';
+
 import * as dataExportController from '../controllers/dataExport.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { validateBody, validateParams } from '../middleware/validation.middleware.js';
@@ -24,7 +25,7 @@ router.post(
   authenticate,
   authRateLimit, // 1 per hour
   validateBody(initiateExportSchema),
-  dataExportController.initiateExport
+  dataExportController.initiateExport,
 );
 
 /**
@@ -35,7 +36,7 @@ router.get(
   '/export-data/active',
   authenticate,
   apiRateLimit,
-  dataExportController.getActiveExports
+  dataExportController.getActiveExports,
 );
 
 /**
@@ -48,7 +49,7 @@ router.get(
   authenticate,
   apiRateLimit,
   validateParams(exportStatusSchema),
-  dataExportController.getExportStatus
+  dataExportController.getExportStatus,
 );
 
 /**
@@ -61,7 +62,7 @@ router.get(
   authenticate,
   apiRateLimit,
   validateParams(exportDownloadSchema),
-  dataExportController.downloadExport
+  dataExportController.downloadExport,
 );
 
 /**
@@ -73,7 +74,7 @@ router.delete(
   authenticate,
   apiRateLimit,
   validateParams(exportCancellationSchema),
-  dataExportController.cancelExport
+  dataExportController.cancelExport,
 );
 
 export default router;

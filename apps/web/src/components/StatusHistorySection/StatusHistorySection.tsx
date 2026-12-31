@@ -393,10 +393,10 @@ export const StatusHistorySection: React.FC<StatusHistorySectionProps> = ({
             <div className={styles['timeline']}>
               {history.map((item, index) => {
                 const fromStateName = getTranslatedStatusName(
-                  item.fromState?.displayName ?? item.fromState?.name
+                  item.fromState?.displayName ?? item.fromState?.name,
                 );
                 const toStateName = getTranslatedStatusName(
-                  item.toState?.displayName ?? item.toState?.name
+                  item.toState?.displayName ?? item.toState?.name,
                 );
                 const changerName = item.changer
                   ? `${item.changer.firstName} ${item.changer.lastName}`

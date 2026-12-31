@@ -15,12 +15,7 @@ import { useToast } from '@/hooks/useToast';
 import { useDebounce, useDebounceCallback } from '@/hooks/useDebounce';
 import { useTeamContext } from '@/contexts/TeamContext';
 import { logger } from '@/utils/logger';
-import type {
-  Team,
-  CreateTeamInput,
-  UpdateTeamInput,
-  TeamsResponse,
-} from '@/types/teamManagement.types';
+import type { Team, CreateTeamInput, UpdateTeamInput } from '@/types/teamManagement.types';
 import { ToastContainer } from '@/components/common/ToastContainer';
 import { ErrorBoundary } from '@/components/ErrorBoundary/ErrorBoundary';
 import { TEAM_LEADERSHIP_ROLES } from '@/config/navigation';
@@ -74,7 +69,7 @@ export const TeamManagement: React.FC = () => {
         next.delete(CREATE_PARAM);
         return next;
       },
-      { replace: true }
+      { replace: true },
     );
   }, [shouldOpenCreate, setSearchParams]);
 
@@ -88,11 +83,8 @@ export const TeamManagement: React.FC = () => {
   const updateTeamMutation = useUpdateTeam();
   const deleteTeamMutation = useDeleteTeam();
 
-  const teams = useMemo(
-    () => (teamsData?.data as TeamsResponse | undefined)?.teams ?? [],
-    [teamsData]
-  );
-  const pagination = (teamsData?.data as TeamsResponse | undefined)?.pagination ?? {
+  const teams = useMemo(() => teamsData?.data?.teams ?? [], [teamsData]);
+  const pagination = teamsData?.data?.pagination ?? {
     totalPages: 0,
     page: 1,
     pageSize: 20,
@@ -108,14 +100,14 @@ export const TeamManagement: React.FC = () => {
     (team: Team): boolean => {
       return canModifyTeam(team, currentUserRole);
     },
-    [currentUserRole]
+    [currentUserRole],
   );
 
   const canDeleteTeamCheck = useCallback(
     (team: Team): boolean => {
       return canModifyTeam(team, currentUserRole);
     },
-    [currentUserRole]
+    [currentUserRole],
   );
 
   const handleCreateTeam = useCallback(
@@ -144,7 +136,7 @@ export const TeamManagement: React.FC = () => {
         },
       });
     },
-    [createTeamMutation, success, toastError, refreshTeams, t]
+    [createTeamMutation, success, toastError, refreshTeams, t],
   );
 
   const handleUpdateTeam = useCallback(
@@ -187,10 +179,10 @@ export const TeamManagement: React.FC = () => {
             const err = error as Error;
             toastError(err.message || t('teamManagement.toast.teamUpdateFailed'));
           },
-        }
+        },
       );
     },
-    [updateTeamMutation, success, toastError, refreshTeams, teams, currentUserRole, t]
+    [updateTeamMutation, success, toastError, refreshTeams, teams, currentUserRole, t],
   );
 
   const handleDeleteTeam = useCallback(
@@ -250,7 +242,7 @@ export const TeamManagement: React.FC = () => {
         },
       });
     },
-    [deleteTeamMutation, success, toastError, refreshTeams, teams, currentUserRole, t]
+    [deleteTeamMutation, success, toastError, refreshTeams, teams, currentUserRole, t],
   );
 
   const handleEditClick = useCallback(
@@ -265,7 +257,7 @@ export const TeamManagement: React.FC = () => {
       setSelectedTeam(team);
       setIsEditModalOpen(true);
     },
-    [currentUserRole, toastError, t]
+    [currentUserRole, toastError, t],
   );
 
   const handleDeleteClick = useCallback(
@@ -282,7 +274,7 @@ export const TeamManagement: React.FC = () => {
       setDeleteError(null);
       setIsDeleteModalOpen(true);
     },
-    [currentUserRole, toastError, t]
+    [currentUserRole, toastError, t],
   );
 
   const handleRetry = useCallback(() => {
@@ -307,7 +299,7 @@ export const TeamManagement: React.FC = () => {
       // Debounce the actual search submission
       debouncedSetSearchParams(value);
     },
-    [debouncedSetSearchParams]
+    [debouncedSetSearchParams],
   );
 
   const handleClearSearch = useCallback(() => {

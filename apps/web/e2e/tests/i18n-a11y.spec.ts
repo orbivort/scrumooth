@@ -28,12 +28,12 @@ type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
  */
 async function switchLocale(
   page: import('@playwright/test').Page,
-  locale: SupportedLocale
+  locale: SupportedLocale,
 ): Promise<void> {
   await page.evaluate((loc) => {
     localStorage.setItem(
       'scrumooth.locale',
-      JSON.stringify({ state: { locale: loc }, version: 0 })
+      JSON.stringify({ state: { locale: loc }, version: 0 }),
     );
 
     const expires = new Date();
@@ -55,11 +55,11 @@ async function switchLocale(
  * lang and dir attribute rules.
  */
 async function getA11yViolations(
-  page: import('@playwright/test').Page
+  page: import('@playwright/test').Page,
 ): Promise<import('axe-core').Result[]> {
   const results = await new AxeBuilder({ page }).analyze();
   return results.violations.filter(
-    (violation) => violation.id.includes('lang') || violation.id.includes('dir')
+    (violation) => violation.id.includes('lang') || violation.id.includes('dir'),
   );
 }
 

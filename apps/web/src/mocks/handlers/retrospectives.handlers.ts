@@ -73,13 +73,13 @@ function visible(retro: SprintRetrospective): SprintRetrospective {
 
 function retroOwningAttendee(id: string): SprintRetrospective | undefined {
   return database().retrospectives.find((retro) =>
-    retro.attendees.some((attendee) => attendee.id === id)
+    retro.attendees.some((attendee) => attendee.id === id),
   );
 }
 
 function retroOwningActionItem(id: string): SprintRetrospective | undefined {
   return database().retrospectives.find((retro) =>
-    retro.actionItems.some((action) => action.id === id)
+    retro.actionItems.some((action) => action.id === id),
   );
 }
 
@@ -92,7 +92,7 @@ function actionItemOf(id: string): RetroActionItem | undefined {
 /** The Definition of Done owner a reflection set would change: the group's, or the team's own. */
 function dodOwnerFor(teamId: string): { kind: 'group' | 'team'; id: string } {
   const group = database().teamGroups.find((candidate) =>
-    candidate.teams.some((team) => team.id === teamId)
+    candidate.teams.some((team) => team.id === teamId),
   );
   return group ? { kind: 'group', id: group.id } : { kind: 'team', id: teamId };
 }
@@ -163,7 +163,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
     // none, so answering 404 here would invent a failure the product never
     // reports and turn the board's prerequisite check into a failed request.
     const retro = database().retrospectives.find(
-      (candidate) => candidate.sprintId === String(params.sprintId ?? '')
+      (candidate) => candidate.sprintId === String(params.sprintId ?? ''),
     );
     if (!retro) {
       return ok(null);
@@ -229,7 +229,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
     db.retrospectives = db.retrospectives.map((candidate) =>
       candidate.id === retro.id
         ? { ...candidate, attendees: candidate.attendees.filter((entry) => entry.id !== id) }
-        : candidate
+        : candidate,
     );
 
     return ok({ message: 'Attendee removed' });
@@ -258,7 +258,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
       if (!isMemberOf(user.id, retro.teamId)) {
         return gate(
           GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY,
-          'You are not a member of that team'
+          'You are not a member of that team',
         );
       }
 
@@ -275,7 +275,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
       action.addedToSprintBacklog = true;
 
       return accepted(action);
-    }
+    },
   ),
 
   http.post(
@@ -301,23 +301,23 @@ export const retrospectiveHandlers: RequestHandler[] = [
       if (!isMemberOf(user.id, retro.teamId)) {
         return gate(
           GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY,
-          'You are not a member of that team'
+          'You are not a member of that team',
         );
       }
       if (roleOf(user.id, retro.teamId) !== 'PRODUCT_OWNER') {
         return gate(
           GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
-          'Only the Product Owner orders the Product Backlog'
+          'Only the Product Owner orders the Product Backlog',
         );
       }
 
       const goal = database().productGoals.find(
-        (candidate) => candidate.teamId === retro.teamId && candidate.status === 'ACTIVE'
+        (candidate) => candidate.teamId === retro.teamId && candidate.status === 'ACTIVE',
       );
       if (!goal) {
         return gate(
           GATE_CODES.PRODUCT_GOAL_REQUIRED_FOR_BACKLOG,
-          'A new Product Backlog item needs an active Product Goal to serve'
+          'A new Product Backlog item needs an active Product Goal to serve',
         );
       }
 
@@ -345,7 +345,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
       action.addedToSprintBacklog = true;
 
       return created(action);
-    }
+    },
   ),
 
   http.get(apiUrl('/retrospectives/:id'), async ({ params }) => {
@@ -393,7 +393,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
     if (review?.status !== 'completed') {
       return gate(
         GATE_CODES.SPRINT_RETROSPECTIVE_REQUIRES_REVIEW,
-        'The Sprint Retrospective follows the Sprint Review: record the Review first'
+        'The Sprint Retrospective follows the Sprint Review: record the Review first',
       );
     }
     if (database().retrospectives.some((retro) => retro.sprintId === sprint.id)) {
@@ -449,7 +449,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
       if (review?.status !== 'completed') {
         return gate(
           GATE_CODES.SPRINT_RETROSPECTIVE_REQUIRES_REVIEW,
-          'The Sprint Retrospective concludes the Sprint, after its Review'
+          'The Sprint Retrospective concludes the Sprint, after its Review',
         );
       }
 
@@ -460,7 +460,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
         if (today < endDay) {
           return gate(
             GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE,
-            `This Sprint runs until ${endDay}; its Retrospective cannot conclude before then`
+            `This Sprint runs until ${endDay}; its Retrospective cannot conclude before then`,
           );
         }
       }
@@ -700,12 +700,12 @@ export const retrospectiveHandlers: RequestHandler[] = [
       if (!isMemberOf(user.id, retro.teamId)) {
         return gate(
           GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY,
-          'You are not a member of that team'
+          'You are not a member of that team',
         );
       }
 
       const action = retro.actionItems.find(
-        (candidate) => candidate.id === String(params.actionItemId ?? '')
+        (candidate) => candidate.id === String(params.actionItemId ?? ''),
       );
       if (!action) {
         return problems.notFound('Action item');
@@ -717,7 +717,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
       if (updates.addedToSprintBacklog === false && action.productBacklogItemId) {
         return gate(
           GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED,
-          'This improvement is already linked to a Product Backlog item, which is the evidence it was addressed'
+          'This improvement is already linked to a Product Backlog item, which is the evidence it was addressed',
         );
       }
 
@@ -728,7 +728,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
       });
 
       return accepted(action);
-    }
+    },
   ),
 
   http.delete(apiUrl('/retrospectives/:retroId/action-items/:actionItemId'), async ({ params }) => {
@@ -818,7 +818,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
     if (reflections.length === 0) {
       return gate(
         GATE_CODES.RETROSPECTIVE_DOD_CHANGES_MISSING,
-        'This Retrospective recorded no Definition of Done reflection to apply'
+        'This Retrospective recorded no Definition of Done reflection to apply',
       );
     }
 
@@ -837,14 +837,14 @@ export const retrospectiveHandlers: RequestHandler[] = [
             order: item.order,
             defaultKey: item.defaultKey,
           })),
-          reflections
+          reflections,
         ).map((item) => ({
           id: item.id,
           description: item.description,
           category: item.category ?? null,
           isActive: item.isActive,
           order: item.order,
-          defaultKey: item.defaultKey ?? null,
+          defaultKey: item.defaultKey,
         }));
 
         group.definitionOfDone = {
@@ -858,7 +858,7 @@ export const retrospectiveHandlers: RequestHandler[] = [
       }
     } else {
       const definition = database().definitionsOfDone.find(
-        (candidate) => candidate.teamId === retro.teamId
+        (candidate) => candidate.teamId === retro.teamId,
       );
       if (definition) {
         definition.items = applyReflections(definition.items, reflections);
@@ -914,7 +914,7 @@ interface EditableCriterion {
  */
 function applyReflections<T extends EditableCriterion>(
   items: readonly T[],
-  reflections: readonly DodReflection[]
+  reflections: readonly DodReflection[],
 ): T[] {
   const byId = new Map(items.map((item) => [item.id, { ...item }]));
   const additions: T[] = [];

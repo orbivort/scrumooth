@@ -21,7 +21,7 @@ function getFriendlyErrorMessage(error: unknown, defaultMessage: string, t: TFun
     if (error.message.includes('network') || error.message.includes('Network')) {
       return t(
         'accountDeletion.networkError',
-        'Network error. Please check your connection and try again.'
+        'Network error. Please check your connection and try again.',
       );
     }
     if (error.message.includes('timeout') || error.message.includes('Timeout')) {
@@ -53,7 +53,7 @@ export interface UseAccountDeletionReturn {
 
 export function useAccountDeletion(
   userMenuOpen: boolean,
-  onUserMenuClose?: () => void
+  onUserMenuClose?: () => void,
 ): UseAccountDeletionReturn {
   const { t } = useTranslation('common');
   const { logout } = useAuthStore();
@@ -61,7 +61,7 @@ export function useAccountDeletion(
 
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [deletionEligibility, setDeletionEligibility] = useState<DeletionEligibilityResult | null>(
-    null
+    null,
   );
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -87,7 +87,7 @@ export function useAccountDeletion(
         setIsLoadingEligibility(false);
       }
     },
-    [isLoadingEligibility, deletionEligibility]
+    [isLoadingEligibility, deletionEligibility],
   );
 
   const handleDeleteClick = useCallback(() => {
@@ -114,7 +114,7 @@ export function useAccountDeletion(
         } else {
           setDeleteError(
             response.error?.message ??
-              t('accountDeletion.deleteFailed', 'Failed to delete account. Please try again.')
+              t('accountDeletion.deleteFailed', 'Failed to delete account. Please try again.'),
           );
         }
       } catch (error) {
@@ -122,14 +122,14 @@ export function useAccountDeletion(
           getFriendlyErrorMessage(
             error,
             t('accountDeletion.deleteFailed', 'Failed to delete account. Please try again.'),
-            t
-          )
+            t,
+          ),
         );
       } finally {
         setIsDeleting(false);
       }
     },
-    [logout, navigate, onUserMenuClose, t]
+    [logout, navigate, onUserMenuClose, t],
   );
 
   const handleScheduleDeletion = useCallback(
@@ -145,7 +145,7 @@ export function useAccountDeletion(
         } else {
           setDeleteError(
             response.error?.message ??
-              t('accountDeletion.scheduleFailed', 'Failed to schedule deletion. Please try again.')
+              t('accountDeletion.scheduleFailed', 'Failed to schedule deletion. Please try again.'),
           );
         }
       } catch (error) {
@@ -153,14 +153,14 @@ export function useAccountDeletion(
           getFriendlyErrorMessage(
             error,
             t('accountDeletion.scheduleFailed', 'Failed to schedule deletion. Please try again.'),
-            t
-          )
+            t,
+          ),
         );
       } finally {
         setIsScheduling(false);
       }
     },
-    [fetchDeletionEligibility, t]
+    [fetchDeletionEligibility, t],
   );
 
   const handleCancelDeletion = useCallback(async () => {
@@ -175,7 +175,7 @@ export function useAccountDeletion(
       } else {
         setDeleteError(
           response.error?.message ??
-            t('accountDeletion.cancelFailed', 'Failed to cancel deletion. Please try again.')
+            t('accountDeletion.cancelFailed', 'Failed to cancel deletion. Please try again.'),
         );
       }
     } catch (error) {
@@ -183,8 +183,8 @@ export function useAccountDeletion(
         getFriendlyErrorMessage(
           error,
           t('accountDeletion.cancelFailed', 'Failed to cancel deletion. Please try again.'),
-          t
-        )
+          t,
+        ),
       );
     } finally {
       setIsCancelling(false);
@@ -211,7 +211,7 @@ export function useAccountDeletion(
         } else {
           setDeleteError(
             response.error?.message ??
-              t('accountDeletion.deleteFailed', 'Failed to delete account. Please try again.')
+              t('accountDeletion.deleteFailed', 'Failed to delete account. Please try again.'),
           );
         }
       } catch (error) {
@@ -219,14 +219,14 @@ export function useAccountDeletion(
           getFriendlyErrorMessage(
             error,
             t('accountDeletion.deleteFailed', 'Failed to delete account. Please try again.'),
-            t
-          )
+            t,
+          ),
         );
       } finally {
         setIsForceDeleting(false);
       }
     },
-    [logout, navigate, onUserMenuClose, t]
+    [logout, navigate, onUserMenuClose, t],
   );
 
   // Fetch eligibility when user menu opens

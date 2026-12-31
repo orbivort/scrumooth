@@ -28,7 +28,7 @@ import { MoSCoWPriority } from '../../../types';
 export const handleMoscowKeyDown = (
   e: React.KeyboardEvent,
   currentIndex: number,
-  onPriorityChange: (priority: MoSCoWPriority) => void
+  onPriorityChange: (priority: MoSCoWPriority) => void,
 ): void => {
   const priorities = Object.values(MoSCoWPriority);
   let newIndex: number;
@@ -40,7 +40,7 @@ export const handleMoscowKeyDown = (
       newIndex = (currentIndex + 1) % priorities.length;
       {
         const priority = priorities[newIndex];
-        if (priority) onPriorityChange(priority as MoSCoWPriority);
+        if (priority) onPriorityChange(priority);
       }
       break;
     case 'ArrowLeft':
@@ -49,21 +49,21 @@ export const handleMoscowKeyDown = (
       newIndex = (currentIndex - 1 + priorities.length) % priorities.length;
       {
         const priority = priorities[newIndex];
-        if (priority) onPriorityChange(priority as MoSCoWPriority);
+        if (priority) onPriorityChange(priority);
       }
       break;
     case 'Home':
       e.preventDefault();
       {
         const priority = priorities[0];
-        if (priority) onPriorityChange(priority as MoSCoWPriority);
+        if (priority) onPriorityChange(priority);
       }
       break;
     case 'End':
       e.preventDefault();
       {
         const priority = priorities[priorities.length - 1];
-        if (priority) onPriorityChange(priority as MoSCoWPriority);
+        if (priority) onPriorityChange(priority);
       }
       break;
     default:

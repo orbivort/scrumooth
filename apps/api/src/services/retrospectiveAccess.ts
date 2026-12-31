@@ -10,10 +10,12 @@
 // rule has to be answered identically from every entry point. Unlike the Increment predicate it
 // returns the caller's team role: the Retrospective must redact the Scrum Master's notes for
 // everyone else, and returning the role here keeps that from costing a second membership lookup.
-import prisma from '../utils/prisma.js';
-import { localizedError, NotFoundError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { GateCode } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { localizedError, NotFoundError } from '../utils/errors.js';
+
 import { isSmNotesScrumMasterRole } from './smNotesAccess.js';
 
 /** Why a Retrospective request was refused, in the caller's own gate vocabulary. */
@@ -62,7 +64,7 @@ export const isRetrospectiveScrumMaster = isSmNotesScrumMasterRole;
 export const assertRetrospectiveTeamMember = async (
   userId: string | undefined,
   teamId: string,
-  refusal: RetrospectiveRefusal = RETROSPECTIVE_TEAM_REFUSAL
+  refusal: RetrospectiveRefusal = RETROSPECTIVE_TEAM_REFUSAL,
 ): Promise<RetrospectiveMembership> => {
   if (!userId) {
     throw localizedError('errors:unauthorized', {}, 403, refusal.gateCode);
@@ -91,7 +93,7 @@ export const assertRetrospectiveTeamMember = async (
  */
 export const assertRetrospectiveAccess = async (
   userId: string | undefined,
-  retrospectiveId: string
+  retrospectiveId: string,
 ): Promise<RetrospectiveMembership> => {
   const retrospective = await prisma.sprintRetrospective.findUnique({
     where: { id: retrospectiveId },

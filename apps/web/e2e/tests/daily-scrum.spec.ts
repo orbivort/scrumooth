@@ -71,7 +71,7 @@ test.describe('Daily Scrum Page', () => {
       await page.waitForLoadState('domcontentloaded');
       const prevButton = page
         .locator(
-          'button[aria-label*="previous" i], button[aria-label*="prev" i], button:has-text("<")'
+          'button[aria-label*="previous" i], button[aria-label*="prev" i], button:has-text("<")',
         )
         .first();
       if (await prevButton.isVisible().catch(() => false)) {

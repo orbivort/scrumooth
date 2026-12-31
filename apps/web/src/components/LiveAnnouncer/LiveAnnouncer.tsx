@@ -132,7 +132,7 @@ export function AnnouncerProvider({
       announce,
       announcer: announcerRef.current,
     }),
-    [announce]
+    [announce],
   );
 
   return <AnnouncerContext.Provider value={contextValue}>{children}</AnnouncerContext.Provider>;

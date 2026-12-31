@@ -20,8 +20,8 @@ describe('Accessibility Tests', () => {
             { className: 'modal-content' },
             React.createElement('h2', { id: 'modal-title' }, 'Test Modal'),
             React.createElement('p', null, 'Modal content'),
-            React.createElement('button', null, 'Close')
-          )
+            React.createElement('button', null, 'Close'),
+          ),
         );
 
       const { container } = render(React.createElement(Modal));
@@ -41,7 +41,7 @@ describe('Accessibility Tests', () => {
             'data-testid': 'modal',
           },
           React.createElement('h2', { id: 'modal-title' }, 'Test Modal'),
-          React.createElement('button', null, 'Action')
+          React.createElement('button', null, 'Action'),
         );
 
       render(React.createElement(Modal));
@@ -63,8 +63,8 @@ describe('Accessibility Tests', () => {
             null,
             React.createElement('label', { htmlFor: 'name' }, 'Name'),
             React.createElement('input', { id: 'name', type: 'text', 'aria-required': 'true' }),
-            React.createElement('button', { type: 'submit' }, 'Submit')
-          )
+            React.createElement('button', { type: 'submit' }, 'Submit'),
+          ),
         );
 
       const { container } = render(React.createElement(FormModal));
@@ -82,7 +82,7 @@ describe('Accessibility Tests', () => {
           null,
           React.createElement('button', { 'aria-label': 'Close dialog' }, '×'),
           React.createElement('button', { 'aria-label': 'Save changes' }, 'Save'),
-          React.createElement('button', { 'aria-label': 'Cancel and close' }, 'Cancel')
+          React.createElement('button', { 'aria-label': 'Cancel and close' }, 'Cancel'),
         );
 
       const { container } = render(React.createElement(ButtonGroup));
@@ -104,7 +104,7 @@ describe('Accessibility Tests', () => {
             'aria-valuemax': 100,
             'aria-label': 'Sprint completion',
           },
-          React.createElement('div', { style: { width: '50%' } })
+          React.createElement('div', { style: { width: '50%' } }),
         );
 
       const { container } = render(React.createElement(ProgressBar));
@@ -120,7 +120,7 @@ describe('Accessibility Tests', () => {
         React.createElement(
           'div',
           { role: 'alert', 'aria-live': 'assertive' },
-          'Error: Something went wrong'
+          'Error: Something went wrong',
         );
 
       const { container } = render(React.createElement(AlertMessage));
@@ -149,13 +149,13 @@ describe('Accessibility Tests', () => {
           React.createElement(
             'a',
             { href: '#main-content', className: 'skip-link' },
-            'Skip to main content'
+            'Skip to main content',
           ),
           React.createElement(
             'main',
             { id: 'main-content' },
-            React.createElement('h1', null, 'Main Content')
-          )
+            React.createElement('h1', null, 'Main Content'),
+          ),
         );
 
       const { container } = render(React.createElement(SkipLinkExample));
@@ -180,8 +180,8 @@ describe('Accessibility Tests', () => {
             },
             React.createElement('h4', null, 'Implement feature'),
             React.createElement('span', null, 'In Progress'),
-            React.createElement('span', null, 'John Doe')
-          )
+            React.createElement('span', null, 'John Doe'),
+          ),
         );
 
       const { container } = render(React.createElement(TaskList));

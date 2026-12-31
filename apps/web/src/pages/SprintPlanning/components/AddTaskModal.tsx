@@ -105,7 +105,7 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
 
       if (event.key === 'Tab') {
         const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
 
         if (!focusableElements || focusableElements.length === 0) return;
@@ -171,7 +171,7 @@ export const AddTaskModal: React.FC<AddTaskModalProps> = ({
         assigneeId,
       });
     },
-    [title, estimatedHours, assigneeId, onSubmit, t]
+    [title, estimatedHours, assigneeId, onSubmit, t],
   );
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

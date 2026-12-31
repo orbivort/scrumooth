@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   createHealthCheck,
   submitResponses,
@@ -47,7 +48,7 @@ describe('Team Health Check Controller', () => {
       expect(teamHealthCheckService.createHealthCheck).toHaveBeenCalledWith(
         'team-123',
         'sprint-456',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -70,7 +71,7 @@ describe('Team Health Check Controller', () => {
       expect(teamHealthCheckService.createHealthCheck).toHaveBeenCalledWith(
         'team-789',
         undefined,
-        undefined
+        undefined,
       );
       expect(mockRes._status).toBe(201);
     });
@@ -117,7 +118,7 @@ describe('Team Health Check Controller', () => {
       expect(teamHealthCheckService.submitResponses).toHaveBeenCalledWith(
         'user-123',
         'hc-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -140,7 +141,7 @@ describe('Team Health Check Controller', () => {
       expect(teamHealthCheckService.submitResponses).toHaveBeenCalledWith(
         '',
         'hc-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
     });
@@ -286,7 +287,7 @@ describe('Team Health Check Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(teamHealthCheckService.getLatestStatusForTeam).toHaveBeenCalledWith(
         'team-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -305,7 +306,7 @@ describe('Team Health Check Controller', () => {
 
       expect(teamHealthCheckService.getLatestStatusForTeam).toHaveBeenCalledWith(
         'team-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,

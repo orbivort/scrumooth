@@ -37,7 +37,7 @@ const TEAM = TEAM_SEEDS[0];
 /** The account holding a role in that team, or a failure that names the gap. */
 function accountWithRole(role: 'SCRUM_MASTER'): { email: string; password: string } {
   const membership = MEMBERSHIP_SEEDS.find(
-    (candidate) => candidate.teamId === TEAM?.id && candidate.role === role
+    (candidate) => candidate.teamId === TEAM?.id && candidate.role === role,
   );
   const person = PEOPLE_SEEDS.find((candidate) => candidate.id === membership?.userId);
   if (!person) {
@@ -114,7 +114,7 @@ test.describe('Team Definition — in-page navigation', () => {
 
         expect(
           Math.round(heading),
-          `${sectionId}: heading at ${Math.round(heading)}, chrome ends at ${chromeBottom}`
+          `${sectionId}: heading at ${Math.round(heading)}, chrome ends at ${chromeBottom}`,
         ).toBeGreaterThanOrEqual(chromeBottom);
       });
     }
@@ -203,7 +203,9 @@ test.describe('Team Definition — in-page navigation', () => {
     // team shares its product with the other teams in its group, so the statement names the group.
     await expect(page.getByText(/Shared with North-South Rail Platform/)).toBeVisible();
     await expect(
-      page.getByText('The Definition of Done every team in North-South Rail Platform complies with')
+      page.getByText(
+        'The Definition of Done every team in North-South Rail Platform complies with',
+      ),
     ).toBeHidden();
 
     const trigger = page.getByRole('button', { name: 'Review the shared agreement' });
@@ -214,7 +216,9 @@ test.describe('Team Definition — in-page navigation', () => {
 
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await expect(
-      page.getByText('The Definition of Done every team in North-South Rail Platform complies with')
+      page.getByText(
+        'The Definition of Done every team in North-South Rail Platform complies with',
+      ),
     ).toBeVisible();
     await expect(page.getByText(/Shared with North-South Rail Platform/)).toBeVisible();
   });

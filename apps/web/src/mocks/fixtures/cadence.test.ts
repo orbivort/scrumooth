@@ -73,7 +73,7 @@ describe('the Sprint calendar', () => {
   it('lays out the year the generator lays out', () => {
     for (const calendar of CALENDARS) {
       const windows = sprintWindowsFor(2026, calendar.cadence).map(
-        (window) => [window.startDate, window.endDate] as const
+        (window) => [window.startDate, window.endDate] as const,
       );
 
       expect(windows, calendar.cadence).toEqual(calendar.windows);
@@ -85,7 +85,7 @@ describe('the Sprint calendar', () => {
       const numbers = sprintWindowsFor(2026, calendar.cadence).map((window) => window.number);
 
       expect(numbers, calendar.cadence).toEqual(
-        Array.from({ length: calendar.windows.length }, (_unused, index) => index + 1)
+        Array.from({ length: calendar.windows.length }, (_unused, index) => index + 1),
       );
     }
   });
@@ -102,14 +102,14 @@ describe('the Sprint calendar', () => {
   it('writes the name the generator writes', () => {
     // The example the frontend's own type documents as the contract.
     expect(sprintWindowsFor(2026, 'TWO_WEEKS')[0]?.name).toBe(
-      'Sprint-2w-2601 (2026-01-05 – 2026-01-16)'
+      'Sprint-2w-2601 (2026-01-05 – 2026-01-16)',
     );
     // Cindra's and Pell's running Sprints, which the demo's seeds are cut from.
     expect(sprintWindowsFor(2026, 'THREE_WEEKS')[12]?.name).toBe(
-      'Sprint-3w-2613 (2026-09-14 – 2026-10-02)'
+      'Sprint-3w-2613 (2026-09-14 – 2026-10-02)',
     );
     expect(sprintWindowsFor(2026, 'FOUR_WEEKS')[9]?.name).toBe(
-      'Sprint-4w-2610 (2026-09-14 – 2026-10-09)'
+      'Sprint-4w-2610 (2026-09-14 – 2026-10-09)',
     );
   });
 
@@ -122,7 +122,7 @@ describe('the Sprint calendar', () => {
 
   it('reads the sequence and the year off the name it writes', () => {
     expect(sprintName('ONE_WEEK', 2026, 7, '2026-02-16', '2026-02-20')).toBe(
-      'Sprint-1w-2607 (2026-02-16 – 2026-02-20)'
+      'Sprint-1w-2607 (2026-02-16 – 2026-02-20)',
     );
     // Past 99 the sequence grows rather than wrapping, as the generator's does.
     expect(sprintName('TWO_WEEKS', 2026, 104, '2026-02-16', '2026-02-27')).toContain('26104 (');

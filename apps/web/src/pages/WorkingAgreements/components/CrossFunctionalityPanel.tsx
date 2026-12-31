@@ -67,7 +67,7 @@ export const CrossFunctionalityPanel: React.FC<CrossFunctionalityPanelProps> = (
 
   const updateSkill = useCallback((index: number, patch: Partial<SkillDraft>) => {
     setSkills((previous) =>
-      previous.map((skill, position) => (position === index ? { ...skill, ...patch } : skill))
+      previous.map((skill, position) => (position === index ? { ...skill, ...patch } : skill)),
     );
     setError(null);
   }, []);

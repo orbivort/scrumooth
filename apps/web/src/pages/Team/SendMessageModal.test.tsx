@@ -1,10 +1,11 @@
 import React from 'react';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { vi, beforeAll } from 'vitest';
 
-import { SendMessageModal } from './SendMessageModal';
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { notificationApi } from '../../services/notificationApi';
 import { MAX_MESSAGE_LENGTH } from '../../utils/constants';
+
+import { SendMessageModal } from './SendMessageModal';
 
 // Mock notificationApi
 vi.mock('../../services/notificationApi', () => ({
@@ -55,7 +56,7 @@ describe('SendMessageModal', () => {
 
       expect(screen.getByRole('heading', { name: 'Send Message' })).toBeInTheDocument();
       expect(
-        screen.getByText((content) => content.includes('To: John Doe (john@example.com)'))
+        screen.getByText((content) => content.includes('To: John Doe (john@example.com)')),
       ).toBeInTheDocument();
     });
 
@@ -144,7 +145,7 @@ describe('SendMessageModal', () => {
       fireEvent.submit(form!);
 
       expect(
-        screen.getByText(`Message must be less than ${MAX_MESSAGE_LENGTH} characters.`)
+        screen.getByText(`Message must be less than ${MAX_MESSAGE_LENGTH} characters.`),
       ).toBeInTheDocument();
     });
   });
@@ -175,7 +176,7 @@ describe('SendMessageModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Recipient not found. The user may have been removed.')
+          screen.getByText('Recipient not found. The user may have been removed.'),
         ).toBeInTheDocument();
       });
     });
@@ -193,14 +194,14 @@ describe('SendMessageModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('You do not have permission to send messages to this user.')
+          screen.getByText('You do not have permission to send messages to this user.'),
         ).toBeInTheDocument();
       });
     });
 
     test('should show network error on connection failure', async () => {
       vi.mocked(notificationApi.sendDirectMessage).mockRejectedValue(
-        new Error('Network connection lost')
+        new Error('Network connection lost'),
       );
       const { render } = setup();
       render();
@@ -213,14 +214,14 @@ describe('SendMessageModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Network error. Please check your connection and try again.')
+          screen.getByText('Network error. Please check your connection and try again.'),
         ).toBeInTheDocument();
       });
     });
 
     test('should show generic error for unknown errors', async () => {
       vi.mocked(notificationApi.sendDirectMessage).mockRejectedValue(
-        new Error('Internal server error')
+        new Error('Internal server error'),
       );
       const { render } = setup();
       render();
@@ -233,7 +234,7 @@ describe('SendMessageModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Failed to send message. Please try again later.')
+          screen.getByText('Failed to send message. Please try again later.'),
         ).toBeInTheDocument();
       });
     });

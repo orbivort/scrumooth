@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getImpediments,
   getImpedimentById,
@@ -201,7 +202,7 @@ describe('Impediment Controller', () => {
 
       expect(mockNext).toHaveBeenCalledWith(expect.any(BadRequestError));
       expect((mockNext.mock.calls[0] as any)[0].message).toBe(
-        'teamId, title, and description are required'
+        'teamId, title, and description are required',
       );
     });
 
@@ -266,7 +267,7 @@ describe('Impediment Controller', () => {
           ownerId: 'user-456',
           priority: undefined,
           targetDate: undefined,
-        }
+        },
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -326,7 +327,7 @@ describe('Impediment Controller', () => {
       expect(impedimentService.deleteImpediment).toHaveBeenCalledWith(
         'imp-123',
         'team-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,

@@ -1,6 +1,7 @@
 import React from 'react';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { vi, beforeAll } from 'vitest';
+
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { StatusChangeModal, type StatusChangeModalProps } from './StatusChangeModal';
 

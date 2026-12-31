@@ -163,7 +163,7 @@
   justify-content: center;
   transition: all 0.2s ease;
   flex-shrink: 0;
-  margin-left: var(--spacing-3, 0.75rem);
+  margin-inline-start: var(--spacing-3, 0.75rem);
 }
 
 .modal-close:hover {
@@ -639,7 +639,7 @@
    High Contrast Mode
    ================================ */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .modal {
     box-shadow: var(--shadow-ring, 0 0 0 2px var(--color-text-primary, #111827));
   }

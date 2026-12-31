@@ -24,8 +24,8 @@ export const useI18nStore = create<I18nState>()(
       version: 0,
       migrate: (persistedState) => persistedState as I18nState,
       partialize: (state) => ({ locale: state.locale }),
-    }
-  )
+    },
+  ),
 );
 
 export const syncLocaleFromUser = (userLocale: string) => {

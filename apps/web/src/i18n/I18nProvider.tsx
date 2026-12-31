@@ -29,7 +29,7 @@ type I18nState = 'loading' | 'ready' | 'error';
 export const I18nProvider: React.FC<I18nProviderProps> = ({ children }) => {
   const { locale } = useI18nStore();
   const [i18nState, setI18nState] = useState<I18nState>(
-    i18nInstance.isInitialized ? 'ready' : 'loading'
+    i18nInstance.isInitialized ? 'ready' : 'loading',
   );
   // Tracks whether the initial i18next → Zustand sync has completed.
   // Without this, the changeLanguage effect fires on mount with the Zustand
@@ -72,7 +72,7 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({ children }) => {
         if (detectedLng && isSupportedLocale(detectedLng)) {
           const storeLocale = useI18nStore.getState().locale;
           if (detectedLng !== storeLocale) {
-            useI18nStore.getState().setLocale(detectedLng as Locale);
+            useI18nStore.getState().setLocale(detectedLng);
           }
         }
       }
@@ -228,7 +228,7 @@ export const I18nProvider: React.FC<I18nProviderProps> = ({ children }) => {
         console.error(
           `[i18n] Initialization timed out after ${I18N_INIT_TIMEOUT_MS}ms. ` +
             'This usually means locale files could not be loaded. ' +
-            'Check your network connection and that /locales/ files are accessible.'
+            'Check your network connection and that /locales/ files are accessible.',
         );
         setI18nState('error');
       }

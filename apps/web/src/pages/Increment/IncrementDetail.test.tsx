@@ -13,6 +13,8 @@
  */
 
 import React from 'react';
+import { vi, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -21,11 +23,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, beforeAll } from 'vitest';
-import { IncrementDetail } from './IncrementDetail';
 import { apiService } from '../../services';
 import { useToast } from '../../hooks/useToast';
 import { IncrementStatus, DeliveryMethod } from '../../types';
+
+import { IncrementDetail } from './IncrementDetail';
 
 // Mocks
 vi.mock('../../services');
@@ -190,7 +192,7 @@ describe('IncrementDetail', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('increments:detail.error.backToIncrements'))
+          screen.getByText(i18nT('increments:detail.error.backToIncrements')),
         ).toBeInTheDocument();
       });
     });
@@ -202,7 +204,7 @@ describe('IncrementDetail', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('increments:detail.error.backToIncrements'))
+          screen.getByText(i18nT('increments:detail.error.backToIncrements')),
         ).toBeInTheDocument();
       });
 
@@ -373,7 +375,7 @@ describe('IncrementDetail', () => {
       expect(deliverButton).toBeDisabled();
       expect(deliverButton).toHaveAttribute(
         'data-disabled-reason',
-        'detail.deliverRequiresUsability'
+        'detail.deliverRequiresUsability',
       );
     });
 
@@ -395,7 +397,7 @@ describe('IncrementDetail', () => {
       expect(deliverButton).toBeDisabled();
       expect(deliverButton).toHaveAttribute(
         'data-disabled-reason',
-        'detail.deliverRequiresIntegration'
+        'detail.deliverRequiresIntegration',
       );
     });
 
@@ -418,7 +420,7 @@ describe('IncrementDetail', () => {
       });
 
       expect(
-        screen.queryByText(i18nT('increments:detail.deliverIncrement'))
+        screen.queryByText(i18nT('increments:detail.deliverIncrement')),
       ).not.toBeInTheDocument();
     });
 
@@ -437,7 +439,7 @@ describe('IncrementDetail', () => {
       });
 
       expect(
-        screen.queryByText(i18nT('increments:detail.deliverIncrement'))
+        screen.queryByText(i18nT('increments:detail.deliverIncrement')),
       ).not.toBeInTheDocument();
     });
   });
@@ -467,7 +469,7 @@ describe('IncrementDetail', () => {
       });
 
       expect(
-        screen.getByText(i18nT('increments:detail.deliverModal.modalDescription'))
+        screen.getByText(i18nT('increments:detail.deliverModal.modalDescription')),
       ).toBeInTheDocument();
     });
 
@@ -521,8 +523,8 @@ describe('IncrementDetail', () => {
 
       expect(
         screen.getByLabelText(
-          new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20))
-        )
+          new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20)),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -559,7 +561,7 @@ describe('IncrementDetail', () => {
       });
 
       const checkbox = screen.getByLabelText(
-        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20))
+        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20)),
       );
       fireEvent.click(checkbox);
 
@@ -583,19 +585,19 @@ describe('IncrementDetail', () => {
       });
 
       const checkbox = screen.getByLabelText(
-        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20))
+        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20)),
       );
       fireEvent.click(checkbox);
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') })
+        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') }),
       );
 
       await waitFor(() => {
         expect(apiService.deliverIncrement).toHaveBeenCalledWith(
           'inc-1',
           DeliveryMethod.SPRINT_REVIEW,
-          ''
+          '',
         );
       });
     });
@@ -614,7 +616,7 @@ describe('IncrementDetail', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.cancel') })
+        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.cancel') }),
       );
 
       await waitFor(() => {
@@ -636,17 +638,17 @@ describe('IncrementDetail', () => {
       });
 
       const checkbox = screen.getByLabelText(
-        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20))
+        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20)),
       );
       fireEvent.click(checkbox);
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') })
+        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') }),
       );
 
       await waitFor(() => {
         expect(mockToast.success).toHaveBeenCalledWith(
-          i18nT('increments:detail.toast.deliveredSuccess')
+          i18nT('increments:detail.toast.deliveredSuccess'),
         );
       });
     });
@@ -667,17 +669,17 @@ describe('IncrementDetail', () => {
       });
 
       const checkbox = screen.getByLabelText(
-        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20))
+        new RegExp(i18nT('increments:detail.deliverModal.checkboxText').substring(0, 20)),
       );
       fireEvent.click(checkbox);
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') })
+        screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') }),
       );
 
       await waitFor(() => {
         expect(mockToast.error).toHaveBeenCalledWith(
-          i18nT('increments:detail.toast.deliverFailed')
+          i18nT('increments:detail.toast.deliverFailed'),
         );
       });
     });
@@ -698,7 +700,7 @@ describe('IncrementDetail', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('increments:detail.timeline.incrementCreated'))
+          screen.getByText(i18nT('increments:detail.timeline.incrementCreated')),
         ).toBeInTheDocument();
       });
     });
@@ -717,7 +719,7 @@ describe('IncrementDetail', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('increments:detail.timeline.deliveredViaSprintReview'))
+          screen.getByText(i18nT('increments:detail.timeline.deliveredViaSprintReview')),
         ).toBeInTheDocument();
       });
     });

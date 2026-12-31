@@ -1,7 +1,8 @@
 import React from 'react';
 import { fireEvent } from '@testing-library/react';
-import { screen, renderWithProviders, initTestI18n, i18nT } from '../../../test-utils';
 import { vi, describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';
+
+import { screen, renderWithProviders, initTestI18n, i18nT } from '../../../test-utils';
 
 import { TeamCapacityModal, type TeamMemberAvailability } from './TeamCapacityModal';
 
@@ -105,7 +106,7 @@ describe('TeamCapacityModal', () => {
       expect(
         screen.getByRole('heading', {
           name: i18nT('sprint:sprintPlanning.teamCapacityModal.title'),
-        })
+        }),
       ).toBeInTheDocument();
     });
 
@@ -152,7 +153,7 @@ describe('TeamCapacityModal', () => {
       expect(
         screen.getByRole('button', {
           name: i18nT('sprint:sprintPlanning.teamCapacityModal.saveChanges'),
-        })
+        }),
       ).toBeInTheDocument();
     });
 
@@ -160,7 +161,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} teamAvailability={[]} />);
 
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.teamCapacityModal.noTeamMembers'))
+        screen.getByText(i18nT('sprint:sprintPlanning.teamCapacityModal.noTeamMembers')),
       ).toBeInTheDocument();
     });
   });
@@ -170,7 +171,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -182,7 +183,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       const decrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(decrementButtons[0]);
 
@@ -197,11 +198,11 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 0 },
           ]}
-        />
+        />,
       );
 
       const decrementButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       expect(decrementButton).toBeDisabled();
     });
@@ -213,11 +214,11 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 60 },
           ]}
-        />
+        />,
       );
 
       const incrementButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       expect(incrementButton).toBeDisabled();
     });
@@ -270,7 +271,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -285,7 +286,7 @@ describe('TeamCapacityModal', () => {
 
       // Make a change
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -311,21 +312,21 @@ describe('TeamCapacityModal', () => {
       // Initially no reset button
       expect(
         screen.queryByLabelText(
-          i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues')
-        )
+          i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues'),
+        ),
       ).not.toBeInTheDocument();
 
       // Make a change
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
       // Reset button should appear
       expect(
         screen.getByLabelText(
-          i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues')
-        )
+          i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues'),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -334,10 +335,10 @@ describe('TeamCapacityModal', () => {
 
       // Make changes
       const incrementButtonsJohn = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       const incrementButtonsJane = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'Jane Smith' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'Jane Smith' }),
       );
       fireEvent.click(incrementButtonsJohn[0]);
       fireEvent.click(incrementButtonsJane[0]);
@@ -349,7 +350,7 @@ describe('TeamCapacityModal', () => {
 
       // Reset
       const resetButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues')
+        i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues'),
       );
       fireEvent.click(resetButton);
 
@@ -363,21 +364,21 @@ describe('TeamCapacityModal', () => {
 
       // Make a change
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
       // Reset
       const resetButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues')
+        i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues'),
       );
       fireEvent.click(resetButton);
 
       // Reset button should be hidden
       expect(
         screen.queryByLabelText(
-          i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues')
-        )
+          i18nT('sprint:sprintPlanning.teamCapacityModal.resetToOriginalValues'),
+        ),
       ).not.toBeInTheDocument();
     });
   });
@@ -400,7 +401,7 @@ describe('TeamCapacityModal', () => {
 
       // Make a change
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -420,7 +421,7 @@ describe('TeamCapacityModal', () => {
 
       // Make a change
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -442,7 +443,7 @@ describe('TeamCapacityModal', () => {
 
       // Make a change
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -495,11 +496,11 @@ describe('TeamCapacityModal', () => {
       const hourInputs = screen.getAllByRole('spinbutton');
       expect(hourInputs[0]).toHaveAttribute(
         'aria-label',
-        i18nT('sprint:sprintPlanning.teamCapacityModal.availableHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.availableHoursFor', { name: 'John Doe' }),
       );
       expect(hourInputs[1]).toHaveAttribute(
         'aria-label',
-        i18nT('sprint:sprintPlanning.teamCapacityModal.availableHoursFor', { name: 'Jane Smith' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.availableHoursFor', { name: 'Jane Smith' }),
       );
     });
 
@@ -507,19 +508,19 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       const decrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
 
       expect(decrementButtons[0]).toHaveAttribute(
         'aria-label',
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       expect(incrementButtons[0]).toHaveAttribute(
         'aria-label',
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
     });
 
@@ -547,7 +548,7 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'Madonna', availableHours: 40 },
           ]}
-        />
+        />,
       );
 
       expect(screen.getByText('M')).toBeInTheDocument();
@@ -565,7 +566,7 @@ describe('TeamCapacityModal', () => {
               availableHours: 40,
             },
           ]}
-        />
+        />,
       );
 
       expect(screen.getByText('JJ')).toBeInTheDocument(); // First two initials
@@ -575,13 +576,13 @@ describe('TeamCapacityModal', () => {
   describe('Form State Management', () => {
     it('should reset to initial values when modal reopens', () => {
       const { rerender } = renderWithProviders(
-        <TeamCapacityModal {...defaultProps} isOpen={false} />
+        <TeamCapacityModal {...defaultProps} isOpen={false} />,
       );
 
       rerender(<TeamCapacityModal {...defaultProps} isOpen={true} />);
 
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -619,7 +620,7 @@ describe('TeamCapacityModal', () => {
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 0 },
             { memberId: 'member-2', userId: 'user-2', memberName: 'Jane Smith', availableHours: 0 },
           ]}
-        />
+        />,
       );
 
       const hoursText = i18nT('sprint:sprintPlanning.teamCapacityModal.hours');
@@ -638,7 +639,7 @@ describe('TeamCapacityModal', () => {
               availableHours: 40,
             },
           ]}
-        />
+        />,
       );
 
       const hoursText = i18nT('sprint:sprintPlanning.teamCapacityModal.hours');
@@ -674,7 +675,7 @@ describe('TeamCapacityModal', () => {
 
       expect(hourInputs[0]).toHaveValue(0);
       const decrementButton = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       )[0];
       expect(decrementButton).toBeDisabled();
     });
@@ -686,14 +687,14 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 60 },
           ]}
-        />
+        />,
       );
 
       const hourInputs = screen.getAllByRole('spinbutton');
       expect(hourInputs[0]).toHaveValue(60);
 
       const incrementButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       expect(incrementButton).toBeDisabled();
     });
@@ -705,14 +706,14 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 0 },
           ]}
-        />
+        />,
       );
 
       const hourInputs = screen.getAllByRole('spinbutton');
       expect(hourInputs[0]).toHaveValue(0);
 
       const decrementButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       expect(decrementButton).toBeDisabled();
     });
@@ -735,7 +736,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.teamCapacityModal.capacityNotice'))
+        screen.getByText(i18nT('sprint:sprintPlanning.teamCapacityModal.capacityNotice')),
       ).toBeInTheDocument();
     });
   });
@@ -745,7 +746,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       const hourInputs = screen.getAllByRole('spinbutton');
 
@@ -760,7 +761,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       const decrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       const hourInputs = screen.getAllByRole('spinbutton');
 
@@ -778,11 +779,11 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 0 },
           ]}
-        />
+        />,
       );
 
       const decrementButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       expect(decrementButton).toBeDisabled();
 
@@ -797,11 +798,11 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 60 },
           ]}
-        />
+        />,
       );
 
       const incrementButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       expect(incrementButton).toBeDisabled();
 
@@ -816,7 +817,7 @@ describe('TeamCapacityModal', () => {
           teamAvailability={[
             { memberId: 'member-1', userId: 'user-1', memberName: 'John Doe', availableHours: 0 },
           ]}
-        />
+        />,
       );
 
       const saveButton = screen.getByRole('button', {
@@ -825,7 +826,7 @@ describe('TeamCapacityModal', () => {
       expect(saveButton).toBeDisabled();
 
       const incrementButton = screen.getByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButton);
 
@@ -841,7 +842,7 @@ describe('TeamCapacityModal', () => {
       expect(saveButton).toBeDisabled();
 
       const decrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.decreaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(decrementButtons[0]);
 
@@ -862,7 +863,7 @@ describe('TeamCapacityModal', () => {
       renderWithProviders(<TeamCapacityModal {...defaultProps} />);
 
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -876,7 +877,7 @@ describe('TeamCapacityModal', () => {
 
       // Make changes so Save Changes button is enabled as the last focusable
       const incrementButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' })
+        i18nT('sprint:sprintPlanning.teamCapacityModal.increaseHoursFor', { name: 'John Doe' }),
       );
       fireEvent.click(incrementButtons[0]);
 
@@ -890,7 +891,7 @@ describe('TeamCapacityModal', () => {
       // First focusable element (close button) should receive focus
       // There are two buttons with "Cancel" label, so we select the first one (close button)
       const closeButtons = screen.getAllByLabelText(
-        i18nT('sprint:sprintPlanning.teamCapacityModal.cancel')
+        i18nT('sprint:sprintPlanning.teamCapacityModal.cancel'),
       );
       expect(closeButtons[0]).toHaveFocus(); // Close button is first
     });

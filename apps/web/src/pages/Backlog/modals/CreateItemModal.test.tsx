@@ -1,14 +1,13 @@
 import React from 'react';
-import { screen, renderWithProviders, waitFor, fireEvent } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import { screen, renderWithProviders, waitFor, fireEvent, initTestI18n } from '../../../test-utils';
 import { BacklogProvider, useBacklogContext } from '../context/BacklogContext';
 import type { ItemFormData, FormErrors } from '../types/backlog.types';
-import { initTestI18n } from '../../../test-utils';
+import * as teamContextModule from '../../../contexts/TeamContext';
 
 import { CreateItemModal } from './CreateItemModal';
-import * as teamContextModule from '../../../contexts/TeamContext';
 
 const capacityState = vi.hoisted(() => ({
   isLimitEnabled: false,
@@ -50,7 +49,7 @@ const renderCreateModal = (props = {}) => {
         isSubmitting={false}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 };
 
@@ -324,7 +323,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       // Change the title to create unsaved changes
@@ -364,7 +363,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       // Change the title to create unsaved changes
@@ -395,7 +394,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(screen.getByText('Workflow validation failed')).toBeInTheDocument();
@@ -411,7 +410,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(screen.getByText('Workflow validation failed')).toBeInTheDocument();
@@ -434,7 +433,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       const errorElement = screen.getByRole('alert');
@@ -451,7 +450,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(screen.getByText('Priority is required')).toBeInTheDocument();
@@ -516,7 +515,7 @@ describe('CreateItemModal', () => {
       renderCreateModal({ activeGoalId: 'goal-1' });
 
       expect(
-        await screen.findByText(/reached its maximum capacity of 200 items/i)
+        await screen.findByText(/reached its maximum capacity of 200 items/i),
       ).toBeInTheDocument();
     });
 
@@ -527,8 +526,8 @@ describe('CreateItemModal', () => {
           Promise.resolve(
             itemsToAdd === 0
               ? { isValid: true, currentCount: 5, maxLimit: 200, availableSlots: 195 }
-              : { isValid: false, error: 'Capacity limit reached' }
-          )
+              : { isValid: false, error: 'Capacity limit reached' },
+          ),
       );
 
       renderCreateModal({ activeGoalId: 'goal-1', onSubmit: mockOnSubmit });
@@ -570,7 +569,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       const titleInput = screen.getByLabelText(/title/i);
@@ -599,7 +598,7 @@ describe('CreateItemModal', () => {
             onSubmit={vi.fn()}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       // Labels error branch renders the input-error styling and the message.
@@ -610,7 +609,7 @@ describe('CreateItemModal', () => {
 
       await userEvent.selectOptions(
         document.getElementById('business-value') as HTMLSelectElement,
-        '5'
+        '5',
       );
 
       const radios = document.querySelectorAll<HTMLElement>('[role="radio"]');

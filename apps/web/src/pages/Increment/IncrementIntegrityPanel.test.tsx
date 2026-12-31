@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { screen, waitFor, fireEvent } from '@testing-library/react';
-import { renderWithProviders, initTestI18n, i18nT } from '@/test-utils';
 import {
   IntegrationTestResult,
   type IntegrationTestRecord,
@@ -8,8 +7,11 @@ import {
 } from '@scrumooth/shared';
 
 import { IntegrationVerificationBasis, IncrementStatus } from '../../types';
-import { incrementService } from '@/services';
+
 import { IncrementIntegrityPanel } from './IncrementIntegrityPanel';
+
+import { incrementService } from '@/services';
+import { renderWithProviders, initTestI18n, i18nT } from '@/test-utils';
 
 // Mock the services barrel so domain logic is not exercised.
 vi.mock('@/services', () => ({
@@ -94,7 +96,7 @@ describe('IncrementIntegrityPanel', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(i18nT('increments:incrementIntegrity.notVerified'))
+        screen.getByText(i18nT('increments:incrementIntegrity.notVerified')),
       ).toBeInTheDocument();
     });
   });
@@ -108,7 +110,7 @@ describe('IncrementIntegrityPanel', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(i18nT('increments:incrementIntegrity.verifiedAgainst', { count: 3 }))
+        screen.getByText(i18nT('increments:incrementIntegrity.verifiedAgainst', { count: 3 })),
       ).toBeInTheDocument();
     });
   });
@@ -122,12 +124,12 @@ describe('IncrementIntegrityPanel', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(i18nT('increments:incrementIntegrity.firstIncrementExempt'))
+        screen.getByText(i18nT('increments:incrementIntegrity.firstIncrementExempt')),
       ).toBeInTheDocument();
     });
     // The generic "verified" label would hide that nothing was tested against.
     expect(
-      screen.queryByText(i18nT('increments:incrementIntegrity.verifiedAgainst', { count: 0 }))
+      screen.queryByText(i18nT('increments:incrementIntegrity.verifiedAgainst', { count: 0 })),
     ).not.toBeInTheDocument();
   });
 
@@ -147,7 +149,7 @@ describe('IncrementIntegrityPanel', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(i18nT('increments:incrementIntegrity.firstIncrement'))
+        screen.getByText(i18nT('increments:incrementIntegrity.firstIncrement')),
       ).toBeInTheDocument();
     });
   });
@@ -191,13 +193,13 @@ describe('IncrementIntegrityPanel', () => {
     const labelPrefix = i18nT('increments:incrementIntegrity.priorIncrement');
     await waitFor(() => {
       expect(
-        screen.getAllByText(i18nT('increments:incrementIntegrity.pass')).length
+        screen.getAllByText(i18nT('increments:incrementIntegrity.pass')).length,
       ).toBeGreaterThan(0);
       expect(
-        screen.getAllByText(i18nT('increments:incrementIntegrity.pending')).length
+        screen.getAllByText(i18nT('increments:incrementIntegrity.pending')).length,
       ).toBeGreaterThan(0);
       expect(
-        screen.getAllByText(i18nT('increments:incrementIntegrity.fail')).length
+        screen.getAllByText(i18nT('increments:incrementIntegrity.fail')).length,
       ).toBeGreaterThan(0);
       // Prior increment names are unique to the test list.
       expect(screen.getByText(`${labelPrefix}: Inc A`)).toBeInTheDocument();
@@ -223,7 +225,7 @@ describe('IncrementIntegrityPanel', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(i18nT('increments:incrementIntegrity.firstIncrementExempt'))
+        screen.getByText(i18nT('increments:incrementIntegrity.firstIncrementExempt')),
       ).toBeInTheDocument();
     });
     // The panel badge (this Increment is not verified) and the chain node share the same wording.
@@ -259,7 +261,7 @@ describe('IncrementIntegrityPanel', () => {
       renderPanel({ status });
 
       const priorSelect = await screen.findByLabelText(
-        i18nT('increments:incrementIntegrity.priorIncrement')
+        i18nT('increments:incrementIntegrity.priorIncrement'),
       );
       const resultSelect = screen.getByLabelText(i18nT('increments:incrementIntegrity.testResult'));
       const notesInput = screen.getByLabelText(i18nT('increments:incrementIntegrity.notes'));
@@ -276,9 +278,9 @@ describe('IncrementIntegrityPanel', () => {
       expect(addButton).toBeDisabled();
       expect(verifyButton).toBeDisabled();
       expect(
-        screen.getByText(i18nT('increments:incrementIntegrity.lockedHint'))
+        screen.getByText(i18nT('increments:incrementIntegrity.lockedHint')),
       ).toBeInTheDocument();
-    }
+    },
   );
 
   it('keeps the integration form enabled for a non-locked status (DRAFT/VERIFIED)', async () => {
@@ -289,7 +291,7 @@ describe('IncrementIntegrityPanel', () => {
     renderPanel({ status: IncrementStatus.VERIFIED });
 
     const priorSelect = await screen.findByLabelText(
-      i18nT('increments:incrementIntegrity.priorIncrement')
+      i18nT('increments:incrementIntegrity.priorIncrement'),
     );
     expect(priorSelect).toBeEnabled();
     expect(screen.queryByText(i18nT('increments:incrementIntegrity.lockedHint'))).toBeNull();
@@ -305,7 +307,7 @@ describe('IncrementIntegrityPanel', () => {
     renderPanel();
 
     const priorSelect = await screen.findByLabelText(
-      i18nT('increments:incrementIntegrity.priorIncrement')
+      i18nT('increments:incrementIntegrity.priorIncrement'),
     );
     const resultSelect = screen.getByLabelText(i18nT('increments:incrementIntegrity.testResult'));
     const notesInput = screen.getByLabelText(i18nT('increments:incrementIntegrity.notes'));

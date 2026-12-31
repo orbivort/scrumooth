@@ -30,7 +30,7 @@ describe('WorkingAgreementForm', () => {
     const onSubmit = vi.fn();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />,
     );
 
     expect(screen.getByText('New working agreement')).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('WorkingAgreementForm', () => {
     await user.type(screen.getByLabelText(TITLE_LABEL), '  Reviews end on time  ');
     await user.type(
       screen.getByLabelText(DESCRIPTION_LABEL),
-      '  The review stops when its timebox is over.  '
+      '  The review stops when its timebox is over.  ',
     );
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
@@ -46,7 +46,7 @@ describe('WorkingAgreementForm', () => {
       expect(onSubmit).toHaveBeenCalledWith({
         title: 'Reviews end on time',
         description: 'The review stops when its timebox is over.',
-      })
+      }),
     );
   });
 
@@ -60,13 +60,13 @@ describe('WorkingAgreementForm', () => {
         }}
         onSubmit={vi.fn()}
         onCancel={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('Edit working agreement')).toBeInTheDocument();
     expect(screen.getByLabelText(TITLE_LABEL)).toHaveValue('No meetings before 10:00');
     expect(screen.getByLabelText(DESCRIPTION_LABEL)).toHaveValue(
-      'The first hours of the day are for focused work.'
+      'The first hours of the day are for focused work.',
     );
   });
 
@@ -75,13 +75,13 @@ describe('WorkingAgreementForm', () => {
     const onSubmit = vi.fn();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />,
     );
 
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Give the agreement a title of at least three characters.'
+      'Give the agreement a title of at least three characters.',
     );
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -91,7 +91,7 @@ describe('WorkingAgreementForm', () => {
     const onSubmit = vi.fn();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />,
     );
 
     await user.type(screen.getByLabelText(TITLE_LABEL), 'ab');
@@ -99,7 +99,7 @@ describe('WorkingAgreementForm', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Give the agreement a title of at least three characters.'
+      'Give the agreement a title of at least three characters.',
     );
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -109,7 +109,7 @@ describe('WorkingAgreementForm', () => {
     const onSubmit = vi.fn();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />,
     );
 
     await user.type(screen.getByLabelText(TITLE_LABEL), 'abc');
@@ -117,7 +117,7 @@ describe('WorkingAgreementForm', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() =>
-      expect(onSubmit).toHaveBeenCalledWith({ title: 'abc', description: 'Ten chars.' })
+      expect(onSubmit).toHaveBeenCalledWith({ title: 'abc', description: 'Ten chars.' }),
     );
   });
 
@@ -126,7 +126,7 @@ describe('WorkingAgreementForm', () => {
     const onSubmit = vi.fn();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />,
     );
 
     await user.type(screen.getByLabelText(TITLE_LABEL), 'A valid title');
@@ -134,7 +134,7 @@ describe('WorkingAgreementForm', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Describe what the team agreed (at least ten characters).'
+      'Describe what the team agreed (at least ten characters).',
     );
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -144,7 +144,7 @@ describe('WorkingAgreementForm', () => {
     const onSubmit = vi.fn();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={vi.fn()} />,
     );
 
     await user.type(screen.getByLabelText(TITLE_LABEL), 'A valid title');
@@ -152,7 +152,7 @@ describe('WorkingAgreementForm', () => {
     await user.click(screen.getByRole('button', { name: 'Save' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Describe what the team agreed (at least ten characters).'
+      'Describe what the team agreed (at least ten characters).',
     );
     expect(onSubmit).not.toHaveBeenCalled();
   });
@@ -161,7 +161,7 @@ describe('WorkingAgreementForm', () => {
     const user = userEvent.setup();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={vi.fn()} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} onSubmit={vi.fn()} onCancel={vi.fn()} />,
     );
 
     await user.click(screen.getByRole('button', { name: 'Save' }));
@@ -196,7 +196,7 @@ describe('WorkingAgreementForm', () => {
         }}
         onSubmit={onSubmit}
         onCancel={onCancel}
-      />
+      />,
     );
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -211,7 +211,7 @@ describe('WorkingAgreementForm', () => {
     const onCancel = vi.fn();
 
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={onCancel} />
+      <WorkingAgreementForm isEdit={false} onSubmit={onSubmit} onCancel={onCancel} />,
     );
 
     await user.type(screen.getByLabelText(TITLE_LABEL), 'A valid title');
@@ -223,7 +223,7 @@ describe('WorkingAgreementForm', () => {
 
   it('locks the form while it is submitting', () => {
     renderWithProviders(
-      <WorkingAgreementForm isEdit={false} submitting onSubmit={vi.fn()} onCancel={vi.fn()} />
+      <WorkingAgreementForm isEdit={false} submitting onSubmit={vi.fn()} onCancel={vi.fn()} />,
     );
 
     const save = screen.getByRole('button', { name: 'Save' });

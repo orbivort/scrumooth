@@ -1,6 +1,8 @@
 import React from 'react';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { vi, beforeAll } from 'vitest';
+
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
+
 import { IncrementCreate } from './IncrementCreate';
 import { apiService } from './../../services';
 import { useTeamContext } from './../../contexts/TeamContext';
@@ -374,7 +376,7 @@ describe('IncrementCreate', () => {
             totalStoryPoints: 5,
             status: IncrementStatus.DRAFT,
             createdBy: 'user-1',
-          })
+          }),
         );
       });
 
@@ -430,7 +432,7 @@ describe('IncrementCreate', () => {
 
       await waitFor(() => {
         expect(mockToast.error).toHaveBeenCalledWith(
-          'Validation failed: name: Name must be unique'
+          'Validation failed: name: Name must be unique',
         );
       });
     });

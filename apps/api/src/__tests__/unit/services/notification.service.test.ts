@@ -81,7 +81,7 @@ describe('NotificationService', () => {
             type: 'TASK_ASSIGNMENT',
             title: 'New Task Assigned',
           }),
-        })
+        }),
       );
     });
 
@@ -113,7 +113,7 @@ describe('NotificationService', () => {
           data: expect.objectContaining({
             createdBy,
           }),
-        })
+        }),
       );
     });
   });
@@ -175,7 +175,7 @@ describe('NotificationService', () => {
             userId,
             type: 'TASK_ASSIGNMENT',
           }),
-        })
+        }),
       );
     });
 
@@ -193,7 +193,7 @@ describe('NotificationService', () => {
             userId,
             isRead: false,
           }),
-        })
+        }),
       );
     });
 
@@ -208,7 +208,7 @@ describe('NotificationService', () => {
       expect(prisma.notification.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           take: 100, // Should be capped at maxPageSize
-        })
+        }),
       );
     });
   });
@@ -259,7 +259,7 @@ describe('NotificationService', () => {
             isRead: true,
             readAt: expect.any(Date),
           }),
-        })
+        }),
       );
     });
 
@@ -270,7 +270,7 @@ describe('NotificationService', () => {
       vi.mocked(prisma.notification.findFirst).mockResolvedValue(null as any);
 
       await expect(notificationService.markAsRead(notificationId, userId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -291,7 +291,7 @@ describe('NotificationService', () => {
             isRead: true,
             readAt: expect.any(Date),
           }),
-        })
+        }),
       );
     });
 
@@ -311,7 +311,7 @@ describe('NotificationService', () => {
             isRead: false,
             id: { in: notificationIds },
           },
-        })
+        }),
       );
     });
   });
@@ -328,7 +328,7 @@ describe('NotificationService', () => {
           where: {
             createdAt: { lt: expect.any(Date) },
           },
-        })
+        }),
       );
     });
 

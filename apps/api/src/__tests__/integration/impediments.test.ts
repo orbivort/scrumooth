@@ -3,10 +3,12 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import {
@@ -16,7 +18,6 @@ import {
   getTranslatedMessage,
   expectAllLocalesHaveTranslation,
 } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
 
@@ -25,7 +26,7 @@ describe('Impediments Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -46,7 +47,7 @@ describe('Impediments Integration Tests', () => {
   // Helper to login and get cookies
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -79,7 +80,7 @@ describe('Impediments Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -95,7 +96,7 @@ describe('Impediments Integration Tests', () => {
   const createTestSprint = async (
     teamId: string,
     name: string,
-    status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'ACTIVE'
+    status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'ACTIVE',
   ) => {
     const sprintId = generateUUIDv7();
     const startDate = new Date();
@@ -122,7 +123,7 @@ describe('Impediments Integration Tests', () => {
     description: string = 'Test impediment description',
     status: 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED' = 'OPEN',
     sprintId?: string,
-    ownerId?: string
+    ownerId?: string,
   ) => {
     const impedimentId = generateUUIDv7();
     const impediment = await prisma.impediment.create({
@@ -266,7 +267,7 @@ describe('Impediments Integration Tests', () => {
         user.id,
         'Resolved Impediment',
         'Description',
-        'RESOLVED'
+        'RESOLVED',
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -843,7 +844,7 @@ describe('Impediments Integration Tests', () => {
 
     /** A team plus one member of it, with a logged-in session for that member. */
     const setupTeamWithMember = async (
-      role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS' = 'DEVELOPERS'
+      role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS' = 'DEVELOPERS',
     ) => {
       const email = `impediment-scope-${uniqueId()}@example.com`;
       testEmails.push(email);
@@ -920,7 +921,7 @@ describe('Impediments Integration Tests', () => {
       const impediment = await createTestImpediment(
         owner.team.id,
         owner.user.id,
-        'Owned elsewhere'
+        'Owned elsewhere',
       );
 
       // The impostor is a member of their own team but not of the team that owns the impediment.
@@ -955,7 +956,7 @@ describe('Impediments Integration Tests', () => {
       const impediment = await createTestImpediment(
         reporter.team.id,
         reporter.user.id,
-        'Reported by someone else'
+        'Reported by someone else',
       );
 
       const bystanderCookies = await loginAndGetCookies(bystanderEmail);

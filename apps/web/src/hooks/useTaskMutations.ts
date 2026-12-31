@@ -64,7 +64,7 @@ export interface UseTaskMutationsReturn {
   // Centralized error handler
   handleMutationError: (
     error: unknown,
-    action: 'create' | 'update' | 'delete'
+    action: 'create' | 'update' | 'delete',
   ) => TaskMutationError;
 }
 
@@ -73,7 +73,7 @@ export interface UseTaskMutationsReturn {
  */
 function handleTaskMutationError(
   error: unknown,
-  action: 'create' | 'update' | 'delete'
+  action: 'create' | 'update' | 'delete',
 ): TaskMutationError {
   if (error instanceof Error) {
     return {

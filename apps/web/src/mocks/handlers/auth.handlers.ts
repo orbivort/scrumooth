@@ -95,7 +95,7 @@ function teamsWhereLastProductOwner(userId: string): string[] {
     .filter(
       (team) =>
         (team.members ?? []).filter((member) => member.role.toUpperCase() === 'PRODUCT_OWNER')
-          .length === 1
+          .length === 1,
     )
     .map((team) => team.id);
 }
@@ -162,7 +162,7 @@ export const authHandlers: RequestHandler[] = [
     const password = body.password ?? '';
 
     const user = database().users.find(
-      (candidate) => candidate.email.toLowerCase() === email.toLowerCase()
+      (candidate) => candidate.email.toLowerCase() === email.toLowerCase(),
     );
 
     // Every seeded demo account shares one published password; an account created at the sign-up
@@ -206,7 +206,7 @@ export const authHandlers: RequestHandler[] = [
         422,
         'VALIDATION_ERROR',
         `Registration is restricted to allowed email domains: ${FICTIONAL_DOMAIN}`,
-        [{ field: 'email', message: `Use an address at ${FICTIONAL_DOMAIN}` }]
+        [{ field: 'email', message: `Use an address at ${FICTIONAL_DOMAIN}` }],
       );
     }
     if (body.termsAccepted !== true) {
@@ -368,7 +368,7 @@ export const authHandlers: RequestHandler[] = [
 
     const requestedAt = new Date().toISOString();
     const scheduledDeletionAt = new Date(
-      Date.now() + GRACE_PERIOD_DAYS * 24 * 60 * 60 * 1000
+      Date.now() + GRACE_PERIOD_DAYS * 24 * 60 * 60 * 1000,
     ).toISOString();
     const pending: PendingDeletion = {
       id: crypto.randomUUID(),
@@ -416,7 +416,7 @@ export const authHandlers: RequestHandler[] = [
       return fail(
         409,
         'LAST_PRODUCT_OWNER',
-        'You are the only Product Owner of a team and cannot delete your account.'
+        'You are the only Product Owner of a team and cannot delete your account.',
       );
     }
 
@@ -632,7 +632,7 @@ export const authHandlers: RequestHandler[] = [
       return fail(
         409,
         'LAST_PRODUCT_OWNER',
-        'You are the only Product Owner of a team and cannot delete your account.'
+        'You are the only Product Owner of a team and cannot delete your account.',
       );
     }
 

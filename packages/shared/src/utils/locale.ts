@@ -35,7 +35,7 @@ export function getBaseLanguage(locale: string): string {
 }
 
 export function isSupportedLocale(locale: string): locale is Locale {
-  return (SUPPORTED_LOCALES as readonly string[]).includes(locale as Locale);
+  return (SUPPORTED_LOCALES as readonly string[]).includes(locale);
 }
 
 /**
@@ -44,7 +44,7 @@ export function isSupportedLocale(locale: string): locale is Locale {
  * to validate user-facing locale values beyond the production set.
  */
 export function isSupportedLocaleDev(locale: string): locale is LocaleDev {
-  return (SUPPORTED_LOCALES_DEV as readonly string[]).includes(locale as LocaleDev);
+  return (SUPPORTED_LOCALES_DEV as readonly string[]).includes(locale);
 }
 
 export function normalizeLocale(locale: string): Locale {
@@ -65,7 +65,7 @@ export function normalizeLocaleDev(locale: string): LocaleDev {
   }
   const base = getBaseLanguage(locale);
   if (isSupportedLocaleDev(base)) {
-    return base as LocaleDev;
+    return base;
   }
   return DEFAULT_LOCALE;
 }

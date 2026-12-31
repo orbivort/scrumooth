@@ -153,7 +153,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
     (id: string): T | undefined => {
       return items.find((item) => getItemId(item) === id);
     },
-    [items, getItemId]
+    [items, getItemId],
   );
 
   /**
@@ -163,7 +163,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
     (id: string): number => {
       return items.findIndex((item) => getItemId(item) === id);
     },
-    [items, getItemId]
+    [items, getItemId],
   );
 
   /**
@@ -173,7 +173,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
     (message: string) => {
       announce?.(message);
     },
-    [announce]
+    [announce],
   );
 
   /**
@@ -229,7 +229,11 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
 
       // Announce completion
       announceMessage(
-        ANNOUNCEMENT_MESSAGES.dropped(getItemLabel(draggedItem), getItemLabel(targetItem), position)
+        ANNOUNCEMENT_MESSAGES.dropped(
+          getItemLabel(draggedItem),
+          getItemLabel(targetItem),
+          position,
+        ),
       );
 
       // Call completion callback
@@ -247,7 +251,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
       getItemLabel,
       onComplete,
       resetDragState,
-    ]
+    ],
   );
 
   /**
@@ -290,7 +294,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
       getItemById,
       announceMessage,
       getItemLabel,
-    ]
+    ],
   );
 
   /**
@@ -421,7 +425,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
       dropPosition,
       cancelDrag,
       moveDraggedItem,
-    ]
+    ],
   );
 
   /**
@@ -456,7 +460,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
         'aria-pressed': grabState === 'grabbed' && isDragged ? 'true' : undefined,
       };
     },
-    [draggedItemId, focusedItemId, grabState]
+    [draggedItemId, focusedItemId, grabState],
   );
 
   /**
@@ -474,7 +478,7 @@ export function useKeyboardDragDrop<T extends DragDropItem>({
 
       return null;
     },
-    [grabState, focusedItemId, draggedItemId, dropPosition]
+    [grabState, focusedItemId, draggedItemId, dropPosition],
   );
 
   return {

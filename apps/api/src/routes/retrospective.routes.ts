@@ -1,4 +1,7 @@
 import express, { type Router as RouterType } from 'express';
+import { GATE_CODES } from '@scrumooth/shared';
+import { z } from 'zod';
+
 import authenticate from '../middleware/auth.middleware.js';
 import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
 import { validateBody } from '../middleware/validation.middleware.js';
@@ -6,8 +9,6 @@ import {
   updateRetrospectiveSmNotes,
   getRetrospectiveSmNotesRevisions,
 } from '../controllers/smDashboard.controller.js';
-import { GATE_CODES } from '@scrumooth/shared';
-import { z } from 'zod';
 import {
   getRetrospectives,
   getRetrospectiveById,
@@ -60,7 +61,7 @@ router.get(
   '/team/:teamId/pending-action-items',
   authenticate,
   requireRetrospectiveTeamContext,
-  getPendingActionItems
+  getPendingActionItems,
 );
 router.get('/:id', authenticate, getRetrospectiveById);
 router.get('/sprint/:sprintId', authenticate, getRetrospectiveBySprintId);
@@ -74,7 +75,7 @@ router.put(
   '/action-items/:actionItemId/link',
   authenticate,
   validateBody(linkActionItemSchema),
-  linkActionItemToPbi
+  linkActionItemToPbi,
 );
 
 router.post('/:retroId/items', authenticate, validateBody(addItemSchema), addItem);
@@ -93,13 +94,13 @@ router.post(
   '/:retroId/action-items',
   authenticate,
   validateBody(addActionItemSchema),
-  addActionItem
+  addActionItem,
 );
 router.put(
   '/:retroId/action-items/:actionItemId',
   authenticate,
   validateBody(updateActionItemSchema),
-  updateActionItem
+  updateActionItem,
 );
 router.delete('/:retroId/action-items/:actionItemId', authenticate, deleteActionItem);
 
@@ -108,7 +109,7 @@ router.put(
   '/attendees/:attendeeId',
   authenticate,
   validateBody(updateAttendeeSchema),
-  updateRetroAttendee
+  updateRetroAttendee,
 );
 router.delete('/attendees/:attendeeId', authenticate, deleteRetroAttendee);
 
@@ -116,7 +117,7 @@ router.patch(
   '/:id/sm-notes',
   authenticate,
   validateBody(z.object({ smNotes: z.string().max(5000).optional().default('') })),
-  updateRetrospectiveSmNotes
+  updateRetrospectiveSmNotes,
 );
 
 /**

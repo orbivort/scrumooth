@@ -1,9 +1,10 @@
 import request from 'supertest';
 import { describe, it, expect } from 'vitest';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { setLocaleHeader, expectLocaleCookie, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 function getCookiesAsArray(response: request.Response): string[] {
   const setCookie = response.headers['set-cookie'];

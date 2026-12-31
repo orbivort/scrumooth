@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getSprints,
   getActiveSprint,
@@ -286,7 +287,7 @@ describe('Sprint Controller', () => {
       expect(sprintService.saveSprintBacklog).toHaveBeenCalledWith(
         'sprint-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -412,7 +413,7 @@ describe('Sprint Controller', () => {
       expect(sprintService.cancelSprint).toHaveBeenCalledWith(
         'sprint-123',
         'Project cancelled',
-        'po-123'
+        'po-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -558,7 +559,7 @@ describe('Sprint Controller', () => {
         'sprint-123',
         'task-456',
         mockReq.body,
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -620,7 +621,7 @@ describe('Sprint Controller', () => {
       expect(sprintBacklogManagerService.addPBIToActiveSprint).toHaveBeenCalledWith(
         'sprint-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -680,7 +681,7 @@ describe('Sprint Controller', () => {
       expect(sprintService.updateSprint).toHaveBeenCalledWith(
         'sprint-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({ success: true, data: mockResult });
     });
@@ -709,7 +710,7 @@ describe('Sprint Controller', () => {
       };
 
       (sprintBacklogManagerService.acknowledgeSprintBacklogChange as any).mockResolvedValue(
-        mockResult
+        mockResult,
       );
 
       acknowledgeSprintBacklogChange(mockReq as any, mockRes as any, mockNext);
@@ -720,7 +721,7 @@ describe('Sprint Controller', () => {
         'sprint-123',
         'change-456',
         'po-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({ success: true, data: mockResult });
     });
@@ -754,7 +755,7 @@ describe('Sprint Controller', () => {
         'sprint-123',
         'pbi-456',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -785,7 +786,7 @@ describe('Sprint Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintBacklogManagerService.getSprintBacklogChanges).toHaveBeenCalledWith(
         'sprint-123',
-        20
+        20,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -804,7 +805,7 @@ describe('Sprint Controller', () => {
 
       expect(sprintBacklogManagerService.getSprintBacklogChanges).toHaveBeenCalledWith(
         'sprint-123',
-        50
+        50,
       );
     });
   });
@@ -821,7 +822,7 @@ describe('Sprint Controller', () => {
 
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintBacklogManagerService.getAvailablePBIsForSprint).toHaveBeenCalledWith(
-        'team-123'
+        'team-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -867,7 +868,7 @@ describe('Sprint Controller', () => {
       expect(sprintService.saveSprintPlanningDraft).toHaveBeenCalledWith(
         'sprint-123',
         'dev-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({ success: true, data: mockResult });
     });
@@ -932,7 +933,7 @@ describe('Sprint Controller', () => {
       expect(sprintService.addPlanningAttendee).toHaveBeenCalledWith(
         'sprint-123',
         'dev-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({ success: true, data: mockAttendee });
@@ -975,7 +976,7 @@ describe('Sprint Controller', () => {
         'sprint-123',
         'attendee-1',
         'dev-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({ success: true, data: mockAttendee });
     });
@@ -1024,7 +1025,7 @@ describe('Sprint Controller', () => {
       expect(sprintService.deletePlanningAttendee).toHaveBeenCalledWith(
         'sprint-123',
         'attendee-1',
-        'dev-123'
+        'dev-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -1234,7 +1235,7 @@ describe('Sprint Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(definitionOfDoneService.getDoDComplianceReport).toHaveBeenCalledWith(
         'sprint-123',
-        'dev-123'
+        'dev-123',
       );
       expect(mockRes._json).toEqual({ success: true, data: mockReport });
     });
@@ -1250,7 +1251,7 @@ describe('Sprint Controller', () => {
 
       expect(definitionOfDoneService.getDoDComplianceReport).toHaveBeenCalledWith(
         'sprint-123',
-        'middleware-user'
+        'middleware-user',
       );
     });
 

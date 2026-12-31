@@ -683,7 +683,7 @@ describe('useKeyboardDragDrop', () => {
       });
 
       expect(mockAnnounce).toHaveBeenCalledWith(
-        expect.stringContaining('Cancelled dragging First Item')
+        expect.stringContaining('Cancelled dragging First Item'),
       );
     });
 
@@ -787,7 +787,7 @@ describe('useKeyboardDragDrop', () => {
       expect(mockIsValidDrop).toHaveBeenCalledWith(
         expect.objectContaining({ id: 'item-1' }),
         expect.objectContaining({ id: 'item-2' }),
-        'after'
+        'after',
       );
     });
 
@@ -1057,7 +1057,7 @@ describe('useKeyboardDragDrop', () => {
     it('should handle single item array', () => {
       const singleItem = [{ id: 'only-item', label: 'Only Item' }];
       const { result } = renderHook(() =>
-        useKeyboardDragDrop({ ...defaultProps, items: singleItem })
+        useKeyboardDragDrop({ ...defaultProps, items: singleItem }),
       );
 
       const mockEvent = {
@@ -1149,7 +1149,7 @@ describe('useKeyboardDragDrop', () => {
           onMove: vi.fn(),
           getItemId: (item) => item.id,
           getItemLabel: (item) => item.label,
-        })
+        }),
       );
 
       expect(result.current).toBeDefined();

@@ -233,7 +233,7 @@ export const dailyScrumScheduleHandlers: RequestHandler[] = [
     const db = database();
     if (existing) {
       db.dailyScrumSchedules = db.dailyScrumSchedules.map((entry) =>
-        entry.id === existing.id ? schedule : entry
+        entry.id === existing.id ? schedule : entry,
       );
     } else {
       db.dailyScrumSchedules.push(schedule);

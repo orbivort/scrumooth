@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
-import { useLogger, useGlobalLogger } from './useLogger';
 import { logger, createComponentLogger } from '../utils/logger';
+
+import { useLogger, useGlobalLogger } from './useLogger';
 
 vi.mock('../utils/logger', () => ({
   logger: {
@@ -64,7 +65,7 @@ describe('useLogger', () => {
       useLogger({
         componentName: 'TestComponent',
         context: { userId: 'user-123' },
-      })
+      }),
     );
 
     expect(result.current).toBeDefined();
@@ -235,7 +236,7 @@ describe('useLogger', () => {
       expect(mockInfo).toHaveBeenCalledWith(
         'User clicked button',
         { action: 'button_click' },
-        { buttonId: 'submit' }
+        { buttonId: 'submit' },
       );
     });
   });
@@ -256,7 +257,7 @@ describe('useLogger', () => {
         useLogger({
           componentName: 'TestComponent',
           context: { userId: 'user-123', sessionId: 'session-456' },
-        })
+        }),
       );
 
       act(() => {
@@ -266,7 +267,7 @@ describe('useLogger', () => {
       expect(mockInfo).toHaveBeenCalledWith(
         'Test message',
         { userId: 'user-123', sessionId: 'session-456', action: 'test' },
-        undefined
+        undefined,
       );
     });
 
@@ -285,7 +286,7 @@ describe('useLogger', () => {
         useLogger({
           componentName: 'TestComponent',
           context: { userId: 'user-123' },
-        })
+        }),
       );
 
       act(() => {
@@ -295,7 +296,7 @@ describe('useLogger', () => {
       expect(mockInfo).toHaveBeenCalledWith(
         'Test message',
         { userId: 'user-789', action: 'override' },
-        undefined
+        undefined,
       );
     });
   });

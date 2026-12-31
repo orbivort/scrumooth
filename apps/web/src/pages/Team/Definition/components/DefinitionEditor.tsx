@@ -170,7 +170,7 @@ export function DefinitionEditor<
         };
 
         return item.id.startsWith(LOCAL_ITEM_ID_PREFIX) ? write : { ...write, id: item.id };
-      })
+      }),
     );
     setHasChanges(false);
   };
@@ -295,7 +295,7 @@ export function DefinitionEditor<
                 className={styles['item-category']}
                 style={getCategoryColor(
                   item.category ?? categories[0]?.value ?? '',
-                  definitionType
+                  definitionType,
                 )}
               >
                 {!categories.find((c) => c.value === item.category) && item.category && (

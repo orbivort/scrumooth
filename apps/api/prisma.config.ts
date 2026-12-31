@@ -1,6 +1,7 @@
+import { resolve } from 'node:path';
+
 import { config } from 'dotenv';
 import { defineConfig, env } from 'prisma/config';
-import { resolve } from 'node:path';
 
 // Load the appropriate .env file based on NODE_ENV
 const nodeEnv = process.env.NODE_ENV || 'development';

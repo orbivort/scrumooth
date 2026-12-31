@@ -129,7 +129,7 @@ export function categoriesFor(scope: DefinitionType): readonly CategoryConfig[] 
 /** The category a stored value names, or undefined when it names none this product declares. */
 export function findCategory(
   scope: DefinitionType,
-  value: string | null | undefined
+  value: string | null | undefined,
 ): CategoryConfig | undefined {
   if (!value) {
     return undefined;
@@ -152,7 +152,7 @@ const UNCATEGORISED_COLOR: CSSProperties = {
  */
 export function getCategoryColor(
   value: string | null | undefined,
-  scope: DefinitionType
+  scope: DefinitionType,
 ): CSSProperties {
   return findCategory(scope, value)?.color ?? UNCATEGORISED_COLOR;
 }

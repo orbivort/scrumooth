@@ -15,14 +15,14 @@ class DataExportService {
   async initiateExport(options?: ExportOptions): Promise<InitiateExportResponse> {
     const response = await apiService.post<{ data: InitiateExportResponse }>(
       `${this.baseUrl}/export-data`,
-      { options }
+      { options },
     );
     return response.data.data;
   }
 
   async getExportStatus(jobId: string): Promise<ExportStatusResponse> {
     const response = await apiService.get<{ data: ExportStatusResponse }>(
-      `${this.baseUrl}/export-data/status/${jobId}`
+      `${this.baseUrl}/export-data/status/${jobId}`,
     );
     return response.data.data;
   }
@@ -33,7 +33,7 @@ class DataExportService {
     // infinite recursion (Maximum call stack size exceeded).
     const response = await coreApiService.axiosInstance.get(
       `${this.baseUrl}/export-data/download/${jobId}`,
-      { responseType: 'blob' }
+      { responseType: 'blob' },
     );
     return response.data;
   }
@@ -45,7 +45,7 @@ class DataExportService {
 
   async getActiveExports(): Promise<ActiveExportsResponse> {
     const response = await apiService.get<{ data: ActiveExportsResponse }>(
-      `${this.baseUrl}/export-data/active`
+      `${this.baseUrl}/export-data/active`,
     );
     return response.data.data;
   }

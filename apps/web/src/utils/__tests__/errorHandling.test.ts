@@ -119,7 +119,7 @@ describe('errorHandling i18n fallback resilience', () => {
           undefined,
           expect.objectContaining({
             originalError: expect.any(Error),
-          })
+          }),
         );
       });
 
@@ -142,7 +142,7 @@ describe('errorHandling i18n fallback resilience', () => {
           undefined,
           expect.objectContaining({
             originalError: expect.any(Error),
-          })
+          }),
         );
       });
     });

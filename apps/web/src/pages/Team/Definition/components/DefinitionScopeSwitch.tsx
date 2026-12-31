@@ -143,7 +143,7 @@ export const DefinitionScopeSwitch: React.FC<DefinitionScopeSwitchProps> = ({
     (groupId: string, acknowledgedDodVersion: number) => {
       joinMutation.mutate({ groupId, acknowledgedDodVersion });
     },
-    [joinMutation]
+    [joinMutation],
   );
 
   /**
@@ -191,7 +191,7 @@ export const DefinitionScopeSwitch: React.FC<DefinitionScopeSwitchProps> = ({
   const activeItems = useMemo(
     () =>
       (sharedDoD?.items ?? []).filter((item) => item.isActive).sort((a, b) => a.order - b.order),
-    [sharedDoD]
+    [sharedDoD],
   );
 
   /**

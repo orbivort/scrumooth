@@ -3,10 +3,11 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 
@@ -29,7 +30,7 @@ describe('Daily Scrum Integration Tests (team-level, goal-focused)', () => {
 
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
     const response = await request(app)
@@ -54,7 +55,7 @@ describe('Daily Scrum Integration Tests (team-level, goal-focused)', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS' = 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS' = 'DEVELOPERS',
   ) => {
     await prisma.teamMember.create({
       data: { id: generateUUIDv7(), teamId, userId, role },
@@ -326,7 +327,7 @@ describe('Daily Scrum Integration Tests (team-level, goal-focused)', () => {
       expect(blank.status).toBe(422);
       expect(blank.body.success).toBe(false);
       expect(blank.body.error.details).toEqual(
-        expect.arrayContaining([expect.objectContaining({ field: 'planForNextDay' })])
+        expect.arrayContaining([expect.objectContaining({ field: 'planForNextDay' })]),
       );
     });
   });

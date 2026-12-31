@@ -49,7 +49,7 @@ class SprintService {
         estimatedHours?: number;
         remainingHours?: number;
       }>;
-    }
+    },
   ): Promise<ApiResponse<Sprint>> {
     const { data: response } = await this.api.post(`/sprints/${id}/start`, data ?? {});
     return response;
@@ -67,7 +67,7 @@ class SprintService {
         estimatedHours?: number;
         remainingHours?: number;
       }>;
-    }
+    },
   ): Promise<ApiResponse<{ sprintId: string; backlogItems: string[]; taskIds: string[] }>> {
     const { data: response } = await this.api.post(`/sprints/${id}/backlog`, data);
     return response;
@@ -92,7 +92,7 @@ class SprintService {
       sprintGoal?: string;
       capacity?: SprintPlanningCapacityEntry[];
       attendees?: Array<{ name: string; email?: string; role: string; attended: boolean }>;
-    }
+    },
   ): Promise<ApiResponse<{ sprintId: string; sprintGoal: string | null }>> {
     const { data: response } = await this.api.put(`/sprints/${id}/backlog/draft`, data);
     return response;
@@ -143,7 +143,7 @@ class SprintService {
    */
   async addPlanningAttendee(
     id: string,
-    data: { name: string; email?: string; role: string; attended: boolean }
+    data: { name: string; email?: string; role: string; attended: boolean },
   ): Promise<ApiResponse<SprintPlanningAttendee>> {
     const { data: response } = await this.api.post(`/sprints/${id}/planning-attendees`, data);
     return response;
@@ -155,11 +155,11 @@ class SprintService {
   async updatePlanningAttendee(
     id: string,
     attendeeId: string,
-    data: { name?: string; email?: string; role?: string; attended?: boolean }
+    data: { name?: string; email?: string; role?: string; attended?: boolean },
   ): Promise<ApiResponse<SprintPlanningAttendee>> {
     const { data: response } = await this.api.put(
       `/sprints/${id}/planning-attendees/${attendeeId}`,
-      data
+      data,
     );
     return response;
   }
@@ -169,10 +169,10 @@ class SprintService {
    */
   async deletePlanningAttendee(
     id: string,
-    attendeeId: string
+    attendeeId: string,
   ): Promise<ApiResponse<{ message: string }>> {
     const { data: response } = await this.api.delete(
-      `/sprints/${id}/planning-attendees/${attendeeId}`
+      `/sprints/${id}/planning-attendees/${attendeeId}`,
     );
     return response;
   }
@@ -183,7 +183,7 @@ class SprintService {
       previousPbiStatuses: Record<string, string>;
       createdSprintBacklogItemIds: string[];
       createdTaskIds: string[];
-    }
+    },
   ): Promise<ApiResponse<{ message: string }>> {
     const { data } = await this.api.post(`/sprints/${id}/rollback`, rollbackData);
     return data;

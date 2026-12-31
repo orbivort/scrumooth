@@ -53,7 +53,7 @@ function blank(sprintId: string | null): TimeboxRecord {
 function sprintWeeks(teamId: string): number {
   const db = database();
   const active = db.sprints.find(
-    (sprint) => sprint.teamId === teamId && sprint.status === 'active'
+    (sprint) => sprint.teamId === teamId && sprint.status === 'active',
   );
 
   if (active) {
@@ -72,7 +72,7 @@ export function timeboxStateOf(
   teamId: string,
   eventType: ScrumEvent,
   sprintId: string | null,
-  date: string
+  date: string,
 ): TimeboxState {
   const record = clocks.get(keyOf(teamId, eventType, date)) ?? blank(sprintId);
   const runningMs =
@@ -96,7 +96,7 @@ export function transitionTimebox(
   eventType: ScrumEvent,
   sprintId: string | null,
   date: string,
-  action: 'start' | 'pause' | 'reset' | 'conclude'
+  action: 'start' | 'pause' | 'reset' | 'conclude',
 ): TimeboxState {
   const key = keyOf(teamId, eventType, date);
   const current = clocks.get(key) ?? blank(sprintId);

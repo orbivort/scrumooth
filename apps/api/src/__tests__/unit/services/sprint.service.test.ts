@@ -1,11 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import {
   sprintService,
   sprintBacklogManagerService,
   incrementSprintService,
 } from '../../../services/sprint.service.js';
 import { NotFoundError, BadRequestError, ForbiddenError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 // Mock prisma
 vi.mock('../../../utils/prisma', () => ({
@@ -246,7 +247,7 @@ const mockPlanningPbiLookupAsReady = (teamId = 'team-1') =>
       teamId,
       status: 'READY',
       title: id,
-    }))
+    })),
   );
 
 /**
@@ -299,7 +300,7 @@ const mockSprintCommitmentsAsInForce = () => {
     const requestedPbiIds: string[] = args?.where?.pbiId?.in ?? [];
     const requestedItemIds: string[] = args?.where?.dorItemId?.in ?? [];
     return requestedPbiIds.flatMap((pbiId) =>
-      requestedItemIds.map((dorItemId) => ({ pbiId, dorItemId }))
+      requestedItemIds.map((dorItemId) => ({ pbiId, dorItemId })),
     );
   });
 };
@@ -481,7 +482,7 @@ describe('SprintService', () => {
           name: 'Sprint 1',
           startDate: '2024-01-01',
           endDate: '2024-01-14',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -632,7 +633,7 @@ describe('SprintService', () => {
       (prisma.sprintBacklogItem.findMany as any).mockResolvedValue([]);
 
       await expect(sprintService.startSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -683,7 +684,7 @@ describe('SprintService', () => {
       expect(prisma.sprint.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ goalId: 'goal-active-1' }),
-        })
+        }),
       );
     });
 
@@ -692,7 +693,7 @@ describe('SprintService', () => {
       (prisma.generatedSprint.findUnique as any).mockResolvedValue(null);
 
       await expect(sprintService.startSprint('nonexistent', 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -707,7 +708,7 @@ describe('SprintService', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(mockSprint);
 
       await expect(sprintService.startSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -728,7 +729,7 @@ describe('SprintService', () => {
         .mockResolvedValueOnce([]);
 
       await expect(sprintService.startSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -746,7 +747,7 @@ describe('SprintService', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(mockSprint);
 
       await expect(sprintService.startSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -764,7 +765,7 @@ describe('SprintService', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(mockSprint);
 
       await expect(sprintService.startSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -793,7 +794,7 @@ describe('SprintService', () => {
       (prisma.sprintBacklogItem.findMany as any).mockResolvedValue([]);
 
       await expect(sprintService.startSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
 
       expect(prisma.generatedSprint.findFirst).toHaveBeenCalledWith({
@@ -1100,7 +1101,7 @@ describe('SprintService', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(null);
 
       await expect(sprintService.completeSprint('nonexistent', 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -1116,7 +1117,7 @@ describe('SprintService', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(mockSprint);
 
       await expect(sprintService.completeSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -1133,7 +1134,7 @@ describe('SprintService', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue(null);
 
       await expect(sprintService.completeSprint('sprint-1', 'outsider-1')).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
   });
@@ -1225,7 +1226,7 @@ describe('SprintService', () => {
         {
           statusCode: 403,
           code: GATE_CODES.PRODUCT_OWNER_ONLY_CANCELLATION,
-        }
+        },
       );
     });
 
@@ -1260,7 +1261,7 @@ describe('SprintService', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue(null);
 
       await expect(sprintService.cancelSprint('sprint-1', 'Reason', 'outsider-1')).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
 
@@ -1277,7 +1278,7 @@ describe('SprintService', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
 
       await expect(sprintService.cancelSprint('sprint-1', 'Reason', 'po-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -1294,13 +1295,13 @@ describe('SprintService', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
 
       await expect(sprintService.cancelSprint('sprint-1', 'Reason', 'po-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
     it('should throw BadRequestError when cancellation reason is missing', async () => {
       await expect(sprintService.cancelSprint('sprint-1', '', 'po-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
   });
@@ -1393,7 +1394,7 @@ describe('SprintService', () => {
           sprintId: 'sprint-1',
           pbiId: 'pbi-1',
           title: 'New Task',
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -1435,7 +1436,7 @@ describe('SprintService', () => {
           pbiId: 'pbi-1',
           title: 'New Task',
           assigneeId: 'po-user',
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
   });
@@ -1471,7 +1472,7 @@ describe('SprintService', () => {
         {
           title: 'Updated Title',
         },
-        'user-1'
+        'user-1',
       );
 
       expect(result.title).toBe('Updated Title');
@@ -1481,7 +1482,7 @@ describe('SprintService', () => {
       (prisma.task.findFirst as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.updateTask('sprint-1', 'nonexistent', { title: 'Updated' }, 'user-1')
+        sprintService.updateTask('sprint-1', 'nonexistent', { title: 'Updated' }, 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -1505,7 +1506,7 @@ describe('SprintService', () => {
         'sprint-1',
         'task-1',
         { assigneeId: 'another-user' },
-        'user-1'
+        'user-1',
       );
 
       expect(result.assigneeId).toBe('another-user');
@@ -1528,7 +1529,7 @@ describe('SprintService', () => {
         .mockResolvedValueOnce({ role: 'SCRUM_MASTER' });
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { assigneeId: 'sm-user' }, 'user-1')
+        sprintService.updateTask('sprint-1', 'task-1', { assigneeId: 'sm-user' }, 'user-1'),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -1552,7 +1553,7 @@ describe('SprintService', () => {
         'sprint-1',
         'task-1',
         { assigneeId: 'another-user' },
-        'user-1'
+        'user-1',
       );
 
       expect(result.assigneeId).toBe('another-user');
@@ -1583,7 +1584,7 @@ describe('SprintService', () => {
         'sprint-1',
         'task-1',
         { assigneeId: 'user-1' },
-        'user-1'
+        'user-1',
       );
 
       expect(result.assigneeId).toBe('user-1');
@@ -1602,7 +1603,7 @@ describe('SprintService', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { title: 'Edited' }, 'po-1')
+        sprintService.updateTask('sprint-1', 'task-1', { title: 'Edited' }, 'po-1'),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -1619,7 +1620,7 @@ describe('SprintService', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'SCRUM_MASTER' });
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { status: 'IN_PROGRESS' }, 'sm-1')
+        sprintService.updateTask('sprint-1', 'task-1', { status: 'IN_PROGRESS' }, 'sm-1'),
       ).rejects.toThrow(ForbiddenError);
     });
   });
@@ -1644,7 +1645,7 @@ describe('SprintService', () => {
       (prisma.task.findFirst as any).mockResolvedValue(null);
 
       await expect(sprintService.deleteTask('sprint-1', 'nonexistent')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -1660,7 +1661,7 @@ describe('SprintService', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
 
       await expect(sprintService.deleteTask('sprint-1', 'task-1', 'po-1')).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
 
@@ -1783,7 +1784,7 @@ describe('SprintBacklogManagerService', () => {
             title: 'Adhoc: Test PBI - Task',
             status: 'TODO',
           }),
-        })
+        }),
       );
       expect(result.change.taskCount).toBe(1);
     });
@@ -1796,7 +1797,7 @@ describe('SprintBacklogManagerService', () => {
           pbiId: 'pbi-1',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -1815,7 +1816,7 @@ describe('SprintBacklogManagerService', () => {
           pbiId: 'pbi-1',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -1834,7 +1835,7 @@ describe('SprintBacklogManagerService', () => {
           pbiId: 'pbi-1',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -1861,7 +1862,7 @@ describe('SprintBacklogManagerService', () => {
           pbiId: 'pbi-1',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.PBI_NOT_READY,
@@ -1892,7 +1893,7 @@ describe('SprintBacklogManagerService', () => {
           pbiId: 'pbi-1',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
   });
@@ -1959,7 +1960,7 @@ describe('SprintBacklogManagerService', () => {
         'sprint-1',
         'pbi-1',
         'user-1',
-        { taskAction: 'delete', reason: 'No longer needed', goalImpact: 'SUPPORTS_GOAL' }
+        { taskAction: 'delete', reason: 'No longer needed', goalImpact: 'SUPPORTS_GOAL' },
       );
 
       expect(result.change).toBeDefined();
@@ -2010,7 +2011,7 @@ describe('SprintBacklogManagerService', () => {
           where: expect.objectContaining({
             id: { notIn: ['pbi-1'] },
           }),
-        })
+        }),
       );
     });
   });
@@ -2062,7 +2063,7 @@ describe('incrementSprintService', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        incrementSprintService.getEligiblePBIsForIncrement('nonexistent')
+        incrementSprintService.getEligiblePBIsForIncrement('nonexistent'),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -2108,7 +2109,7 @@ describe('incrementSprintService', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(null);
 
       await expect(incrementSprintService.getSprintBacklogPBIs('nonexistent')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -2337,7 +2338,7 @@ describe('SprintService - Additional Coverage', () => {
       });
 
       await expect(sprintService.startSprint('sprint-1', 'user-1')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -2593,7 +2594,7 @@ describe('SprintService - Additional Coverage', () => {
         'sprint-1',
         'task-1',
         { status: 'IN_PROGRESS' },
-        'user-1'
+        'user-1',
       );
 
       expect(result.status).toBe('IN_PROGRESS');
@@ -2636,7 +2637,7 @@ describe('SprintService - Additional Coverage', () => {
         'sprint-1',
         'task-1',
         { status: 'DONE' },
-        'user-1'
+        'user-1',
       );
 
       expect(result.remainingHours).toBe(0);
@@ -2660,7 +2661,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { status: 'IN_PROGRESS' }, 'user-1')
+        sprintService.updateTask('sprint-1', 'task-1', { status: 'IN_PROGRESS' }, 'user-1'),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -2687,7 +2688,7 @@ describe('SprintService - Additional Coverage', () => {
       });
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { status: 'DONE' }, 'user-1')
+        sprintService.updateTask('sprint-1', 'task-1', { status: 'DONE' }, 'user-1'),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -2727,7 +2728,7 @@ describe('SprintService - Additional Coverage', () => {
         'sprint-1',
         'task-1',
         { status: 'DONE' },
-        'reviewer-1'
+        'reviewer-1',
       );
 
       expect(result.status).toBe('DONE');
@@ -2757,7 +2758,7 @@ describe('SprintService - Additional Coverage', () => {
       });
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { status: 'DONE' }, 'user-1')
+        sprintService.updateTask('sprint-1', 'task-1', { status: 'DONE' }, 'user-1'),
       ).rejects.toThrow(ForbiddenError);
       expect(workflowService.validateTransition).not.toHaveBeenCalled();
     });
@@ -2798,7 +2799,7 @@ describe('SprintService - Additional Coverage', () => {
         'sprint-1',
         'task-1',
         { status: 'IN_PROGRESS' },
-        'user-1'
+        'user-1',
       );
 
       expect(result.status).toBe('IN_PROGRESS');
@@ -2840,7 +2841,7 @@ describe('SprintService - Additional Coverage', () => {
         'sprint-1',
         'task-1',
         { status: 'DONE' },
-        'user-1'
+        'user-1',
       );
 
       expect(result.status).toBe('DONE');
@@ -2902,7 +2903,7 @@ describe('SprintService - Additional Coverage', () => {
       ]);
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.PBI_NOT_READY,
@@ -2922,7 +2923,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.definitionOfDone.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_REQUIRED,
@@ -2941,7 +2942,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.definitionOfReady.findUnique as any).mockResolvedValue({ items: [] });
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOR_REQUIRED,
@@ -2966,7 +2967,7 @@ describe('SprintService - Additional Coverage', () => {
       });
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOR_NOT_VERIFIED,
@@ -2984,7 +2985,7 @@ describe('SprintService - Additional Coverage', () => {
       });
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] }),
       ).resolves.toMatchObject({ sprintId: 'sprint-1' });
     });
 
@@ -3002,7 +3003,7 @@ describe('SprintService - Additional Coverage', () => {
       ]);
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(withTransaction).not.toHaveBeenCalled();
@@ -3020,7 +3021,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.productBacklogItem.findMany as any).mockResolvedValue([]);
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'ghost-pbi' }] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [{ pbiId: 'ghost-pbi' }] }),
       ).rejects.toThrow(NotFoundError);
 
       expect(withTransaction).not.toHaveBeenCalled();
@@ -3079,7 +3080,7 @@ describe('SprintService - Additional Coverage', () => {
 
       // The generated sprint is converted into a real sprint first...
       expect(prisma.sprint.create).toHaveBeenCalledWith(
-        expect.objectContaining({ data: expect.objectContaining({ teamId: 'team-1' }) })
+        expect.objectContaining({ data: expect.objectContaining({ teamId: 'team-1' }) }),
       );
       expect(prisma.generatedSprint.update).toHaveBeenCalledWith({
         where: { id: 'gen-1' },
@@ -3101,7 +3102,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [] }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DEVELOPER_ONLY_SPRINT_BACKLOG,
@@ -3135,7 +3136,7 @@ describe('SprintService - Additional Coverage', () => {
           tasks: [
             { pbiId: 'pbi-1', title: 'Task 1', assigneeId: 'another-user', estimatedHours: 8 },
           ],
-        })
+        }),
       ).resolves.toBeDefined();
     });
 
@@ -3154,7 +3155,7 @@ describe('SprintService - Additional Coverage', () => {
         sprintService.saveSprintBacklog('sprint-1', 'user-1', {
           items: [{ pbiId: 'pbi-1' }],
           tasks: [{ pbiId: 'pbi-1', title: 'Task 1', assigneeId: 'po-user', estimatedHours: 8 }],
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -3166,7 +3167,7 @@ describe('SprintService - Additional Coverage', () => {
       });
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [] }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -3182,7 +3183,7 @@ describe('SprintService - Additional Coverage', () => {
         sprintService.saveSprintBacklog('sprint-1', 'user-1', {
           items: [{ pbiId: 'pbi-1' }],
           tasks: [{ pbiId: 'pbi-999', title: 'Task 1' }],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -3201,7 +3202,9 @@ describe('SprintService - Additional Coverage', () => {
       ]);
 
       await expect(
-        sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', { items: [{ pbiId: 'pbi-1' }] })
+        sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', {
+          items: [{ pbiId: 'pbi-1' }],
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.PBI_NOT_READY,
@@ -3271,7 +3274,7 @@ describe('SprintService - Additional Coverage', () => {
 
       // The generated sprint is converted to a real sprint as DRAFT.
       expect(prisma.sprint.create).toHaveBeenCalledWith(
-        expect.objectContaining({ data: expect.objectContaining({ status: 'DRAFT' }) })
+        expect.objectContaining({ data: expect.objectContaining({ status: 'DRAFT' }) }),
       );
       expect(result.sprintId).toBe('sprint-real-1');
       expect(result.sprintGoal).toBe('Goal 1');
@@ -3321,7 +3324,7 @@ describe('SprintService - Additional Coverage', () => {
         expect.objectContaining({
           where: { id: 'sprint-1' },
           data: expect.objectContaining({ sprintGoal: 'Updated Goal' }),
-        })
+        }),
       );
     });
 
@@ -3431,7 +3434,7 @@ describe('SprintService - Additional Coverage', () => {
           where: expect.objectContaining({
             id: { in: ['task-b'] },
           }),
-        })
+        }),
       );
     });
 
@@ -3494,7 +3497,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
 
       await expect(
-        sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', { items: [] })
+        sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', { items: [] }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DEVELOPER_ONLY_SPRINT_BACKLOG,
@@ -3514,7 +3517,7 @@ describe('SprintService - Additional Coverage', () => {
         sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', {
           items: [{ pbiId: 'pbi-1' }],
           tasks: [{ pbiId: 'pbi-999', title: 'Task 1' }],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -3678,7 +3681,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.task.findMany as any).mockResolvedValue([{ estimatedHours: 42 }]);
       (prisma.sprintCapacity.findMany as any).mockResolvedValue([{ availableHours: 40 }]);
       (withTransaction as any).mockImplementation(async (callback: any) =>
-        callback(startTransactionStub())
+        callback(startTransactionStub()),
       );
 
       const result = await sprintService.startSprint('sprint-1', 'user-1');
@@ -3691,7 +3694,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.task.findMany as any).mockResolvedValue([{ estimatedHours: 999 }]);
       (prisma.sprintCapacity.findMany as any).mockResolvedValue([]);
       (withTransaction as any).mockImplementation(async (callback: any) =>
-        callback(startTransactionStub())
+        callback(startTransactionStub()),
       );
 
       const result = await sprintService.startSprint('sprint-1', 'user-1');
@@ -3788,7 +3791,7 @@ describe('SprintService - Additional Coverage', () => {
           name: 'Ada',
           role: 'developers',
           attended: true,
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY,
@@ -3847,7 +3850,7 @@ describe('SprintService - Additional Coverage', () => {
           name: 'Ada',
           role: 'developers',
           attended: true,
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -3863,7 +3866,7 @@ describe('SprintService - Additional Coverage', () => {
       await expect(
         sprintService.updatePlanningAttendee('sprint-1', 'attendee-1', 'user-1', {
           attended: true,
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -3906,7 +3909,7 @@ describe('SprintService - Additional Coverage', () => {
             update: sprintCapacityUpdate,
             deleteMany: sprintCapacityDeleteMany,
           },
-        })
+        }),
       );
 
       await sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', {
@@ -3923,7 +3926,7 @@ describe('SprintService - Additional Coverage', () => {
             memberId: 'member-1',
             availableHours: 32,
           }),
-        })
+        }),
       );
     });
 
@@ -3945,7 +3948,7 @@ describe('SprintService - Additional Coverage', () => {
           items: [],
           tasks: [],
           capacity: [{ userId: 'other-user', availableHours: 20 }],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -4136,7 +4139,7 @@ describe('SprintService - Additional Coverage', () => {
           pbiId: 'pbi-1',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -4163,7 +4166,7 @@ describe('SprintService - Additional Coverage', () => {
           pbiId: 'pbi-1',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -4175,7 +4178,7 @@ describe('SprintService - Additional Coverage', () => {
           taskAction: 'delete',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -4194,7 +4197,7 @@ describe('SprintService - Additional Coverage', () => {
           taskAction: 'delete',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -4213,7 +4216,7 @@ describe('SprintService - Additional Coverage', () => {
           taskAction: 'delete',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -4233,7 +4236,7 @@ describe('SprintService - Additional Coverage', () => {
           taskAction: 'delete',
           reason: 'Test reason',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -4241,7 +4244,7 @@ describe('SprintService - Additional Coverage', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(null);
 
       await expect(sprintBacklogManagerService.getSprintBacklogChanges('sprint-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -4328,7 +4331,7 @@ describe('Active Sprint Guide gates', () => {
           ...createData,
           startDate: '2026-01-01T00:00:00.000Z',
           endDate: '2026-02-05T00:00:00.000Z',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_DURATION_LIMIT,
@@ -4347,7 +4350,7 @@ describe('Active Sprint Guide gates', () => {
 
     it('refuses a Sprint whose end date is not after its start date', async () => {
       await expect(
-        sprintService.createSprint('user-1', { ...createData, endDate: createData.startDate })
+        sprintService.createSprint('user-1', { ...createData, endDate: createData.startDate }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_DURATION_LIMIT,
@@ -4460,7 +4463,7 @@ describe('Active Sprint Guide gates', () => {
       (prisma.teamMember.findFirst as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.updateSprint('sprint-1', 'outsider-1', { name: 'Renamed' })
+        sprintService.updateSprint('sprint-1', 'outsider-1', { name: 'Renamed' }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY,
@@ -4471,7 +4474,7 @@ describe('Active Sprint Guide gates', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(plannedSprint({ status: 'ACTIVE' }));
 
       await expect(
-        sprintService.updateSprint('sprint-1', 'user-1', { sprintGoal: 'Rewritten' })
+        sprintService.updateSprint('sprint-1', 'user-1', { sprintGoal: 'Rewritten' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_GOAL_LOCKED,
@@ -4485,7 +4488,7 @@ describe('Active Sprint Guide gates', () => {
         sprintService.updateSprint('sprint-1', 'user-1', {
           startDate: '2026-01-01T00:00:00.000Z',
           endDate: '2026-03-01T00:00:00.000Z',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_DURATION_LIMIT });
     });
 
@@ -4498,7 +4501,7 @@ describe('Active Sprint Guide gates', () => {
         callback({
           sprint: { update: updateSprintRecord },
           generatedSprint: { updateMany: updateGeneratedSprint },
-        })
+        }),
       );
 
       const result = await sprintService.updateSprint('sprint-1', 'user-1', {
@@ -4568,7 +4571,7 @@ describe('Active Sprint Guide gates', () => {
       expect(prisma.teamMember.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: expect.objectContaining({ teamId: 'team-1', role: 'PRODUCT_OWNER' }),
-        })
+        }),
       );
       expect(prisma.notification.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -4584,7 +4587,7 @@ describe('Active Sprint Guide gates', () => {
               pbiTitle: 'Test PBI',
             }),
           }),
-        })
+        }),
       );
     });
 
@@ -4594,7 +4597,7 @@ describe('Active Sprint Guide gates', () => {
         { userId: 'po-2' },
       ]);
       (prisma.sprint.findUnique as any).mockResolvedValue(
-        activeSprint({ sprintBacklogItems: [{ id: 'sbi-1', pbiId: 'pbi-1' }] })
+        activeSprint({ sprintBacklogItems: [{ id: 'sbi-1', pbiId: 'pbi-1' }] }),
       );
       (prisma.productBacklogItem.findUnique as any).mockResolvedValue(readyPbi);
       (prisma.sprintBacklogChange.create as any).mockResolvedValue(changeRecord());
@@ -4610,12 +4613,12 @@ describe('Active Sprint Guide gates', () => {
       expect(prisma.notification.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ userId: 'po-1', type: 'SPRINT_BACKLOG_CHANGE_PENDING' }),
-        })
+        }),
       );
       expect(prisma.notification.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ userId: 'po-2', type: 'SPRINT_BACKLOG_CHANGE_PENDING' }),
-        })
+        }),
       );
     });
 
@@ -4646,7 +4649,7 @@ describe('Active Sprint Guide gates', () => {
           pbiId: 'pbi-1',
           reason: 'Scope grew again',
           goalImpact: 'ENDANGERS_GOAL',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.SPRINT_SCOPE_CHANGE_ALREADY_PENDING,
@@ -4655,7 +4658,7 @@ describe('Active Sprint Guide gates', () => {
 
     it('records an endangering removal as pending and leaves the item in the Sprint', async () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(
-        activeSprint({ sprintBacklogItems: [{ id: 'sbi-1', pbiId: 'pbi-1' }] })
+        activeSprint({ sprintBacklogItems: [{ id: 'sbi-1', pbiId: 'pbi-1' }] }),
       );
       (prisma.productBacklogItem.findUnique as any).mockResolvedValue({
         ...readyPbi,
@@ -4663,14 +4666,14 @@ describe('Active Sprint Guide gates', () => {
       });
       (prisma.task.findMany as any).mockResolvedValue([{ id: 'task-1' }, { id: 'task-2' }]);
       (prisma.sprintBacklogChange.create as any).mockResolvedValue(
-        changeRecord({ changeType: 'REMOVED', taskAction: 'delete' })
+        changeRecord({ changeType: 'REMOVED', taskAction: 'delete' }),
       );
 
       const result = await sprintBacklogManagerService.removePBIFromActiveSprint(
         'sprint-1',
         'pbi-1',
         'user-1',
-        { taskAction: 'delete', reason: 'Cut scope', goalImpact: 'ENDANGERS_GOAL' }
+        { taskAction: 'delete', reason: 'Cut scope', goalImpact: 'ENDANGERS_GOAL' },
       );
 
       expect(result.pending).toBe(true);
@@ -4696,8 +4699,8 @@ describe('Active Sprint Guide gates', () => {
           'sprint-1',
           'change-1',
           'dev-1',
-          { decision: 'APPROVE', sprintGoal: 'Renegotiated goal' }
-        )
+          { decision: 'APPROVE', sprintGoal: 'Renegotiated goal' },
+        ),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.SPRINT_SCOPE_CHANGE_NEEDS_PO,
@@ -4717,7 +4720,7 @@ describe('Active Sprint Guide gates', () => {
         sprintBacklogManagerService.acknowledgeSprintBacklogChange('sprint-1', 'change-1', 'po-1', {
           decision: 'APPROVE',
           sprintGoal: 'Renegotiated goal',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -4732,7 +4735,7 @@ describe('Active Sprint Guide gates', () => {
       await expect(
         sprintBacklogManagerService.acknowledgeSprintBacklogChange('sprint-1', 'change-1', 'po-1', {
           decision: 'APPROVE',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -4781,14 +4784,14 @@ describe('Active Sprint Guide gates', () => {
           sprint: { update: updateSprintGoal },
           generatedSprint: { updateMany: updateGeneratedSprint },
           sprintBacklogChange: { update: acknowledgeChange },
-        })
+        }),
       );
 
       const result = await sprintBacklogManagerService.acknowledgeSprintBacklogChange(
         'sprint-1',
         'change-1',
         'po-1',
-        { decision: 'APPROVE', sprintGoal: 'Renegotiated goal', note: 'Agreed with the team' }
+        { decision: 'APPROVE', sprintGoal: 'Renegotiated goal', note: 'Agreed with the team' },
       );
 
       expect(result.applied).toBe(true);
@@ -4810,12 +4813,12 @@ describe('Active Sprint Guide gates', () => {
             remainingHours: 8,
             status: 'TODO',
           }),
-        })
+        }),
       );
       expect(acknowledgeChange).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ taskCount: 2, approvalStatus: 'APPLIED' }),
-        })
+        }),
       );
     });
 
@@ -4841,14 +4844,14 @@ describe('Active Sprint Guide gates', () => {
           sprint: { update: vi.fn() },
           generatedSprint: { updateMany: vi.fn() },
           sprintBacklogChange: { update: vi.fn() },
-        })
+        }),
       );
 
       await expect(
         sprintBacklogManagerService.acknowledgeSprintBacklogChange('sprint-1', 'change-1', 'po-1', {
           decision: 'APPROVE',
           sprintGoal: 'Renegotiated goal',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.PBI_NOT_READY });
     });
 
@@ -4867,14 +4870,14 @@ describe('Active Sprint Guide gates', () => {
           acknowledgedAt: new Date('2026-01-08T09:00:00.000Z'),
           acknowledgementNote: 'Not now',
           acknowledger: { firstName: 'Pat', lastName: 'Owner' },
-        })
+        }),
       );
 
       const result = await sprintBacklogManagerService.acknowledgeSprintBacklogChange(
         'sprint-1',
         'change-1',
         'po-1',
-        { decision: 'REJECT', note: 'Not now' }
+        { decision: 'REJECT', note: 'Not now' },
       );
 
       expect(result.applied).toBe(false);
@@ -4942,7 +4945,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(null);
 
       await expect(sprintService.updateSprint('missing', 'user-1', { name: 'X' })).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -4953,7 +4956,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       (prisma.generatedSprint.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.saveSprintBacklog('missing', 'user-1', { items: [] })
+        sprintService.saveSprintBacklog('missing', 'user-1', { items: [] }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -4965,7 +4968,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       });
 
       await expect(
-        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [] })
+        sprintService.saveSprintBacklog('sprint-1', 'user-1', { items: [] }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -4974,7 +4977,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       (prisma.generatedSprint.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.saveSprintPlanningDraft('missing', 'user-1', { items: [] })
+        sprintService.saveSprintPlanningDraft('missing', 'user-1', { items: [] }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -4987,7 +4990,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       });
 
       await expect(
-        sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', { items: [] })
+        sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', { items: [] }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -5024,7 +5027,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
             update: vi.fn(),
             deleteMany: vi.fn(),
           },
-        })
+        }),
       );
 
       const result = await sprintService.saveSprintPlanningDraft('gen-1', 'user-1', {
@@ -5082,7 +5085,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
             deleteMany: attendeeDeleteMany,
             createMany: attendeeCreateMany,
           },
-        })
+        }),
       );
 
       await sprintService.saveSprintPlanningDraft('sprint-1', 'user-1', {
@@ -5134,7 +5137,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
           name: 'Ada',
           role: 'developers',
           attended: true,
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -5186,7 +5189,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       });
 
       await expect(
-        sprintService.updatePlanningAttendee('sprint-1', 'a-1', 'user-1', { role: 'wizard' })
+        sprintService.updatePlanningAttendee('sprint-1', 'a-1', 'user-1', { role: 'wizard' }),
       ).rejects.toThrow('Invalid attendee role');
     });
 
@@ -5195,7 +5198,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       (prisma.generatedSprint.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.updatePlanningAttendee('missing', 'a-1', 'user-1', { attended: true })
+        sprintService.updatePlanningAttendee('missing', 'a-1', 'user-1', { attended: true }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -5204,7 +5207,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       (prisma.generatedSprint.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.deletePlanningAttendee('missing', 'a-1', 'user-1')
+        sprintService.deletePlanningAttendee('missing', 'a-1', 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -5267,7 +5270,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
             findMany: vi.fn().mockResolvedValue([{ id: 'pbi-1' }]),
             updateMany,
           },
-        })
+        }),
       );
 
       await sprintService.cancelSprint('sprint-1', 'Team unavailable');
@@ -5324,7 +5327,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       (prisma.sprint.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        sprintService.createTask('user-1', { sprintId: 'missing', pbiId: 'pbi-1', title: 'T' })
+        sprintService.createTask('user-1', { sprintId: 'missing', pbiId: 'pbi-1', title: 'T' }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -5348,7 +5351,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         .mockResolvedValueOnce(null);
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { status: 'IN_PROGRESS' }, 'user-1')
+        sprintService.updateTask('sprint-1', 'task-1', { status: 'IN_PROGRESS' }, 'user-1'),
       ).rejects.toThrow('You are not a member of this team');
     });
 
@@ -5362,7 +5365,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
       });
 
       await expect(
-        sprintService.updateTask('sprint-1', 'task-1', { status: 'DONE' }, 'user-1')
+        sprintService.updateTask('sprint-1', 'task-1', { status: 'DONE' }, 'user-1'),
       ).rejects.toThrow('transition not permitted');
     });
 
@@ -5386,7 +5389,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         'sprint-1',
         'task-1',
         { status: 'IN_PROGRESS' },
-        'user-1'
+        'user-1',
       );
 
       expect(result).toBeDefined();
@@ -5402,7 +5405,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         'sprint-1',
         'task-1',
         { assigneeId: 'user-3' },
-        'user-1'
+        'user-1',
       );
 
       expect(result).toBeDefined();
@@ -5419,7 +5422,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
           pbiId: 'pbi-1',
           reason: 'r',
           goalImpact: 'SUPPORTS_GOAL',
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -5451,7 +5454,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         sprintBacklogManagerService.acknowledgeSprintBacklogChange('sprint-1', 'missing', 'po-1', {
           decision: 'APPROVE',
           sprintGoal: 'G2',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -5460,7 +5463,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         changeRecord({
           pbi: { id: 'pbi-1', title: 'T', status: 'READY' },
           sprint: { id: 'sprint-1', teamId: 'team-1', status: 'ACTIVE', sprintGoal: 'G' },
-        })
+        }),
       );
       (prisma.teamMember.findFirst as any).mockResolvedValue(null);
 
@@ -5469,8 +5472,8 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
           'sprint-1',
           'change-1',
           'outsider',
-          { decision: 'APPROVE', sprintGoal: 'G2' }
-        )
+          { decision: 'APPROVE', sprintGoal: 'G2' },
+        ),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -5479,7 +5482,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         changeRecord({
           pbi: { id: 'pbi-1', title: 'T', status: 'READY' },
           sprint: { id: 'sprint-1', teamId: 'team-1', status: 'PLANNED', sprintGoal: 'G' },
-        })
+        }),
       );
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
 
@@ -5487,7 +5490,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         sprintBacklogManagerService.acknowledgeSprintBacklogChange('sprint-1', 'change-1', 'po-1', {
           decision: 'APPROVE',
           sprintGoal: 'G2',
-        })
+        }),
       ).rejects.toThrow('Can only change the backlog of an active sprint');
     });
 
@@ -5496,7 +5499,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         changeRecord({
           pbi: { id: 'pbi-1', title: 'T', status: 'READY' },
           sprint: { id: 'sprint-1', teamId: 'team-1', status: 'ACTIVE', sprintGoal: 'G' },
-        })
+        }),
       );
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
       (withTransaction as any).mockImplementation(async (cb: any) =>
@@ -5510,14 +5513,14 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
           sprint: { update: vi.fn() },
           generatedSprint: { updateMany: vi.fn() },
           sprintBacklogChange: { update: vi.fn() },
-        })
+        }),
       );
 
       await expect(
         sprintBacklogManagerService.acknowledgeSprintBacklogChange('sprint-1', 'change-1', 'po-1', {
           decision: 'APPROVE',
           sprintGoal: 'G2',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -5526,7 +5529,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
         changeRecord({
           pbi: { id: 'pbi-1', title: 'T', status: 'READY' },
           sprint: { id: 'sprint-1', teamId: 'team-1', status: 'ACTIVE', sprintGoal: 'G' },
-        })
+        }),
       );
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
       (withTransaction as any).mockImplementation(async (cb: any) =>
@@ -5547,14 +5550,14 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
           sprint: { update: vi.fn() },
           generatedSprint: { updateMany: vi.fn() },
           sprintBacklogChange: { update: vi.fn() },
-        })
+        }),
       );
 
       await expect(
         sprintBacklogManagerService.acknowledgeSprintBacklogChange('sprint-1', 'change-1', 'po-1', {
           decision: 'APPROVE',
           sprintGoal: 'G2',
-        })
+        }),
       ).rejects.toThrow('PBI is already in the sprint backlog');
     });
 
@@ -5565,7 +5568,7 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
           taskAction: 'return_to_backlog',
           pbi: { id: 'pbi-1', title: 'T', status: 'IN_PROGRESS' },
           sprint: { id: 'sprint-1', teamId: 'team-1', status: 'ACTIVE', sprintGoal: 'G' },
-        })
+        }),
       );
       (prisma.teamMember.findFirst as any).mockResolvedValue({ role: 'PRODUCT_OWNER' });
       (prisma.sprint.findUnique as any).mockResolvedValue(activeSprintRow());
@@ -5605,17 +5608,17 @@ describe('SprintService coverage: guards and branches (WP6)', () => {
                 changeType: 'REMOVED',
                 approvalStatus: 'APPLIED',
                 acknowledger: { firstName: 'Pat', lastName: 'Owner' },
-              })
+              }),
             ),
           },
-        })
+        }),
       );
 
       const result = await sprintBacklogManagerService.acknowledgeSprintBacklogChange(
         'sprint-1',
         'change-1',
         'po-1',
-        { decision: 'APPROVE', sprintGoal: 'G2' }
+        { decision: 'APPROVE', sprintGoal: 'G2' },
       );
 
       expect(sbiDelete).toHaveBeenCalled();

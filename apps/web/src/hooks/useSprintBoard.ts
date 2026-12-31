@@ -107,7 +107,7 @@ export function useSprintBoard({ teamId }: UseSprintBoardOptions): UseSprintBoar
     const totalEstimatedHours = tasks.reduce((sum, task) => sum + (task.estimatedHours ?? 0), 0);
     const totalRemainingHours = tasks.reduce(
       (sum, task) => sum + (task.remainingHours ?? task.estimatedHours ?? 0),
-      0
+      0,
     );
 
     const progressPercentage =
@@ -155,10 +155,10 @@ export function useSprintBoard({ teamId }: UseSprintBoardOptions): UseSprintBoar
     daysRemaining,
     isLoading,
     isError,
-    error: error as Error | null,
+    error,
     completeSprint,
     isCompleting,
-    completeSprintError: completeSprintError as Error | null,
+    completeSprintError,
     resetCompleteSprintError,
   };
 }

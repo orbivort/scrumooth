@@ -101,7 +101,7 @@ export const SprintBoard: React.FC = () => {
 
   // PBI preview popup opened from a task's Parent PBI field or a swimlane header.
   const [selectedPbiForPreview, setSelectedPbiForPreview] = useState<ProductBacklogItem | null>(
-    null
+    null,
   );
 
   // Build TASK_STATUS_CONFIG with i18n labels
@@ -127,7 +127,7 @@ export const SprintBoard: React.FC = () => {
         label: t('taskStatus.done'),
       },
     }),
-    [t]
+    [t],
   );
 
   const [modalState, modalDispatch] = useReducer(modalReducer, initialModalState);
@@ -210,11 +210,11 @@ export const SprintBoard: React.FC = () => {
   const [searchParams] = useSearchParams();
   const sprintBacklogDeepLink = useMemo(
     () => parseSprintBoardDeepLink(searchParams),
-    [searchParams]
+    [searchParams],
   );
   const deepLinkHandledRef = useRef(false);
   const [backlogManagerChangeId, setBacklogManagerChangeId] = useState<string | undefined>(
-    undefined
+    undefined,
   );
 
   useEffect(() => {
@@ -235,7 +235,7 @@ export const SprintBoard: React.FC = () => {
   const handleSetFormErrors = useCallback((errors: Record<string, string | undefined>) => {
     formDispatch({
       type: 'SET_FORM_ERRORS',
-      payload: errors as Record<string, string | undefined>,
+      payload: errors,
     });
   }, []);
 
@@ -272,7 +272,7 @@ export const SprintBoard: React.FC = () => {
           break;
       }
     },
-    [toastSuccess, toastError]
+    [toastSuccess, toastError],
   );
 
   const handleCloseCompleteSprintModal = useCallback(() => {
@@ -296,7 +296,7 @@ export const SprintBoard: React.FC = () => {
     (taskId: string, updates: Partial<Task>) => {
       mutations.updateTaskMutation.mutate({ taskId, updates });
     },
-    [mutations.updateTaskMutation]
+    [mutations.updateTaskMutation],
   );
 
   const dragAndDrop = useDragAndDrop({
@@ -339,7 +339,7 @@ export const SprintBoard: React.FC = () => {
       const pbi = sprintItems.find((item) => item.id === pbiId) ?? null;
       setSelectedPbiForPreview(pbi);
     },
-    [sprintItems]
+    [sprintItems],
   );
 
   const closePbiPreview = useCallback(() => {
@@ -351,7 +351,7 @@ export const SprintBoard: React.FC = () => {
       // Refresh the sprint (and its items) so the PBI status change is reflected on the board.
       void queryClient.invalidateQueries({ queryKey: queryKeys.sprint.activeSprint(teamId ?? '') });
     },
-    [queryClient, teamId]
+    [queryClient, teamId],
   );
 
   const keyboardNav = useKeyboardNavigation({
@@ -413,7 +413,7 @@ export const SprintBoard: React.FC = () => {
         mutations.createTaskMutation.mutate(taskData);
       }
     },
-    [formData, selectedTask, sprint?.id, validateForm, mutations]
+    [formData, selectedTask, sprint?.id, validateForm, mutations],
   );
 
   const handleOpenCompleteSprintModal = useCallback(() => {
@@ -434,12 +434,12 @@ export const SprintBoard: React.FC = () => {
         mutations.cancelSprintMutation.mutate({ reason });
       }
     },
-    [mutations.cancelSprintMutation]
+    [mutations.cancelSprintMutation],
   );
 
   const incompleteTasksCount = tasks.filter((t) => t.status !== TaskStatusEnum.DONE).length;
   const incompletePbisCount = new Set(
-    tasks.filter((t) => t.status !== TaskStatusEnum.DONE).map((t) => t.pbiId)
+    tasks.filter((t) => t.status !== TaskStatusEnum.DONE).map((t) => t.pbiId),
   ).size;
   const incompleteTasksList = tasks
     .filter((t) => t.status !== TaskStatusEnum.DONE)
@@ -452,7 +452,7 @@ export const SprintBoard: React.FC = () => {
     }));
 
   const outstandingImpediments = impediments.filter(
-    (imp) => imp.status !== ImpedimentStatus.RESOLVED && imp.status !== ImpedimentStatus.CLOSED
+    (imp) => imp.status !== ImpedimentStatus.RESOLVED && imp.status !== ImpedimentStatus.CLOSED,
   );
   const outstandingImpedimentsCount = outstandingImpediments.length;
   const hasIncompleteTasks = incompleteTasksCount > 0;
@@ -542,7 +542,7 @@ export const SprintBoard: React.FC = () => {
             });
             toastSuccess(
               t('board.statusChangedTo', { status: TASK_STATUS_CONFIG[newStatus].label }) +
-                (newStatus === TaskStatusEnum.DONE ? t('board.remainingHoursSetToZero') : '')
+                (newStatus === TaskStatusEnum.DONE ? t('board.remainingHoursSetToZero') : ''),
             );
           },
           onError: (error: unknown) => {
@@ -558,7 +558,7 @@ export const SprintBoard: React.FC = () => {
             const errorMessage = getTranslatedPermissionError(rawMessage);
             modalDispatch({ type: 'SET_WORKFLOW_ERROR', payload: errorMessage });
           },
-        }
+        },
       );
     },
     [
@@ -572,7 +572,7 @@ export const SprintBoard: React.FC = () => {
       toastSuccess,
       t,
       TASK_STATUS_CONFIG,
-    ]
+    ],
   );
 
   const handleDeleteConfirm = useCallback(() => {
@@ -616,7 +616,7 @@ export const SprintBoard: React.FC = () => {
       mutations.updateTaskMutation,
       toastError,
       t,
-    ]
+    ],
   );
 
   if (sprintLoading || tasksLoading) {

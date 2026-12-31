@@ -237,7 +237,7 @@
 }
 
 /* Forced-colors / high-contrast: an outline survives where a tinted line may not. */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .card-drop-zone.drop-before::after,
   .card-drop-zone.drop-after::after {
     outline: var(--border-width-2) solid CanvasText;

@@ -4,10 +4,11 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 
@@ -18,7 +19,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -38,7 +39,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
 
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -71,7 +72,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -88,7 +89,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
     teamId: string,
     name: string,
     status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'COMPLETED',
-    goalId?: string
+    goalId?: string,
   ) => {
     const sprintId = generateUUIDv7();
     const startDate = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
@@ -114,7 +115,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
     teamId: string,
     name: string = 'Test Increment',
     status: 'DRAFT' | 'VERIFIED' | 'DELIVERED' | 'ARCHIVED' = 'DRAFT',
-    integrationVerified: boolean = false
+    integrationVerified: boolean = false,
   ) => {
     const incrementId = generateUUIDv7();
     const increment = await prisma.increment.create({
@@ -266,7 +267,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
         sprint.id,
         team.id,
         'Delivered Current',
-        'DELIVERED'
+        'DELIVERED',
       );
       const prior = await createTestIncrement(sprint.id, team.id, 'Prior');
 
@@ -302,7 +303,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
         team.id,
         'Delivered Increment',
         'DELIVERED',
-        true
+        true,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -427,7 +428,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
         team.id,
         'Prior Verified',
         'VERIFIED',
-        true
+        true,
       );
       const current = await createTestIncrement(sprint.id, team.id, 'Current');
 
@@ -471,7 +472,7 @@ describe('Scrum Guide Compliance Enhancement Integration Tests', () => {
       const firstItem = response.body.data.find((item: { id: string }) => item.id === first.id);
       expect(firstItem).toBeDefined();
       const isCurrent = response.body.data.find(
-        (item: { id: string; isCurrent: boolean }) => item.id === second.id
+        (item: { id: string; isCurrent: boolean }) => item.id === second.id,
       );
       expect(isCurrent.isCurrent).toBe(true);
     });

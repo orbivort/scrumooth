@@ -8,6 +8,7 @@ import {
   normalizeLocale,
 } from '@scrumooth/shared';
 import { resolveAcceptLanguage } from 'resolve-accept-language';
+
 import { updateRequestContext } from '../utils/requestContext.js';
 import { getLocaleCookieOptions, COOKIE_NAMES } from '../utils/cookieConfig.js';
 import config from '../config/index.js';
@@ -18,7 +19,7 @@ import config from '../config/index.js';
  * only requires updating one file (packages/shared/src/constants/index.ts).
  */
 const BCP47_LOCALES: readonly string[] = SUPPORTED_LOCALES.map(
-  (locale) => LOCALE_BCP47_MAP[locale]
+  (locale) => LOCALE_BCP47_MAP[locale],
 );
 
 /**
@@ -57,7 +58,7 @@ export function localeResolver(req: Request, _res: Response, next: NextFunction)
   _res.cookie(
     COOKIE_NAMES.LOCALE,
     locale,
-    getLocaleCookieOptions('node', config.nodeEnv === 'production')
+    getLocaleCookieOptions('node', config.nodeEnv === 'production'),
   );
 
   updateRequestContext({ locale });

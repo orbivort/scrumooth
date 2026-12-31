@@ -38,7 +38,7 @@ vi.mock('../../../utils/prisma', () => {
   client.$transaction.mockImplementation((arg: unknown) =>
     typeof arg === 'function'
       ? (arg as (tx: unknown) => Promise<unknown>)(client)
-      : Promise.all(arg as unknown[])
+      : Promise.all(arg as unknown[]),
   );
 
   return { default: client };
@@ -56,11 +56,12 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { organizationalBarrierService } from '../../../services/organizationalBarrier.service.js';
 import prisma from '../../../utils/prisma.js';
 import { auditResourceEvent } from '../../../utils/auditLogger.js';
 import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;
 
@@ -110,7 +111,7 @@ describe('OrganizationalBarrierService', () => {
       callerIsNotAMember();
 
       await expect(
-        organizationalBarrierService.getBarriers('team-1', 'outsider')
+        organizationalBarrierService.getBarriers('team-1', 'outsider'),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
       });
@@ -128,7 +129,7 @@ describe('OrganizationalBarrierService', () => {
         expect.objectContaining({
           where: { teamId: 'team-1' },
           orderBy: [{ priority: 'asc' }, { createdAt: 'asc' }],
-        })
+        }),
       );
       expect(result).toMatchObject({
         id: 'barrier-1',
@@ -151,7 +152,7 @@ describe('OrganizationalBarrierService', () => {
       expect(prisma.organizationalBarrier.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { teamId: 'team-1', status: 'OPEN', priority: 'CRITICAL' },
-        })
+        }),
       );
     });
   });
@@ -173,7 +174,7 @@ describe('OrganizationalBarrierService', () => {
       callerIsNotAMember();
 
       await expect(
-        organizationalBarrierService.getBarrierStats('team-1', 'outsider')
+        organizationalBarrierService.getBarrierStats('team-1', 'outsider'),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
       });
@@ -185,7 +186,7 @@ describe('OrganizationalBarrierService', () => {
       asMock(prisma.organizationalBarrier.findUnique).mockResolvedValue(null);
 
       await expect(
-        organizationalBarrierService.getBarrierById('missing', 'user-1')
+        organizationalBarrierService.getBarrierById('missing', 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -200,7 +201,7 @@ describe('OrganizationalBarrierService', () => {
       callerIsNotAMember();
 
       await expect(
-        organizationalBarrierService.getBarrierById('barrier-1', 'outsider')
+        organizationalBarrierService.getBarrierById('barrier-1', 'outsider'),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
       });
@@ -259,7 +260,7 @@ describe('OrganizationalBarrierService', () => {
         .mockResolvedValueOnce(null);
 
       await expect(
-        organizationalBarrierService.getBarrierById('barrier-1', 'user-1')
+        organizationalBarrierService.getBarrierById('barrier-1', 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -273,7 +274,7 @@ describe('OrganizationalBarrierService', () => {
           teamId: 'team-1',
           title: 'Barrier',
           description: 'Description',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY });
       expect(prisma.organizationalBarrier.create).not.toHaveBeenCalled();
     });
@@ -287,7 +288,7 @@ describe('OrganizationalBarrierService', () => {
           title: 'Barrier',
           description: 'Description',
           ownerId: 'nobody',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
       expect(prisma.organizationalBarrier.create).not.toHaveBeenCalled();
     });
@@ -313,7 +314,7 @@ describe('OrganizationalBarrierService', () => {
             raisedById: 'sm-1',
             status: 'OPEN',
           }),
-        })
+        }),
       );
       expect(prisma.notification.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -321,14 +322,14 @@ describe('OrganizationalBarrierService', () => {
             userId: 'owner-1',
             type: 'ORGANIZATIONAL_BARRIER',
           }),
-        })
+        }),
       );
       expect(auditResourceEvent).toHaveBeenCalledWith(
         'TEAM',
         'CREATE',
         'SUCCESS',
         expect.objectContaining({ type: 'ORGANIZATIONAL_BARRIER', id: 'barrier-1' }),
-        expect.objectContaining({ teamId: 'team-1' })
+        expect.objectContaining({ teamId: 'team-1' }),
       );
       expect(result.id).toBe('barrier-1');
     });
@@ -360,7 +361,7 @@ describe('OrganizationalBarrierService', () => {
       });
 
       expect(prisma.organizationalBarrier.create).toHaveBeenCalledWith(
-        expect.objectContaining({ data: expect.objectContaining({ ownerId: null }) })
+        expect.objectContaining({ data: expect.objectContaining({ ownerId: null }) }),
       );
       expect(prisma.notification.create).not.toHaveBeenCalled();
       expect(result.ownerName).toBeNull();
@@ -379,7 +380,7 @@ describe('OrganizationalBarrierService', () => {
       expect(prisma.organizationalBarrier.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ targetDate: new Date('2026-10-01T00:00:00.000Z') }),
-        })
+        }),
       );
     });
 
@@ -390,7 +391,7 @@ describe('OrganizationalBarrierService', () => {
           title: 'Barrier',
           description: 'Description',
           targetDate: 'not-a-date',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.organizationalBarrier.create).not.toHaveBeenCalled();
@@ -441,7 +442,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.escalateImpediment('sm-1', {
           teamId: 'team-1',
           impedimentId: 'missing',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -455,7 +456,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.escalateImpediment('sm-1', {
           teamId: 'team-1',
           impedimentId: 'imp-1',
-        })
+        }),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_SOURCE_NOT_OF_TEAM,
       });
@@ -469,7 +470,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.escalateImpediment('user-1', {
           teamId: 'team-1',
           impedimentId: 'imp-1',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY });
     });
 
@@ -483,7 +484,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.escalateImpediment('sm-1', {
           teamId: 'team-1',
           impedimentId: 'imp-1',
-        })
+        }),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED,
       });
@@ -507,7 +508,7 @@ describe('OrganizationalBarrierService', () => {
             priority: 'HIGH',
             ownerId: 'owner-1',
           }),
-        })
+        }),
       );
       expect(prisma.impediment.update).toHaveBeenCalledWith({
         where: { id: 'imp-1' },
@@ -523,7 +524,7 @@ describe('OrganizationalBarrierService', () => {
 
     it('should answer a racing double escalation with the barrier that won', async () => {
       asMock(prisma.impediment.update).mockRejectedValue(
-        Object.assign(new Error('unique'), { code: 'P2002' })
+        Object.assign(new Error('unique'), { code: 'P2002' }),
       );
       asMock(prisma.organizationalBarrier.findUnique).mockResolvedValue({
         title: 'Procurement takes six weeks',
@@ -533,7 +534,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.escalateImpediment('sm-1', {
           teamId: 'team-1',
           impedimentId: 'imp-1',
-        })
+        }),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED,
       });
@@ -545,7 +546,7 @@ describe('OrganizationalBarrierService', () => {
 
     it('should fall back to the impediment title when the racing winner cannot be re-read', async () => {
       asMock(prisma.impediment.update).mockRejectedValue(
-        Object.assign(new Error('unique'), { code: 'P2002' })
+        Object.assign(new Error('unique'), { code: 'P2002' }),
       );
       asMock(prisma.organizationalBarrier.findUnique).mockResolvedValue(null);
 
@@ -553,7 +554,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.escalateImpediment('sm-1', {
           teamId: 'team-1',
           impedimentId: 'imp-1',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED });
     });
 
@@ -565,7 +566,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.escalateImpediment('sm-1', {
           teamId: 'team-1',
           impedimentId: 'imp-1',
-        })
+        }),
       ).rejects.toBe(boom);
     });
   });
@@ -586,7 +587,7 @@ describe('OrganizationalBarrierService', () => {
       asMock(prisma.organizationalBarrier.findUnique).mockResolvedValue(null);
 
       await expect(
-        organizationalBarrierService.updateBarrier('missing', 'sm-1', { title: 'x' })
+        organizationalBarrierService.updateBarrier('missing', 'sm-1', { title: 'x' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -594,14 +595,14 @@ describe('OrganizationalBarrierService', () => {
       callerIsDeveloper();
 
       await expect(
-        organizationalBarrierService.updateBarrier('barrier-1', 'user-1', { status: 'OPEN' })
+        organizationalBarrierService.updateBarrier('barrier-1', 'user-1', { status: 'OPEN' }),
       ).rejects.toMatchObject({ code: GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY });
       expect(prisma.organizationalBarrier.update).not.toHaveBeenCalled();
     });
 
     it('should refuse a terminal status without a written resolution', async () => {
       await expect(
-        organizationalBarrierService.updateBarrier('barrier-1', 'sm-1', { status: 'RESOLVED' })
+        organizationalBarrierService.updateBarrier('barrier-1', 'sm-1', { status: 'RESOLVED' }),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_RESOLUTION_REQUIRED,
       });
@@ -613,7 +614,7 @@ describe('OrganizationalBarrierService', () => {
         organizationalBarrierService.updateBarrier('barrier-1', 'sm-1', {
           status: 'CLOSED',
           resolution: '   ',
-        })
+        }),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_RESOLUTION_REQUIRED,
       });
@@ -633,7 +634,7 @@ describe('OrganizationalBarrierService', () => {
             resolvedAt: expect.any(Date),
             updatedBy: 'sm-1',
           }),
-        })
+        }),
       );
       expect(auditResourceEvent).toHaveBeenCalled();
     });
@@ -644,7 +645,7 @@ describe('OrganizationalBarrierService', () => {
       expect(prisma.organizationalBarrier.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: 'OPEN', resolvedAt: null }),
-        })
+        }),
       );
     });
 
@@ -652,7 +653,7 @@ describe('OrganizationalBarrierService', () => {
       asMock(prisma.user.findUnique).mockResolvedValue(null);
 
       await expect(
-        organizationalBarrierService.updateBarrier('barrier-1', 'sm-1', { ownerId: 'nobody' })
+        organizationalBarrierService.updateBarrier('barrier-1', 'sm-1', { ownerId: 'nobody' }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -685,7 +686,7 @@ describe('OrganizationalBarrierService', () => {
             targetDate: new Date('2026-10-10T00:00:00.000Z'),
             resolvedAt: expect.any(Date),
           }),
-        })
+        }),
       );
     });
 
@@ -714,7 +715,7 @@ describe('OrganizationalBarrierService', () => {
       callerIsDeveloper();
 
       await expect(
-        organizationalBarrierService.deleteBarrier('barrier-1', 'user-1')
+        organizationalBarrierService.deleteBarrier('barrier-1', 'user-1'),
       ).rejects.toMatchObject({ code: GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY });
       expect(prisma.organizationalBarrier.delete).not.toHaveBeenCalled();
     });
@@ -737,7 +738,7 @@ describe('OrganizationalBarrierService', () => {
         'DELETE',
         'SUCCESS',
         expect.objectContaining({ type: 'ORGANIZATIONAL_BARRIER', id: 'barrier-1' }),
-        expect.objectContaining({ teamId: 'team-1' })
+        expect.objectContaining({ teamId: 'team-1' }),
       );
     });
   });
@@ -772,7 +773,7 @@ describe('OrganizationalBarrierService', () => {
       await expect(
         organizationalBarrierService.addAction('barrier-1', 'user-1', {
           description: 'Ask the vendor',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY });
       expect(prisma.barrierStakeholderAction.create).not.toHaveBeenCalled();
     });
@@ -793,7 +794,7 @@ describe('OrganizationalBarrierService', () => {
             status: 'OPEN',
             dueDate: new Date('2026-09-30T00:00:00.000Z'),
           }),
-        })
+        }),
       );
       expect(result.id).toBe('action-1');
     });
@@ -802,7 +803,7 @@ describe('OrganizationalBarrierService', () => {
       asMock(prisma.barrierStakeholderAction.findUnique).mockResolvedValue(null);
 
       await expect(
-        organizationalBarrierService.updateAction('missing', 'sm-1', { status: 'DONE' })
+        organizationalBarrierService.updateAction('missing', 'sm-1', { status: 'DONE' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -821,7 +822,7 @@ describe('OrganizationalBarrierService', () => {
       expect(prisma.barrierStakeholderAction.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: 'DONE', completedAt: expect.any(Date) }),
-        })
+        }),
       );
 
       await organizationalBarrierService.updateAction('action-1', 'sm-1', { status: 'OPEN' });
@@ -829,7 +830,7 @@ describe('OrganizationalBarrierService', () => {
       expect(prisma.barrierStakeholderAction.update).toHaveBeenLastCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: 'OPEN', completedAt: null }),
-        })
+        }),
       );
     });
 
@@ -841,7 +842,7 @@ describe('OrganizationalBarrierService', () => {
       callerIsNotAMember();
 
       await expect(
-        organizationalBarrierService.deleteAction('action-1', 'outsider')
+        organizationalBarrierService.deleteAction('action-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY });
       expect(prisma.barrierStakeholderAction.delete).not.toHaveBeenCalled();
     });
@@ -862,7 +863,7 @@ describe('OrganizationalBarrierService', () => {
       asMock(prisma.barrierStakeholderAction.findUnique).mockResolvedValue(null);
 
       await expect(organizationalBarrierService.deleteAction('missing', 'sm-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -878,7 +879,7 @@ describe('OrganizationalBarrierService', () => {
       });
 
       expect(prisma.barrierStakeholderAction.create).toHaveBeenCalledWith(
-        expect.objectContaining({ data: expect.objectContaining({ ownerId: null }) })
+        expect.objectContaining({ data: expect.objectContaining({ ownerId: null }) }),
       );
       expect(result.ownerName).toBeNull();
     });
@@ -930,7 +931,7 @@ describe('OrganizationalBarrierService', () => {
             dueDate: new Date('2026-10-01T00:00:00.000Z'),
             completedAt: expect.any(Date),
           }),
-        })
+        }),
       );
     });
 
@@ -958,7 +959,7 @@ describe('OrganizationalBarrierService', () => {
       callerIsNotAMember();
 
       await expect(
-        organizationalBarrierService.getEscalatableImpediments('team-1', 'outsider')
+        organizationalBarrierService.getEscalatableImpediments('team-1', 'outsider'),
       ).rejects.toMatchObject({
         code: GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
       });
@@ -991,7 +992,7 @@ describe('OrganizationalBarrierService', () => {
       expect(prisma.impediment.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { teamId: 'team-1', status: { in: ['OPEN', 'IN_PROGRESS'] } },
-        })
+        }),
       );
       expect(result[0]).toMatchObject({
         escalatedBarrierId: 'barrier-1',

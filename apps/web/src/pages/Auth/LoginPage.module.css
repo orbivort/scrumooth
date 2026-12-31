@@ -292,7 +292,7 @@
 
 /* Input with trailing icon */
 .input-field-has-trailing {
-  padding-right: var(--space-10);
+  padding-inline-end: var(--space-10);
 }
 
 /* --- Password Toggle --- */

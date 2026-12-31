@@ -194,7 +194,7 @@ export const ProductGoalsPage: React.FC = () => {
         description: t('productGoals.statusAbandonedDesc') as string,
       },
     }),
-    [t]
+    [t],
   );
 
   // State for modals
@@ -217,7 +217,7 @@ export const ProductGoalsPage: React.FC = () => {
   const [modalErrorMessage, setModalErrorMessage] = useState<string | null>(null);
   const [statusChangeError, setStatusChangeError] = useState<string | null>(null);
   const [statusChangeValidationMessage, setStatusChangeValidationMessage] = useState<string | null>(
-    null
+    null,
   );
 
   // Status history state
@@ -352,7 +352,7 @@ export const ProductGoalsPage: React.FC = () => {
         (gateKey ? (t(gateKey) as string) : null) ??
         handleError(
           error,
-          `${t('productGoals.failedToCreateGoal') as string}: ${backendError?.message}`
+          `${t('productGoals.failedToCreateGoal') as string}: ${backendError?.message}`,
         );
       setModalErrorMessage(userMessage);
       showErrorToast(userMessage);
@@ -397,7 +397,7 @@ export const ProductGoalsPage: React.FC = () => {
         (gateKey ? (t(gateKey) as string) : null) ??
         handleError(
           error,
-          `${t('productGoals.failedToUpdateGoal') as string}: ${backendError?.message}`
+          `${t('productGoals.failedToUpdateGoal') as string}: ${backendError?.message}`,
         );
       setModalErrorMessage(userMessage);
       showErrorToast(userMessage);
@@ -425,7 +425,7 @@ export const ProductGoalsPage: React.FC = () => {
         (gateKey ? (t(gateKey) as string) : null) ??
         handleError(
           error,
-          `${t('productGoals.failedToDeleteGoal') as string}: ${backendError?.message}`
+          `${t('productGoals.failedToDeleteGoal') as string}: ${backendError?.message}`,
         );
       setPageErrorMessage(userMessage);
       showErrorToast(userMessage);
@@ -500,7 +500,7 @@ export const ProductGoalsPage: React.FC = () => {
     }
     if (!canEditGoal(goal)) {
       setPageErrorMessage(
-        t('productGoals.cannotEditGoalStatus', { status: goal.status.toLowerCase() }) as string
+        t('productGoals.cannotEditGoalStatus', { status: goal.status.toLowerCase() }) as string,
       );
       return;
     }
@@ -604,7 +604,7 @@ export const ProductGoalsPage: React.FC = () => {
         t('productGoals.abandonWarning', {
           count: itemCount,
           plural: itemCount > 1 ? 's' : '',
-        }) as string
+        }) as string,
       );
     }
 
@@ -615,10 +615,10 @@ export const ProductGoalsPage: React.FC = () => {
         onSuccess: () => {
           // Update the selected goal in state to reflect the change
           setSelectedGoal((prev) =>
-            prev ? { ...prev, status: newStatus.toUpperCase() as ProductGoal['status'] } : null
+            prev ? { ...prev, status: newStatus.toUpperCase() as ProductGoal['status'] } : null,
           );
         },
-      }
+      },
     );
   };
 
@@ -684,7 +684,7 @@ export const ProductGoalsPage: React.FC = () => {
           return undefined;
       }
     },
-    [t]
+    [t],
   );
 
   // Validate all form fields
@@ -753,7 +753,7 @@ export const ProductGoalsPage: React.FC = () => {
   const handleDelete = (goal: ProductGoal) => {
     if (!canDeleteGoal(goal)) {
       setPageErrorMessage(
-        t('productGoals.cannotDeleteGoalStatus', { status: goal.status.toLowerCase() }) as string
+        t('productGoals.cannotDeleteGoalStatus', { status: goal.status.toLowerCase() }) as string,
       );
       return;
     }
@@ -765,7 +765,7 @@ export const ProductGoalsPage: React.FC = () => {
           title: goal.title,
           count: itemCount,
           plural: itemCount > 1 ? 's' : '',
-        }) as string
+        }) as string,
       );
       return;
     }
@@ -784,7 +784,7 @@ export const ProductGoalsPage: React.FC = () => {
     const goals = goalsData?.data ?? [];
     return goals.some(
       (goal: ProductGoal) =>
-        goal.status.toLowerCase() === 'active' && (!excludeGoalId || goal.id !== excludeGoalId)
+        goal.status.toLowerCase() === 'active' && (!excludeGoalId || goal.id !== excludeGoalId),
     );
   };
 
@@ -811,12 +811,12 @@ export const ProductGoalsPage: React.FC = () => {
   };
 
   const canMarkAsCompleted = (
-    goalId: string
+    goalId: string,
   ): { canComplete: boolean; incompleteItems: ProductBacklogItem[] } => {
     const goalItems =
       backlogData?.data.filter((item: ProductBacklogItem) => item.goalId === goalId) ?? [];
     const incompleteItems = goalItems.filter(
-      (item: ProductBacklogItem) => item.status !== ItemStatus.DONE
+      (item: ProductBacklogItem) => item.status !== ItemStatus.DONE,
     );
     return {
       canComplete: incompleteItems.length === 0 && goalItems.length > 0,
@@ -970,14 +970,14 @@ export const ProductGoalsPage: React.FC = () => {
         (goal) =>
           (goal.title.toLowerCase().includes(query) ||
             goal.description?.toLowerCase().includes(query)) ??
-          goal.successMetrics?.toLowerCase().includes(query)
+          goal.successMetrics?.toLowerCase().includes(query),
       );
     }
 
     // Apply status filter
     if (statusFilter !== 'all') {
       filtered = filtered.filter(
-        (goal) => goal.status.toLowerCase() === statusFilter.toLowerCase()
+        (goal) => goal.status.toLowerCase() === statusFilter.toLowerCase(),
       );
     }
 
@@ -1232,7 +1232,7 @@ export const ProductGoalsPage: React.FC = () => {
                             | 'productGoalStatus.NEW'
                             | 'productGoalStatus.ACTIVE'
                             | 'productGoalStatus.COMPLETED'
-                            | 'productGoalStatus.ABANDONED'
+                            | 'productGoalStatus.ABANDONED',
                         )}
                       </span>
                     </div>
@@ -1435,7 +1435,7 @@ export const ProductGoalsPage: React.FC = () => {
                                 | 'productGoalStatus.NEW'
                                 | 'productGoalStatus.ACTIVE'
                                 | 'productGoalStatus.COMPLETED'
-                                | 'productGoalStatus.ABANDONED'
+                                | 'productGoalStatus.ABANDONED',
                             )}
                           </span>
                         </td>
@@ -1581,10 +1581,10 @@ export const ProductGoalsPage: React.FC = () => {
                   ([key, value]) =>
                     value !==
                     (originalFormData?.[key as keyof FormData] ??
-                      INITIAL_FORM_DATA[key as keyof FormData])
+                      INITIAL_FORM_DATA[key as keyof FormData]),
                 )
               : Object.entries(formData).some(
-                  ([key, value]) => value !== INITIAL_FORM_DATA[key as keyof FormData]
+                  ([key, value]) => value !== INITIAL_FORM_DATA[key as keyof FormData],
                 )
           }
           onClose={handleCloseModal}
@@ -1601,7 +1601,7 @@ export const ProductGoalsPage: React.FC = () => {
         {showDeleteConfirm &&
           (() => {
             const goalToDelete = filteredGoals.find(
-              (goal: ProductGoal) => goal.id === showDeleteConfirm
+              (goal: ProductGoal) => goal.id === showDeleteConfirm,
             );
             return (
               <div className={styles['modal-overlay']}>

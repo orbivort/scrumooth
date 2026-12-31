@@ -74,7 +74,7 @@ export class WorkflowLockService {
    */
   static async acquireLock(
     entityType: string,
-    timeoutMs: number = DEFAULT_LOCK_TIMEOUT_MS
+    timeoutMs: number = DEFAULT_LOCK_TIMEOUT_MS,
   ): Promise<LockAcquisitionResult> {
     const lockKey = this.getLockKeyForEntityType(entityType);
     const startTime = Date.now();
@@ -197,13 +197,13 @@ export class WorkflowLockService {
   static async withLock<T>(
     entityType: string,
     callback: () => Promise<T>,
-    timeoutMs: number = DEFAULT_LOCK_TIMEOUT_MS
+    timeoutMs: number = DEFAULT_LOCK_TIMEOUT_MS,
   ): Promise<T> {
     const lockResult = await this.acquireLock(entityType, timeoutMs);
 
     if (!lockResult.acquired) {
       throw new Error(
-        `Failed to acquire lock for entity type '${entityType}' within ${timeoutMs}ms`
+        `Failed to acquire lock for entity type '${entityType}' within ${timeoutMs}ms`,
       );
     }
 

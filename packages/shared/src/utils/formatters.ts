@@ -1,7 +1,9 @@
 import { format, parse, parseISO, isValid, type Locale as DateFnsLocale } from 'date-fns';
 import { enGB, de, fr, it, es } from 'date-fns/locale';
+
 import { DATE_INPUT_FORMATS } from '../constants/index.js';
 import type { Locale } from '../constants/index.js';
+
 import {
   getCachedNumberFormat,
   getCachedDateTimeFormat,
@@ -25,7 +27,7 @@ export function formatDate(date: Date | string, locale: Locale, fmt = 'PP'): str
 export function formatNumber(
   value: number,
   locale: Locale,
-  options?: Intl.NumberFormatOptions
+  options?: Intl.NumberFormatOptions,
 ): string {
   return getCachedNumberFormat(locale, options).format(value);
 }
@@ -52,14 +54,14 @@ export function formatRelativeTime(date: Date | string, locale: Locale): string 
 export function formatList(
   items: string[],
   locale: Locale,
-  type: 'conjunction' | 'disjunction' = 'conjunction'
+  type: 'conjunction' | 'disjunction' = 'conjunction',
 ): string {
   return getCachedListFormat(locale, { type }).format(items);
 }
 
 export function createCollator(
   locale: Locale,
-  options: Intl.CollatorOptions = { sensitivity: 'base', numeric: true }
+  options: Intl.CollatorOptions = { sensitivity: 'base', numeric: true },
 ): Intl.Collator {
   return getCachedCollator(locale, options);
 }
@@ -72,7 +74,7 @@ export function formatDateRange(
   startDate: Date | string,
   endDate: Date | string,
   locale: Locale,
-  fmt = 'PP'
+  fmt = 'PP',
 ): string {
   const start = typeof startDate === 'string' ? parseISO(startDate) : startDate;
   const end = typeof endDate === 'string' ? parseISO(endDate) : endDate;
@@ -84,7 +86,7 @@ export function formatDateRange(
 export function formatDateRangeCompact(
   startDate: Date | string,
   endDate: Date | string,
-  locale: Locale
+  locale: Locale,
 ): string {
   const start = typeof startDate === 'string' ? parseISO(startDate) : startDate;
   const end = typeof endDate === 'string' ? parseISO(endDate) : endDate;
@@ -187,7 +189,7 @@ export function formatTime(date: Date | string, locale: Locale): string {
 export function formatDateTime(
   date: Date | string,
   locale: Locale,
-  dateFormat: string = 'PP'
+  dateFormat: string = 'PP',
 ): string {
   const d = typeof date === 'string' ? parseISO(date) : date;
   const dateStr = format(d, dateFormat, { locale: resolveDateFnsLocale(locale) });

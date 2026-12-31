@@ -23,7 +23,7 @@ export interface UseMutationErrorHandlerResult {
   handleMutationError: (error: unknown, context: MutationErrorContext) => string;
   createMutationConfig: <TData, TVariables>(
     operationName: string,
-    context: Omit<MutationErrorContext, 'operationName'>
+    context: Omit<MutationErrorContext, 'operationName'>,
   ) => {
     onError: (error: unknown) => void;
     onSuccess: (data: TData, variables: TVariables) => void;
@@ -96,7 +96,7 @@ export const useMutationErrorHandler = (): UseMutationErrorHandlerResult => {
       .map((word, index) =>
         index === 0
           ? word.toLowerCase()
-          : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+          : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase(),
       )
       .join('');
 
@@ -130,7 +130,7 @@ export const useMutationErrorHandler = (): UseMutationErrorHandlerResult => {
       if (isPermissionError) {
         userMessage = translateMessage(
           'common:permission.transitionError',
-          'You do not have permission to perform this transition.'
+          'You do not have permission to perform this transition.',
         );
       }
 
@@ -187,16 +187,16 @@ export const useMutationErrorHandler = (): UseMutationErrorHandlerResult => {
             setWorkflowError(
               translateMessage(
                 'common:permission.transitionError',
-                'You do not have permission to perform this transition.'
-              )
+                'You do not have permission to perform this transition.',
+              ),
             );
           } else {
             setWorkflowError(
               errorMessage ??
                 translateMessage(
                   'common:permission.actionError',
-                  'You do not have permission to perform this action.'
-                )
+                  'You do not have permission to perform this action.',
+                ),
             );
           }
         }
@@ -219,7 +219,7 @@ export const useMutationErrorHandler = (): UseMutationErrorHandlerResult => {
 
       return userMessage;
     },
-    [handleError]
+    [handleError],
   );
 
   /**
@@ -228,7 +228,7 @@ export const useMutationErrorHandler = (): UseMutationErrorHandlerResult => {
   const createMutationConfig = useCallback(
     <TData, TVariables>(
       operationName: string,
-      context: Omit<MutationErrorContext, 'operationName'>
+      context: Omit<MutationErrorContext, 'operationName'>,
     ) => ({
       onError: (error: unknown) => {
         handleMutationError(error, { operationName, ...context });
@@ -246,7 +246,7 @@ export const useMutationErrorHandler = (): UseMutationErrorHandlerResult => {
         }
       },
     }),
-    [handleMutationError]
+    [handleMutationError],
   );
 
   return {

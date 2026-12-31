@@ -69,7 +69,7 @@ export const IncrementList: React.FC = () => {
   const stats = {
     total: increments.length,
     active: increments.filter(
-      (i) => i.status === IncrementStatus.DRAFT || i.status === IncrementStatus.VERIFIED
+      (i) => i.status === IncrementStatus.DRAFT || i.status === IncrementStatus.VERIFIED,
     ).length,
     delivered: increments.filter((i) => i.status === IncrementStatus.DELIVERED).length,
     storyPoints: increments.reduce((sum, i) => sum + (i.totalStoryPoints || 0), 0),
@@ -282,8 +282,7 @@ export const IncrementList: React.FC = () => {
                     <SprintIcon size={14} />
                   </span>
                   <span className={styles['sprint-badge-name']}>
-                    {increment.sprint?.name ??
-                      t('sprintPrefix' as never, { sprintId: increment.sprintId })}
+                    {increment.sprint?.name ?? t('sprintPrefix', { sprintId: increment.sprintId })}
                   </span>
                 </span>
               </div>

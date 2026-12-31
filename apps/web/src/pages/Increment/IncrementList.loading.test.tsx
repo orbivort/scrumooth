@@ -11,12 +11,13 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 
-import { IncrementList } from './IncrementList';
+import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useTeamContext } from '../../contexts/TeamContext';
 import { apiService } from '../../services';
 import { IncrementStatus } from '../../types';
+
+import { IncrementList } from './IncrementList';
 
 // Mock contexts
 vi.mock('../../contexts/TeamContext', () => ({
@@ -169,7 +170,7 @@ describe('IncrementList - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveIncrements = resolve;
-          })
+          }),
       );
 
       renderIncrementList();
@@ -215,7 +216,7 @@ describe('IncrementList - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveIncrements = resolve;
-          })
+          }),
       );
 
       renderIncrementList();
@@ -272,7 +273,7 @@ describe('IncrementList - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockIncrements }), 10000);
-          })
+          }),
       );
 
       renderIncrementList();
@@ -291,7 +292,7 @@ describe('IncrementList - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockIncrements }), 3000);
-          })
+          }),
       );
 
       renderIncrementList();
@@ -350,7 +351,7 @@ describe('IncrementList - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveIncrements = resolve;
-          })
+          }),
       );
 
       const { unmount } = renderIncrementList();
@@ -404,7 +405,7 @@ describe('IncrementList - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveIncrements = resolve;
-          })
+          }),
       );
 
       renderIncrementList();

@@ -125,7 +125,7 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
         handleCloseAttempt();
       }
     },
-    [handleCloseAttempt]
+    [handleCloseAttempt],
   );
 
   // Handle form submission with capacity validation
@@ -384,7 +384,7 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
                     onChange={(e) =>
                       handleFormChange(
                         'businessValue',
-                        e.target.value ? parseInt(e.target.value) : undefined
+                        e.target.value ? parseInt(e.target.value) : undefined,
                       )
                     }
                     aria-describedby="business-value-help"
@@ -410,7 +410,7 @@ export const CreateItemModal: React.FC<CreateItemModalProps> = ({
                     onChange={(e) =>
                       handleFormChange(
                         'estimate',
-                        e.target.value ? parseInt(e.target.value) : undefined
+                        e.target.value ? parseInt(e.target.value) : undefined,
                       )
                     }
                     disabled={!isDeveloper}

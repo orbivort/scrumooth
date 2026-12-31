@@ -1,10 +1,12 @@
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { screen, waitFor, fireEvent } from '@testing-library/react';
-import { renderWithProviders, initTestI18n, i18nT } from '@/test-utils';
 
 import { IncrementStatus } from '../../types';
-import { apiService } from '@/services';
+
 import { IncrementUsabilityPanel } from './IncrementUsabilityPanel';
+
+import { renderWithProviders, initTestI18n, i18nT } from '@/test-utils';
+import { apiService } from '@/services';
 
 // Mock the services barrel so no HTTP call is made and the mutation can be asserted.
 vi.mock('@/services', () => ({
@@ -77,7 +79,7 @@ describe('IncrementUsabilityPanel', () => {
     await waitFor(() => {
       expect(mockedApiService.verifyUsability).toHaveBeenCalledWith(
         'inc-1',
-        'Deployed to staging and exercised end to end'
+        'Deployed to staging and exercised end to end',
       );
     });
   });

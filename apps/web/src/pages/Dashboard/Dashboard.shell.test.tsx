@@ -305,7 +305,7 @@ describe('Dashboard shell', () => {
       expect(
         screen.getByRole('button', {
           name: i18nT('common:widgetError.retryAria', { widgetName: i18nT('dashboard:title') }),
-        })
+        }),
       ).toBeInTheDocument();
     });
   });
@@ -317,7 +317,7 @@ describe('Dashboard shell', () => {
       renderWithProviders(<Dashboard />, { initialRoute: '/dashboard' });
 
       expect(
-        screen.getByRole('status', { name: i18nT('dashboard:loadingUserContext') })
+        screen.getByRole('status', { name: i18nT('dashboard:loadingUserContext') }),
       ).toBeInTheDocument();
       expect(screen.queryByTestId('overview-panel-stub')).not.toBeInTheDocument();
     });

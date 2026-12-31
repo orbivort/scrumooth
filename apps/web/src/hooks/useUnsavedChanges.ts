@@ -29,7 +29,7 @@ export function useUnsavedChanges(): UseUnsavedChangesReturn {
         onClose();
       }
     },
-    []
+    [],
   );
 
   const handleUnsavedChangesConfirm = useCallback(() => {

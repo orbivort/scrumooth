@@ -39,7 +39,7 @@ export function daysUntil(dueDate: Date | string | null | undefined, now: Date):
  */
 export function isBarrierOverdue(
   barrier: { status: string; targetDate?: Date | string | null },
-  now: Date
+  now: Date,
 ): boolean {
   if (CLOSED_BARRIER_STATUSES.includes(barrier.status)) {
     return false;
@@ -61,7 +61,7 @@ export function isBarrierOverdue(
 /** Counts for the register header and the dashboard tile, from one team's barriers. */
 export function summarizeBarriers(
   barriers: { status: string; targetDate?: Date | string | null }[],
-  now: Date = new Date()
+  now: Date = new Date(),
 ): BarrierStats {
   const byStatus = (status: string): number =>
     barriers.filter((barrier) => barrier.status === status).length;

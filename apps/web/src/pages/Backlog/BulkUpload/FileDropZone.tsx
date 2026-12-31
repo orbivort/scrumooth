@@ -65,7 +65,7 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
         }
       }
     },
-    [onFileSelect, t]
+    [onFileSelect, t],
   );
 
   const handleFileInputChange = useCallback(
@@ -80,7 +80,7 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
         }
       }
     },
-    [onFileSelect, t]
+    [onFileSelect, t],
   );
 
   const handleClick = useCallback(() => {
@@ -98,7 +98,7 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
         fileInputRef.current.value = '';
       }
     },
-    [onFileRemove]
+    [onFileRemove],
   );
 
   const handleDownloadTemplate = useCallback(
@@ -106,7 +106,7 @@ export const FileDropZone: React.FC<FileDropZoneProps> = ({
       e.stopPropagation();
       downloadTemplate(locale);
     },
-    [locale]
+    [locale],
   );
 
   return (

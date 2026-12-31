@@ -1,9 +1,10 @@
 // Application Configuration
-import dotenv from 'dotenv';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+
+import dotenv from 'dotenv';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -87,7 +88,7 @@ const generateSecret = (): string => {
   const secret = crypto.randomBytes(64).toString('hex');
   logDeferred(
     'warn',
-    'WARNING: Using auto-generated JWT secret. Set JWT_SECRET environment variable for production.'
+    'WARNING: Using auto-generated JWT secret. Set JWT_SECRET environment variable for production.',
   );
   return secret;
 };
@@ -113,7 +114,7 @@ const buildAllowedEmailDomains = (): string[] => {
   if (unique.length !== parsed.length) {
     logDeferred(
       'warn',
-      'REGISTRATION_ALLOWED_EMAIL_DOMAINS contains duplicate entries. They will be deduplicated.'
+      'REGISTRATION_ALLOWED_EMAIL_DOMAINS contains duplicate entries. They will be deduplicated.',
     );
   }
 
@@ -181,16 +182,16 @@ export const config = {
   notification: {
     pollingIntervalMs: Math.max(
       1000, // Minimum 1 second
-      parseInt(process.env.NOTIFICATION_POLLING_INTERVAL_SECONDS ?? '5', 10) * 1000
+      parseInt(process.env.NOTIFICATION_POLLING_INTERVAL_SECONDS ?? '5', 10) * 1000,
     ),
     retentionDays: Math.max(
       0, // 0 means no cleanup (not recommended)
-      parseInt(process.env.NOTIFICATION_RETENTION_DAYS ?? '30', 10)
+      parseInt(process.env.NOTIFICATION_RETENTION_DAYS ?? '30', 10),
     ),
     cleanupCron: process.env.NOTIFICATION_CLEANUP_CRON ?? '0 2 * * *',
     maxPageSize: Math.min(
       100, // Maximum 100 per page
-      Math.max(10, parseInt(process.env.NOTIFICATION_MAX_PAGE_SIZE ?? '50', 10))
+      Math.max(10, parseInt(process.env.NOTIFICATION_MAX_PAGE_SIZE ?? '50', 10)),
     ),
   },
 
@@ -200,7 +201,7 @@ export const config = {
     // One week is the product default: long enough not to nag, short enough to act within a Sprint.
     escalationThresholdDays: Math.max(
       1, // A sub-day threshold is noise rather than a signal.
-      parseInt(process.env.IMPEDIMENT_ESCALATION_THRESHOLD_DAYS ?? '7', 10)
+      parseInt(process.env.IMPEDIMENT_ESCALATION_THRESHOLD_DAYS ?? '7', 10),
     ),
     escalationCron: process.env.IMPEDIMENT_ESCALATION_CRON ?? '0 6 * * *',
   },
@@ -372,7 +373,7 @@ export const validateConfig = (): void => {
     if (!EMAIL_DOMAIN_PATTERN.test(domain)) {
       throw new Error(
         `REGISTRATION_ALLOWED_EMAIL_DOMAINS contains an invalid domain: "${domain}". ` +
-          'Domains must be lowercase labels (e.g. "acme.com"), each with a valid TLD.'
+          'Domains must be lowercase labels (e.g. "acme.com"), each with a valid TLD.',
       );
     }
   }
@@ -390,7 +391,7 @@ export const validateConfig = (): void => {
     for (const weakPassword of WEAK_PASSWORDS) {
       if (dbUrlLower.includes(`:${weakPassword}@`)) {
         throw new Error(
-          `DATABASE_URL contains a weak password '${weakPassword}'. Use a strong password in production.`
+          `DATABASE_URL contains a weak password '${weakPassword}'. Use a strong password in production.`,
         );
       }
     }
@@ -400,12 +401,12 @@ export const validateConfig = (): void => {
       if (origin.includes('localhost') || origin.includes('127.0.0.1')) {
         if (!allowLocalhostOrigins) {
           throw new Error(
-            `CORS_ORIGIN contains localhost/127.0.0.1 (${origin}). Use production domains in production.`
+            `CORS_ORIGIN contains localhost/127.0.0.1 (${origin}). Use production domains in production.`,
           );
         }
         logDeferred(
           'warn',
-          `ALLOW_LOCALHOST_ORIGINS is enabled; allowing localhost CORS origin in production: ${origin}`
+          `ALLOW_LOCALHOST_ORIGINS is enabled; allowing localhost CORS origin in production: ${origin}`,
         );
       }
     }
@@ -423,21 +424,21 @@ export const validateConfig = (): void => {
       if (config.notification.pollingIntervalMs > 60000) {
         logger.warn(
           'NOTIFICATION_POLLING_INTERVAL_SECONDS is set to more than 60 seconds. ' +
-            'This may result in poor real-time user experience.'
+            'This may result in poor real-time user experience.',
         );
       }
 
       if (config.notification.retentionDays === 0) {
         logger.warn(
           'NOTIFICATION_RETENTION_DAYS is set to 0. ' +
-            'Automatic notification cleanup is disabled. This may result in unlimited database growth.'
+            'Automatic notification cleanup is disabled. This may result in unlimited database growth.',
         );
       }
 
       if (config.notification.retentionDays > 365) {
         logger.warn(
           'NOTIFICATION_RETENTION_DAYS is set to more than 1 year. ' +
-            'Consider a shorter retention period to manage database storage.'
+            'Consider a shorter retention period to manage database storage.',
         );
       }
     })
@@ -447,7 +448,7 @@ export const validateConfig = (): void => {
         logDeferred(
           'warn',
           'NOTIFICATION_POLLING_INTERVAL_SECONDS is set to more than 60 seconds. ' +
-            'This may result in poor real-time user experience.'
+            'This may result in poor real-time user experience.',
         );
       }
 
@@ -455,7 +456,7 @@ export const validateConfig = (): void => {
         logDeferred(
           'warn',
           'NOTIFICATION_RETENTION_DAYS is set to 0. ' +
-            'Automatic notification cleanup is disabled. This may result in unlimited database growth.'
+            'Automatic notification cleanup is disabled. This may result in unlimited database growth.',
         );
       }
 
@@ -463,7 +464,7 @@ export const validateConfig = (): void => {
         logDeferred(
           'warn',
           'NOTIFICATION_RETENTION_DAYS is set to more than 1 year. ' +
-            'Consider a shorter retention period to manage database storage.'
+            'Consider a shorter retention period to manage database storage.',
         );
       }
     });
@@ -529,7 +530,7 @@ export const validateConfig = (): void => {
     const validProviders = ['smtp', 'sendgrid', 'ses'];
     if (!validProviders.includes(config.email.provider)) {
       throw new Error(
-        `EMAIL_PROVIDER must be one of: ${validProviders.join(', ')}. Got: ${config.email.provider}`
+        `EMAIL_PROVIDER must be one of: ${validProviders.join(', ')}. Got: ${config.email.provider}`,
       );
     }
 
@@ -585,7 +586,7 @@ export const validateConfig = (): void => {
       logDeferred(
         'warn',
         'REGISTRATION_ALLOWED_EMAIL_DOMAINS is set. Note this is a tenant-control gate, ' +
-          'not an email-verification or identity-proof mechanism.'
+          'not an email-verification or identity-proof mechanism.',
       );
     }
   }
@@ -601,7 +602,7 @@ export const validateConfig = (): void => {
 
   if (config.email.retry.maxBackoffMs < config.email.retry.backoffMs) {
     throw new Error(
-      'EMAIL_RETRY_MAX_BACKOFF_MS must be greater than or equal to EMAIL_RETRY_BACKOFF_MS'
+      'EMAIL_RETRY_MAX_BACKOFF_MS must be greater than or equal to EMAIL_RETRY_BACKOFF_MS',
     );
   }
 
@@ -631,12 +632,12 @@ export const validateConfig = (): void => {
   if (config.email.smtp.rateLimit.enabled) {
     if (config.email.smtp.rateLimit.maxMessages <= 0) {
       throw new Error(
-        'SMTP_RATE_LIMIT_MAX_MESSAGES must be a positive integer when rate limiting is enabled'
+        'SMTP_RATE_LIMIT_MAX_MESSAGES must be a positive integer when rate limiting is enabled',
       );
     }
     if (config.email.smtp.rateLimit.windowMs < 1000) {
       throw new Error(
-        'SMTP_RATE_LIMIT_WINDOW_MS must be at least 1000ms when rate limiting is enabled'
+        'SMTP_RATE_LIMIT_WINDOW_MS must be at least 1000ms when rate limiting is enabled',
       );
     }
   }

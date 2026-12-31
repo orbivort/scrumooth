@@ -111,7 +111,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
         [field]: value,
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Dynamic validation key
-      (key, options) => (t as any)(key, options) as string
+      (key, options) => (t as any)(key, options) as string,
     );
     setErrors(validationErrors);
   };
@@ -122,7 +122,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
     const validationErrors = validatePasswordChange(
       formData,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Dynamic validation key
-      (key, options) => (t as any)(key, options) as string
+      (key, options) => (t as any)(key, options) as string,
     );
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);

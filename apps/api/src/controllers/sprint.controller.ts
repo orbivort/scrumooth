@@ -1,5 +1,6 @@
 // Sprint Controller
 import { type Request, type Response } from 'express';
+
 import { sprintService, sprintBacklogManagerService } from '../services/sprint.service.js';
 import { definitionOfDoneService } from '../services/dod.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
@@ -224,7 +225,7 @@ export const rollbackSprintStart = asyncHandler(async (req: Request, res: Respon
   res.json(
     createSuccessResponse({
       message: 'Sprint start rolled back successfully',
-    })
+    }),
   );
 });
 
@@ -380,7 +381,7 @@ export const removePBIFromSprint = asyncHandler(async (req: Request, res: Respon
     sprintId,
     pbiId,
     userId,
-    req.body
+    req.body,
   );
   res.json(createSuccessResponse(result));
 });
@@ -406,7 +407,7 @@ export const acknowledgeSprintBacklogChange = asyncHandler(async (req: Request, 
     sprintId,
     changeId,
     userId,
-    req.body
+    req.body,
   );
   res.json(createSuccessResponse(result));
 });

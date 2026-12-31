@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import { ConfirmationInput } from './ConfirmationInput';
 
@@ -57,7 +58,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should display the current value', () => {
       renderWithProviders(
-        <ConfirmationInput value="DELETE MY" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="DELETE MY" onChange={mockOnChange} isValid={false} />,
       );
 
       const input = screen.getByRole('textbox') as HTMLInputElement;
@@ -72,7 +73,7 @@ describe('ConfirmationInput Component', () => {
           onChange={mockOnChange}
           isValid={false}
           requiredPhrase={customPhrase}
-        />
+        />,
       );
 
       expect(screen.getByText(customPhrase)).toBeInTheDocument();
@@ -82,7 +83,7 @@ describe('ConfirmationInput Component', () => {
   describe('Border State Tests', () => {
     it('should show neutral border when input is empty', () => {
       const { container } = renderWithProviders(
-        <ConfirmationInput value="" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="" onChange={mockOnChange} isValid={false} />,
       );
 
       const input = container.querySelector('.confirmation-input');
@@ -92,7 +93,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should show green border when valid phrase is entered', () => {
       const { container } = renderWithProviders(
-        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />
+        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />,
       );
 
       const input = container.querySelector('.confirmation-input');
@@ -101,7 +102,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should show red border when invalid phrase is entered', () => {
       const { container } = renderWithProviders(
-        <ConfirmationInput value="WRONG PHRASE" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="WRONG PHRASE" onChange={mockOnChange} isValid={false} />,
       );
 
       const input = container.querySelector('.confirmation-input');
@@ -110,7 +111,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should show success message when valid', () => {
       renderWithProviders(
-        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />
+        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />,
       );
 
       expect(screen.getByText('Confirmation phrase matches')).toBeInTheDocument();
@@ -118,7 +119,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should show error message when invalid', () => {
       renderWithProviders(
-        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />,
       );
 
       expect(screen.getByText(/Phrase does not match/)).toBeInTheDocument();
@@ -162,7 +163,7 @@ describe('ConfirmationInput Component', () => {
           onChange={mockOnChange}
           isValid
           onSubmit={mockOnSubmit}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -178,7 +179,7 @@ describe('ConfirmationInput Component', () => {
           onChange={mockOnChange}
           isValid={false}
           onSubmit={mockOnSubmit}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -194,7 +195,7 @@ describe('ConfirmationInput Component', () => {
           onChange={mockOnChange}
           isValid={false}
           onSubmit={mockOnSubmit}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -205,7 +206,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should not call onSubmit when onSubmit callback is not provided', () => {
       renderWithProviders(
-        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />
+        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />,
       );
 
       const input = screen.getByRole('textbox');
@@ -223,7 +224,7 @@ describe('ConfirmationInput Component', () => {
           isValid
           onSubmit={mockOnSubmit}
           disabled
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -236,7 +237,7 @@ describe('ConfirmationInput Component', () => {
   describe('Disabled State Tests', () => {
     it('should disable input when disabled prop is true', () => {
       renderWithProviders(
-        <ConfirmationInput value="" onChange={mockOnChange} isValid={false} disabled />
+        <ConfirmationInput value="" onChange={mockOnChange} isValid={false} disabled />,
       );
 
       const input = screen.getByRole('textbox');
@@ -254,7 +255,7 @@ describe('ConfirmationInput Component', () => {
   describe('Accessibility Tests', () => {
     it('should have aria-invalid when input is invalid', () => {
       renderWithProviders(
-        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />,
       );
 
       const input = screen.getByRole('textbox');
@@ -270,7 +271,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should not have aria-invalid when input is valid', () => {
       renderWithProviders(
-        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />
+        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />,
       );
 
       const input = screen.getByRole('textbox');
@@ -290,13 +291,13 @@ describe('ConfirmationInput Component', () => {
       const input = screen.getByRole('textbox');
       expect(input).toHaveAttribute('aria-describedby');
       expect(input.getAttribute('aria-describedby')).toContain(
-        'deletion-confirmation-instructions'
+        'deletion-confirmation-instructions',
       );
     });
 
     it('should include error id in aria-describedby when invalid', () => {
       renderWithProviders(
-        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />,
       );
 
       const input = screen.getByRole('textbox');
@@ -305,7 +306,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should have role="alert" on error message', () => {
       renderWithProviders(
-        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="WRONG" onChange={mockOnChange} isValid={false} />,
       );
 
       const errorMessage = screen.getByRole('alert');
@@ -314,7 +315,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should have role="status" on success message', () => {
       renderWithProviders(
-        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />
+        <ConfirmationInput value={requiredPhrase} onChange={mockOnChange} isValid />,
       );
 
       const successMessage = screen.getByRole('status');
@@ -323,7 +324,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should have proper id attribute on input', () => {
       renderWithProviders(
-        <ConfirmationInput value="" onChange={mockOnChange} isValid={false} id="custom-id" />
+        <ConfirmationInput value="" onChange={mockOnChange} isValid={false} id="custom-id" />,
       );
 
       const input = screen.getByRole('textbox');
@@ -341,7 +342,7 @@ describe('ConfirmationInput Component', () => {
   describe('Edge Case Tests', () => {
     it('should handle partial valid phrase', () => {
       const { container } = renderWithProviders(
-        <ConfirmationInput value="DELETE MY ACC" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="DELETE MY ACC" onChange={mockOnChange} isValid={false} />,
       );
 
       const input = container.querySelector('.confirmation-input');
@@ -350,7 +351,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should handle case-sensitive matching', () => {
       const { container } = renderWithProviders(
-        <ConfirmationInput value="delete my account" onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="delete my account" onChange={mockOnChange} isValid={false} />,
       );
 
       const input = container.querySelector('.confirmation-input');
@@ -359,7 +360,7 @@ describe('ConfirmationInput Component', () => {
 
     it('should handle extra whitespace', () => {
       const { container } = renderWithProviders(
-        <ConfirmationInput value="  DELETE MY ACCOUNT  " onChange={mockOnChange} isValid={false} />
+        <ConfirmationInput value="  DELETE MY ACCOUNT  " onChange={mockOnChange} isValid={false} />,
       );
 
       const input = container.querySelector('.confirmation-input');

@@ -45,8 +45,8 @@ export const EditSprintGoalModal: React.FC<EditSprintGoalModalProps> = ({
   // Reset form when modal opens
   useEffect(() => {
     if (isOpen) {
-      setGoal(initialGoal || '');
-      setOriginalGoal(initialGoal || '');
+      setGoal(initialGoal);
+      setOriginalGoal(initialGoal);
       setGoalError('');
       previousActiveElement.current = document.activeElement as HTMLElement;
 
@@ -68,7 +68,7 @@ export const EditSprintGoalModal: React.FC<EditSprintGoalModalProps> = ({
 
   // Check if there are unsaved changes
   const hasUnsavedChanges = useCallback(() => {
-    return (goal || '').trim() !== (originalGoal || '').trim();
+    return goal.trim() !== originalGoal.trim();
   }, [goal, originalGoal]);
 
   // Handle close with unsaved changes check
@@ -92,7 +92,7 @@ export const EditSprintGoalModal: React.FC<EditSprintGoalModalProps> = ({
 
       if (event.key === 'Tab') {
         const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
 
         if (!focusableElements || focusableElements.length === 0) return;
@@ -135,15 +135,15 @@ export const EditSprintGoalModal: React.FC<EditSprintGoalModalProps> = ({
 
       if (isSaving) return;
 
-      if (!(goal || '').trim()) {
+      if (!goal.trim()) {
         setGoalError(t('sprintPlanning.editSprintGoalModal.goalRequired'));
         textareaRef.current?.focus();
         return;
       }
 
-      onSave((goal || '').trim());
+      onSave(goal.trim());
     },
-    [goal, onSave, isSaving, t]
+    [goal, onSave, isSaving, t],
   );
 
   const handleGoalChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -152,7 +152,7 @@ export const EditSprintGoalModal: React.FC<EditSprintGoalModalProps> = ({
   };
 
   // Calculate character count
-  const charCount = (goal || '').length;
+  const charCount = goal.length;
   const maxChars = 500;
 
   if (!isOpen) return null;

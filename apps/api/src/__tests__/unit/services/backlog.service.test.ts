@@ -60,13 +60,14 @@ vi.mock('../../../config/backlog.config', () => ({
   isBacklogLimitEnabled: vi.fn().mockReturnValue(true),
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 // Now import the service and other dependencies
 import { productBacklogService, MAX_REORDER_ITEMS } from '../../../services/backlog.service.js';
 import { incrementService } from '../../../services/increment.service.js';
 import prisma from '../../../utils/prisma.js';
 import { workflowService } from '../../../services/workflow.service.js';
 import { NotFoundError, BadRequestError, ForbiddenError, AppError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { isBacklogLimitEnabled, BACKLOG_CONFIG } from '../../../config/backlog.config.js';
 import { PRODUCT_BACKLOG_ORDER } from '../../../config/backlogOrder.js';
 
@@ -116,7 +117,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           orderBy: PRODUCT_BACKLOG_ORDER,
-        })
+        }),
       );
     });
 
@@ -141,7 +142,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: expect.objectContaining({ teamId, status: 'DONE' }),
-        })
+        }),
       );
     });
 
@@ -168,7 +169,7 @@ describe('ProductBacklogService', () => {
             teamId,
             labels: { hasSome: ['feature'] },
           }),
-        })
+        }),
       );
     });
 
@@ -210,7 +211,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as any);
 
       await expect(productBacklogService.getPBIById('non-existent-id')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -267,7 +268,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ rank: 8 }),
-        })
+        }),
       );
     });
 
@@ -292,7 +293,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: 'NEW' }),
-        })
+        }),
       );
     });
 
@@ -318,7 +319,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ status: 'REFINED' }),
-        })
+        }),
       );
     });
 
@@ -367,7 +368,7 @@ describe('ProductBacklogService', () => {
           teamId,
           title: 'New PBI',
           storyPoints: 5,
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 403, code: GATE_CODES.DEVELOPER_ONLY_SIZING });
 
       expect(prisma.productBacklogItem.create).not.toHaveBeenCalled();
@@ -404,7 +405,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ storyPoints: 5 }),
-        })
+        }),
       );
     });
 
@@ -434,7 +435,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ goalId: 'goal-1' }),
-        })
+        }),
       );
     });
 
@@ -445,7 +446,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.productGoal.findFirst).mockResolvedValue(null as any);
 
       await expect(
-        productBacklogService.createPBI(userId, { teamId, title: 'Orphan item' })
+        productBacklogService.createPBI(userId, { teamId, title: 'Orphan item' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.PRODUCT_GOAL_REQUIRED_FOR_BACKLOG,
@@ -486,7 +487,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ goalId: 'goal-explicit' }),
-        })
+        }),
       );
     });
 
@@ -501,7 +502,7 @@ describe('ProductBacklogService', () => {
           teamId: 'team-id',
           title: 'Item',
           goalId: 'goal-completed',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.PRODUCT_GOAL_NOT_ACTIVE,
@@ -518,7 +519,7 @@ describe('ProductBacklogService', () => {
           teamId: 'team-id',
           title: 'Item',
           goalId: 'other-team-goal',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
 
       expect(prisma.productBacklogItem.create).not.toHaveBeenCalled();
@@ -573,7 +574,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        productBacklogService.updatePBI('non-existent-id', userId, { title: 'New Title' })
+        productBacklogService.updatePBI('non-existent-id', userId, { title: 'New Title' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -624,7 +625,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(mockPBI as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { title: 'Updated' })
+        productBacklogService.updatePBI(pbiId, userId, { title: 'Updated' }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -644,7 +645,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(null as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { title: 'Updated' })
+        productBacklogService.updatePBI(pbiId, userId, { title: 'Updated' }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -673,7 +674,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { status: 'READY' })
+        productBacklogService.updatePBI(pbiId, userId, { status: 'READY' }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -703,7 +704,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' })
+        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -775,7 +776,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.doDChecklistVerification.findMany).mockResolvedValue([] as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' })
+        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_NOT_VERIFIED,
@@ -804,7 +805,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { storyPoints: 8 })
+        productBacklogService.updatePBI(pbiId, userId, { storyPoints: 8 }),
       ).rejects.toMatchObject({ statusCode: 403, code: GATE_CODES.DEVELOPER_ONLY_SIZING });
 
       expect(prisma.productBacklogItem.update).not.toHaveBeenCalled();
@@ -902,7 +903,7 @@ describe('ProductBacklogService', () => {
       expect(prisma.productBacklogItem.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ goalId: 'goal-1' }),
-        })
+        }),
       );
     });
 
@@ -963,7 +964,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { goalId: 'goal-completed' })
+        productBacklogService.updatePBI(pbiId, userId, { goalId: 'goal-completed' }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.PRODUCT_GOAL_NOT_ACTIVE,
@@ -1084,7 +1085,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.doDChecklistVerification.findMany).mockResolvedValue([] as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' })
+        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_REQUIRED,
@@ -1116,7 +1117,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.definitionOfDone.findUnique).mockResolvedValue(null);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' })
+        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_REQUIRED,
@@ -1151,7 +1152,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.doDChecklistVerification.findMany).mockResolvedValue([] as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' })
+        productBacklogService.updatePBI(pbiId, userId, { status: 'DONE' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DOD_NOT_VERIFIED,
@@ -1239,7 +1240,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.updatePBI(pbiId, userId, { priority: 'SHOULD_HAVE' })
+        productBacklogService.updatePBI(pbiId, userId, { priority: 'SHOULD_HAVE' }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
@@ -1315,7 +1316,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        productBacklogService.updatePriority('missing-id', userId, 'MUST_HAVE')
+        productBacklogService.updatePriority('missing-id', userId, 'MUST_HAVE'),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.productBacklogItem.update).not.toHaveBeenCalled();
     });
@@ -1330,7 +1331,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.updatePriority(pbiId, userId, 'MUST_HAVE')
+        productBacklogService.updatePriority(pbiId, userId, 'MUST_HAVE'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
@@ -1348,7 +1349,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.updatePriority(pbiId, userId, 'MUST_HAVE')
+        productBacklogService.updatePriority(pbiId, userId, 'MUST_HAVE'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
@@ -1360,7 +1361,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(null as any);
 
       await expect(
-        productBacklogService.updatePriority(pbiId, userId, 'MUST_HAVE')
+        productBacklogService.updatePriority(pbiId, userId, 'MUST_HAVE'),
       ).rejects.toMatchObject({ statusCode: 403, code: 'FORBIDDEN' });
     });
   });
@@ -1461,7 +1462,7 @@ describe('ProductBacklogService', () => {
       } as any);
 
       await expect(
-        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-3', 'pbi-1', 'pbi-2'] })
+        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-3', 'pbi-1', 'pbi-2'] }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
@@ -1477,7 +1478,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(ownerMembership as any);
 
       await expect(
-        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'pbi-2'] })
+        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'pbi-2'] }),
       ).rejects.toMatchObject({ statusCode: 400, code: 'BAD_REQUEST' });
 
       expect(prisma.productBacklogItem.update).not.toHaveBeenCalled();
@@ -1490,7 +1491,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue(ownerMembership as any);
 
       await expect(
-        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'pbi-1', 'pbi-2', 'pbi-3'] })
+        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'pbi-1', 'pbi-2', 'pbi-3'] }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
 
@@ -1501,7 +1502,7 @@ describe('ProductBacklogService', () => {
       ] as any);
 
       await expect(
-        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'pbi-2'] })
+        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'pbi-2'] }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.teamMember.findFirst).not.toHaveBeenCalled();
@@ -1509,7 +1510,7 @@ describe('ProductBacklogService', () => {
 
     it('should refuse an empty payload without querying the backlog', async () => {
       await expect(productBacklogService.reorderPBIs(userId, { pbiIds: [] })).rejects.toMatchObject(
-        { statusCode: 400 }
+        { statusCode: 400 },
       );
 
       expect(prisma.productBacklogItem.findMany).not.toHaveBeenCalled();
@@ -1521,7 +1522,7 @@ describe('ProductBacklogService', () => {
           pbiId: 'pbi-1',
           targetPbiId: 'pbi-1',
           position: 'after',
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.productBacklogItem.findMany).not.toHaveBeenCalled();
@@ -1530,11 +1531,11 @@ describe('ProductBacklogService', () => {
     it('should refuse a payload above the cap', async () => {
       const tooManyIds = Array.from(
         { length: MAX_REORDER_ITEMS + 1 },
-        (_, index) => `pbi-${index}`
+        (_, index) => `pbi-${index}`,
       );
 
       await expect(
-        productBacklogService.reorderPBIs(userId, { pbiIds: tooManyIds })
+        productBacklogService.reorderPBIs(userId, { pbiIds: tooManyIds }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.productBacklogItem.findMany).not.toHaveBeenCalled();
@@ -1544,7 +1545,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.productBacklogItem.findMany).mockResolvedValueOnce([namedItems[0]] as any);
 
       await expect(
-        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'ghost-id'] })
+        productBacklogService.reorderPBIs(userId, { pbiIds: ['pbi-1', 'ghost-id'] }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -1577,7 +1578,7 @@ describe('ProductBacklogService', () => {
       vi.mocked(prisma.productBacklogItem.findUnique).mockResolvedValue(null as any);
 
       await expect(productBacklogService.deletePBI('non-existent-id', userId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -1712,7 +1713,7 @@ describe('ProductBacklogService', () => {
       expect(mockTx.productBacklogItem.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ goalId: 'goal-1' }),
-        })
+        }),
       );
       expect(result.successful).toBe(2);
     });
@@ -1751,7 +1752,7 @@ describe('ProductBacklogService', () => {
             .mockRejectedValueOnce(
               new BadRequestError('Validation failed', [
                 { field: 'title', message: 'Title is too long (max 200 characters)' },
-              ])
+              ]),
             ),
         },
       };
@@ -1849,12 +1850,12 @@ describe('ProductBacklogService', () => {
       expect(result.errors[0]!.row).toBe(1);
       expect(result.errors[0]!.field).toBe('general');
       expect(result.errors[0]!.message).toBe(
-        'An unexpected error occurred while creating this item'
+        'An unexpected error occurred while creating this item',
       );
       expect(result.errors[1]!.row).toBe(2);
       expect(result.errors[1]!.field).toBe('general');
       expect(result.errors[1]!.message).toBe(
-        'An unexpected error occurred while creating this item'
+        'An unexpected error occurred while creating this item',
       );
     });
 
@@ -1890,7 +1891,7 @@ describe('ProductBacklogService', () => {
       ];
 
       await expect(
-        productBacklogService.createPBIBulk(userId, itemsWithSizing)
+        productBacklogService.createPBIBulk(userId, itemsWithSizing),
       ).rejects.toMatchObject({ statusCode: 403, code: GATE_CODES.DEVELOPER_ONLY_SIZING });
 
       expect(prisma.$transaction).not.toHaveBeenCalled();
@@ -1949,7 +1950,7 @@ describe('ProductBacklogService', () => {
         vi.mocked(prisma.productBacklogItem.count).mockResolvedValue(150);
 
         await expect(
-          productBacklogService.validateGoalCapacity('goal-id', 50)
+          productBacklogService.validateGoalCapacity('goal-id', 50),
         ).resolves.not.toThrow();
       });
 
@@ -1958,7 +1959,7 @@ describe('ProductBacklogService', () => {
         vi.mocked(prisma.productBacklogItem.count).mockResolvedValue(0);
 
         await expect(
-          productBacklogService.validateGoalCapacity(undefined, 10)
+          productBacklogService.validateGoalCapacity(undefined, 10),
         ).resolves.not.toThrow();
       });
 
@@ -1968,7 +1969,7 @@ describe('ProductBacklogService', () => {
         vi.mocked(prisma.productBacklogItem.count).mockResolvedValue(180);
 
         await expect(
-          productBacklogService.validateGoalCapacity('goal-id', 10)
+          productBacklogService.validateGoalCapacity('goal-id', 10),
         ).resolves.not.toThrow();
       });
 
@@ -2038,7 +2039,7 @@ describe('ProductBacklogService', () => {
         const items = [{ goalId: 'goal-1' }, { goalId: 'goal-1' }, { goalId: 'goal-2' }];
 
         await expect(
-          productBacklogService.validateBulkImportCapacity(items)
+          productBacklogService.validateBulkImportCapacity(items),
         ).resolves.not.toThrow();
       });
 
@@ -2057,7 +2058,7 @@ describe('ProductBacklogService', () => {
         ];
 
         await expect(
-          productBacklogService.validateBulkImportCapacity(items)
+          productBacklogService.validateBulkImportCapacity(items),
         ).resolves.not.toThrow();
       });
 
@@ -2106,7 +2107,7 @@ describe('ProductBacklogService', () => {
         ];
 
         await expect(
-          productBacklogService.validateBulkImportCapacity(items)
+          productBacklogService.validateBulkImportCapacity(items),
         ).resolves.not.toThrow();
       });
     });

@@ -1,4 +1,5 @@
 import cron from 'node-cron';
+
 import prisma from '../utils/prisma.js';
 import logger from '../utils/logger.js';
 import { notificationService } from '../services/notification.service.js';
@@ -34,7 +35,7 @@ async function sleep(ms: number): Promise<void> {
 async function retryWithBackoff<T>(
   operation: () => Promise<T>,
   operationName: string,
-  context: Record<string, unknown>
+  context: Record<string, unknown>,
 ): Promise<{ success: boolean; result?: T; error?: Error }> {
   let lastError: Error | undefined;
 
@@ -74,7 +75,7 @@ async function retryWithBackoff<T>(
 
 async function hasReminderBeenSent(
   scheduledDeletionId: string,
-  reminderType: ReminderType
+  reminderType: ReminderType,
 ): Promise<boolean> {
   const result = await retryWithBackoff(
     () =>
@@ -98,7 +99,7 @@ async function hasReminderBeenSent(
         },
       }),
     'hasReminderBeenSent',
-    { scheduledDeletionId, reminderType }
+    { scheduledDeletionId, reminderType },
   );
 
   if (!result.success) {
@@ -116,7 +117,7 @@ async function sendReminderNotifications(
     blockedTeamIds: string[];
   },
   reminderType: ReminderType,
-  daysText: string
+  daysText: string,
 ): Promise<number> {
   if (await hasReminderBeenSent(deletion.id, reminderType)) {
     return 0;
@@ -143,7 +144,7 @@ async function sendReminderNotifications(
           select: { userId: true },
         }),
       'fetchTeamMembers',
-      { teamId, deletionId: deletion.id }
+      { teamId, deletionId: deletion.id },
     );
 
     if (!membersResult.success) {
@@ -189,7 +190,7 @@ async function sendReminderNotifications(
           deletionId: deletion.id,
           reminderType,
           teamId,
-        }
+        },
       );
 
       if (createResult.success) {
@@ -238,7 +239,7 @@ async function processReminders(): Promise<{ midGrace: number; finalDay: number 
     const midGraceDay = Math.floor(deletion.gracePeriodDays / 2);
 
     const midGraceReminderDate = new Date(
-      scheduledDate.getTime() - midGraceDay * 24 * 60 * 60 * 1000
+      scheduledDate.getTime() - midGraceDay * 24 * 60 * 60 * 1000,
     );
     const finalDayReminderDate = new Date(scheduledDate.getTime() - 1 * 24 * 60 * 60 * 1000);
 

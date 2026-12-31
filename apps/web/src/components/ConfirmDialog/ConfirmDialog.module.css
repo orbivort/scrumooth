@@ -151,7 +151,7 @@
 .button-icon {
   width: var(--space-4);
   height: var(--space-4);
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   flex-shrink: 0;
 }
 

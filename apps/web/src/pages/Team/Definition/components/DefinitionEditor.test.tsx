@@ -1,7 +1,8 @@
 import React from 'react';
 import { waitFor } from '@testing-library/react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { vi } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 
 import { DefinitionEditor } from './DefinitionEditor';
 import { categoriesFor } from './categories';
@@ -31,7 +32,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
     expect(screen.getByDisplayValue('Test item 1')).toBeInTheDocument();
     expect(screen.getByDisplayValue('Test item 2')).toBeInTheDocument();
@@ -44,7 +45,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     const input = screen.getByPlaceholderText('Enter new DoR criterion...');
@@ -63,7 +64,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     const removeButtons = screen.getAllByRole('button', { name: 'Remove item' });
@@ -79,7 +80,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     const toggleButton = screen.getByRole('button', { name: 'Deactivate item' });
@@ -96,7 +97,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     // Make a change to enable save button
@@ -117,7 +118,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     const input = screen.getByPlaceholderText('Enter new DoR criterion...');
@@ -158,7 +159,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOD"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     const input = screen.getByDisplayValue('Code is peer-reviewed and approved');
@@ -182,7 +183,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     const cancelButton = screen.getByRole('button', { name: 'Cancel' });
@@ -198,7 +199,7 @@ describe('DefinitionEditor', () => {
         definitionType="DOR"
         onSave={onSaveMock}
         onCancel={onCancelMock}
-      />
+      />,
     );
 
     // Make a change
@@ -219,7 +220,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOD"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       expect(screen.getByRole('heading', { name: /edit definition of done/i })).toBeInTheDocument();
@@ -232,7 +233,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOD"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       expect(screen.getByText(/Definition of Done is a formal description/)).toBeInTheDocument();
@@ -245,7 +246,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOD"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       expect(screen.getByPlaceholderText(/Enter new DoD criterion/)).toBeInTheDocument();
@@ -260,7 +261,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       expect(screen.getByText(/No DoR items yet/)).toBeInTheDocument();
@@ -273,7 +274,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       expect(screen.getByDisplayValue('Test item 1')).toBeInTheDocument();
@@ -289,7 +290,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const addButton = screen.getByRole('button', { name: 'Add new item' });
@@ -303,7 +304,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const input = screen.getByPlaceholderText('Enter new DoR criterion...');
@@ -322,7 +323,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const moveUpButtons = screen.getAllByRole('button', { name: 'Move item up' });
@@ -336,7 +337,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const moveDownButtons = screen.getAllByRole('button', { name: 'Move item down' });
@@ -350,7 +351,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const moveDownButtons = screen.getAllByRole('button', { name: 'Move item down' });
@@ -391,7 +392,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const moveUpButtons = screen.getAllByRole('button', { name: 'Move item up' });
@@ -431,7 +432,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const moveDownButtons = screen.getAllByRole('button', { name: 'Move item down' });
@@ -450,7 +451,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const categorySelects = screen.getAllByRole('combobox');
@@ -466,7 +467,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const categorySelects = screen.getAllByRole('combobox');
@@ -487,7 +488,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const saveButton = screen.getByRole('button', { name: 'Save Changes' });
@@ -515,7 +516,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       fireEvent.change(screen.getByDisplayValue('Only criterion'), {
@@ -525,8 +526,8 @@ describe('DefinitionEditor', () => {
       expect(screen.getByRole('button', { name: 'Save Changes' })).toBeDisabled();
       expect(
         screen.getByText(
-          'A definition must keep at least one active criterion. Reactivate one, or add a new one, before saving.'
-        )
+          'A definition must keep at least one active criterion. Reactivate one, or add a new one, before saving.',
+        ),
       ).toBeInTheDocument();
       expect(onSaveMock).not.toHaveBeenCalled();
     });
@@ -539,7 +540,7 @@ describe('DefinitionEditor', () => {
           onSave={onSaveMock}
           onCancel={onCancelMock}
           isLoading={true}
-        />
+        />,
       );
 
       expect(screen.getByText('Saving...')).toBeInTheDocument();
@@ -552,7 +553,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       const input = screen.getByDisplayValue('Test item 1');
@@ -568,7 +569,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       // Make a change
@@ -595,7 +596,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       // Make a change
@@ -622,7 +623,7 @@ describe('DefinitionEditor', () => {
           definitionType="DOR"
           onSave={onSaveMock}
           onCancel={onCancelMock}
-        />
+        />,
       );
 
       expect(screen.getByText('1 active item')).toBeInTheDocument();

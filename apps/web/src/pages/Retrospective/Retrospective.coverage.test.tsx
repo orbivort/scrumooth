@@ -6,6 +6,8 @@
  * the success modal, and the guard branches around the load lifecycle.
  */
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   waitFor,
@@ -15,8 +17,6 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
-
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService, smDashboardService } from '../../services';
 import { RetrospectiveCategory, RetrospectiveStatus } from '../../types';
@@ -237,7 +237,7 @@ describe('Retrospective coverage', () => {
       await waitForLoaded();
 
       fireEvent.click(
-        screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ })
+        screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ }),
       );
 
       await waitFor(() => {
@@ -283,7 +283,7 @@ describe('Retrospective coverage', () => {
       await waitForLoaded();
 
       fireEvent.click(
-        screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ })
+        screen.getByRole('button', { name: /Remove vote for this item \(3 votes\)/ }),
       );
 
       await waitFor(() => {
@@ -299,7 +299,7 @@ describe('Retrospective coverage', () => {
 
       const item = screen.getByText('Good collaboration').closest('[class*="retro-item"]');
       fireEvent.click(
-        within(item as HTMLElement).getByTitle(i18nT('retrospective:columnItem.delete'))
+        within(item as HTMLElement).getByTitle(i18nT('retrospective:columnItem.delete')),
       );
 
       await waitFor(() => {
@@ -307,7 +307,7 @@ describe('Retrospective coverage', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:columnItem.delete') })
+        screen.getByRole('button', { name: i18nT('retrospective:columnItem.delete') }),
       );
 
       await waitFor(() => {
@@ -324,7 +324,7 @@ describe('Retrospective coverage', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:actionItems.deleteAriaLabel') })
+        screen.getByRole('button', { name: i18nT('retrospective:actionItems.deleteAriaLabel') }),
       );
 
       await waitFor(() => {
@@ -332,7 +332,7 @@ describe('Retrospective coverage', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:columnItem.delete') })
+        screen.getByRole('button', { name: i18nT('retrospective:columnItem.delete') }),
       );
 
       await waitFor(() => {
@@ -345,13 +345,13 @@ describe('Retrospective coverage', () => {
     it('submits a fully filled action item form', async () => {
       renderWithProviders(<SprintRetrospective />);
       await waitFor(() =>
-        expect(screen.getByText(i18nT('retrospective:actionItems.title'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('retrospective:actionItems.title'))).toBeInTheDocument(),
       );
 
       fireEvent.click(screen.getByText(i18nT('retrospective:actionItems.createActionItem')));
 
       const titleInput = screen.getByPlaceholderText(
-        i18nT('retrospective:createActionItemModal.titlePlaceholder')
+        i18nT('retrospective:createActionItemModal.titlePlaceholder'),
       );
       fireEvent.change(titleInput, { target: { value: 'Fix the flaky build' } });
       // Blur exercises the field-level validator wired through the modal.
@@ -365,13 +365,13 @@ describe('Retrospective coverage', () => {
       fireEvent.click(
         screen.getByRole('button', {
           name: i18nT('retrospective:createActionItemModal.createActionItem'),
-        })
+        }),
       );
 
       await waitFor(() => {
         expect(apiService.addActionItem).toHaveBeenCalledWith(
           'retro-1',
-          expect.objectContaining({ title: 'Fix the flaky build', ownerId: 'user-1' })
+          expect.objectContaining({ title: 'Fix the flaky build', ownerId: 'user-1' }),
         );
       });
     });
@@ -381,13 +381,13 @@ describe('Retrospective coverage', () => {
     it('checks title, owner and due date values as the fields are edited', async () => {
       renderWithProviders(<SprintRetrospective />);
       await waitFor(() =>
-        expect(screen.getByText(i18nT('retrospective:actionItems.title'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('retrospective:actionItems.title'))).toBeInTheDocument(),
       );
 
       fireEvent.click(screen.getByText(i18nT('retrospective:actionItems.createActionItem')));
 
       const title = screen.getByPlaceholderText(
-        i18nT('retrospective:createActionItemModal.titlePlaceholder')
+        i18nT('retrospective:createActionItemModal.titlePlaceholder'),
       );
       // Empty title: required.
       fireEvent.change(title, { target: { value: '' } });
@@ -427,12 +427,12 @@ describe('Retrospective coverage', () => {
         expect(
           screen.getByRole('button', {
             name: i18nT('retrospective:summary.addSummaryAriaLabel'),
-          })
-        ).toBeInTheDocument()
+          }),
+        ).toBeInTheDocument(),
       );
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:summary.addSummaryAriaLabel') })
+        screen.getByRole('button', { name: i18nT('retrospective:summary.addSummaryAriaLabel') }),
       );
 
       const textarea = screen.getByLabelText(i18nT('retrospective:ariaLabels.summaryAriaLabel'));
@@ -441,7 +441,7 @@ describe('Retrospective coverage', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:summary.saveAriaLabel') })
+        screen.getByRole('button', { name: i18nT('retrospective:summary.saveAriaLabel') }),
       );
 
       await waitFor(() => {
@@ -474,34 +474,34 @@ describe('Retrospective coverage', () => {
       await waitForLoaded();
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:completeRetro.ariaLabel') })
+        screen.getByRole('button', { name: i18nT('retrospective:completeRetro.ariaLabel') }),
       );
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle'))
+          screen.getByText(i18nT('retrospective:confirmationModal.cannotCompleteTitle')),
         ).toBeInTheDocument();
       });
 
       expect(
-        screen.getByText(i18nT('retrospective:validation.participantAttendanceRequired'))
+        screen.getByText(i18nT('retrospective:validation.participantAttendanceRequired')),
       ).toBeInTheDocument();
     });
 
     const completeRetrospective = async () => {
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:completeRetro.ariaLabel') })
+        screen.getByRole('button', { name: i18nT('retrospective:completeRetro.ariaLabel') }),
       );
       await waitFor(() =>
         expect(
-          screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') })
-        ).toBeInTheDocument()
+          screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') }),
+        ).toBeInTheDocument(),
       );
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') })
+        screen.getByRole('button', { name: i18nT('retrospective:confirmationModal.complete') }),
       );
       await waitFor(() =>
-        expect(screen.getByText(i18nT('retrospective:successModal.message'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('retrospective:successModal.message'))).toBeInTheDocument(),
       );
     };
 
@@ -511,13 +511,13 @@ describe('Retrospective coverage', () => {
       await completeRetrospective();
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:successModal.closeDialog') })
+        screen.getByRole('button', { name: i18nT('retrospective:successModal.closeDialog') }),
       );
 
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('retrospective:successModal.message'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('retrospective:successModal.message')),
+        ).not.toBeInTheDocument(),
       );
     });
 
@@ -527,13 +527,13 @@ describe('Retrospective coverage', () => {
       await completeRetrospective();
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:successModal.close') })
+        screen.getByRole('button', { name: i18nT('retrospective:successModal.close') }),
       );
 
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('retrospective:successModal.message'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('retrospective:successModal.message')),
+        ).not.toBeInTheDocument(),
       );
     });
 
@@ -547,8 +547,8 @@ describe('Retrospective coverage', () => {
 
       await waitFor(() =>
         expect(
-          screen.queryByText(i18nT('retrospective:successModal.message'))
-        ).not.toBeInTheDocument()
+          screen.queryByText(i18nT('retrospective:successModal.message')),
+        ).not.toBeInTheDocument(),
       );
     });
   });
@@ -568,7 +568,7 @@ describe('Retrospective coverage', () => {
       renderWithProviders(<SprintRetrospective />);
 
       await waitFor(() =>
-        expect(screen.getByText(i18nT('common:emptyState.noTeam.title'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('common:emptyState.noTeam.title'))).toBeInTheDocument(),
       );
     });
 
@@ -581,11 +581,13 @@ describe('Retrospective coverage', () => {
       renderWithProviders(<SprintRetrospective />);
 
       await waitFor(() =>
-        expect(screen.getByText(i18nT('retrospective:errorState.title'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('retrospective:errorState.title'))).toBeInTheDocument(),
       );
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('retrospective:errorState.backToRetrospectives') })
+        screen.getByRole('button', {
+          name: i18nT('retrospective:errorState.backToRetrospectives'),
+        }),
       );
 
       expect(mockNavigate).toHaveBeenCalledWith('/retrospectives');
@@ -603,7 +605,7 @@ describe('Retrospective coverage', () => {
       // With no retrospective loaded the page stays on its loading shell, but the refusal is
       // still routed through the error handler.
       await waitFor(() =>
-        expect(screen.getAllByText(/Loading Retrospective/i).length).toBeGreaterThan(0)
+        expect(screen.getAllByText(/Loading Retrospective/i).length).toBeGreaterThan(0),
       );
     });
 
@@ -621,7 +623,7 @@ describe('Retrospective coverage', () => {
       fireEvent.click(addButtons[0]);
 
       const textarea = screen.getByPlaceholderText(
-        i18nT('retrospective:categories.wentWell.placeholder')
+        i18nT('retrospective:categories.wentWell.placeholder'),
       );
       fireEvent.change(textarea, { target: { value: 'New item' } });
 
@@ -642,7 +644,7 @@ describe('Retrospective coverage', () => {
       fireEvent.click(addButtons[0]);
 
       const textarea = screen.getByPlaceholderText(
-        i18nT('retrospective:categories.wentWell.placeholder')
+        i18nT('retrospective:categories.wentWell.placeholder'),
       );
       fireEvent.change(textarea, { target: { value: 'New item' } });
 
@@ -661,14 +663,14 @@ describe('Retrospective coverage', () => {
       fireEvent.click(addButtons[0]);
 
       const textarea = screen.getByPlaceholderText(
-        i18nT('retrospective:categories.wentWell.placeholder')
+        i18nT('retrospective:categories.wentWell.placeholder'),
       );
       fireEvent.change(textarea, { target: { value: 'New item' } });
 
       fireEvent.click(screen.getByRole('button', { name: i18nT('retrospective:columnItem.add') }));
 
       await waitFor(() =>
-        expect(screen.getByText(i18nT('retrospective:errors.unauthorized'))).toBeInTheDocument()
+        expect(screen.getByText(i18nT('retrospective:errors.unauthorized'))).toBeInTheDocument(),
       );
     });
   });
@@ -693,7 +695,7 @@ describe('Retrospective coverage', () => {
       });
       expect(apiService.addRetroAttendee).toHaveBeenCalledWith(
         'retro-1',
-        expect.objectContaining({ name: 'Pat', role: 'developers' })
+        expect.objectContaining({ name: 'Pat', role: 'developers' }),
       );
 
       await attendees.apiConfig.updateAttendee('attendee-1', {
@@ -704,7 +706,7 @@ describe('Retrospective coverage', () => {
       });
       expect(apiService.updateRetroAttendee).toHaveBeenCalledWith(
         'attendee-1',
-        expect.objectContaining({ attended: false })
+        expect.objectContaining({ attended: false }),
       );
 
       await attendees.apiConfig.deleteAttendee('attendee-1');
@@ -714,7 +716,7 @@ describe('Retrospective coverage', () => {
       await waitFor(() =>
         expect(apiService.updateRetroAttendee).toHaveBeenCalledWith('attendee-1', {
           attended: true,
-        })
+        }),
       );
 
       attendees.onAddTeamMember(
@@ -722,13 +724,13 @@ describe('Retrospective coverage', () => {
           user: { id: 'user-2', firstName: 'Jane', lastName: 'Smith', email: 'jane@example.com' },
           role: 'scrum_master',
         },
-        true
+        true,
       );
       await waitFor(() =>
         expect(apiService.addRetroAttendee).toHaveBeenCalledWith(
           'retro-1',
-          expect.objectContaining({ role: 'scrum_master', name: 'Jane Smith' })
-        )
+          expect.objectContaining({ role: 'scrum_master', name: 'Jane Smith' }),
+        ),
       );
 
       // A member without a role resolves to the stakeholder default.
@@ -736,8 +738,8 @@ describe('Retrospective coverage', () => {
       await waitFor(() =>
         expect(apiService.addRetroAttendee).toHaveBeenCalledWith(
           'retro-1',
-          expect.objectContaining({ role: 'stakeholder' })
-        )
+          expect.objectContaining({ role: 'stakeholder' }),
+        ),
       );
 
       await waitFor(() => expect(captured.smNotes).toBeTruthy());
@@ -748,7 +750,7 @@ describe('Retrospective coverage', () => {
       await smNotes.onSave('recorded notes');
       expect(smDashboardService.updateRetrospectiveSmNotes).toHaveBeenCalledWith(
         'retro-1',
-        'recorded notes'
+        'recorded notes',
       );
     });
   });

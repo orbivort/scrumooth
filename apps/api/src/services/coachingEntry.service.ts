@@ -5,11 +5,12 @@
 // no event record -- so it is recorded here. It is readable and writable only by the team's Scrum
 // Master: a note about a team's struggles with self-management is working material, not a published
 // assessment of the team.
+import { GATE_CODES } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import { type CoachingTopic } from '../generated/prisma/client.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { t as requestT } from '../i18n/requestT.js';
 import {
   AuditEventTypes,
@@ -17,6 +18,7 @@ import {
   AuditResults,
   auditResourceEvent,
 } from '../utils/auditLogger.js';
+
 import { assertTeamScrumMaster, type TeamRoleRefusal } from './teamRoleAccess.js';
 
 /** The coaching log is the Scrum Master's own record, so it is theirs alone to read and write. */
@@ -93,7 +95,7 @@ class CoachingEntryService {
   async getCoachingEntries(
     teamId: string,
     actorUserId: string | undefined,
-    options: { limit?: number; offset?: number } = {}
+    options: { limit?: number; offset?: number } = {},
   ) {
     await assertTeamScrumMaster(teamId, actorUserId, COACHING_SM_REFUSAL);
 
@@ -148,7 +150,7 @@ class CoachingEntryService {
       AuditActions.CREATE,
       AuditResults.SUCCESS,
       { type: 'COACHING_ENTRY', id: entry.id },
-      { teamId: entry.teamId, topic: entry.topic, noteLength: entry.note.length }
+      { teamId: entry.teamId, topic: entry.topic, noteLength: entry.note.length },
     );
 
     return formatEntry(entry);
@@ -158,7 +160,7 @@ class CoachingEntryService {
   async updateCoachingEntry(
     id: string,
     userId: string | undefined,
-    data: UpdateCoachingEntryInput
+    data: UpdateCoachingEntryInput,
   ) {
     const existing = await prisma.coachingEntry.findUnique({
       where: { id },
@@ -200,7 +202,7 @@ class CoachingEntryService {
       AuditActions.UPDATE,
       AuditResults.SUCCESS,
       { type: 'COACHING_ENTRY', id: entry.id },
-      { teamId: entry.teamId, noteLength: entry.note.length }
+      { teamId: entry.teamId, noteLength: entry.note.length },
     );
 
     return formatEntry(entry);
@@ -226,7 +228,7 @@ class CoachingEntryService {
       AuditActions.DELETE,
       AuditResults.SUCCESS,
       { type: 'COACHING_ENTRY', id },
-      { teamId: existing.teamId }
+      { teamId: existing.teamId },
     );
 
     return { id };

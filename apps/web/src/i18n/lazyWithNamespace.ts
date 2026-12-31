@@ -9,7 +9,7 @@ import { i18nInstance } from './config';
  */
 export function withNamespace<T extends ComponentType<unknown>>(
   ns: string | string[],
-  factory: () => Promise<{ default: T }>
+  factory: () => Promise<{ default: T }>,
 ): React.LazyExoticComponent<T> {
   return lazy(async () => {
     await i18nInstance.loadNamespaces(Array.isArray(ns) ? ns : [ns]);

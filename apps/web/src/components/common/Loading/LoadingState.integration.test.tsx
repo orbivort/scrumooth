@@ -313,7 +313,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
     it('should allow retry after fetch failure', async () => {
       const onRetry = vi.fn();
       const { rerender: _rerender } = render(
-        <AsyncDataLoader isLoading={false} error={new Error('Failed')} onRetry={onRetry} />
+        <AsyncDataLoader isLoading={false} error={new Error('Failed')} onRetry={onRetry} />,
       );
 
       const retryButton = screen.getByTestId('retry-button');
@@ -358,7 +358,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
             { id: 'tasks', isLoading: true, label: 'Loading tasks...' },
             { id: 'sprints', isLoading: true, label: 'Loading sprints...' },
           ]}
-        />
+        />,
       );
 
       expect(screen.getAllByRole('status')).toHaveLength(3);
@@ -370,7 +370,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
             { id: 'tasks', isLoading: true, label: 'Loading tasks...' },
             { id: 'sprints', isLoading: true, label: 'Loading sprints...' },
           ]}
-        />
+        />,
       );
 
       expect(screen.getAllByRole('status')).toHaveLength(2);
@@ -385,7 +385,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
             { id: 'tasks', isLoading: true, label: 'Loading tasks...' },
             { id: 'sprints', isLoading: true, label: 'Loading sprints...' },
           ]}
-        />
+        />,
       );
 
       rerender(
@@ -395,7 +395,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
             { id: 'tasks', isLoading: false, label: 'Loading tasks...' },
             { id: 'sprints', isLoading: false, label: 'Loading sprints...' },
           ]}
-        />
+        />,
       );
 
       expect(screen.queryByRole('status')).not.toBeInTheDocument();
@@ -411,7 +411,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
             { id: 'users', isLoading: true, label: 'Loading users...' },
             { id: 'tasks', isLoading: false, label: 'Loading tasks...' },
           ]}
-        />
+        />,
       );
 
       const statuses = screen.getAllByRole('status');
@@ -441,7 +441,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
 
     it('should have correct aria-busy attribute during loading', () => {
       const { container } = render(
-        <LoadingState variant="skeleton-list" label="Loading items..." />
+        <LoadingState variant="skeleton-list" label="Loading items..." />,
       );
 
       const loader = container.querySelector('[data-variant="skeleton-list"]');
@@ -480,7 +480,7 @@ describe('LoadingState - Comprehensive Integration Tests', () => {
 
     it('should render skeleton variants with correct structure during loading', () => {
       const { container } = render(
-        <LoadingState variant="skeleton-list" itemCount={5} label="Loading list..." />
+        <LoadingState variant="skeleton-list" itemCount={5} label="Loading list..." />,
       );
 
       const loader = container.querySelector('[data-variant="skeleton-list"]');

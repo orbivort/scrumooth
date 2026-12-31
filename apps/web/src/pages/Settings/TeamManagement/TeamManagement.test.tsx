@@ -1,5 +1,4 @@
 import React from 'react';
-import { screen, within, waitFor, initTestI18n } from '../../../test-utils';
 import { render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Routes, Route, useSearchParams } from 'react-router';
@@ -7,7 +6,10 @@ import { I18nextProvider } from 'react-i18next';
 import { vi } from 'vitest';
 import userEvent from '@testing-library/user-event';
 
+import { screen, within, waitFor, initTestI18n } from '../../../test-utils';
+
 import { TeamManagement } from './TeamManagement';
+
 import * as useTeamManagement from '@/hooks/useTeamManagement';
 import * as TeamContext from '@/contexts/TeamContext';
 import type { Team, TeamsResponse } from '@/types/teamManagement.types';
@@ -1983,7 +1985,7 @@ describe('TeamManagement', () => {
           response: {
             data: { error: { message: 'Cannot delete team with existing product goals' } },
           },
-        })
+        }),
       );
       vi.mocked(useTeamManagement.useDeleteTeam).mockReturnValue({
         mutate: submitMutate,
@@ -2005,7 +2007,7 @@ describe('TeamManagement', () => {
     it('flags product goals when the error message says a team cannot be deleted', async () => {
       const user = userEvent.setup();
       const submitMutate = vi.fn((_id, options) =>
-        options?.onError?.(new Error('Cannot delete team with existing product goals'))
+        options?.onError?.(new Error('Cannot delete team with existing product goals')),
       );
       vi.mocked(useTeamManagement.useDeleteTeam).mockReturnValue({
         mutate: submitMutate,
@@ -2056,7 +2058,7 @@ describe('TeamManagement', () => {
 
       await user.click(dismiss);
       await waitFor(() =>
-        expect(screen.queryByRole('button', { name: /dismiss error/i })).not.toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: /dismiss error/i })).not.toBeInTheDocument(),
       );
     });
   });
@@ -2072,7 +2074,7 @@ describe('TeamManagement', () => {
 
       await waitFor(
         () => expect(screen.getByTestId('search-params')).toHaveTextContent('q=alpha'),
-        { timeout: 2000 }
+        { timeout: 2000 },
       );
     });
 
@@ -2096,11 +2098,11 @@ describe('TeamManagement', () => {
       });
 
       await user.click(
-        await screen.findByRole('button', { name: /clear search and browse all teams/i })
+        await screen.findByRole('button', { name: /clear search and browse all teams/i }),
       );
 
       await waitFor(() =>
-        expect(screen.getByTestId('search-params')).not.toHaveTextContent('q=foo')
+        expect(screen.getByTestId('search-params')).not.toHaveTextContent('q=foo'),
       );
     });
   });

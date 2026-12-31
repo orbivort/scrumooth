@@ -73,7 +73,7 @@ class SmDashboardService {
    */
   async getSprintSmNotesRevisions(
     sprintId: string,
-    params: { limit?: number; offset?: number } = {}
+    params: { limit?: number; offset?: number } = {},
   ): Promise<ApiResponse<SmNotesRevisionPage>> {
     const { data } = await this.api.get(`/sprints/${sprintId}/sm-notes/revisions`, { params });
     return data;
@@ -81,7 +81,7 @@ class SmDashboardService {
 
   async getSprintReviewSmNotesRevisions(
     reviewId: string,
-    params: { limit?: number; offset?: number } = {}
+    params: { limit?: number; offset?: number } = {},
   ): Promise<ApiResponse<SmNotesRevisionPage>> {
     const { data } = await this.api.get(`/sprint-reviews/${reviewId}/sm-notes/revisions`, {
       params,
@@ -91,7 +91,7 @@ class SmDashboardService {
 
   async getRetrospectiveSmNotesRevisions(
     retroId: string,
-    params: { limit?: number; offset?: number } = {}
+    params: { limit?: number; offset?: number } = {},
   ): Promise<ApiResponse<SmNotesRevisionPage>> {
     const { data } = await this.api.get(`/retrospectives/${retroId}/sm-notes/revisions`, {
       params,

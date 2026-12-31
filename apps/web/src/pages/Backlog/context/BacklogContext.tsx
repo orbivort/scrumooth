@@ -160,7 +160,7 @@ export const validateLabels = (labelsString: string): string[] => {
     if (invalidChars) {
       const uniqueInvalid = [...new Set(invalidChars)].join(', ');
       errors.push(
-        `Label "${label}" contains invalid characters: ${uniqueInvalid}. Use only letters, numbers, hyphens, and underscores.`
+        `Label "${label}" contains invalid characters: ${uniqueInvalid}. Use only letters, numbers, hyphens, and underscores.`,
       );
     }
 
@@ -285,7 +285,7 @@ export const BacklogProvider: React.FC<BacklogProviderProps> = ({ children }) =>
         setFormErrors((prev) => ({ ...prev, [field]: undefined }));
       }
     },
-    [formErrors]
+    [formErrors],
   );
 
   /**
@@ -353,7 +353,7 @@ export const BacklogProvider: React.FC<BacklogProviderProps> = ({ children }) =>
         setFormData((prev) => ({ ...prev, labels: updatedLabels.slice(0, 10).join(', ') }));
       }
     },
-    [labelTags]
+    [labelTags],
   );
 
   /**
@@ -386,7 +386,7 @@ export const BacklogProvider: React.FC<BacklogProviderProps> = ({ children }) =>
         setFormData((prev) => ({ ...prev, labels: newTags.join(', ') }));
       }
     },
-    [labelInputValue, labelTags, formErrors.labels]
+    [labelInputValue, labelTags, formErrors.labels],
   );
 
   /**
@@ -398,7 +398,7 @@ export const BacklogProvider: React.FC<BacklogProviderProps> = ({ children }) =>
       setLabelTags(newTags);
       setFormData((prev) => ({ ...prev, labels: newTags.join(', ') }));
     },
-    [labelTags]
+    [labelTags],
   );
 
   // ============================================================================
@@ -462,7 +462,7 @@ export const BacklogProvider: React.FC<BacklogProviderProps> = ({ children }) =>
       handleLabelInputChange,
       handleLabelKeyDown,
       removeLabelTag,
-    ]
+    ],
   );
 
   return <BacklogContext.Provider value={contextValue}>{children}</BacklogContext.Provider>;
@@ -499,7 +499,7 @@ export const useBacklogContext = (): BacklogContextValue => {
   if (context === undefined) {
     throw new Error(
       'useBacklogContext must be used within a BacklogProvider. ' +
-        'Make sure to wrap your component tree with <BacklogProvider>.'
+        'Make sure to wrap your component tree with <BacklogProvider>.',
     );
   }
 

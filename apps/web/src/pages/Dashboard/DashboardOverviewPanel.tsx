@@ -51,7 +51,7 @@ import styles from './Dashboard.module.css';
 const BurndownChart = lazy(() =>
   import('./components/BurndownChart').then((module) => ({
     default: module.BurndownChart,
-  }))
+  })),
 );
 
 interface SprintStats {
@@ -177,7 +177,9 @@ export const DashboardOverviewPanel: React.FC<DashboardPanelProps> = ({ register
 
     const daysRemaining = Math.max(
       0,
-      Math.ceil((new Date(sprint.endDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+      Math.ceil(
+        (new Date(sprint.endDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24),
+      ),
     );
 
     return { progress, daysRemaining, completedTasks, totalTasks };
@@ -205,7 +207,7 @@ export const DashboardOverviewPanel: React.FC<DashboardPanelProps> = ({ register
     // nobody has worked and report a variance the team never produced.
     const observedIndex = actual.reduce(
       (lastIndex: number, value, index) => (value !== null ? index : lastIndex),
-      -1
+      -1,
     );
     if (observedIndex < 0) return null;
 
@@ -274,7 +276,7 @@ export const DashboardOverviewPanel: React.FC<DashboardPanelProps> = ({ register
 
   const nonParticipants = useMemo(
     () => dailyScrumParticipation?.nonParticipants ?? [],
-    [dailyScrumParticipation]
+    [dailyScrumParticipation],
   );
 
   // Task 2.6: Include slice inside useMemo to prevent new references
@@ -283,7 +285,7 @@ export const DashboardOverviewPanel: React.FC<DashboardPanelProps> = ({ register
     return impedimentsData.data
       .filter(
         (imp: Impediment) =>
-          imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS
+          imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS,
       )
       .slice(0, MAX_DISPLAY_ITEMS);
   }, [impedimentsData]);
@@ -293,7 +295,7 @@ export const DashboardOverviewPanel: React.FC<DashboardPanelProps> = ({ register
     (taskId: string) => {
       void navigate(`/sprint?task=${taskId}`);
     },
-    [navigate]
+    [navigate],
   );
 
   // Task 3.2: Handle impediment click - navigate to impediments page
@@ -301,7 +303,7 @@ export const DashboardOverviewPanel: React.FC<DashboardPanelProps> = ({ register
     (impedimentId: string) => {
       void navigate(`/impediments?id=${impedimentId}`);
     },
-    [navigate]
+    [navigate],
   );
 
   if (sprintLoading) {
@@ -351,7 +353,7 @@ export const DashboardOverviewPanel: React.FC<DashboardPanelProps> = ({ register
                     | 'sprintStatus.PLANNED'
                     | 'sprintStatus.ACTIVE'
                     | 'sprintStatus.COMPLETED'
-                    | 'sprintStatus.CANCELLED'
+                    | 'sprintStatus.CANCELLED',
                 )}
               </span>
             </div>

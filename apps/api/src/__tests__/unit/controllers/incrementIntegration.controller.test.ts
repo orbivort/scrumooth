@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   createIntegrationTest,
   getIntegrationTests,
@@ -130,7 +131,7 @@ describe('Increment Integration Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(incrementIntegrationService.getTestsForIncrement).toHaveBeenCalledWith(
         'inc-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({ success: true, data: mockTests });
     });
@@ -172,7 +173,7 @@ describe('Increment Integration Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(incrementIntegrationService.verifyIntegration).toHaveBeenCalledWith(
         'user-123',
-        'inc-123'
+        'inc-123',
       );
       expect(mockRes._json).toEqual({ success: true, data: mockResult });
     });
@@ -227,7 +228,7 @@ describe('Increment Integration Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(incrementIntegrationService.getIncrementChain).toHaveBeenCalledWith(
         'inc-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({ success: true, data: mockChain });
     });

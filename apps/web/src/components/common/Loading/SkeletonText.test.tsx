@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
-import { initTestI18n, i18nT } from '@/test-utils';
-
 import { SkeletonText } from './SkeletonText';
+
+import { initTestI18n, i18nT } from '@/test-utils';
 
 // Mock the CSS module
 vi.mock('./Skeleton.module.css', () => ({
@@ -174,7 +174,7 @@ describe('SkeletonText', () => {
       render(<SkeletonText />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        i18nT('loadingStates.loadingContent')
+        i18nT('loadingStates.loadingContent'),
       );
     });
   });

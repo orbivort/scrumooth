@@ -66,7 +66,7 @@ export const timeboxHandlers: RequestHandler[] = [
     }
 
     return ok(
-      timeboxStateOf(teamId, eventType, query.get('sprintId'), query.get('date') ?? localIsoDate())
+      timeboxStateOf(teamId, eventType, query.get('sprintId'), query.get('date') ?? localIsoDate()),
     );
   }),
 
@@ -106,9 +106,9 @@ export const timeboxHandlers: RequestHandler[] = [
           eventType,
           body.sprintId ?? null,
           body.date ?? localIsoDate(),
-          action
-        )
+          action,
+        ),
       );
-    })
+    }),
   ),
 ];

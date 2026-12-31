@@ -9,6 +9,9 @@
  */
 import React from 'react';
 import userEvent from '@testing-library/user-event';
+import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
+import { useSearchParams } from 'react-router';
+
 import {
   screen,
   within,
@@ -18,9 +21,6 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
-import { useSearchParams } from 'react-router';
-
 import { useTeamStore } from '../../store';
 import { apiService, organizationalBarriersService } from '../../services';
 import { mockBarrierStats, mockBarriers } from '../../__mocks__/facilitationData';
@@ -130,7 +130,7 @@ const renderModule = (initialRoute = '/impediments'): void => {
     <SearchParamsCapture>
       <Impediments />
     </SearchParamsCapture>,
-    { initialRoute }
+    { initialRoute },
   );
 };
 
@@ -173,7 +173,7 @@ describe('Impediments module', () => {
 
       expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
       expect(screen.getByRole('heading', { level: 1 })).toHaveAccessibleName(
-        i18nT('impediments:title')
+        i18nT('impediments:title'),
       );
 
       const tablist = screen.getByRole('tablist');
@@ -319,10 +319,10 @@ describe('Impediments module', () => {
 
       await user.click(await screen.findByText(mockImpediment.title));
       await user.click(
-        await screen.findByRole('button', { name: i18nT('barriers:escalate.action') })
+        await screen.findByRole('button', { name: i18nT('barriers:escalate.action') }),
       );
       await user.click(
-        await screen.findByRole('button', { name: i18nT('barriers:escalate.confirm') })
+        await screen.findByRole('button', { name: i18nT('barriers:escalate.confirm') }),
       );
 
       await waitFor(() => {

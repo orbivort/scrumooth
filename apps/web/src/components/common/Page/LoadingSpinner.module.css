@@ -59,6 +59,6 @@
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-bold);
     color: var(--color-primary-600);
-    margin-left: var(--space-1);
+    margin-inline-start: var(--space-1);
   }
 }

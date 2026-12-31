@@ -43,7 +43,7 @@ function reviewOf(id: string): SprintReview | undefined {
 function reviewsOf(teamId: string, sprintId?: string | null): SprintReview[] {
   return database()
     .reviews.filter(
-      (review) => review.teamId === teamId && (sprintId == null || review.sprintId === sprintId)
+      (review) => review.teamId === teamId && (sprintId == null || review.sprintId === sprintId),
     )
     .sort((left, right) => right.reviewDate.localeCompare(left.reviewDate));
 }
@@ -60,7 +60,7 @@ function adjustmentOf(id: string): BacklogAdjustment | undefined {
 
 function reviewOwningAdjustment(id: string): SprintReview | undefined {
   return database().reviews.find((review) =>
-    review.backlogAdjustments.some((adjustment) => adjustment.id === id)
+    review.backlogAdjustments.some((adjustment) => adjustment.id === id),
   );
 }
 
@@ -70,7 +70,7 @@ function reviewOwningFeedback(id: string): SprintReview | undefined {
 
 function reviewOwningAttendee(id: string): SprintReview | undefined {
   return database().reviews.find((review) =>
-    review.attendees.some((attendee) => attendee.id === id)
+    review.attendees.some((attendee) => attendee.id === id),
   );
 }
 
@@ -132,7 +132,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
     }
 
     const pending = reviewsOf(teamId).flatMap((review) =>
-      review.backlogAdjustments.filter((adjustment) => !adjustment.implemented)
+      review.backlogAdjustments.filter((adjustment) => !adjustment.implemented),
     );
     return ok(pending);
   }),
@@ -188,24 +188,24 @@ export const sprintReviewHandlers: RequestHandler[] = [
       if (!isMemberOf(user.id, teamId)) {
         return gate(
           GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY,
-          'You are not a member of that team'
+          'You are not a member of that team',
         );
       }
       // Creating a Product Backlog item is the Product Owner's accountability.
       if (roleOf(user.id, teamId) !== 'PRODUCT_OWNER') {
         return gate(
           GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
-          'Only the Product Owner orders the Product Backlog'
+          'Only the Product Owner orders the Product Backlog',
         );
       }
 
       const goal = database().productGoals.find(
-        (candidate) => candidate.teamId === teamId && candidate.status === 'ACTIVE'
+        (candidate) => candidate.teamId === teamId && candidate.status === 'ACTIVE',
       );
       if (!goal) {
         return gate(
           GATE_CODES.PRODUCT_GOAL_REQUIRED_FOR_BACKLOG,
-          'A new Product Backlog item needs an active Product Goal to serve'
+          'A new Product Backlog item needs an active Product Goal to serve',
         );
       }
 
@@ -249,7 +249,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
       adjustment.implemented = true;
 
       return created({ adjustment, pbi });
-    }
+    },
   ),
 
   http.put(
@@ -276,7 +276,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
       if (!isMemberOf(user.id, teamId)) {
         return gate(
           GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY,
-          'You are not a member of that team'
+          'You are not a member of that team',
         );
       }
 
@@ -298,7 +298,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
       adjustment.implemented = true;
 
       return accepted(adjustment);
-    }
+    },
   ),
 
   // --- Feedback -------------------------------------------------------------
@@ -322,7 +322,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
     }
 
     const pending = reviewsOf(teamId).flatMap((review) =>
-      review.feedback.filter((entry) => entry.actionRequired && !entry.actionTaken)
+      review.feedback.filter((entry) => entry.actionRequired && !entry.actionTaken),
     );
     return ok(pending);
   }),
@@ -408,7 +408,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
     db.reviews = db.reviews.map((candidate) =>
       candidate.id === review.id
         ? { ...candidate, attendees: candidate.attendees.filter((entry) => entry.id !== id) }
-        : candidate
+        : candidate,
     );
 
     return ok({ message: 'Attendee removed' });
@@ -533,13 +533,13 @@ export const sprintReviewHandlers: RequestHandler[] = [
       if (goal !== '' && !outcome) {
         return gate(
           GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_REQUIRED,
-          'A Review of a Sprint with a Goal records the team’s own verdict on it'
+          'A Review of a Sprint with a Goal records the team’s own verdict on it',
         );
       }
       if (goal === '' && outcome) {
         return gate(
           GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_NOT_APPLICABLE,
-          'This Sprint has no Sprint Goal for a verdict to be about'
+          'This Sprint has no Sprint Goal for a verdict to be about',
         );
       }
 
@@ -552,7 +552,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
         if (today < endDay) {
           return gate(
             GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE,
-            `This Sprint runs until ${endDay}; its Review cannot conclude before then`
+            `This Sprint runs until ${endDay}; its Review cannot conclude before then`,
           );
         }
       }
@@ -721,7 +721,7 @@ export const sprintReviewHandlers: RequestHandler[] = [
       if (!isMemberOf(user.id, review.teamId)) {
         return gate(
           GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY,
-          'You are not a member of that team'
+          'You are not a member of that team',
         );
       }
 
@@ -755,6 +755,6 @@ export const sprintReviewHandlers: RequestHandler[] = [
       };
 
       return created(snapshot);
-    }
+    },
   ),
 ];

@@ -1,6 +1,8 @@
 // Mapping Utilities Tests
 import { describe, it, expect } from 'vitest';
 
+import type { GeneratedSprint, SprintConfiguration } from '../types';
+
 import {
   normalizeSprintStatus,
   mapDurationToBackend,
@@ -11,7 +13,6 @@ import {
   mapSprintConfigFromBackend,
   mapSprintGenerationResponse,
 } from './utils/mapping.utils';
-import type { GeneratedSprint, SprintConfiguration } from '../types';
 
 describe('Mapping Utilities', () => {
   describe('normalizeSprintStatus', () => {

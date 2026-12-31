@@ -100,7 +100,7 @@ const renderValidationModal = (props = {}) => {
         isUpdating={false}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 };
 
@@ -269,7 +269,7 @@ describe('ValidationModal', () => {
             onCancel={vi.fn()}
             isUpdating={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       // Error banner (workflowError truthy branch) + dismissal via the close button.

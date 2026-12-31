@@ -82,7 +82,7 @@
 .goal-content {
   flex: 1;
   min-width: 0;
-  padding-left: var(--space-3);
+  padding-inline-start: var(--space-3);
   border-left: var(--border-width-2) solid var(--color-primary-300);
 }
 
@@ -140,7 +140,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding-left: var(--space-4);
+  padding-inline-start: var(--space-4);
   border-left: var(--border-width-1) solid var(--color-border-default);
 }
 
@@ -250,8 +250,8 @@
 .stat-breakdown {
   font-size: 10px;
   color: var(--color-text-tertiary);
-  margin-left: auto;
-  padding-left: var(--space-2);
+  margin-inline-start: auto;
+  padding-inline-start: var(--space-2);
   white-space: nowrap;
 }
 
@@ -261,7 +261,7 @@
   background: var(--color-gray-200);
   border-radius: var(--radius-full);
   overflow: hidden;
-  margin-left: auto;
+  margin-inline-start: auto;
   flex-shrink: 0;
 }
 
@@ -305,7 +305,7 @@
 
   .progress-section {
     width: 100%;
-    padding-left: 0;
+    padding-inline-start: 0;
     padding-top: var(--space-3);
     border-left: none;
     border-top: var(--border-width-1) solid var(--color-border-default);

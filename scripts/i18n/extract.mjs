@@ -8,20 +8,14 @@
  */
 
 import { readFileSync, readdirSync, statSync } from 'fs';
-import { join, extname, relative } from 'path';
+import { join, relative } from 'node:path';
 
-const SCAN_DIRS = [
-  join(process.cwd(), 'apps/web/src'),
-  join(process.cwd(), 'apps/api/src'),
-];
+const SCAN_DIRS = [join(process.cwd(), 'apps/web/src'), join(process.cwd(), 'apps/api/src')];
 
 const EXCLUDE_PATTERNS = /(?:\/locales\/|\/__tests__\/|\/__mocks__\/|\.test\.|\.spec\.|\/e2e\/)/;
 const JSX_TEXT_PATTERN = />\s*([A-Z][a-zA-Z\s,.'!?-]+)\s*</g;
 const PLACEHOLDER_PATTERN = /placeholder=["']([^"']+)["']/g;
 const ARIA_LABEL_PATTERN = /aria-label=["']([^"']+)["']/g;
-const TITLE_PATTERN = /\btitle=["']([^"']+)["']/g;
-const TOAST_PATTERN = /toast\.(success|error|info|warn)\(["']([^"']+)["']/g;
-const LABEL_PATTERN = /\blabel:\s*["']([A-Z][^"']+)["']/g;
 
 const findings = [];
 

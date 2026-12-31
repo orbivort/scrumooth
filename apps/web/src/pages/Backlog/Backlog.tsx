@@ -156,19 +156,19 @@ const BacklogContent: React.FC = () => {
   const itemsByMoscow = useMemo(
     () => ({
       [MoSCoWPriority.MUST_HAVE]: filteredItems.filter(
-        (item) => item.priority === MoSCoWPriority.MUST_HAVE
+        (item) => item.priority === MoSCoWPriority.MUST_HAVE,
       ),
       [MoSCoWPriority.SHOULD_HAVE]: filteredItems.filter(
-        (item) => item.priority === MoSCoWPriority.SHOULD_HAVE
+        (item) => item.priority === MoSCoWPriority.SHOULD_HAVE,
       ),
       [MoSCoWPriority.COULD_HAVE]: filteredItems.filter(
-        (item) => item.priority === MoSCoWPriority.COULD_HAVE
+        (item) => item.priority === MoSCoWPriority.COULD_HAVE,
       ),
       [MoSCoWPriority.WONT_HAVE]: filteredItems.filter(
-        (item) => item.priority === MoSCoWPriority.WONT_HAVE
+        (item) => item.priority === MoSCoWPriority.WONT_HAVE,
       ),
     }),
-    [filteredItems]
+    [filteredItems],
   );
 
   const validateForm = (isEditMode: boolean = false): boolean => {
@@ -177,7 +177,7 @@ const BacklogContent: React.FC = () => {
       { teamId, activeGoalId: activeGoal?.id },
       t as (key: string, options?: Record<string, unknown>) => string,
       isEditMode,
-      isDeveloper
+      isDeveloper,
     );
 
     if (result.workflowError) {
@@ -217,7 +217,7 @@ const BacklogContent: React.FC = () => {
       setWorkflowError(null);
       setShowDetailModal(true);
     },
-    [setSelectedItem, setWorkflowError, setShowDetailModal]
+    [setSelectedItem, setWorkflowError, setShowDetailModal],
   );
 
   /**
@@ -258,7 +258,7 @@ const BacklogContent: React.FC = () => {
         position: target.position,
       });
     },
-    [backlogData?.data, updateItemMutation, reorderItemMutation]
+    [backlogData?.data, updateItemMutation, reorderItemMutation],
   );
 
   /**
@@ -284,7 +284,7 @@ const BacklogContent: React.FC = () => {
         position: direction === 'up' ? 'before' : 'after',
       });
     },
-    [filteredItems, reorderItemMutation]
+    [filteredItems, reorderItemMutation],
   );
 
   // Deep-link support: when the URL carries a `?pbi=<id>` query param (e.g. navigated from
@@ -401,7 +401,7 @@ const BacklogContent: React.FC = () => {
     const validationResult = validateStatusTransition(
       selectedItem.status,
       newStatus,
-      t as (key: string, options?: Record<string, unknown>) => string
+      t as (key: string, options?: Record<string, unknown>) => string,
     );
     if (!validationResult.valid) {
       setWorkflowError(validationResult.message ?? t('validation.invalidTransition'));
@@ -411,7 +411,7 @@ const BacklogContent: React.FC = () => {
     const fieldValidation = validateItemForStatusChange(
       selectedItem,
       newStatus,
-      t as (key: string, options?: Record<string, unknown>) => string
+      t as (key: string, options?: Record<string, unknown>) => string,
     );
     if (!fieldValidation.valid) {
       setWorkflowError(fieldValidation.message ?? null);
@@ -441,7 +441,7 @@ const BacklogContent: React.FC = () => {
               taskNames,
               moreCount,
               incompleteCount: incompleteTasks.length,
-            }) as string
+            }) as string,
           );
           setIsLoadingChildTasks(false);
           return;
@@ -494,14 +494,14 @@ const BacklogContent: React.FC = () => {
       } else if (err.response?.status === 403) {
         setWorkflowError(
           err.response.data?.error?.message ??
-            (t as (key: string) => string)('common:permission.transitionError')
+            (t as (key: string) => string)('common:permission.transitionError'),
         );
       }
     };
 
     updateItemMutation.mutate(
       { id: selectedItem.id, updates: { status: newStatus } },
-      { onSuccess, onError }
+      { onSuccess, onError },
     );
   };
 
@@ -708,8 +708,8 @@ const BacklogContent: React.FC = () => {
         <BulkUploadModal
           isOpen={showBulkUploadModal}
           onClose={() => setShowBulkUploadModal(false)}
-          teamId={teamId || ''}
-          goalId={activeGoal.id || ''}
+          teamId={teamId}
+          goalId={activeGoal.id}
           existingItems={backlogData?.data ?? []}
           onUploadComplete={() => {
             void queryClient.invalidateQueries({ queryKey: queryKeys.productBacklog.all });

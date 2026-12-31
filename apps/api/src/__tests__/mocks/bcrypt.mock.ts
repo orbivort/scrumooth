@@ -2,7 +2,7 @@ import { vi } from 'vitest';
 
 export const mockBcrypt = {
   hash: vi.fn((password: string, rounds: number) =>
-    Promise.resolve(`hashed_${password}_${rounds}`)
+    Promise.resolve(`hashed_${password}_${rounds}`),
   ),
   compare: vi.fn((password: string, hash: string) => {
     if (hash.includes(password)) {
@@ -19,9 +19,9 @@ export function resetBcryptMocks() {
   mockBcrypt.genSalt.mockReset();
 
   mockBcrypt.hash.mockImplementation((password: string, rounds: number) =>
-    Promise.resolve(`hashed_${password}_${rounds}`)
+    Promise.resolve(`hashed_${password}_${rounds}`),
   );
   mockBcrypt.compare.mockImplementation((password: string, hash: string) =>
-    Promise.resolve(hash.includes(password))
+    Promise.resolve(hash.includes(password)),
   );
 }

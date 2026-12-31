@@ -11,6 +11,10 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+import { render } from '@testing-library/react';
+import { Route, Routes } from 'react-router';
+import { type QueryClient } from '@tanstack/react-query';
+
 import {
   screen,
   waitFor,
@@ -19,14 +23,11 @@ import {
   AllProviders,
   createTestQueryClient,
 } from '../../test-utils';
-import { render } from '@testing-library/react';
-import { Route, Routes } from 'react-router';
-import { type QueryClient } from '@tanstack/react-query';
-
-import { SprintReview } from './SprintReview';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
 import { SprintStatus, IncrementStatus, DeliveryMethod, UserRole } from '../../types';
+
+import { SprintReview } from './SprintReview';
 
 // Initialize i18n before all tests
 beforeAll(async () => {
@@ -120,7 +121,7 @@ const renderSprintReview = (initialRoute = '/sprint-review', queryClient?: Query
         <Route path="/sprint-review" element={<SprintReview />} />
         <Route path="/sprint-review/:sprintId" element={<SprintReview />} />
       </Routes>
-    </AllProviders>
+    </AllProviders>,
   );
 };
 
@@ -291,7 +292,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockResolvedValue({ data: [mockReview] });
       mockApiService.getIncrements.mockResolvedValue({ data: [mockIncrement] });
@@ -318,7 +319,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveReviews = resolve;
-          })
+          }),
       );
       mockApiService.getIncrements.mockResolvedValue({ data: [mockIncrement] });
       mockApiService.getSprintBacklogPBIs.mockResolvedValue(mockSprintBacklogItems);
@@ -343,7 +344,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveActiveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprints.mockResolvedValue({ data: [mockSprint] });
       // Mock other APIs that will be called after activeSprint resolves
@@ -379,7 +380,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             _resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockImplementation(() => new Promise(() => {}));
 
@@ -408,13 +409,13 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveReviews = resolve;
-          })
+          }),
       );
       mockApiService.getIncrements.mockResolvedValue({ data: [mockIncrement] });
       mockApiService.getSprintBacklogPBIs.mockResolvedValue(mockSprintBacklogItems);
@@ -450,7 +451,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveActiveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprints.mockResolvedValue({ data: [mockSprint] });
       // Mock other APIs that will be called after activeSprint resolves
@@ -562,7 +563,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockSprint }), 10000);
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockImplementation(() => new Promise(() => {}));
 
@@ -582,13 +583,13 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockSprint }), 3000);
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockImplementation(
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: [mockReview] }), 3500);
-          })
+          }),
       );
       mockApiService.getIncrements.mockResolvedValue({ data: [mockIncrement] });
       mockApiService.getSprintBacklogPBIs.mockResolvedValue(mockSprintBacklogItems);
@@ -613,7 +614,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockSprint }), 8000);
-          })
+          }),
       );
       mockApiService.getSprints.mockResolvedValue({ data: [mockSprint] });
 
@@ -639,19 +640,19 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveReviews = resolve;
-          })
+          }),
       );
       mockApiService.getIncrements.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveIncrements = resolve;
-          })
+          }),
       );
       mockApiService.getSprintBacklogPBIs.mockResolvedValue(mockSprintBacklogItems);
 
@@ -680,13 +681,13 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveReviews = resolve;
-          })
+          }),
       );
       mockApiService.getIncrements.mockResolvedValue({ data: [mockIncrement] });
       mockApiService.getSprintBacklogPBIs.mockResolvedValue(mockSprintBacklogItems);
@@ -772,7 +773,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprintReviews.mockImplementation(() => new Promise(() => {}));
 
@@ -841,7 +842,7 @@ describe('SprintReview - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveActiveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getSprints.mockResolvedValue({ data: [mockSprint] });
 

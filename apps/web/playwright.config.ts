@@ -49,7 +49,7 @@ function getProjects() {
     (browser) => ({
       name: browser.name,
       use: browser.use,
-    })
+    }),
   );
 }
 

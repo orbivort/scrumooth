@@ -98,7 +98,7 @@ describe('Notification Controller', () => {
 
       expect(mockNotificationService.findByUserId).toHaveBeenCalledWith(
         'user-1',
-        expect.objectContaining({ isRead: undefined })
+        expect.objectContaining({ isRead: undefined }),
       );
     });
 

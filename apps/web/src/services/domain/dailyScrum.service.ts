@@ -60,7 +60,7 @@ class DailyScrumService {
 
   async createDailyScrum(
     sprintId: string,
-    scrum: DailyScrumWritePayload
+    scrum: DailyScrumWritePayload,
   ): Promise<ApiResponse<DailyScrum>> {
     const { data } = await this.api.post(`/daily-scrums/${sprintId}`, scrum);
     return data;
@@ -68,7 +68,7 @@ class DailyScrumService {
 
   async updateDailyScrum(
     id: string,
-    scrum: DailyScrumWritePayload
+    scrum: DailyScrumWritePayload,
   ): Promise<ApiResponse<DailyScrum>> {
     const { data } = await this.api.put(`/daily-scrums/record/${id}`, scrum);
     return data;
@@ -81,7 +81,7 @@ class DailyScrumService {
 
   async getParticipation(
     sprintId: string,
-    date: string
+    date: string,
   ): Promise<ApiResponse<DailyScrumParticipation>> {
     const { data } = await this.api.get(`/daily-scrums/${sprintId}/participation`, {
       params: { date },
@@ -108,11 +108,11 @@ class DailyScrumService {
       /** The API's enum member, not a display label. */
       priority?: ImpedimentPriority;
       sprintId?: string;
-    }
+    },
   ): Promise<ApiResponse<{ dailyScrum: DailyScrum; impediment: Impediment }>> {
     const { data } = await this.api.post(
       `/daily-scrums/${dailyScrumId}/promote-impediment`,
-      impedimentData
+      impedimentData,
     );
     return data;
   }

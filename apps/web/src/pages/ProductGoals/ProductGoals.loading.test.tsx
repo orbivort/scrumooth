@@ -11,12 +11,13 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 
-import { ProductGoalsPage } from './ProductGoals';
+import { screen, waitFor, act, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
 import { ItemStatus, type ProductGoal, type ProductBacklogItem } from '../../types';
+
+import { ProductGoalsPage } from './ProductGoals';
 
 // Mock stores
 vi.mock('../../store', () => ({
@@ -250,7 +251,7 @@ describe('ProductGoals - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       renderProductGoals();
@@ -297,7 +298,7 @@ describe('ProductGoals - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       renderProductGoals();
@@ -378,7 +379,7 @@ describe('ProductGoals - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             _resolveGoals = resolve;
-          })
+          }),
       );
 
       renderProductGoals();
@@ -508,7 +509,7 @@ describe('ProductGoals - Loading State Tests', () => {
             setTimeout(() => {
               resolve({ data: mockGoals });
             }, 10000);
-          })
+          }),
       );
 
       renderProductGoals();
@@ -527,7 +528,7 @@ describe('ProductGoals - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockGoals }), 3000);
-          })
+          }),
       );
 
       renderProductGoals();
@@ -552,7 +553,7 @@ describe('ProductGoals - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockGoals }), 30000);
-          })
+          }),
       );
 
       renderProductGoals();
@@ -705,7 +706,7 @@ describe('ProductGoals - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       const { unmount } = renderProductGoals();

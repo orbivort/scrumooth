@@ -1,8 +1,9 @@
-import { renderWithProviders, screen, initTestI18n } from '../../../test-utils';
 import { describe, it, expect, beforeAll } from 'vitest';
 
-import { WipWarnings } from './WipWarnings';
+import { renderWithProviders, screen, initTestI18n } from '../../../test-utils';
 import type { WipWarning } from '../SprintBoard.types';
+
+import { WipWarnings } from './WipWarnings';
 
 describe('WipWarnings', () => {
   beforeAll(async () => {

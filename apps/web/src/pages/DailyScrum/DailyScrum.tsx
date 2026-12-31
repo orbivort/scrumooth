@@ -144,7 +144,7 @@ export const DailyScrum: React.FC = () => {
     noAdaptationNeeded: false,
   });
   const [backlogAdjustments, setBacklogAdjustments] = useState<DailyScrumBacklogAdjustmentInput[]>(
-    []
+    [],
   );
   const [failedSubmissionData, setFailedSubmissionData] = useState<typeof formData | null>(null);
   const [showRetryPrompt, setShowRetryPrompt] = useState(false);
@@ -173,7 +173,7 @@ export const DailyScrum: React.FC = () => {
     title: '',
     description: '',
     ownerId: '',
-    priority: DEFAULT_IMPEDIMENT_PRIORITY as ImpedimentPriority,
+    priority: DEFAULT_IMPEDIMENT_PRIORITY,
   });
   const [promoteFormErrors, setPromoteFormErrors] = useState<Record<string, string>>({});
   const hasAutoOpenedRef = useRef(false);
@@ -263,7 +263,7 @@ export const DailyScrum: React.FC = () => {
   // the prompt to record the team's standing commitment.
   const isScrumMaster = useMemo(
     () => userRoleInCurrentTeam?.toLowerCase() === UserRole.SCRUM_MASTER,
-    [userRoleInCurrentTeam]
+    [userRoleInCurrentTeam],
   );
 
   const { data: sprintData, isLoading: isSprintLoading } = useQuery({
@@ -333,7 +333,8 @@ export const DailyScrum: React.FC = () => {
       // The Daily Scrum surfaces "outstanding" impediments so the Developers can
       // review and adapt around blockers that are still unresolved each day.
       const outstanding = scoped.filter(
-        (imp) => imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS
+        (imp) =>
+          imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS,
       );
       return {
         list: outstanding,
@@ -344,7 +345,7 @@ export const DailyScrum: React.FC = () => {
 
   const sprintImpediments: Impediment[] = useMemo(
     () => impedimentsData?.list ?? [],
-    [impedimentsData]
+    [impedimentsData],
   );
 
   const isLoading = isSprintLoading || isScrumLoading;
@@ -429,7 +430,7 @@ export const DailyScrum: React.FC = () => {
       showSuccessToast(t('toast.scrumSaved'), 3000);
     },
     onError: (
-      error: Error & { response?: { status: number; data?: { error?: { message: string } } } }
+      error: Error & { response?: { status: number; data?: { error?: { message: string } } } },
     ) => {
       setFailedSubmissionData(formData);
       setShowRetryPrompt(true);
@@ -477,7 +478,7 @@ export const DailyScrum: React.FC = () => {
             error?: { message: string; details?: Array<{ field: string; message: string }> };
           };
         };
-      }
+      },
     ) => {
       if (!navigator.onLine) {
         showErrorToast(t('toast.offline'), 5000);
@@ -513,13 +514,13 @@ export const DailyScrum: React.FC = () => {
       result: ApiResponse<{
         sentCount: number;
         message: string;
-      }>
+      }>,
     ) => {
       showInfoToast(
         result.data?.sentCount && result.data.sentCount > 0
           ? result.data.message
           : t('toast.noPendingUpdates'),
-        3000
+        3000,
       );
     },
     onError: (error: Error) => {
@@ -698,7 +699,7 @@ export const DailyScrum: React.FC = () => {
       });
       setBacklogAdjustments([]);
     },
-    [selectedDate]
+    [selectedDate],
   );
 
   if (isLoading) {
@@ -1210,7 +1211,7 @@ export const DailyScrum: React.FC = () => {
                             value={selectedBacklogActionType}
                             onChange={(e) =>
                               setSelectedBacklogActionType(
-                                e.target.value as DailyScrumAdjustmentAction
+                                e.target.value as DailyScrumAdjustmentAction,
                               )
                             }
                             aria-label={t('form.backlogActionTypeLabel')}
@@ -1245,7 +1246,7 @@ export const DailyScrum: React.FC = () => {
                           <ul className={styles['backlog-adjustment-list']}>
                             {backlogAdjustments.map((adj, index) => {
                               const item = sprintBacklogItems.find(
-                                (i) => i.id === adj.sprintBacklogItemId
+                                (i) => i.id === adj.sprintBacklogItemId,
                               );
                               return (
                                 <li
@@ -1264,7 +1265,7 @@ export const DailyScrum: React.FC = () => {
                                     className={styles['remove-adjustment']}
                                     onClick={() =>
                                       setBacklogAdjustments((prev) =>
-                                        prev.filter((_, i) => i !== index)
+                                        prev.filter((_, i) => i !== index),
                                       )
                                     }
                                     aria-label={t('form.removeAdjustment')}
@@ -1288,7 +1289,7 @@ export const DailyScrum: React.FC = () => {
                           {t('draftSaved', {
                             timeSince: formatTimeSince(
                               lastSavedAt,
-                              t as (key: string, options?: Record<string, unknown>) => string
+                              t as (key: string, options?: Record<string, unknown>) => string,
                             ),
                           })}
                         </span>
@@ -1347,10 +1348,10 @@ export const DailyScrum: React.FC = () => {
                       // re-stage, so only live items come back into the form.
                       .filter(
                         (
-                          adjustment
+                          adjustment,
                         ): adjustment is typeof adjustment & {
                           sprintBacklogItemId: string;
-                        } => adjustment.sprintBacklogItemId !== null
+                        } => adjustment.sprintBacklogItemId !== null,
                       )
                       .map((adjustment) => ({
                         sprintBacklogItemId: adjustment.sprintBacklogItemId,
@@ -1358,7 +1359,7 @@ export const DailyScrum: React.FC = () => {
                         // re-typed automatically, so it defaults to the least committal one.
                         actionType: adjustment.actionType ?? 'REFINED',
                         action: adjustment.action,
-                      }))
+                      })),
                   );
                   setShowScrumForm(true);
                 }}
@@ -1628,7 +1629,7 @@ const DailyScrumView: React.FC<DailyScrumViewProps> = ({
   // instead of quietly showing a goal the event never examined.
   const inspectedGoal = dailyScrum.sprintGoal ?? null;
   const goalWasRenegotiated = Boolean(
-    inspectedGoal && currentSprintGoal && inspectedGoal !== currentSprintGoal
+    inspectedGoal && currentSprintGoal && inspectedGoal !== currentSprintGoal,
   );
 
   return (
@@ -1887,7 +1888,7 @@ function formatLocalDate(d: Date): string {
 
 function formatTimeSince(
   date: Date,
-  t: (key: string, options?: Record<string, unknown>) => string
+  t: (key: string, options?: Record<string, unknown>) => string,
 ): string {
   const now = new Date();
   const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);

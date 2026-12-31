@@ -24,6 +24,7 @@ vi.mock('../../../config/backlog.config', () => ({
 
 // Import the mocked service and the hook
 import { productBacklogService } from '../../../services/domain/productBacklog.service';
+
 import { useBacklogCapacityValidation } from './useBacklogCapacityValidation';
 
 describe('useBacklogCapacityValidation', () => {
@@ -116,7 +117,7 @@ describe('useBacklogCapacityValidation', () => {
       expect(validationResult!.maxLimit).toBe(200);
       expect(validationResult!.availableSlots).toBe(20);
       expect(validationResult!.error).toBe(
-        'Cannot add 30 items. This goal already has 180 items (maximum: 200). Available slots: 20'
+        'Cannot add 30 items. This goal already has 180 items (maximum: 200). Available slots: 20',
       );
       expect(productBacklogService.getBacklogItemCountByGoal).toHaveBeenCalledWith('goal-1');
     });
@@ -134,7 +135,7 @@ describe('useBacklogCapacityValidation', () => {
       expect(validationResult!.isValid).toBe(false);
       expect(validationResult!.availableSlots).toBe(0);
       expect(validationResult!.error).toBe(
-        'Cannot add 1 items. This goal already has 200 items (maximum: 200). Available slots: 0'
+        'Cannot add 1 items. This goal already has 200 items (maximum: 200). Available slots: 0',
       );
     });
 
@@ -155,7 +156,7 @@ describe('useBacklogCapacityValidation', () => {
 
     it('should return valid on API error (fail open)', async () => {
       vi.mocked(productBacklogService.getBacklogItemCountByGoal).mockRejectedValueOnce(
-        new Error('API Error')
+        new Error('API Error'),
       );
 
       const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -170,7 +171,7 @@ describe('useBacklogCapacityValidation', () => {
       expect(validationResult!).toEqual({ isValid: true });
       expect(consoleErrorSpy).toHaveBeenCalledWith(
         'Failed to validate backlog capacity:',
-        expect.any(Error)
+        expect.any(Error),
       );
 
       consoleErrorSpy.mockRestore();

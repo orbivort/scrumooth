@@ -7,6 +7,10 @@
  * they are driven here directly rather than through the module shell.
  */
 import React from 'react';
+import userEvent from '@testing-library/user-event';
+import { AxiosError, type AxiosResponse } from 'axios';
+import { vi, beforeAll, beforeEach } from 'vitest';
+
 import {
   screen,
   waitFor,
@@ -15,10 +19,6 @@ import {
   createMockTeam,
   createMockUser,
 } from '../../../test-utils';
-import userEvent from '@testing-library/user-event';
-import { AxiosError, type AxiosResponse } from 'axios';
-import { vi, beforeAll, beforeEach } from 'vitest';
-
 import { apiService } from '../../../services';
 import { useTeamStore, useAuthStore } from '../../../store';
 import type { ApiResponse, Team } from '../../../types';
@@ -68,7 +68,7 @@ const setupStore = (team: Team) => {
 const renderPanel = (team: Team, isUninvitedUser = false) => {
   setupStore(team);
   return renderWithProviders(
-    <MembersPanel teamId={TEAM_ID} team={team} isUninvitedUser={isUninvitedUser} />
+    <MembersPanel teamId={TEAM_ID} team={team} isUninvitedUser={isUninvitedUser} />,
   );
 };
 
@@ -115,7 +115,7 @@ describe('MembersPanel', () => {
       expect(apiService.addTeamMember).toHaveBeenCalledWith(
         TEAM_ID,
         'new@example.com',
-        'developers'
+        'developers',
       );
     });
     // The success state closes the modal, so the panel returns to the roster.
@@ -125,7 +125,7 @@ describe('MembersPanel', () => {
   it('refuses an invitation past the team size limit', async () => {
     const user = userEvent.setup();
     (apiService.addTeamMember as unknown as vi.Mock).mockRejectedValue(
-      makeAxiosError({ error: { code: 'GATE_TEAM_SIZE_LIMIT' } })
+      makeAxiosError({ error: { code: 'GATE_TEAM_SIZE_LIMIT' } }),
     );
     renderPanel(createMockTeam({ id: TEAM_ID, name: 'Alpha Team', members: [member()] }));
 
@@ -141,7 +141,7 @@ describe('MembersPanel', () => {
   it('reports a network failure distinctly from an unknown failure', async () => {
     const user = userEvent.setup();
     (apiService.addTeamMember as unknown as vi.Mock).mockRejectedValue(
-      new Error('Network connection failed')
+      new Error('Network connection failed'),
     );
     renderPanel(createMockTeam({ id: TEAM_ID, name: 'Alpha Team', members: [member()] }));
 
@@ -157,7 +157,7 @@ describe('MembersPanel', () => {
   it('falls back to the generic invitation error for an unrecognised failure', async () => {
     const user = userEvent.setup();
     (apiService.addTeamMember as unknown as vi.Mock).mockRejectedValue(
-      new Error('something unexplainable happened')
+      new Error('something unexplainable happened'),
     );
     renderPanel(createMockTeam({ id: TEAM_ID, name: 'Alpha Team', members: [member()] }));
 
@@ -213,7 +213,7 @@ describe('MembersPanel', () => {
   it('surfaces the backend message when a removal is refused', async () => {
     const user = userEvent.setup();
     (apiService.removeTeamMember as unknown as vi.Mock).mockRejectedValue(
-      makeAxiosError({ error: { message: 'Only leadership may remove this member.' } })
+      makeAxiosError({ error: { message: 'Only leadership may remove this member.' } }),
     );
     renderPanel(createMockTeam({ id: TEAM_ID, name: 'Alpha Team', members: [member()] }));
 
@@ -229,7 +229,7 @@ describe('MembersPanel', () => {
   it('falls back to a plain network error for an unrecognised removal failure', async () => {
     const user = userEvent.setup();
     (apiService.removeTeamMember as unknown as vi.Mock).mockRejectedValue(
-      new Error('unhandled failure mode')
+      new Error('unhandled failure mode'),
     );
     renderPanel(createMockTeam({ id: TEAM_ID, name: 'Alpha Team', members: [member()] }));
 

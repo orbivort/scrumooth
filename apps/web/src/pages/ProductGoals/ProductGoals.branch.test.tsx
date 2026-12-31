@@ -9,6 +9,8 @@
  * the search/sort fallbacks, the overdue deadline rendering and the table-view action titles.
  */
 import React from 'react';
+import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
+
 import {
   screen,
   within,
@@ -17,8 +19,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../test-utils';
-import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
-
 import { ItemStatus, type ProductGoal } from '../../types';
 
 import { ProductGoalsPage } from './ProductGoals';
@@ -100,7 +100,7 @@ const newGoal: ProductGoal = {
 
 const setStore = (
   role: string | null,
-  currentTeam: unknown = { id: 'team-1', name: 'Test Team' }
+  currentTeam: unknown = { id: 'team-1', name: 'Test Team' },
 ) =>
   (useTeamStore as unknown as ReturnType<typeof vi.fn>).mockReturnValue({
     currentTeam,
@@ -120,7 +120,7 @@ const openCreate = () => fireEvent.click(screen.getByText('New Goal'));
 const fillCreateForm = () => {
   fireEvent.change(
     screen.getByPlaceholderText(/Launch mobile app v2.0 with offline sync capability/i),
-    { target: { value: 'A valid goal title' } }
+    { target: { value: 'A valid goal title' } },
   );
   fireEvent.change(screen.getByPlaceholderText(/Describe the problem/i), {
     target: { value: 'A description that is definitely long enough' },
@@ -209,7 +209,7 @@ describe('ProductGoals branch coverage', () => {
     fireEvent.click(confirm);
 
     expect(
-      (await screen.findAllByText('Something entirely unrelated failed')).length
+      (await screen.findAllByText('Something entirely unrelated failed')).length,
     ).toBeGreaterThan(0);
   });
 
@@ -228,7 +228,7 @@ describe('ProductGoals branch coverage', () => {
 
     await waitFor(() => {
       expect(apiService.createProductGoal).toHaveBeenCalledWith(
-        expect.objectContaining({ strategicAlignment: 'growth' })
+        expect.objectContaining({ strategicAlignment: 'growth' }),
       );
     });
     expect(hoisted.clearDraft).toHaveBeenCalled();
@@ -250,7 +250,7 @@ describe('ProductGoals branch coverage', () => {
     await waitFor(() => {
       expect(apiService.updateProductGoal).toHaveBeenCalledWith(
         'goal-new',
-        expect.objectContaining({ title: 'Fresh Goal Renamed' })
+        expect.objectContaining({ title: 'Fresh Goal Renamed' }),
       );
     });
     expect(hoisted.clearDraft).toHaveBeenCalled();
@@ -273,7 +273,7 @@ describe('ProductGoals branch coverage', () => {
     fireEvent.click(screen.getByText('Save Changes'));
 
     expect(
-      (await screen.findAllByText(/Record a Sprint Review assessment/i)).length
+      (await screen.findAllByText(/Record a Sprint Review assessment/i)).length,
     ).toBeGreaterThan(0);
   });
 
@@ -288,7 +288,7 @@ describe('ProductGoals branch coverage', () => {
     fireEvent.click(screen.getByLabelText('Delete goal: Fresh Goal'));
     await screen.findByText(/You are about to permanently delete/i);
     fireEvent.click(
-      within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete Goal' })
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete Goal' }),
     );
 
     expect((await screen.findAllByText(/Failed to delete product goal/)).length).toBeGreaterThan(0);
@@ -387,8 +387,8 @@ describe('ProductGoals branch coverage', () => {
 
     expect(
       await screen.findByText(
-        'Cannot mark goal as Completed: No backlog items are associated with this goal.'
-      )
+        'Cannot mark goal as Completed: No backlog items are associated with this goal.',
+      ),
     ).toBeInTheDocument();
   });
 
@@ -491,7 +491,7 @@ describe('ProductGoals branch coverage', () => {
     expect(screen.getByText('-')).toBeInTheDocument();
     expect(screen.getByTitle('View status history')).toBeInTheDocument();
     expect(
-      screen.getByLabelText('View status history for goal: Completed Goal')
+      screen.getByLabelText('View status history for goal: Completed Goal'),
     ).toBeInTheDocument();
   });
 
@@ -505,7 +505,7 @@ describe('ProductGoals branch coverage', () => {
 
     expect(
       screen.getAllByTitle('Only the Product Owner can create, edit, or delete a Product Goal.')
-        .length
+        .length,
     ).toBeGreaterThan(1);
   });
 
@@ -544,7 +544,7 @@ describe('ProductGoals branch coverage', () => {
     fireEvent.click(screen.getByLabelText('Delete goal: Fresh Goal'));
     await screen.findByText(/You are about to permanently delete/i);
     fireEvent.click(
-      within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete Goal' })
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete Goal' }),
     );
 
     // Re-open a confirmation while the first delete is still pending.
@@ -567,7 +567,7 @@ describe('ProductGoals branch coverage', () => {
       expect(hoisted.loadDraft).toHaveBeenCalled();
     });
     expect(
-      screen.getByPlaceholderText(/Launch mobile app v2.0 with offline sync capability/i)
+      screen.getByPlaceholderText(/Launch mobile app v2.0 with offline sync capability/i),
     ).toHaveValue('');
   });
 });

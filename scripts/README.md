@@ -86,12 +86,12 @@ See [DATABASE_MAINTENANCE.md](./maintenance/database/DATABASE_MAINTENANCE.md) fo
 
 General utility scripts for development and code quality.
 
-| Script                        | Purpose                                  | Usage                                                  |
-| ----------------------------- | ---------------------------------------- | ------------------------------------------------------ |
-| `create-git-branch.js`        | Create git branch with validation        | `pnpm run branch:create feat/user-dashboard`           |
-| `eslint-plugin-icon-rules.js` | ESLint plugin for icon usage             | Integrated in ESLint config                            |
-| `generate-icon-types.ts`      | Generate TypeScript types for icons      | `pnpm --filter=@scrumooth/web run generate:icon-types` |
-| `validate-git-branch.js`      | Validate git branch names                | `pnpm run branch:validate [branch-name]`               |
+| Script                        | Purpose                             | Usage                                                  |
+| ----------------------------- | ----------------------------------- | ------------------------------------------------------ |
+| `create-git-branch.js`        | Create git branch with validation   | `pnpm run branch:create feat/user-dashboard`           |
+| `eslint-plugin-icon-rules.js` | ESLint plugin for icon usage        | Integrated in ESLint config                            |
+| `generate-icon-types.ts`      | Generate TypeScript types for icons | `pnpm --filter=@scrumooth/web run generate:icon-types` |
+| `validate-git-branch.js`      | Validate git branch names           | `pnpm run branch:validate [branch-name]`               |
 
 **Branch Name Validation:**
 

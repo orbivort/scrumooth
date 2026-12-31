@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { sprintBacklogService } from './sprintBacklog.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { sprintBacklogService } from './sprintBacklog.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -212,7 +214,7 @@ describe('SprintBacklogService', () => {
       vi.mocked(mockApi.delete).mockRejectedValue(new Error('Task not found'));
 
       await expect(sprintBacklogService.deleteTask('sprint-1', 'invalid-id')).rejects.toThrow(
-        'Task not found'
+        'Task not found',
       );
     });
   });
@@ -290,7 +292,7 @@ describe('SprintBacklogService', () => {
         'sprint-1',
         'pbi-2',
         'Priority change',
-        'SUPPORTS_GOAL'
+        'SUPPORTS_GOAL',
       );
 
       expect(mockApi.post).toHaveBeenCalledWith('/sprints/sprint-1/backlog-items', {
@@ -332,7 +334,7 @@ describe('SprintBacklogService', () => {
         'sprint-1',
         'pbi-3',
         'Scope grew',
-        'ENDANGERS_GOAL'
+        'ENDANGERS_GOAL',
       );
 
       expect(mockApi.post).toHaveBeenCalledWith('/sprints/sprint-1/backlog-items', {
@@ -378,7 +380,7 @@ describe('SprintBacklogService', () => {
         'pbi-2',
         'delete',
         'Not feasible',
-        'SUPPORTS_GOAL'
+        'SUPPORTS_GOAL',
       );
 
       expect(mockApi.delete).toHaveBeenCalledWith('/sprints/sprint-1/backlog-items/pbi-2', {
@@ -412,7 +414,7 @@ describe('SprintBacklogService', () => {
         'pbi-3',
         'return_to_backlog',
         'Scope reduced',
-        'SUPPORTS_GOAL'
+        'SUPPORTS_GOAL',
       );
 
       expect(mockApi.delete).toHaveBeenCalledWith('/sprints/sprint-1/backlog-items/pbi-3', {
@@ -451,7 +453,7 @@ describe('SprintBacklogService', () => {
         'pbi-4',
         'keep_in_sprint',
         'Cut for the goal',
-        'ENDANGERS_GOAL'
+        'ENDANGERS_GOAL',
       );
 
       expect(mockApi.delete).toHaveBeenCalledWith('/sprints/sprint-1/backlog-items/pbi-4', {
@@ -491,12 +493,12 @@ describe('SprintBacklogService', () => {
       const result = await sprintBacklogService.acknowledgeSprintBacklogChange(
         'sprint-1',
         'change-1',
-        { decision: 'APPROVE', sprintGoal: 'Renegotiated goal', note: 'Agreed with the team' }
+        { decision: 'APPROVE', sprintGoal: 'Renegotiated goal', note: 'Agreed with the team' },
       );
 
       expect(mockApi.post).toHaveBeenCalledWith(
         '/sprints/sprint-1/backlog-changes/change-1/acknowledge',
-        { decision: 'APPROVE', sprintGoal: 'Renegotiated goal', note: 'Agreed with the team' }
+        { decision: 'APPROVE', sprintGoal: 'Renegotiated goal', note: 'Agreed with the team' },
       );
       expect(result.success).toBe(true);
       expect(result.data?.applied).toBe(true);
@@ -527,12 +529,12 @@ describe('SprintBacklogService', () => {
       const result = await sprintBacklogService.acknowledgeSprintBacklogChange(
         'sprint-1',
         'change-2',
-        { decision: 'REJECT', note: 'Not now' }
+        { decision: 'REJECT', note: 'Not now' },
       );
 
       expect(mockApi.post).toHaveBeenCalledWith(
         '/sprints/sprint-1/backlog-changes/change-2/acknowledge',
-        { decision: 'REJECT', note: 'Not now' }
+        { decision: 'REJECT', note: 'Not now' },
       );
       expect(result.data?.applied).toBe(false);
       expect(result.data?.change.approvalStatus).toBe('REJECTED');

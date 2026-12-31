@@ -1,5 +1,6 @@
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { vi, beforeAll } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { DraftRestorePrompt } from './DraftRestorePrompt';
 
@@ -21,7 +22,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={new Date()}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     expect(screen.getByText('Restore unsaved progress?')).toBeInTheDocument();
@@ -33,7 +34,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={new Date()}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     expect(screen.getByText('Start Fresh')).toBeInTheDocument();
@@ -46,7 +47,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={new Date()}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     fireEvent.click(screen.getByText('Restore Draft'));
@@ -59,7 +60,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={new Date()}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     fireEvent.click(screen.getByText('Start Fresh'));
@@ -73,7 +74,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={justNow}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     expect(screen.getByText(/just now/)).toBeInTheDocument();
@@ -86,7 +87,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={fiveMinutesAgo}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     expect(screen.getByText(/5 minutes ago/)).toBeInTheDocument();
@@ -99,7 +100,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={twoHoursAgo}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     expect(screen.getByText(/2 hours ago/)).toBeInTheDocument();
@@ -112,7 +113,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={threeDaysAgo}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     expect(screen.getByText(/3 days ago/)).toBeInTheDocument();
@@ -120,7 +121,7 @@ describe('DraftRestorePrompt', () => {
 
   it('should show "recently" when lastSavedAt is null', () => {
     renderWithProviders(
-      <DraftRestorePrompt lastSavedAt={null} onRestore={mockOnRestore} onDiscard={mockOnDiscard} />
+      <DraftRestorePrompt lastSavedAt={null} onRestore={mockOnRestore} onDiscard={mockOnDiscard} />,
     );
 
     expect(screen.getByText(/recently/)).toBeInTheDocument();
@@ -132,7 +133,7 @@ describe('DraftRestorePrompt', () => {
         lastSavedAt={new Date()}
         onRestore={mockOnRestore}
         onDiscard={mockOnDiscard}
-      />
+      />,
     );
 
     const alertDialog = screen.getByRole('alertdialog');

@@ -129,7 +129,7 @@ function impedimentMetricsOf(teamId: string): ImpedimentMetrics {
 
   const resolved = impediments.filter((impediment) => impediment.resolvedAt);
   const resolutionDays = resolved.map((impediment) =>
-    wholeDaysBetween(new Date(impediment.createdAt), new Date(impediment.resolvedAt ?? ''))
+    wholeDaysBetween(new Date(impediment.createdAt), new Date(impediment.resolvedAt ?? '')),
   );
 
   const now = new Date();
@@ -144,13 +144,13 @@ function impedimentMetricsOf(teamId: string): ImpedimentMetrics {
       resolutionDays.length === 0
         ? 0
         : Math.round(
-            (resolutionDays.reduce((sum, days) => sum + days, 0) / resolutionDays.length) * 10
+            (resolutionDays.reduce((sum, days) => sum + days, 0) / resolutionDays.length) * 10,
           ) / 10,
     aging: impediments
       .filter(
         (impediment) =>
           impediment.status !== ImpedimentStatus.RESOLVED &&
-          impediment.status !== ImpedimentStatus.CLOSED
+          impediment.status !== ImpedimentStatus.CLOSED,
       )
       .sort((left, right) => left.createdAt.localeCompare(right.createdAt))
       .map((impediment) => {
@@ -188,7 +188,7 @@ function dodTrendOf(teamId: string, sprints: readonly Sprint[]): DoDComplianceTr
     const metItems = items.filter((item) => {
       const verified = database()
         .dodVerifications.filter(
-          (verification) => verification.pbiId === item.id && verification.isVerified
+          (verification) => verification.pbiId === item.id && verification.isVerified,
         )
         .map((verification) => verification.dodItemId);
       return activeCriteria.every((criterion) => verified.includes(criterion.id));
@@ -225,7 +225,7 @@ function goalAchievementOf(sprints: readonly Sprint[]): SprintGoalAchievement {
       return { sprint, review };
     })
     .filter((entry): entry is { sprint: Sprint; review: SprintReview } =>
-      Boolean(entry.review?.sprintGoalOutcome)
+      Boolean(entry.review?.sprintGoalOutcome),
     )
     .map((entry) => ({
       sprintId: entry.sprint.id,
@@ -260,10 +260,10 @@ function actionItemCompletionOf(teamId: string): ActionItemCompletion {
   const byStatus = (status: string): number =>
     actions.filter((action) => action.status === status).length;
   const open = actions.filter(
-    (action) => action.status !== 'COMPLETED' && action.status !== 'CANCELLED'
+    (action) => action.status !== 'COMPLETED' && action.status !== 'CANCELLED',
   );
   const overdue = open.filter(
-    (action) => action.dueDate !== undefined && new Date(action.dueDate).getTime() < now.getTime()
+    (action) => action.dueDate !== undefined && new Date(action.dueDate).getTime() < now.getTime(),
   );
 
   return {
@@ -292,7 +292,7 @@ function ownerNameOf(userId: string): string | undefined {
 /** The values scores of one health check, averaged from the ballots it holds. */
 function resultsOf(healthCheckId: string): HealthCheckValueScore[] {
   const responses = database().healthCheckResponses.filter(
-    (response) => response.healthCheckId === healthCheckId
+    (response) => response.healthCheckId === healthCheckId,
   );
   const values = new Set(responses.map((response) => response.scrumValue));
 
@@ -302,7 +302,7 @@ function resultsOf(healthCheckId: string): HealthCheckValueScore[] {
       scrumValue,
       averageScore:
         Math.round(
-          (forValue.reduce((sum, response) => sum + response.score, 0) / forValue.length) * 10
+          (forValue.reduce((sum, response) => sum + response.score, 0) / forValue.length) * 10,
         ) / 10,
       responseCount: forValue.length,
     };
@@ -329,7 +329,7 @@ function latestHealthCheckOf(teamId: string): SmDashboardData['healthCheck'] {
     results,
     overallAverage:
       Math.round(
-        (results.reduce((sum, entry) => sum + entry.averageScore, 0) / results.length) * 10
+        (results.reduce((sum, entry) => sum + entry.averageScore, 0) / results.length) * 10,
       ) / 10,
   };
 }
@@ -338,7 +338,7 @@ function revisionPageOf(
   entityType: SmNotesEntityType,
   entityId: string,
   limit: number,
-  offset: number
+  offset: number,
 ): SmNotesRevisionPage {
   const all = notesFor(entityType, entityId);
   // Newest first, which is the order the history reads in.
@@ -366,7 +366,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     }
 
     const sprint = database().sprints.find(
-      (candidate) => candidate.id === String(params.sprintId ?? '')
+      (candidate) => candidate.id === String(params.sprintId ?? ''),
     );
     if (!sprint) {
       return problems.notFound('Sprint');
@@ -381,7 +381,7 @@ export const smDashboardHandlers: RequestHandler[] = [
       sprint.id,
       sprint.teamId,
       user.id,
-      body.smNotes ?? ''
+      body.smNotes ?? '',
     );
   }),
 
@@ -396,7 +396,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     }
 
     const sprint = database().sprints.find(
-      (candidate) => candidate.id === String(params.sprintId ?? '')
+      (candidate) => candidate.id === String(params.sprintId ?? ''),
     );
     if (!sprint) {
       return problems.notFound('Sprint');
@@ -409,7 +409,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     if (roleOf(user.id, sprint.teamId) !== 'SCRUM_MASTER') {
       return gate(
         GATE_CODES.SPRINT_SM_NOTES_SM_ONLY,
-        'The Sprint’s coaching notes are the Scrum Master’s'
+        'The Sprint’s coaching notes are the Scrum Master’s',
       );
     }
 
@@ -419,8 +419,8 @@ export const smDashboardHandlers: RequestHandler[] = [
         SmNotesEntityType.SPRINT,
         sprint.id,
         numberParam(query.get('limit'), 20),
-        numberParam(query.get('offset'), 0)
-      )
+        numberParam(query.get('offset'), 0),
+      ),
     );
   }),
 
@@ -435,7 +435,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     }
 
     const review = database().reviews.find(
-      (candidate) => candidate.id === String(params.reviewId ?? '')
+      (candidate) => candidate.id === String(params.reviewId ?? ''),
     );
     if (!review) {
       return problems.notFound('Sprint Review');
@@ -450,7 +450,7 @@ export const smDashboardHandlers: RequestHandler[] = [
       review.id,
       review.teamId,
       user.id,
-      body.smNotes ?? ''
+      body.smNotes ?? '',
     );
   }),
 
@@ -465,7 +465,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     }
 
     const review = database().reviews.find(
-      (candidate) => candidate.id === String(params.reviewId ?? '')
+      (candidate) => candidate.id === String(params.reviewId ?? ''),
     );
     if (!review) {
       return problems.notFound('Sprint Review');
@@ -476,7 +476,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     if (roleOf(user.id, review.teamId) !== 'SCRUM_MASTER') {
       return gate(
         GATE_CODES.SPRINT_REVIEW_SM_NOTES_SM_ONLY,
-        'The Review’s coaching notes are the Scrum Master’s'
+        'The Review’s coaching notes are the Scrum Master’s',
       );
     }
 
@@ -486,8 +486,8 @@ export const smDashboardHandlers: RequestHandler[] = [
         SmNotesEntityType.SPRINT_REVIEW,
         review.id,
         numberParam(query.get('limit'), 20),
-        numberParam(query.get('offset'), 0)
-      )
+        numberParam(query.get('offset'), 0),
+      ),
     );
   }),
 
@@ -502,7 +502,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     }
 
     const retro = database().retrospectives.find(
-      (candidate) => candidate.id === String(params.retroId ?? '')
+      (candidate) => candidate.id === String(params.retroId ?? ''),
     );
     if (!retro) {
       return problems.notFound('Retrospective');
@@ -517,7 +517,7 @@ export const smDashboardHandlers: RequestHandler[] = [
       retro.id,
       retro.teamId,
       user.id,
-      body.smNotes ?? ''
+      body.smNotes ?? '',
     );
   }),
 
@@ -532,7 +532,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     }
 
     const retro = database().retrospectives.find(
-      (candidate) => candidate.id === String(params.retroId ?? '')
+      (candidate) => candidate.id === String(params.retroId ?? ''),
     );
     if (!retro) {
       return problems.notFound('Retrospective');
@@ -543,7 +543,7 @@ export const smDashboardHandlers: RequestHandler[] = [
     if (roleOf(user.id, retro.teamId) !== 'SCRUM_MASTER') {
       return gate(
         GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY,
-        'The Retrospective’s coaching notes are the Scrum Master’s'
+        'The Retrospective’s coaching notes are the Scrum Master’s',
       );
     }
 
@@ -553,8 +553,8 @@ export const smDashboardHandlers: RequestHandler[] = [
         SmNotesEntityType.SPRINT_RETROSPECTIVE,
         retro.id,
         numberParam(query.get('limit'), 20),
-        numberParam(query.get('offset'), 0)
-      )
+        numberParam(query.get('offset'), 0),
+      ),
     );
   }),
 
@@ -580,7 +580,7 @@ export const smDashboardHandlers: RequestHandler[] = [
 
     const sprint =
       database().sprints.find(
-        (candidate) => candidate.teamId === teamId && candidate.status === SprintStatus.ACTIVE
+        (candidate) => candidate.teamId === teamId && candidate.status === SprintStatus.ACTIVE,
       ) ?? sprintsOf(teamId)[0];
 
     if (!sprint) {
@@ -598,9 +598,9 @@ export const smDashboardHandlers: RequestHandler[] = [
 
     const durationDays = Math.max(
       Math.round(
-        (new Date(sprint.endDate).getTime() - new Date(sprint.startDate).getTime()) / 86_400_000
+        (new Date(sprint.endDate).getTime() - new Date(sprint.startDate).getTime()) / 86_400_000,
       ),
-      0
+      0,
     );
 
     const schedulePayload: EventSchedule = {

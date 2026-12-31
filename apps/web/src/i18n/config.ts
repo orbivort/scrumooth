@@ -25,7 +25,7 @@ const pendingGuardPostProcessor: PostProcessorModule = {
     _key: string | string[],
     options: Record<string, unknown>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- TFunction type is too restrictive for dynamic post-processor calls
-    translator: any
+    translator: any,
   ) => {
     if (import.meta.env.PROD && value === '__pending__') {
       // Sampled metric emission (~1% of renders)

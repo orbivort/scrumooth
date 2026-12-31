@@ -1,11 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, fireEvent, renderWithProviders } from '@/test-utils';
 import { axe } from 'vi-axe';
-
-import { initTestI18n, i18nT } from '@/test-utils';
 
 import { EmptyState, NoTeamSelected, NoActiveGoal, NoActiveSprint } from './EmptyState';
 import type { EmptyStateType } from './types';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '@/test-utils';
 
 vi.mock('./EmptyState.module.css', () => ({
   default: {
@@ -52,7 +51,7 @@ describe('EmptyState Component', () => {
       expect(screen.getByText(i18nT('emptyState.noActiveGoal.title'))).toBeInTheDocument();
       expect(screen.getByText(i18nT('emptyState.noActiveGoal.description'))).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') })
+        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') }),
       ).toBeInTheDocument();
     });
 
@@ -62,7 +61,7 @@ describe('EmptyState Component', () => {
       expect(screen.getByText(i18nT('emptyState.noActiveSprint.title'))).toBeInTheDocument();
       expect(screen.getByText(i18nT('emptyState.noActiveSprint.description'))).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('emptyState.noActiveSprint.action') })
+        screen.getByRole('button', { name: i18nT('emptyState.noActiveSprint.action') }),
       ).toBeInTheDocument();
     });
 
@@ -71,7 +70,7 @@ describe('EmptyState Component', () => {
 
       expect(screen.getByText(i18nT('emptyState.noCompletedSprint.title'))).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('emptyState.noCompletedSprint.description'))
+        screen.getByText(i18nT('emptyState.noCompletedSprint.description')),
       ).toBeInTheDocument();
     });
 
@@ -124,12 +123,12 @@ describe('EmptyState Component', () => {
         <EmptyState
           type="no-active-goal"
           action={{ label: 'Custom Action', onClick: handleAction }}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: 'Custom Action' })).toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('emptyState.noActiveGoal.action') })
+        screen.queryByRole('button', { name: i18nT('emptyState.noActiveGoal.action') }),
       ).not.toBeInTheDocument();
     });
 
@@ -141,7 +140,7 @@ describe('EmptyState Component', () => {
           icon={customIcon}
           title="Custom Title"
           description="Custom Description"
-        />
+        />,
       );
 
       expect(screen.getByTestId('custom-icon')).toBeInTheDocument();
@@ -154,7 +153,7 @@ describe('EmptyState Component', () => {
     it('should call onClick when action button is clicked', () => {
       const handleAction = vi.fn();
       renderWithProviders(
-        <EmptyState type="no-team" action={{ label: 'Take Action', onClick: handleAction }} />
+        <EmptyState type="no-team" action={{ label: 'Take Action', onClick: handleAction }} />,
       );
 
       fireEvent.click(screen.getByRole('button', { name: 'Take Action' }));
@@ -165,7 +164,7 @@ describe('EmptyState Component', () => {
       renderWithProviders(<EmptyState type="no-active-goal" />);
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') })
+        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') }),
       );
     });
 
@@ -173,7 +172,7 @@ describe('EmptyState Component', () => {
       renderWithProviders(<EmptyState type="no-active-sprint" />);
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('emptyState.noActiveSprint.action') })
+        screen.getByRole('button', { name: i18nT('emptyState.noActiveSprint.action') }),
       );
     });
 
@@ -182,7 +181,7 @@ describe('EmptyState Component', () => {
         <EmptyState
           type="no-team"
           action={{ label: 'Primary Action', variant: 'primary', onClick: vi.fn() }}
-        />
+        />,
       );
 
       const button = screen.getByRole('button', { name: 'Primary Action' });
@@ -194,7 +193,7 @@ describe('EmptyState Component', () => {
         <EmptyState
           type="no-team"
           action={{ label: 'Secondary Action', variant: 'secondary', onClick: vi.fn() }}
-        />
+        />,
       );
 
       const button = screen.getByRole('button', { name: 'Secondary Action' });
@@ -327,7 +326,7 @@ describe('EmptyState Component', () => {
           title="Full Content Title"
           description="Full content description"
           action={{ label: 'Action Button', onClick: vi.fn() }}
-        />
+        />,
       );
 
       expect(screen.getByText('Full Content Title')).toBeInTheDocument();
@@ -346,7 +345,7 @@ describe('EmptyState Component', () => {
 
     it('should use default description but custom action', () => {
       renderWithProviders(
-        <EmptyState type="no-active-goal" action={{ label: 'New Action', onClick: vi.fn() }} />
+        <EmptyState type="no-active-goal" action={{ label: 'New Action', onClick: vi.fn() }} />,
       );
 
       expect(screen.getByText(i18nT('emptyState.noActiveGoal.description'))).toBeInTheDocument();
@@ -365,7 +364,7 @@ describe('EmptyState Component', () => {
       renderWithProviders(<EmptyState type="no-active-goal" />);
 
       expect(
-        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') })
+        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') }),
       ).toBeInTheDocument();
     });
 
@@ -392,7 +391,7 @@ describe('EmptyState Component', () => {
             label: 'Go to Goals',
             onClick: () => navigateFn('/product-goals'),
           }}
-        />
+        />,
       );
 
       fireEvent.click(screen.getByRole('button', { name: 'Go to Goals' }));
@@ -421,7 +420,7 @@ describe('EmptyState Component', () => {
       expect(screen.getByText(i18nT('emptyState.noActiveGoal.title'))).toBeInTheDocument();
       expect(screen.getByText(i18nT('emptyState.noActiveGoal.description'))).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') })
+        screen.getByRole('button', { name: i18nT('emptyState.noActiveGoal.action') }),
       ).toBeInTheDocument();
     });
 
@@ -431,7 +430,7 @@ describe('EmptyState Component', () => {
       expect(screen.getByText(i18nT('emptyState.noActiveSprint.title'))).toBeInTheDocument();
       expect(screen.getByText(i18nT('emptyState.noActiveSprint.description'))).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('emptyState.noActiveSprint.action') })
+        screen.getByRole('button', { name: i18nT('emptyState.noActiveSprint.action') }),
       ).toBeInTheDocument();
     });
 
@@ -448,7 +447,7 @@ describe('EmptyState Component', () => {
 
       expect(screen.getByRole('button', { name: 'Custom' })).toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('emptyState.noActiveGoal.action') })
+        screen.queryByRole('button', { name: i18nT('emptyState.noActiveGoal.action') }),
       ).not.toBeInTheDocument();
     });
   });

@@ -15,6 +15,7 @@
 // Everything else -- renaming, removing, changing the shared Definition of Done -- is the
 // leadership of a member team, and reading the roster is the group's own business.
 import { Router, type Router as RouterType } from 'express';
+
 import {
   listTeamGroups,
   getTeamGroup,
@@ -47,14 +48,14 @@ router.post('/', validateBody(createTeamGroupSchema), createTeamGroup);
 router.get(
   '/:groupId/shared-definition-of-done',
   validateParams(groupIdSchema),
-  getSharedDefinitionOfDone
+  getSharedDefinitionOfDone,
 );
 
 router.put(
   '/:groupId/shared-definition-of-done',
   validateParams(groupIdSchema),
   validateBody(updateSharedDoDSchema),
-  updateSharedDefinitionOfDone
+  updateSharedDefinitionOfDone,
 );
 
 router.get('/:groupId', validateParams(groupIdSchema), getTeamGroup);
@@ -63,7 +64,7 @@ router.put(
   '/:groupId',
   validateParams(groupIdSchema),
   validateBody(updateTeamGroupSchema),
-  updateTeamGroup
+  updateTeamGroup,
 );
 
 router.delete('/:groupId', validateParams(groupIdSchema), deleteTeamGroup);

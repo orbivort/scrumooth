@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -21,6 +20,8 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
 
 describe('E2E: Increment Management', () => {
   const testEmails: string[] = [];
@@ -52,7 +53,7 @@ describe('E2E: Increment Management', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Increment Team ${uniqueTestId()}`;
@@ -71,7 +72,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       await createTestIncrementInDb(sprint.id, team.id);
@@ -97,12 +98,12 @@ describe('E2E: Increment Management', () => {
       const sprint1 = await createTestSprintInDb(
         team.id,
         `Sprint 1 ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
       const sprint2 = await createTestSprintInDb(
         team.id,
         `Sprint 2 ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       await createTestIncrementInDb(sprint1.id, team.id, 'Increment 1');
@@ -118,7 +119,7 @@ describe('E2E: Increment Management', () => {
 
       expect(response.body.success).toBe(true);
       expect(
-        response.body.data.every((inc: { sprintId: string }) => inc.sprintId === sprint1.id)
+        response.body.data.every((inc: { sprintId: string }) => inc.sprintId === sprint1.id),
       ).toBe(true);
     });
 
@@ -193,7 +194,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id);
@@ -251,7 +252,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -283,7 +284,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const pbi1 = await createTestPBIInDb(team.id, `PBI 1 ${uniqueTestId()}`, PBI_STATUSES.DONE);
@@ -317,7 +318,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -367,7 +368,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -396,7 +397,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -425,7 +426,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -455,7 +456,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -504,7 +505,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id);
@@ -534,7 +535,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id, 'Test', 'DRAFT', {
@@ -573,7 +574,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id);
@@ -642,7 +643,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id, 'Test', 'VERIFIED', {
@@ -676,7 +677,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id, 'Test', 'VERIFIED', {
@@ -710,7 +711,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id);
@@ -739,7 +740,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const increment = await createTestIncrementInDb(sprint.id, team.id);
@@ -804,7 +805,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       await createTestIncrementInDb(sprint.id, team.id, 'Inc 1', 'DELIVERED');
@@ -858,7 +859,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -887,7 +888,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -917,7 +918,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -945,7 +946,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -1015,7 +1016,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -1043,7 +1044,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -1071,7 +1072,7 @@ describe('E2E: Increment Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       await createTestIncrementInDb(sprint.id, team.id);

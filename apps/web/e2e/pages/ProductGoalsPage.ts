@@ -21,13 +21,13 @@ export class ProductGoalsPage extends BasePage {
     this.goalList = page.locator('[class*="goal-list"], [class*="product-goals-list"]');
     this.goalCard = page.locator('[class*="goal-card"], [class*="product-goal-item"]');
     this.createModal = page.locator(
-      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))'
+      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))',
     );
     this.editModal = page.locator(
-      '[class*="edit-modal"], [class*="modal"]:has(h2:has-text("Edit"))'
+      '[class*="edit-modal"], [class*="modal"]:has(h2:has-text("Edit"))',
     );
     this.statusChangeModal = page.locator(
-      '[class*="status-modal"], [class*="modal"]:has(h2:has-text("Status"))'
+      '[class*="status-modal"], [class*="modal"]:has(h2:has-text("Status"))',
     );
     this.titleInput = page.locator('#title, [name="title"]');
     this.descriptionInput = page.locator('#description, [name="description"]');

@@ -128,7 +128,7 @@ describe('ArtifactsBand', () => {
             isEnabled: true,
           },
         }}
-      />
+      />,
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Unable to load Definition of Done.');

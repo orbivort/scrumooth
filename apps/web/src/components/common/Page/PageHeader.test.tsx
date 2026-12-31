@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { PageHeader } from './PageHeader';
 
@@ -102,7 +103,7 @@ describe('PageHeader Component', () => {
     it('back button has correct aria-label', () => {
       const handleBack = vi.fn();
       renderWithProviders(
-        <PageHeader title="Page Title" onBack={handleBack} backLabel="Go Back" />
+        <PageHeader title="Page Title" onBack={handleBack} backLabel="Go Back" />,
       );
 
       const backButton = screen.getByRole('button', { name: /go back/i });
@@ -138,7 +139,10 @@ describe('PageHeader Component', () => {
   describe('Actions Tests', () => {
     it('renders actions when provided', () => {
       renderWithProviders(
-        <PageHeader title="Page Title" actions={<button data-testid="action-btn">Action</button>} />
+        <PageHeader
+          title="Page Title"
+          actions={<button data-testid="action-btn">Action</button>}
+        />,
       );
 
       expect(screen.getByTestId('action-btn')).toBeInTheDocument();
@@ -161,7 +165,7 @@ describe('PageHeader Component', () => {
               <button data-testid="action-2">Action 2</button>
             </>
           }
-        />
+        />,
       );
 
       expect(screen.getByTestId('action-1')).toBeInTheDocument();
@@ -174,7 +178,7 @@ describe('PageHeader Component', () => {
         <PageHeader
           title="Page Title"
           actions={<button onClick={handleAction}>Click Action</button>}
-        />
+        />,
       );
 
       const actionButton = screen.getByText('Click Action');
@@ -216,7 +220,7 @@ describe('PageHeader Component', () => {
 
     it('applies actions class to actions container', () => {
       const { container } = renderWithProviders(
-        <PageHeader title="Page Title" actions={<button>Action</button>} />
+        <PageHeader title="Page Title" actions={<button>Action</button>} />,
       );
 
       const actionsDiv = container.querySelector('.actions');
@@ -270,7 +274,10 @@ describe('PageHeader Component', () => {
     it('action buttons are keyboard accessible', async () => {
       const user = userEvent.setup();
       renderWithProviders(
-        <PageHeader title="Page Title" actions={<button data-testid="action-btn">Action</button>} />
+        <PageHeader
+          title="Page Title"
+          actions={<button data-testid="action-btn">Action</button>}
+        />,
       );
 
       const actionButton = screen.getByTestId('action-btn');
@@ -330,7 +337,7 @@ describe('PageHeader Component', () => {
           title="Page Title"
           onBack={handleBack}
           actions={<button data-testid="action-btn">Action</button>}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: /back/i })).toBeInTheDocument();
@@ -351,7 +358,7 @@ describe('PageHeader Component', () => {
               <button data-testid="cancel-btn">Cancel</button>
             </>
           }
-        />
+        />,
       );
 
       expect(screen.getByText('Complete Page')).toBeInTheDocument();
@@ -371,7 +378,7 @@ describe('PageHeader Component', () => {
           subtitle="Test Subtitle"
           onBack={handleBack}
           actions={<button>Action</button>}
-        />
+        />,
       );
 
       const header = container.querySelector('header');
@@ -392,7 +399,7 @@ describe('PageHeader Component', () => {
       renderWithProviders(
         <div onClick={parentClick}>
           <PageHeader title="Page Title" onBack={handleBack} />
-        </div>
+        </div>,
       );
 
       const backButton = screen.getByRole('button', { name: /back/i });

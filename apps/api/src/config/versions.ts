@@ -12,7 +12,7 @@ export const API_VERSIONS = {
   VERSION_INFO: {
     1: {
       version: 1,
-      status: 'current' as VersionStatus,
+      status: 'current',
       releaseDate: new Date('2026-04-29'),
       sunsetDate: null as Date | null,
       deprecationDate: null as Date | null,

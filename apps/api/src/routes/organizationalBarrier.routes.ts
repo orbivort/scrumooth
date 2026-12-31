@@ -6,6 +6,8 @@
 // only known once the row is loaded -- the service resolves it there and asserts the same rules, so
 // the absence of a route guard is not an absence of the rule.
 import { Router, type Router as RouterType } from 'express';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import {
   getBarriers,
   getBarrierStats,
@@ -21,8 +23,11 @@ import {
 } from '../controllers/organizationalBarrier.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { GATE_CODES } from '@scrumooth/shared';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 import {
   actionIdSchema,
   barrierIdSchema,
@@ -49,7 +54,7 @@ router.get(
   '/stats',
   requireBarrierTeamContext,
   validateQuery(barrierListQuerySchema),
-  getBarrierStats
+  getBarrierStats,
 );
 
 // The escalation dialog's source list. Declared before `/:id` so the literal path matches first.
@@ -57,7 +62,7 @@ router.get(
   '/escalatable-impediments',
   requireBarrierTeamContext,
   validateQuery(barrierListQuerySchema),
-  getEscalatableImpediments
+  getEscalatableImpediments,
 );
 
 router.post('/', requireBarrierTeamContext, validateBody(createBarrierSchema), createBarrier);
@@ -66,7 +71,7 @@ router.post(
   '/escalate',
   requireBarrierTeamContext,
   validateBody(escalateImpedimentSchema),
-  escalateImpediment
+  escalateImpediment,
 );
 
 // An action is addressed by its own id, so these come before the `/:id` routes: otherwise
@@ -75,7 +80,7 @@ router.put(
   '/actions/:actionId',
   validateParams(actionIdSchema),
   validateBody(updateActionSchema),
-  updateStakeholderAction
+  updateStakeholderAction,
 );
 
 router.delete('/actions/:actionId', validateParams(actionIdSchema), deleteStakeholderAction);
@@ -86,7 +91,7 @@ router.put(
   '/:id',
   validateParams(barrierIdSchema),
   validateBody(updateBarrierSchema),
-  updateBarrier
+  updateBarrier,
 );
 
 router.delete('/:id', validateParams(barrierIdSchema), deleteBarrier);
@@ -96,7 +101,7 @@ router.post(
   '/:id/actions',
   validateParams(barrierIdSchema),
   validateBody(createActionSchema),
-  addStakeholderAction
+  addStakeholderAction,
 );
 
 export default router;

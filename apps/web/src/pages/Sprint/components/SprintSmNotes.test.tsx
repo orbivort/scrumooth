@@ -1,6 +1,7 @@
 import type { ComponentProps } from 'react';
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { SmNotesEntityType, type SmNotesRevision } from '@scrumooth/shared';
+
 import {
   act,
   screen,
@@ -9,7 +10,6 @@ import {
   initTestI18n,
   renderWithProviders,
 } from '../../../test-utils';
-
 import { queryKeys } from '../../../hooks/queryKeys';
 
 import { SprintSmNotes } from './SprintSmNotes';
@@ -91,7 +91,7 @@ const renderPanel = (props: Partial<ComponentProps<typeof SprintSmNotes>> = {}) 
     invalidateSpy,
     ...renderWithProviders(
       <SprintSmNotes sprintId="sprint-1" smNotes="Existing notes" {...props} />,
-      { queryClient }
+      { queryClient },
     ),
   };
 };
@@ -113,7 +113,7 @@ describe('SprintSmNotes', () => {
 
       expect(screen.getByTestId('sprint-sm-notes')).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('scrum-master-dashboard:sprintNotes.hint'))
+        screen.getByText(i18nT('scrum-master-dashboard:sprintNotes.hint')),
       ).toBeInTheDocument();
     });
 
@@ -121,7 +121,7 @@ describe('SprintSmNotes', () => {
       renderPanel({ smNotes: 'Observed the Daily Scrum drifting' });
 
       expect(mocks.smNotesProps).toHaveBeenCalledWith(
-        expect.objectContaining({ value: 'Observed the Daily Scrum drifting' })
+        expect.objectContaining({ value: 'Observed the Daily Scrum drifting' }),
       );
     });
 
@@ -165,7 +165,7 @@ describe('SprintSmNotes', () => {
       mocks.updateSprintSmNotes.mockReturnValue(
         new Promise((resolve) => {
           resolveWrite = resolve;
-        })
+        }),
       );
 
       const { invalidateSpy } = renderPanel();

@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import { DataExportModal } from './DataExportModal';
+import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import type { ExportStatus } from '../../../../types/dataExport.types';
+
+import { DataExportModal } from './DataExportModal';
 
 // Mock the CSS module
 vi.mock('./DataExport.module.css', () => ({
@@ -12,7 +13,7 @@ vi.mock('./DataExport.module.css', () => ({
     {},
     {
       get: () => 'mock-class',
-    }
+    },
   ),
 }));
 
@@ -358,7 +359,7 @@ describe('DataExportModal Component', () => {
       renderModal({ ...defaultProps, status: 'expired' });
 
       expect(
-        screen.getByText('This export has expired. Please create a new one.')
+        screen.getByText('This export has expired. Please create a new one.'),
       ).toBeInTheDocument();
       expect(screen.getByText('✕')).toBeInTheDocument();
     });
@@ -411,8 +412,8 @@ describe('DataExportModal Component', () => {
 
       expect(
         screen.getByText(
-          /Your data is exported in JSON format, which is structured, commonly used, and machine-readable/
-        )
+          /Your data is exported in JSON format, which is structured, commonly used, and machine-readable/,
+        ),
       ).toBeInTheDocument();
     });
 
@@ -563,7 +564,7 @@ describe('DataExportModal Component', () => {
       });
 
       expect(
-        screen.getByText('This export has expired. Please create a new one.')
+        screen.getByText('This export has expired. Please create a new one.'),
       ).toBeInTheDocument();
       expect(screen.getByText('✕')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();

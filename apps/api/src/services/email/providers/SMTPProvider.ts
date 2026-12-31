@@ -5,6 +5,8 @@
  * Supports connection pooling for better performance and proper error handling.
  */
 
+import type tls from 'node:tls';
+
 import nodemailer from 'nodemailer';
 import type {
   SendMailOptions,
@@ -12,7 +14,7 @@ import type {
   SMTPSentMessageInfo,
   Transporter,
 } from 'nodemailer';
-import type tls from 'node:tls';
+
 import type {
   IEmailProvider,
   EmailMessage,
@@ -215,7 +217,7 @@ export class SMTPProvider implements IEmailProvider {
    */
   async handleWebhook(
     _payload: unknown,
-    _headers?: Record<string, string>
+    _headers?: Record<string, string>,
   ): Promise<{ success: boolean }> {
     logger.debug('SMTP provider does not support webhooks');
     return { success: true };

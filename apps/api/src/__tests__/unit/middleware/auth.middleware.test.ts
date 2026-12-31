@@ -1,8 +1,9 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { UserRole } from '@scrumooth/shared';
+
 import { authenticate, optionalAuth, requireRoles } from '../../../middleware/auth.middleware.js';
 import { authService } from '../../../services/auth.service.js';
 import { UnauthorizedError, ForbiddenError } from '../../../utils/errors.js';
-import { UserRole } from '@scrumooth/shared';
 import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/auth.service', () => ({

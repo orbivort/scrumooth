@@ -35,7 +35,7 @@ class SprintReviewService {
 
   async updateSprintReview(
     id: string,
-    updates: Partial<SprintReview>
+    updates: Partial<SprintReview>,
   ): Promise<ApiResponse<SprintReview>> {
     logger.debug('[API] updateSprintReview called', undefined, {
       id,
@@ -59,7 +59,7 @@ class SprintReviewService {
 
   async addStakeholderFeedback(
     reviewId: string,
-    feedback: Partial<StakeholderFeedback>
+    feedback: Partial<StakeholderFeedback>,
   ): Promise<ApiResponse<StakeholderFeedback>> {
     const { data } = await this.api.post(`/sprint-reviews/${reviewId}/feedback`, feedback);
     return data;
@@ -88,11 +88,11 @@ class SprintReviewService {
       description?: string;
       storyPoints?: number;
       acceptanceCriteria?: string;
-    } = {}
+    } = {},
   ): Promise<ApiResponse<{ adjustment: BacklogAdjustment; pbi: ProductBacklogItem }>> {
     const { data } = await this.api.post(
       `/sprint-reviews/adjustments/${adjustmentId}/materialize`,
-      overrides
+      overrides,
     );
     return data;
   }
@@ -100,7 +100,7 @@ class SprintReviewService {
   /** Record an existing Product Backlog item as the outcome of a Review adjustment. */
   async linkAdjustmentToPbi(
     adjustmentId: string,
-    pbiId: string
+    pbiId: string,
   ): Promise<ApiResponse<BacklogAdjustment>> {
     const { data } = await this.api.put(`/sprint-reviews/adjustments/${adjustmentId}/link`, {
       pbiId,
@@ -128,7 +128,7 @@ class SprintReviewService {
       email?: string;
       role: string;
       attended: boolean;
-    }
+    },
   ): Promise<ApiResponse<ReviewAttendee>> {
     const { data } = await this.api.post(`/sprint-reviews/${reviewId}/attendees`, attendeeData);
     return data;
@@ -142,7 +142,7 @@ class SprintReviewService {
       email?: string;
       role?: string;
       attended?: boolean;
-    }
+    },
   ): Promise<ApiResponse<ReviewAttendee>> {
     const { data } = await this.api.put(`/sprint-reviews/attendees/${attendeeId}`, attendeeData);
     return data;
@@ -180,11 +180,11 @@ class SprintReviewService {
 
   async submitProductGoalAssessment(
     reviewId: string,
-    payload: { assessment?: string; successMetricValues?: Record<string, unknown> }
+    payload: { assessment?: string; successMetricValues?: Record<string, unknown> },
   ): Promise<ApiResponse<ProductGoalSnapshot>> {
     const { data } = await this.api.post(
       `/sprint-reviews/${reviewId}/product-goal-assessment`,
-      payload
+      payload,
     );
     return data;
   }

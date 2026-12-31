@@ -81,7 +81,7 @@
 
 .force-delete-teams-item::before {
   content: '\2022';
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   color: var(--color-error-600);
 }
 

@@ -82,7 +82,7 @@ interface CustomRenderOptions extends Omit<RenderOptions, 'wrapper'> {
 
 export const renderWithProviders = (
   ui: React.ReactElement,
-  options: CustomRenderOptions = {}
+  options: CustomRenderOptions = {},
 ): RenderResult => {
   const { queryClient, initialRoute, locale, ...renderOptions } = options;
 
@@ -143,7 +143,7 @@ export const createMockTask = (overrides: Partial<Task> = {}): Task => ({
 });
 
 export const createMockBacklogItem = (
-  overrides: Partial<ProductBacklogItem> = {}
+  overrides: Partial<ProductBacklogItem> = {},
 ): ProductBacklogItem => ({
   id: 'pbi-1',
   teamId: 'team-1',

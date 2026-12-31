@@ -93,7 +93,7 @@ const DailyScrumSummary: React.FC<DailyScrumSummaryProps> = memo(
         )}
       </div>
     );
-  }
+  },
 );
 
 DailyScrumSummary.displayName = 'DailyScrumSummary';

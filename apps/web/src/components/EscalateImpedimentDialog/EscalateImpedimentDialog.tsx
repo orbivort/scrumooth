@@ -61,7 +61,7 @@ export const EscalateImpedimentDialog: React.FC<EscalateImpedimentDialogProps> =
     if (open && source) {
       setTitle(source.title);
       setDescription(source.description ?? '');
-      setPriority((source.priority as BarrierPriority | undefined) ?? 'MEDIUM');
+      setPriority(source.priority ?? 'MEDIUM');
       setOwnerId('');
       setTargetDate('');
       setError(null);

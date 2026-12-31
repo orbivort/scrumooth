@@ -1,9 +1,11 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { LocaleDateInput } from './LocaleDateInput';
-import { useI18nStore } from '../../../i18n/useI18nStore';
 import type { Locale } from '@scrumooth/shared';
+
+import { useI18nStore } from '../../../i18n/useI18nStore';
+
+import { LocaleDateInput } from './LocaleDateInput';
 
 // Mock the i18n store
 vi.mock('../../../i18n/useI18nStore', () => ({
@@ -149,7 +151,7 @@ describe('LocaleDateInput', () => {
         onChange={mockOnChange}
         hasError={true}
         errorId="date-error"
-      />
+      />,
     );
 
     const input = screen.getByRole('textbox');
@@ -159,7 +161,7 @@ describe('LocaleDateInput', () => {
 
   it('should be disabled when disabled prop is true', () => {
     render(
-      <LocaleDateInput id="test-date" value="2024-06-15" onChange={mockOnChange} disabled={true} />
+      <LocaleDateInput id="test-date" value="2024-06-15" onChange={mockOnChange} disabled={true} />,
     );
 
     const input = screen.getByRole('textbox');
@@ -168,7 +170,7 @@ describe('LocaleDateInput', () => {
 
   it('should update display when value prop changes externally', () => {
     const { rerender } = render(
-      <LocaleDateInput id="test-date" value="2024-06-15" onChange={mockOnChange} />
+      <LocaleDateInput id="test-date" value="2024-06-15" onChange={mockOnChange} />,
     );
 
     const input = screen.getByRole('textbox');
@@ -181,7 +183,7 @@ describe('LocaleDateInput', () => {
 
   it('should not show clear button when disabled', () => {
     render(
-      <LocaleDateInput id="test-date" value="2024-06-15" onChange={mockOnChange} disabled={true} />
+      <LocaleDateInput id="test-date" value="2024-06-15" onChange={mockOnChange} disabled={true} />,
     );
 
     expect(screen.queryByRole('button', { name: /clearDate/i })).not.toBeInTheDocument();
@@ -201,7 +203,7 @@ describe('LocaleDateInput', () => {
         value="2024-06-15"
         onChange={mockOnChange}
         className="custom-class"
-      />
+      />,
     );
 
     const wrapper = screen.getByRole('textbox').parentElement;

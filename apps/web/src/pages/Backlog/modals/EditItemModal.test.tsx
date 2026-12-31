@@ -1,14 +1,20 @@
 import React from 'react';
-import { screen, renderWithProviders, waitFor, fireEvent } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import {
+  screen,
+  renderWithProviders,
+  waitFor,
+  fireEvent,
+  createMockBacklogItem,
+  initTestI18n,
+} from '../../../test-utils';
 import { MoSCoWPriority, ItemStatus } from '../../../types';
-import { createMockBacklogItem, initTestI18n } from '../../../test-utils';
 import { BacklogProvider, useBacklogContext } from '../context/BacklogContext';
+import * as teamContextModule from '../../../contexts/TeamContext';
 
 import { EditItemModal } from './EditItemModal';
-import * as teamContextModule from '../../../contexts/TeamContext';
 
 const mockItem = createMockBacklogItem({
   id: 'pbi-1',
@@ -56,7 +62,7 @@ const renderEditModal = (props = {}) => {
         isSubmitting={false}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 };
 
@@ -101,7 +107,7 @@ describe('EditItemModal', () => {
             onSubmit={mockOnSubmit}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       expect(screen.queryByText(/edit backlog item/i)).not.toBeInTheDocument();
@@ -143,7 +149,7 @@ describe('EditItemModal', () => {
             onSubmit={mockOnSubmit}
             isSubmitting={true}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -315,7 +321,7 @@ describe('EditItemModal', () => {
             onSubmit={mockOnSubmit}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -413,7 +419,7 @@ describe('EditItemModal', () => {
             onSubmit={mockOnSubmit}
             isSubmitting={true}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -432,7 +438,7 @@ describe('EditItemModal', () => {
             onSubmit={mockOnSubmit}
             isSubmitting={true}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -493,7 +499,7 @@ describe('EditItemModal', () => {
             onSubmit={mockOnSubmit}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -520,7 +526,7 @@ describe('EditItemModal', () => {
             onSubmit={mockOnSubmit}
             isSubmitting={false}
           />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {
@@ -622,7 +628,7 @@ describe('EditItemModal', () => {
             }}
           />
           <EditItemModal isOpen={true} onClose={vi.fn()} onSubmit={vi.fn()} isSubmitting={false} />
-        </BacklogProvider>
+        </BacklogProvider>,
       );
 
       await waitFor(() => {

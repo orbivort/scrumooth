@@ -33,7 +33,7 @@ const TEAM = TEAM_SEEDS[0];
  */
 const ACCOUNT = (() => {
   const membership = MEMBERSHIP_SEEDS.find(
-    (candidate) => candidate.teamId === TEAM?.id && candidate.role === 'PRODUCT_OWNER'
+    (candidate) => candidate.teamId === TEAM?.id && candidate.role === 'PRODUCT_OWNER',
   );
   const person = PEOPLE_SEEDS.find((candidate) => candidate.id === membership?.userId);
 

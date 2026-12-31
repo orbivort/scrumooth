@@ -9,12 +9,13 @@
  */
 
 import type { Response } from 'supertest';
-import type { PrismaClient } from '../../generated/prisma/client.js';
 import type { Locale } from '@scrumooth/shared';
 import { SUPPORTED_LOCALES } from '@scrumooth/shared';
+import bcrypt from 'bcrypt';
+
+import type { PrismaClient } from '../../generated/prisma/client.js';
 import { i18nInstance } from '../../i18n/config.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 
 /**
  * Re-export SUPPORTED_LOCALES from @scrumooth/shared for convenience in tests.
@@ -75,7 +76,7 @@ export function expectTranslatedError(
   response: Response,
   key: string,
   locale: Locale,
-  params?: Record<string, unknown>
+  params?: Record<string, unknown>,
 ): void {
   const expectedMessage = i18nInstance.t(key, { lng: locale, ...params });
 
@@ -86,7 +87,7 @@ export function expectTranslatedError(
 
   if (response.body.success !== false) {
     throw new Error(
-      `Expected error response (success: false), got success: ${response.body.success}`
+      `Expected error response (success: false), got success: ${response.body.success}`,
     );
   }
 
@@ -98,7 +99,7 @@ export function expectTranslatedError(
   if (response.body.error.message !== expectedMessage) {
     throw new Error(
       `Expected error message "${expectedMessage}" for locale "${locale}" and key "${key}", ` +
-        `but got "${response.body.error.message}"`
+        `but got "${response.body.error.message}"`,
     );
   }
 }
@@ -130,7 +131,7 @@ export function expectTranslatedValidationError(
   key: string,
   locale: Locale,
   params?: Record<string, unknown>,
-  field?: string
+  field?: string,
 ): void {
   const expectedMessage = i18nInstance.t(key, { lng: locale, ...params });
 
@@ -141,7 +142,7 @@ export function expectTranslatedValidationError(
 
   if (response.body.success !== false) {
     throw new Error(
-      `Expected error response (success: false), got success: ${response.body.success}`
+      `Expected error response (success: false), got success: ${response.body.success}`,
     );
   }
 
@@ -151,7 +152,7 @@ export function expectTranslatedValidationError(
 
   if (!response.body.error.details || !Array.isArray(response.body.error.details)) {
     throw new Error(
-      `Expected validation error with details array, but got: ${JSON.stringify(response.body.error)}`
+      `Expected validation error with details array, but got: ${JSON.stringify(response.body.error)}`,
     );
   }
 
@@ -161,7 +162,7 @@ export function expectTranslatedValidationError(
       const messageMatches = d.message === expectedMessage;
       const fieldMatches = field === undefined || d.field === field;
       return messageMatches && fieldMatches;
-    }
+    },
   );
 
   if (!matchingDetail) {
@@ -169,7 +170,7 @@ export function expectTranslatedValidationError(
     throw new Error(
       `Expected validation detail with message "${expectedMessage}" for locale "${locale}" and key "${key}"${
         field ? ` and field "${field}"` : ''
-      }, but got details: ${detailsStr}`
+      }, but got details: ${detailsStr}`,
     );
   }
 }
@@ -205,7 +206,7 @@ export function expectLocaleCookie(response: Response, locale: Locale): void {
 
   if (!localeCookie) {
     throw new Error(
-      `Expected "${LOCALE_COOKIE_CONFIG.name}" cookie to be set, but found cookies: ${cookies.join(', ')}`
+      `Expected "${LOCALE_COOKIE_CONFIG.name}" cookie to be set, but found cookies: ${cookies.join(', ')}`,
     );
   }
 
@@ -220,14 +221,14 @@ export function expectLocaleCookie(response: Response, locale: Locale): void {
   if (!localeCookie.includes(`Max-Age=${LOCALE_COOKIE_CONFIG.maxAge}`)) {
     throw new Error(
       `Expected Max-Age=${LOCALE_COOKIE_CONFIG.maxAge} in locale cookie, ` +
-        `but cookie is: "${localeCookie}"`
+        `but cookie is: "${localeCookie}"`,
     );
   }
 
   if (!localeCookie.toLowerCase().includes(`samesite=${LOCALE_COOKIE_CONFIG.sameSite}`)) {
     throw new Error(
       `Expected SameSite=${LOCALE_COOKIE_CONFIG.sameSite} in locale cookie, ` +
-        `but cookie is: "${localeCookie}"`
+        `but cookie is: "${localeCookie}"`,
     );
   }
 }
@@ -256,7 +257,7 @@ export async function createI18nTestUser(
   email: string,
   locale: Locale,
   prisma: PrismaClient,
-  password: string = 'TestPassword123!'
+  password: string = 'TestPassword123!',
 ): Promise<{
   id: string;
   email: string;
@@ -308,7 +309,7 @@ export async function createI18nTestUser(
 export function getTranslatedMessage(
   key: string,
   locale: Locale,
-  params?: Record<string, unknown>
+  params?: Record<string, unknown>,
 ): string {
   return i18nInstance.t(key, { lng: locale, ...params });
 }

@@ -1327,7 +1327,7 @@
    HIGH CONTRAST MODE
    ======================================== */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .detail-card,
   .modal {
     border-width: var(--border-width-2);

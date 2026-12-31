@@ -49,7 +49,7 @@ interface ItemWrite {
 /** The group whose Definition of Done governs a team, if the team is in one. */
 function groupOfTeam(teamId: string): { id: string; version: number; updatedAt: string } | null {
   const group = database().teamGroups.find((candidate) =>
-    candidate.teams.some((team) => team.id === teamId && team.adoptedDodVersion !== null)
+    candidate.teams.some((team) => team.id === teamId && team.adoptedDodVersion !== null),
   );
   if (!group) {
     return null;
@@ -148,7 +148,7 @@ function snapshotOf(definition: AnyDefinition, ownerId: string): DoDVersionSnaps
 
 function versionHistoryOf(
   definition: AnyDefinition,
-  ownerId: string
+  ownerId: string,
 ): (DoDVersionSnapshot | DoRVersionSnapshot)[] {
   const superseded = database()
     .dodVersionSnapshots.filter((snapshot) => snapshot.teamId === ownerId)
@@ -196,7 +196,7 @@ function complianceOf(sprintId: string): DoDComplianceReport | undefined {
 
   const details: PBIComplianceDetail[] = items.map((item) => {
     const verifications = database().dodVerifications.filter(
-      (verification) => verification.pbiId === item.id && verification.isVerified
+      (verification) => verification.pbiId === item.id && verification.isVerified,
     );
     const verifiedItemIds = new Set(verifications.map((verification) => verification.dodItemId));
     const met = activeItems.filter((criterion) => verifiedItemIds.has(criterion.id)).length;
@@ -302,7 +302,7 @@ export const definitionHandlers: RequestHandler[] = [
     if (groupOfTeam(teamId)) {
       return gate(
         GATE_CODES.DOD_GROUP_GOVERNED,
-        'This team complies with its group’s shared Definition of Done. Change it at the group.'
+        'This team complies with its group’s shared Definition of Done. Change it at the group.',
       );
     }
 
@@ -323,7 +323,7 @@ export const definitionHandlers: RequestHandler[] = [
     if (items.filter((item) => item.isActive).length === 0) {
       return gate(
         GATE_CODES.DOD_REQUIRED,
-        'A Definition of Done needs at least one active criterion'
+        'A Definition of Done needs at least one active criterion',
       );
     }
 
@@ -429,7 +429,7 @@ export const definitionHandlers: RequestHandler[] = [
     if (roleOf(user.id, teamId) !== 'SCRUM_MASTER') {
       return gate(
         GATE_CODES.DOR_SCRUM_MASTER_ONLY,
-        'Only the Scrum Master maintains the Definition of Ready'
+        'Only the Scrum Master maintains the Definition of Ready',
       );
     }
 
@@ -444,7 +444,7 @@ export const definitionHandlers: RequestHandler[] = [
     if (items.filter((item) => item.isActive).length === 0) {
       return gate(
         GATE_CODES.DOR_REQUIRED,
-        'A Definition of Ready needs at least one active criterion'
+        'A Definition of Ready needs at least one active criterion',
       );
     }
 
@@ -507,7 +507,7 @@ export const definitionHandlers: RequestHandler[] = [
 
       const existing = database().dodVerifications.find(
         (verification) =>
-          verification.pbiId === pbi.id && verification.dodItemId === entry.dodItemId
+          verification.pbiId === pbi.id && verification.dodItemId === entry.dodItemId,
       );
       if (existing) {
         existing.isVerified = entry.isVerified;
@@ -595,7 +595,7 @@ export const definitionHandlers: RequestHandler[] = [
 
       const existing = database().dorVerifications.find(
         (verification) =>
-          verification.pbiId === pbi.id && verification.dorItemId === entry.dorItemId
+          verification.pbiId === pbi.id && verification.dorItemId === entry.dorItemId,
       );
       const criterion = criteria.get(entry.dorItemId);
 
@@ -641,7 +641,7 @@ export const definitionHandlers: RequestHandler[] = [
     }
 
     const verifications: DoRChecklistVerification[] = database().dorVerifications.filter(
-      (verification) => verification.pbiId === pbi.id
+      (verification) => verification.pbiId === pbi.id,
     );
 
     return ok(verifications);

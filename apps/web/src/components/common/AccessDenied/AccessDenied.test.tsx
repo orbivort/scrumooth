@@ -8,8 +8,9 @@
  */
 import React from 'react';
 import { MemoryRouter } from 'react-router';
-import { render, screen, initTestI18n, i18nT } from '../../../test-utils';
 import { beforeAll, describe, expect, it } from 'vitest';
+
+import { render, screen, initTestI18n, i18nT } from '../../../test-utils';
 
 import { AccessDenied } from './AccessDenied';
 
@@ -17,7 +18,7 @@ const renderPanel = () =>
   render(
     <MemoryRouter>
       <AccessDenied />
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 
 describe('AccessDenied', () => {
@@ -29,7 +30,7 @@ describe('AccessDenied', () => {
     renderPanel();
 
     expect(
-      screen.getByRole('heading', { name: i18nT('common:accessDenied.title') })
+      screen.getByRole('heading', { name: i18nT('common:accessDenied.title') }),
     ).toBeInTheDocument();
     expect(screen.getByText(i18nT('common:accessDenied.description'))).toBeInTheDocument();
   });
@@ -55,7 +56,7 @@ describe('AccessDenied', () => {
     const region = container.querySelector('section');
     expect(region).toHaveAttribute('aria-labelledby', 'access-denied-title');
     expect(container.querySelector('#access-denied-title')).toHaveTextContent(
-      i18nT('common:accessDenied.title')
+      i18nT('common:accessDenied.title'),
     );
   });
 });

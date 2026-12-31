@@ -1,14 +1,14 @@
 // Team Service
+import { GATE_CODES } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import config from '../config/index.js';
 import { NotFoundError, ForbiddenError, ConflictError, localizedError } from '../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   withSerializableTransaction,
   type TransactionClient,
 } from '../utils/serializableTransaction.js';
-import { NotificationService } from './notification.service.js';
 import {
   NotificationType,
   type Team,
@@ -17,6 +17,8 @@ import {
   type UserRole,
 } from '../generated/prisma/client.js';
 import { logger } from '../utils/logger.js';
+
+import { NotificationService } from './notification.service.js';
 
 const notificationService = new NotificationService();
 
@@ -92,7 +94,7 @@ class TeamService {
    */
   async getUserTeams(
     userId: string,
-    params?: GetTeamsParams
+    params?: GetTeamsParams,
   ): Promise<{
     teams: TeamWithMembers[];
     pagination: {
@@ -345,7 +347,7 @@ class TeamService {
       maxSize: config.team.maxSize,
     };
 
-    return teamWithMemberCount as TeamWithMembers;
+    return teamWithMemberCount;
   }
 
   /**
@@ -354,7 +356,7 @@ class TeamService {
   async updateTeam(
     teamId: string,
     userId: string,
-    data: Partial<CreateTeamData>
+    data: Partial<CreateTeamData>,
   ): Promise<TeamWithMembers> {
     const team = await prisma.team.update({
       where: { id: teamId },
@@ -411,7 +413,7 @@ class TeamService {
             },
             data: { teamId: team.id, teamName: team.name },
             createdBy: userId,
-          })
+          }),
         );
 
         try {
@@ -453,7 +455,7 @@ class TeamService {
 
     if (team.productGoals.length > 0) {
       throw new ConflictError(
-        'Cannot delete team with existing product goals. Please delete all product goals associated with this team first.'
+        'Cannot delete team with existing product goals. Please delete all product goals associated with this team first.',
       );
     }
 
@@ -476,7 +478,7 @@ class TeamService {
             },
             data: { teamId: team.id, teamName: team.name },
             createdBy: userId,
-          })
+          }),
         );
 
         try {
@@ -498,7 +500,7 @@ class TeamService {
   async addMember(
     teamId: string,
     userId: string,
-    data: AddMemberData
+    data: AddMemberData,
   ): Promise<TeamMember & { user: User }> {
     // Check if user is Product Owner or Scrum Master
     await this.checkTeamRole(teamId, userId, ['PRODUCT_OWNER', 'SCRUM_MASTER']);
@@ -546,7 +548,7 @@ class TeamService {
           'errors:teamSizeLimitReached',
           { max: config.team.maxSize },
           409,
-          GATE_CODES.TEAM_SIZE_LIMIT
+          GATE_CODES.TEAM_SIZE_LIMIT,
         );
       }
 
@@ -605,7 +607,7 @@ class TeamService {
 
     if (memberToRemove.userId === userId) {
       throw new ForbiddenError(
-        'You cannot remove yourself from the team. Ask another Product Owner or Scrum Master of this team to remove you.'
+        'You cannot remove yourself from the team. Ask another Product Owner or Scrum Master of this team to remove you.',
       );
     }
 
@@ -618,7 +620,7 @@ class TeamService {
 
     if (assignedTasks > 0) {
       throw new ConflictError(
-        `Cannot remove team member. This user has ${assignedTasks} task${assignedTasks > 1 ? 's' : ''} assigned. Please reassign or complete these tasks before removing the member.`
+        `Cannot remove team member. This user has ${assignedTasks} task${assignedTasks > 1 ? 's' : ''} assigned. Please reassign or complete these tasks before removing the member.`,
       );
     }
 
@@ -656,7 +658,7 @@ class TeamService {
     teamId: string,
     userId: string,
     memberId: string,
-    role: UserRole
+    role: UserRole,
   ): Promise<TeamMember> {
     // Check if user is Scrum Master
     await this.checkTeamRole(teamId, userId, ['SCRUM_MASTER']);
@@ -696,7 +698,7 @@ class TeamService {
     teamId: string,
     role: 'PRODUCT_OWNER' | 'SCRUM_MASTER',
     excludeMemberId: string | undefined,
-    client: TransactionClient
+    client: TransactionClient,
   ): Promise<void> {
     const count = await client.teamMember.count({
       where: {
@@ -712,7 +714,7 @@ class TeamService {
         'errors:roleAlreadyTaken',
         { role: roleLabel },
         409,
-        GATE_CODES.LEADERSHIP_ROLE_TAKEN
+        GATE_CODES.LEADERSHIP_ROLE_TAKEN,
       );
     }
   }
@@ -723,7 +725,7 @@ class TeamService {
   private async checkTeamRole(
     teamId: string,
     userId: string,
-    roles: UserRole[]
+    roles: UserRole[],
   ): Promise<TeamMember> {
     const member = await prisma.teamMember.findUnique({
       where: {

@@ -1,10 +1,11 @@
-import { renderWithProviders, screen, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import { renderWithProviders, screen, initTestI18n } from '../../../test-utils';
+import type { TeamMember, User, ProductBacklogItem } from '../../../types';
+
 import { BoardFilters } from './BoardFilters';
 import type { BoardFiltersProps } from './BoardFilters';
-import type { TeamMember, User, ProductBacklogItem } from '../../../types';
 
 const mockUsers: User[] = [
   { id: 'user-1', email: 'john@example.com', firstName: 'John', lastName: 'Doe' },
@@ -210,7 +211,7 @@ describe('BoardFilters', () => {
 
     it('should call onSwimlaneGroupChange when selecting different group', async () => {
       renderWithProviders(
-        <BoardFilters {...defaultProps} viewMode="swimlanes" swimlaneGroup="none" />
+        <BoardFilters {...defaultProps} viewMode="swimlanes" swimlaneGroup="none" />,
       );
 
       const select = screen.getByLabelText('Group swimlanes by');

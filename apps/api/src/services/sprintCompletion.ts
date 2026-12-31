@@ -18,6 +18,7 @@
 //                        nothing are different facts.
 
 import type { CompletionProvenance, SprintItemCompletion } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -118,7 +119,7 @@ const resolveDoneStateIds = async (): Promise<Set<string>> => {
  * cost is O(items) rather than a query each.
  */
 const loadStatusHistory = async (
-  sprints: SprintCompletionInput[]
+  sprints: SprintCompletionInput[],
 ): Promise<Map<string, StatusHistoryRow[]>> => {
   const pbiIds = [...new Set(sprints.flatMap((s) => s.sprintBacklogItems.map((i) => i.pbiId)))];
   const byItem = new Map<string, StatusHistoryRow[]>();
@@ -165,12 +166,12 @@ const loadStatusHistory = async (
 const reconstruct = (
   sprint: SprintCompletionInput,
   historyByItem: Map<string, StatusHistoryRow[]>,
-  doneStateIds: Set<string>
+  doneStateIds: Set<string>,
 ): SprintCompletionPoint => {
   const items = sprint.sprintBacklogItems;
   const observed = items.map((item) => {
     const atClose = (historyByItem.get(item.pbiId) ?? []).filter(
-      (row) => row.createdAt <= sprint.endDate
+      (row) => row.createdAt <= sprint.endDate,
     );
     const latest = atClose[atClose.length - 1];
 
@@ -209,7 +210,7 @@ const reconstruct = (
  * @returns one point per Sprint, keyed by `sprint.id`
  */
 export async function resolveSprintCompletions(
-  sprints: SprintCompletionInput[]
+  sprints: SprintCompletionInput[],
 ): Promise<Map<string, SprintCompletionPoint>> {
   const resolved = new Map<string, SprintCompletionPoint>();
   if (sprints.length === 0) {
@@ -235,7 +236,7 @@ export async function resolveSprintCompletions(
 
   const snapshotBySprint = new Map(snapshots.map((snapshot) => [snapshot.sprintId, snapshot]));
   const historyByItem = await loadStatusHistory(
-    closed.filter((sprint) => !snapshotBySprint.has(sprint.id))
+    closed.filter((sprint) => !snapshotBySprint.has(sprint.id)),
   );
 
   for (const sprint of sprints) {
@@ -279,7 +280,7 @@ export async function resolveSprintCompletions(
       sprint.id,
       sprint.status === 'COMPLETED'
         ? reconstruct(sprint, historyByItem, doneStateIds)
-        : unobserved(sprint)
+        : unobserved(sprint),
     );
   }
 
@@ -299,7 +300,7 @@ export async function resolveSprintCompletions(
  */
 export async function captureSprintCompletion(
   tx: Prisma.TransactionClient,
-  input: { sprintId: string; teamId: string; userId?: string }
+  input: { sprintId: string; teamId: string; userId?: string },
 ): Promise<void> {
   const existing = await tx.sprintCompletionSnapshot.findUnique({
     where: { sprintId: input.sprintId },
@@ -367,7 +368,7 @@ export function averageCompletedPoints(points: Iterable<SprintCompletionPoint>):
  * finished" and "the Goal was met" are different statements, and only the team can make the second.
  */
 export function summariseItemCompletion(
-  points: Iterable<SprintCompletionPoint>
+  points: Iterable<SprintCompletionPoint>,
 ): SprintItemCompletion {
   let totalItems = 0;
   let completedItems = 0;

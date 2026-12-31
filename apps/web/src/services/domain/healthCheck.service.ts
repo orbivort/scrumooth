@@ -41,7 +41,7 @@ class HealthCheckService {
 
   async submitResponses(
     healthCheckId: string,
-    responses: HealthCheckResponsePayload[]
+    responses: HealthCheckResponsePayload[],
   ): Promise<
     ApiResponse<{ healthCheckId: string; saved: Array<{ scrumValue: string; score: number }> }>
   > {

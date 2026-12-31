@@ -27,11 +27,12 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { teamHealthCheckService } from '../../../services/teamHealthCheck.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
 import { ScrumValue } from '../../../generated/prisma/client.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 /** The caller is the Scrum Master of whichever team the resource belongs to. */
 const callerIsScrumMaster = () =>
@@ -103,7 +104,7 @@ describe('TeamHealthCheckService', () => {
       vi.mocked(prisma.team.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        teamHealthCheckService.createHealthCheck('missing', undefined, 'user-1')
+        teamHealthCheckService.createHealthCheck('missing', undefined, 'user-1'),
       ).rejects.toThrow(NotFoundError);
       expect(prisma.teamHealthCheck.create).not.toHaveBeenCalled();
     });
@@ -113,7 +114,7 @@ describe('TeamHealthCheckService', () => {
       callerIsDeveloper();
 
       await expect(
-        teamHealthCheckService.createHealthCheck('team-1', undefined, 'user-2')
+        teamHealthCheckService.createHealthCheck('team-1', undefined, 'user-2'),
       ).rejects.toMatchObject({ code: GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY });
       expect(prisma.teamHealthCheck.create).not.toHaveBeenCalled();
     });
@@ -122,7 +123,7 @@ describe('TeamHealthCheckService', () => {
       vi.mocked(prisma.team.findUnique).mockResolvedValue({ id: 'team-1' } as any);
 
       await expect(
-        teamHealthCheckService.createHealthCheck('team-1', undefined, undefined)
+        teamHealthCheckService.createHealthCheck('team-1', undefined, undefined),
       ).rejects.toMatchObject({ code: GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY });
     });
 
@@ -131,7 +132,7 @@ describe('TeamHealthCheckService', () => {
       vi.mocked(prisma.teamHealthCheck.create).mockRejectedValue(new Error('db failure'));
 
       await expect(
-        teamHealthCheckService.createHealthCheck('team-1', undefined, 'user-1')
+        teamHealthCheckService.createHealthCheck('team-1', undefined, 'user-1'),
       ).rejects.toThrow('db failure');
     });
   });
@@ -152,7 +153,7 @@ describe('TeamHealthCheckService', () => {
       await expect(
         teamHealthCheckService.submitResponses('user-1', 'hc-1', {
           responses: [{ scrumValue: 'COMMITMENT', score: 3, anonymous: false }],
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -162,7 +163,7 @@ describe('TeamHealthCheckService', () => {
       await expect(
         teamHealthCheckService.submitResponses('outsider', 'hc-1', {
           responses: [{ scrumValue: 'COMMITMENT', score: 3, anonymous: false }],
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.HEALTH_CHECK_TEAM_MEMBERS_ONLY });
       expect(prisma.teamHealthCheckResponse.create).not.toHaveBeenCalled();
     });
@@ -178,7 +179,7 @@ describe('TeamHealthCheckService', () => {
       ];
 
       await expect(
-        teamHealthCheckService.submitResponses('user-1', 'hc-1', { responses })
+        teamHealthCheckService.submitResponses('user-1', 'hc-1', { responses }),
       ).rejects.toThrow(BadRequestError);
       expect(prisma.teamHealthCheckResponse.create).not.toHaveBeenCalled();
     });
@@ -187,7 +188,7 @@ describe('TeamHealthCheckService', () => {
       await expect(
         teamHealthCheckService.submitResponses('user-1', 'hc-1', {
           responses: [{ scrumValue: 'COMMITMENT', score: 6, anonymous: false }],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -195,7 +196,7 @@ describe('TeamHealthCheckService', () => {
       await expect(
         teamHealthCheckService.submitResponses('user-1', 'hc-1', {
           responses: [{ scrumValue: 'COMMITMENT', score: 0, anonymous: false }],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -203,7 +204,7 @@ describe('TeamHealthCheckService', () => {
       await expect(
         teamHealthCheckService.submitResponses('user-1', 'hc-1', {
           responses: [{ scrumValue: 'SOMETHING' as ScrumValue, score: 3, anonymous: false }],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -281,7 +282,7 @@ describe('TeamHealthCheckService', () => {
       await expect(
         teamHealthCheckService.submitResponses('user-1', 'hc-1', {
           responses: [{ scrumValue: 'COMMITMENT', score: 3, anonymous: false }],
-        })
+        }),
       ).rejects.toThrow('db failure');
     });
   });
@@ -291,7 +292,7 @@ describe('TeamHealthCheckService', () => {
       vi.mocked(prisma.teamHealthCheck.findUnique).mockResolvedValue(null as any);
 
       await expect(teamHealthCheckService.getResults('missing', 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -305,7 +306,7 @@ describe('TeamHealthCheckService', () => {
       callerIsNotAMember();
 
       await expect(
-        teamHealthCheckService.getResults('hc-1', 'other-team-sm')
+        teamHealthCheckService.getResults('hc-1', 'other-team-sm'),
       ).rejects.toMatchObject({ code: GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY });
       expect(prisma.teamHealthCheckResponse.findMany).not.toHaveBeenCalled();
     });
@@ -409,7 +410,7 @@ describe('TeamHealthCheckService', () => {
       callerIsNotAMember();
 
       await expect(
-        teamHealthCheckService.getTrend('team-1', 'other-team-sm')
+        teamHealthCheckService.getTrend('team-1', 'other-team-sm'),
       ).rejects.toMatchObject({ code: GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY });
       expect(prisma.teamHealthCheck.findMany).not.toHaveBeenCalled();
     });
@@ -487,7 +488,7 @@ describe('TeamHealthCheckService', () => {
       callerIsDeveloper();
 
       await expect(
-        teamHealthCheckService.getLatestForTeam('team-1', 'user-1')
+        teamHealthCheckService.getLatestForTeam('team-1', 'user-1'),
       ).rejects.toMatchObject({ code: GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY });
       expect(prisma.teamHealthCheck.findFirst).not.toHaveBeenCalled();
     });
@@ -529,7 +530,7 @@ describe('TeamHealthCheckService', () => {
       callerIsNotAMember();
 
       await expect(
-        teamHealthCheckService.getLatestStatusForTeam('team-1', 'outsider')
+        teamHealthCheckService.getLatestStatusForTeam('team-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.HEALTH_CHECK_TEAM_MEMBERS_ONLY });
       expect(prisma.teamHealthCheck.findFirst).not.toHaveBeenCalled();
     });

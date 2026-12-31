@@ -2,8 +2,9 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import type { AxiosError } from 'axios';
 
-import { useAccountDeletion } from './useAccountDeletion';
 import type { DeletionEligibilityResult, ApiResponse } from '../types';
+
+import { useAccountDeletion } from './useAccountDeletion';
 
 const mockLogout = vi.fn();
 const mockNavigate = vi.fn();
@@ -223,7 +224,7 @@ describe('useAccountDeletion', () => {
 
     it('should set deleting state during deletion', async () => {
       mockDeleteAccount.mockImplementation(
-        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100))
+        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100)),
       );
 
       const { result } = renderHook(() => useAccountDeletion(false));
@@ -268,7 +269,7 @@ describe('useAccountDeletion', () => {
       });
 
       expect(result.current.deleteError).toBe(
-        'Network error. Please check your connection and try again.'
+        'Network error. Please check your connection and try again.',
       );
       expect(result.current.isDeleting).toBe(false);
     });
@@ -348,7 +349,7 @@ describe('useAccountDeletion', () => {
 
     it('should set scheduling state during operation', async () => {
       mockScheduleDeletion.mockImplementation(
-        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100))
+        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100)),
       );
 
       const { result } = renderHook(() => useAccountDeletion(false));
@@ -418,7 +419,7 @@ describe('useAccountDeletion', () => {
 
     it('should set cancelling state during operation', async () => {
       mockCancelScheduledDeletion.mockImplementation(
-        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100))
+        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100)),
       );
 
       const { result } = renderHook(() => useAccountDeletion(false));
@@ -461,7 +462,7 @@ describe('useAccountDeletion', () => {
 
     it('should set force deleting state during operation', async () => {
       mockForceDeleteAccount.mockImplementation(
-        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100))
+        () => new Promise((resolve) => setTimeout(() => resolve({ success: true }), 100)),
       );
 
       const { result } = renderHook(() => useAccountDeletion(false));
@@ -593,7 +594,7 @@ describe('useAccountDeletion', () => {
         // Assert
         expect(mockT).toHaveBeenCalledWith(
           'accountDeletion.networkError',
-          'Network error. Please check your connection and try again.'
+          'Network error. Please check your connection and try again.',
         );
         expect(result.current.deleteError).toBe('Translated: Network error message');
       });
@@ -618,7 +619,7 @@ describe('useAccountDeletion', () => {
         // Assert
         expect(mockT).toHaveBeenCalledWith(
           'accountDeletion.timeoutError',
-          'Request timed out. Please try again.'
+          'Request timed out. Please try again.',
         );
         expect(result.current.deleteError).toBe('Translated: Timeout error message');
       });
@@ -637,7 +638,7 @@ describe('useAccountDeletion', () => {
 
         // Assert - Should use fallback value
         expect(result.current.deleteError).toBe(
-          'Network error. Please check your connection and try again.'
+          'Network error. Please check your connection and try again.',
         );
       });
 

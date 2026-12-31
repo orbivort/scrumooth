@@ -44,7 +44,7 @@ export const DoDTrendChart: React.FC<DoDTrendChartProps> = ({ data }) => {
         },
       },
     }),
-    [t]
+    [t],
   );
 
   const chartData = useMemo(
@@ -61,7 +61,7 @@ export const DoDTrendChart: React.FC<DoDTrendChartProps> = ({ data }) => {
         },
       ],
     }),
-    [data, t]
+    [data, t],
   );
 
   if (!data.length) {

@@ -107,7 +107,7 @@ export const productGoalHandlers: RequestHandler[] = [
       return fail(
         409,
         'ACTIVE_GOAL_EXISTS',
-        `This team is already working towards "${existing.title}". Finish or abandon it first.`
+        `This team is already working towards "${existing.title}". Finish or abandon it first.`,
       );
     }
 
@@ -157,7 +157,7 @@ export const productGoalHandlers: RequestHandler[] = [
         return fail(
           409,
           'ACTIVE_GOAL_EXISTS',
-          `This team is already working towards "${existing.title}". Finish or abandon it first.`
+          `This team is already working towards "${existing.title}". Finish or abandon it first.`,
         );
       }
     }
@@ -191,7 +191,7 @@ export const productGoalHandlers: RequestHandler[] = [
     db.productGoals = db.productGoals.filter((candidate) => candidate.id !== goal.id);
     // Backlog items keep existing but stop claiming a goal that no longer does.
     db.backlogItems = db.backlogItems.map((item) =>
-      item.goalId === goal.id ? { ...item, goalId: '' } : item
+      item.goalId === goal.id ? { ...item, goalId: '' } : item,
     );
 
     return ok(undefined);

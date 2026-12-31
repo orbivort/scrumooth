@@ -9,10 +9,11 @@
 // the same rule has to be answered identically from every entry point. Unlike the route-level
 // guard it is also called from the service layer, so a report endpoint added later cannot bypass
 // the rule by forgetting the middleware.
-import prisma from '../utils/prisma.js';
-import { localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { GateCode } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { localizedError } from '../utils/errors.js';
 
 /** Why a report read was refused, in the caller's own gate vocabulary. */
 export interface ReportsRefusal {
@@ -43,7 +44,7 @@ export const REPORTS_TEAM_REFUSAL: ReportsRefusal = {
 export const assertReportsTeamMember = async (
   userId: string | undefined,
   teamId: string,
-  refusal: ReportsRefusal = REPORTS_TEAM_REFUSAL
+  refusal: ReportsRefusal = REPORTS_TEAM_REFUSAL,
 ): Promise<void> => {
   if (!userId) {
     throw localizedError('errors:unauthorized', {}, 403, refusal.gateCode);

@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+
 import { screen, renderWithProviders, fireEvent, initTestI18n } from '../../test-utils';
+import { getTestI18nInstance } from '../../i18n/testConfig';
 
 import { PageErrorBoundary } from './PageErrorBoundary';
-import { getTestI18nInstance } from '../../i18n/testConfig';
 
 const ThrowError: React.FC<{ error?: Error }> = ({ error }) => {
   if (error) {
@@ -46,7 +47,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <div>Page content</div>
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Page content')).toBeInTheDocument();
@@ -56,7 +57,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Dashboard Error')).toBeInTheDocument();
@@ -66,7 +67,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Sprint Board">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Sprint Board Error')).toBeInTheDocument();
@@ -76,13 +77,13 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(
         screen.getByText(
-          'We encountered an error while loading this page. This might be due to a temporary issue or a problem with your connection.'
-        )
+          'We encountered an error while loading this page. This might be due to a temporary issue or a problem with your connection.',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -90,7 +91,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       const alertElement = screen.getByRole('alert');
@@ -103,7 +104,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Reload Page')).toBeInTheDocument();
@@ -115,7 +116,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard" onRetry={onRetry}>
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       const reloadButton = screen.getByText('Reload Page');
@@ -132,7 +133,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       const backButton = screen.getByText('Back to Dashboard');
@@ -149,7 +150,7 @@ describe('PageErrorBoundary Component', () => {
       const { container, rerender } = renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Dashboard Error')).toBeInTheDocument();
@@ -158,7 +159,7 @@ describe('PageErrorBoundary Component', () => {
       rerender(
         <PageErrorBoundary pageName="Dashboard">
           <div>No error</div>
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       // Verify error UI is still shown (because hasError is true)
@@ -179,7 +180,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Error')).toBeInTheDocument();
@@ -189,7 +190,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Sprint's Board & Tasks">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText("Sprint's Board & Tasks Error")).toBeInTheDocument();
@@ -214,14 +215,14 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Error on Dashboard page')).toBeInTheDocument();
       expect(
         screen.getByText(
-          'An error occurred while loading this page. Please try again or navigate back.'
-        )
+          'An error occurred while loading this page. Please try again or navigate back.',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -231,7 +232,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName={undefined as unknown as string}>
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       // options?.pageName is undefined, so the ?? fallback keeps `pageName`.
@@ -246,14 +247,14 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName="Dashboard">
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Error on Dashboard page')).toBeInTheDocument();
       expect(
         screen.getByText(
-          'An error occurred while loading this page. Please try again or navigate back.'
-        )
+          'An error occurred while loading this page. Please try again or navigate back.',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -265,7 +266,7 @@ describe('PageErrorBoundary Component', () => {
       renderWithProviders(
         <PageErrorBoundary pageName={undefined as unknown as string}>
           <ThrowError error={new Error('Page error')} />
-        </PageErrorBoundary>
+        </PageErrorBoundary>,
       );
 
       expect(screen.getByText('Error on pageName page')).toBeInTheDocument();

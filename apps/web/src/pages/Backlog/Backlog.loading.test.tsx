@@ -11,14 +11,14 @@
  */
 
 import { describe, it, expect, vi, beforeEach, beforeAll, afterEach } from 'vitest';
-import { renderWithProviders, screen, waitFor, act } from '../../test-utils';
 
-import { ProductBacklog } from './Backlog';
+import { renderWithProviders, screen, waitFor, act, initTestI18n } from '../../test-utils';
 import * as teamContextModule from '../../contexts/TeamContext';
 import { useTeamStore } from '../../store';
 import { apiService, definitionService } from '../../services';
 import { ItemStatus, MoSCoWPriority } from '../../types';
-import { initTestI18n } from '../../test-utils';
+
+import { ProductBacklog } from './Backlog';
 
 // Mock stores
 vi.mock('../../store', () => ({
@@ -271,7 +271,7 @@ describe('Backlog - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(() => new Promise(() => {}));
 
@@ -296,7 +296,7 @@ describe('Backlog - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -432,9 +432,9 @@ describe('Backlog - Loading State Tests', () => {
                   data: mockBacklogItems,
                   pagination: { page: 1, totalPages: 1, total: 1 },
                 }),
-              10000
+              10000,
             );
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(() => new Promise(() => {}));
 
@@ -460,15 +460,15 @@ describe('Backlog - Loading State Tests', () => {
                   data: mockBacklogItems,
                   pagination: { page: 1, totalPages: 1, total: 1 },
                 }),
-              3000
+              3000,
             );
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: [mockActiveGoal] }), 3500);
-          })
+          }),
       );
       mockDefinitionService.getDefinitionOfReady.mockResolvedValue({ data: { items: [] } });
       mockDefinitionService.getDefinitionOfDone.mockResolvedValue({ data: { items: [] } });
@@ -524,13 +524,13 @@ describe('Backlog - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -614,7 +614,7 @@ describe('Backlog - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(() => new Promise(() => {}));
 
@@ -689,7 +689,7 @@ describe('Backlog - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockResolvedValue({ data: [mockActiveGoal] });
 

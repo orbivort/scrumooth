@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
+
 import { screen, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import { DragDropIndicator } from './DragDropIndicator';
@@ -24,7 +25,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true}>
           <div>Test content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByText('Test content')).toBeInTheDocument();
@@ -35,7 +36,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-grabbed');
@@ -47,7 +48,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="grabbed" visible={false}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-grabbed');
@@ -59,7 +60,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-grabbed');
@@ -70,7 +71,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-grabbed');
@@ -83,7 +84,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="drop-target" visible={true}>
           <div>Drop zone</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByText('Drop zone')).toBeInTheDocument();
@@ -94,7 +95,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="drop-target" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-drop-target');
@@ -106,7 +107,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="drop-target" visible={false}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-drop-target');
@@ -117,7 +118,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="drop-target" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-drop-target');
@@ -130,7 +131,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: 100, y: 200 }}>
           <div>Moving content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByText('Moving content')).toBeInTheDocument();
@@ -141,7 +142,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: 150, y: 250 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-moving');
@@ -152,7 +153,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={false} position={{ x: 100, y: 200 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.queryByTestId('drag-drop-moving')).not.toBeInTheDocument();
@@ -162,7 +163,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.queryByTestId('drag-drop-moving')).not.toBeInTheDocument();
@@ -172,7 +173,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: 100, y: 200 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-moving');
@@ -183,7 +184,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: 100, y: 200 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-moving');
@@ -196,7 +197,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true} label="Item grabbed">
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByText('Item grabbed')).toBeInTheDocument();
@@ -207,7 +208,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="drop-target" visible={true} label="Drop target active">
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByText('Drop target active')).toBeInTheDocument();
@@ -222,7 +223,7 @@ describe('DragDropIndicator Component', () => {
           label="Moving item"
         >
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByText('Moving item')).toBeInTheDocument();
@@ -232,7 +233,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-grabbed');
@@ -245,7 +246,7 @@ describe('DragDropIndicator Component', () => {
       const { rerender } = renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('drag-drop-grabbed')).toHaveAttribute('aria-hidden', 'true');
@@ -253,7 +254,7 @@ describe('DragDropIndicator Component', () => {
       rerender(
         <DragDropIndicator type="drop-target" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('drag-drop-drop-target')).toHaveAttribute('aria-hidden', 'true');
@@ -261,7 +262,7 @@ describe('DragDropIndicator Component', () => {
       rerender(
         <DragDropIndicator type="moving" visible={true} position={{ x: 0, y: 0 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('drag-drop-moving')).toHaveAttribute('aria-hidden', 'true');
@@ -271,7 +272,7 @@ describe('DragDropIndicator Component', () => {
       const { rerender } = renderWithProviders(
         <DragDropIndicator type="grabbed" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('drag-drop-grabbed')).toHaveAttribute('role', 'presentation');
@@ -279,7 +280,7 @@ describe('DragDropIndicator Component', () => {
       rerender(
         <DragDropIndicator type="drop-target" visible={true}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('drag-drop-drop-target')).toHaveAttribute('role', 'presentation');
@@ -287,7 +288,7 @@ describe('DragDropIndicator Component', () => {
       rerender(
         <DragDropIndicator type="moving" visible={true} position={{ x: 0, y: 0 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('drag-drop-moving')).toHaveAttribute('role', 'presentation');
@@ -300,7 +301,7 @@ describe('DragDropIndicator Component', () => {
         <DragDropIndicator type="grabbed" visible={true}>
           <div data-testid="child-1">Child 1</div>
           <div data-testid="child-2">Child 2</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('child-1')).toBeInTheDocument();
@@ -312,7 +313,7 @@ describe('DragDropIndicator Component', () => {
         <DragDropIndicator type="drop-target" visible={true}>
           <div data-testid="child-1">Child 1</div>
           <div data-testid="child-2">Child 2</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('child-1')).toBeInTheDocument();
@@ -324,7 +325,7 @@ describe('DragDropIndicator Component', () => {
         <DragDropIndicator type="moving" visible={true} position={{ x: 0, y: 0 }}>
           <div data-testid="child-1">Child 1</div>
           <div data-testid="child-2">Child 2</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       expect(screen.getByTestId('child-1')).toBeInTheDocument();
@@ -344,7 +345,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: 0, y: 0 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-moving');
@@ -355,7 +356,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: -50, y: -100 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-moving');
@@ -366,7 +367,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: 9999, y: 9999 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-moving');
@@ -377,7 +378,7 @@ describe('DragDropIndicator Component', () => {
       renderWithProviders(
         <DragDropIndicator type="moving" visible={true} position={{ x: 10.5, y: 20.75 }}>
           <div>Content</div>
-        </DragDropIndicator>
+        </DragDropIndicator>,
       );
 
       const indicator = screen.getByTestId('drag-drop-moving');

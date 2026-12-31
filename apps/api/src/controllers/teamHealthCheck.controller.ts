@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import { teamHealthCheckService } from '../services/teamHealthCheck.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
@@ -11,7 +12,7 @@ export const createHealthCheck = asyncHandler(async (req: Request, res: Response
   const healthCheck = await teamHealthCheckService.createHealthCheck(
     teamId,
     req.body.sprintId,
-    req.user?.id
+    req.user?.id,
   );
   res.status(201).json(createSuccessResponse(healthCheck));
 });

@@ -791,10 +791,6 @@ const plugin = {
               return;
             }
 
-            // User-facing ARIA props should use translation keys
-            const isUserFacingAria =
-              propName.startsWith('aria-') && userFacingAriaProps.has(propName);
-
             context.report({
               node: node.value,
               messageId: 'noLiteralJsxAttribute',

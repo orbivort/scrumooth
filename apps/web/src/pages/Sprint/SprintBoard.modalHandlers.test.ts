@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
+
 import type { Task, TaskStatus } from '../../types';
+
 import type { ModalAction, FormAction } from './SprintBoard.types';
 import { useModalHandlers } from './SprintBoard.modalHandlers';
 
@@ -36,7 +38,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems,
-        })
+        }),
       );
 
       act(() => {
@@ -61,7 +63,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems,
-        })
+        }),
       );
 
       act(() => {
@@ -90,7 +92,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems,
-        })
+        }),
       );
 
       act(() => {
@@ -116,7 +118,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {
@@ -140,7 +142,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {
@@ -162,7 +164,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {
@@ -185,7 +187,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {
@@ -208,7 +210,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {
@@ -234,7 +236,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {
@@ -257,7 +259,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {
@@ -288,7 +290,7 @@ describe('useModalHandlers', () => {
           formDispatch,
           selectedTask: null,
           sprintItems: [],
-        })
+        }),
       );
 
       act(() => {

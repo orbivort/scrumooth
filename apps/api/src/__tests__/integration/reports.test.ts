@@ -3,10 +3,13 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import { GATE_CODES } from '@scrumooth/shared';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken } from '../helpers/test-helpers.js';
 import {
@@ -15,8 +18,6 @@ import {
   createI18nTestUser,
   expectTranslatedError,
 } from '../helpers/i18n-helpers.js';
-import { GATE_CODES } from '@scrumooth/shared';
-import type { Locale } from '@scrumooth/shared';
 
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
 
@@ -25,7 +26,7 @@ describe('Reports Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -45,7 +46,7 @@ describe('Reports Integration Tests', () => {
 
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -78,7 +79,7 @@ describe('Reports Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -96,7 +97,7 @@ describe('Reports Integration Tests', () => {
     name: string,
     status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'COMPLETED',
     startDate?: Date,
-    endDate?: Date
+    endDate?: Date,
   ) => {
     const sprintId = generateUUIDv7();
     const start = startDate || new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
@@ -627,7 +628,7 @@ describe('Reports Integration Tests', () => {
         for (const point of velocityData.points) {
           expect(point.sprintId).toBeDefined();
           expect(['recorded', 'reconstructed', 'in_progress', 'not_available']).toContain(
-            point.provenance
+            point.provenance,
           );
 
           if (point.plannedPoints !== null) {
@@ -734,7 +735,7 @@ describe('Reports Integration Tests', () => {
         'Closed Sprint',
         'COMPLETED',
         new Date(Date.now() - 28 * 24 * 60 * 60 * 1000),
-        new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)
+        new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
       );
 
       const pbi = await prisma.productBacklogItem.create({
@@ -778,7 +779,7 @@ describe('Reports Integration Tests', () => {
         .expect(200);
 
       const points = response.body.data.points.filter(
-        (point: { sprintId: string }) => point.sprintId === sprint.id
+        (point: { sprintId: string }) => point.sprintId === sprint.id,
       );
 
       expect(points).toHaveLength(1);
@@ -805,7 +806,7 @@ describe('Reports Integration Tests', () => {
         'Unrecorded Sprint',
         'COMPLETED',
         new Date(Date.now() - 28 * 24 * 60 * 60 * 1000),
-        new Date(Date.now() - 14 * 24 * 60 * 60 * 1000)
+        new Date(Date.now() - 14 * 24 * 60 * 60 * 1000),
       );
 
       const pbi = await prisma.productBacklogItem.create({
@@ -829,7 +830,7 @@ describe('Reports Integration Tests', () => {
         .expect(200);
 
       const points = response.body.data.points.filter(
-        (point: { sprintId: string }) => point.sprintId === sprint.id
+        (point: { sprintId: string }) => point.sprintId === sprint.id,
       );
 
       expect(points[0]).toMatchObject({

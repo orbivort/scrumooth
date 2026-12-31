@@ -3,9 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
 import { renderWithProviders, initTestI18n } from '../../test-utils';
-import { PendingAdjustments } from './PendingAdjustments';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
+
+import { PendingAdjustments } from './PendingAdjustments';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -181,7 +182,7 @@ describe('PendingAdjustments', () => {
 
       await userEvent.selectOptions(
         screen.getByLabelText('Select a Product Backlog item'),
-        'pbi-1'
+        'pbi-1',
       );
       await userEvent.click(screen.getByText('Link Item'));
 
@@ -283,7 +284,7 @@ describe('PendingAdjustments', () => {
     it('should surface a materialise failure', async () => {
       withAdjustments();
       (apiService.materializeAdjustment as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('gate')
+        new Error('gate'),
       );
 
       renderWithProviders(<PendingAdjustments />);
@@ -295,7 +296,7 @@ describe('PendingAdjustments', () => {
       await userEvent.click(screen.getByText('Create Item'));
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
-        'Could not create the backlog item.'
+        'Could not create the backlog item.',
       );
     });
 
@@ -305,7 +306,7 @@ describe('PendingAdjustments', () => {
         data: [{ id: 'pbi-1', title: 'Existing item' }],
       });
       (apiService.linkAdjustmentToPbi as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('gate')
+        new Error('gate'),
       );
 
       renderWithProviders(<PendingAdjustments />);
@@ -317,12 +318,12 @@ describe('PendingAdjustments', () => {
       await userEvent.click(screen.getByText('Link Existing Item'));
       await userEvent.selectOptions(
         screen.getByLabelText('Select a Product Backlog item'),
-        'pbi-1'
+        'pbi-1',
       );
       await userEvent.click(screen.getByText('Link Item'));
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
-        'Could not link the backlog item.'
+        'Could not link the backlog item.',
       );
     });
 
@@ -355,7 +356,7 @@ describe('PendingAdjustments', () => {
     it('should show progress while a materialise mutation is in flight', async () => {
       withAdjustments();
       (apiService.materializeAdjustment as ReturnType<typeof vi.fn>).mockReturnValue(
-        new Promise(() => {})
+        new Promise(() => {}),
       );
 
       renderWithProviders(<PendingAdjustments />);
@@ -372,7 +373,7 @@ describe('PendingAdjustments', () => {
     it('should show progress while a mark-implemented mutation is in flight', async () => {
       withAdjustments();
       (apiService.markAdjustmentImplemented as ReturnType<typeof vi.fn>).mockReturnValue(
-        new Promise(() => {})
+        new Promise(() => {}),
       );
 
       renderWithProviders(<PendingAdjustments />);

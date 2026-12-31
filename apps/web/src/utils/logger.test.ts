@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
 import {
   logger,
   createComponentLogger,
@@ -290,7 +291,7 @@ describe('Logger', () => {
           componentName: 'TestComponent',
           sessionId: 'session-1',
         },
-        { extra: 'data' }
+        { extra: 'data' },
       );
 
       expect(entry.level).toBe('error');
@@ -401,7 +402,7 @@ describe('Logger', () => {
         expect.any(String),
         'Debug with data',
         expect.any(String),
-        { key: 'value' }
+        { key: 'value' },
       );
     });
 
@@ -443,7 +444,7 @@ describe('Logger', () => {
       logger.info('JSON message');
       expect(consoleSpies.info).toHaveBeenCalledWith(
         expect.stringContaining('"message":"JSON message"'),
-        ''
+        '',
       );
     });
   });

@@ -40,7 +40,7 @@ function checkOf(id: string) {
 /** The values scores of one check, averaged from the ballots it holds. */
 function resultsOf(healthCheckId: string): HealthCheckValueScore[] {
   const responses = database().healthCheckResponses.filter(
-    (response) => response.healthCheckId === healthCheckId
+    (response) => response.healthCheckId === healthCheckId,
   );
 
   return VALUES.filter((value) => responses.some((response) => response.scrumValue === value)).map(
@@ -50,11 +50,11 @@ function resultsOf(healthCheckId: string): HealthCheckValueScore[] {
         scrumValue: value,
         averageScore:
           Math.round(
-            (forValue.reduce((sum, response) => sum + response.score, 0) / forValue.length) * 10
+            (forValue.reduce((sum, response) => sum + response.score, 0) / forValue.length) * 10,
           ) / 10,
         responseCount: forValue.length,
       };
-    }
+    },
   );
 }
 
@@ -64,7 +64,7 @@ function overallAverageOf(results: readonly HealthCheckValueScore[]): number {
   }
   return (
     Math.round(
-      (results.reduce((sum, entry) => sum + entry.averageScore, 0) / results.length) * 10
+      (results.reduce((sum, entry) => sum + entry.averageScore, 0) / results.length) * 10,
     ) / 10
   );
 }
@@ -160,7 +160,7 @@ export const healthCheckHandlers: RequestHandler[] = [
             existing.healthCheckId === check.id &&
             existing.userId === user.id &&
             existing.scrumValue === response.scrumValue
-          )
+          ),
       );
       db.healthCheckResponses.push({
         healthCheckId: check.id,
@@ -195,7 +195,7 @@ export const healthCheckHandlers: RequestHandler[] = [
     if (roleOf(user.id, check.teamId) !== 'SCRUM_MASTER') {
       return gate(
         GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY,
-        'Only this team’s Scrum Master reads the values results'
+        'Only this team’s Scrum Master reads the values results',
       );
     }
 
@@ -226,7 +226,7 @@ export const healthCheckHandlers: RequestHandler[] = [
     if (roleOf(user.id, teamId) !== 'SCRUM_MASTER') {
       return gate(
         GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY,
-        'Only this team’s Scrum Master reads the values trend'
+        'Only this team’s Scrum Master reads the values trend',
       );
     }
 

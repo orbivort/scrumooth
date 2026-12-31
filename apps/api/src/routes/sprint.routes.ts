@@ -1,13 +1,18 @@
 // Sprint Routes
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as sprintController from '../controllers/sprint.controller.js';
 import * as smDashboardController from '../controllers/smDashboard.controller.js';
 import { incrementSprintService } from '../services/sprint.service.js';
 import { authenticate } from '../middleware/auth.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
-import { z } from 'zod';
 
 const router: RouterType = Router();
 
@@ -71,7 +76,7 @@ const saveSprintBacklogSchema = z.object({
     .array(
       z.object({
         pbiId: z.string().uuid('Invalid PBI ID'),
-      })
+      }),
     )
     .optional(),
   tasks: z
@@ -83,7 +88,7 @@ const saveSprintBacklogSchema = z.object({
         assigneeId: z.string().uuid().optional().nullable(),
         estimatedHours: z.number().positive().optional(),
         remainingHours: z.number().min(0).optional(),
-      })
+      }),
     )
     .optional(),
 });
@@ -93,7 +98,7 @@ const saveSprintBacklogSchema = z.object({
 // identically.
 const planningAttendeeRoleSchema = z.enum(
   ['product_owner', 'scrum_master', 'developers', 'stakeholder'],
-  { error: 'Invalid role selected' }
+  { error: 'Invalid role selected' },
 );
 
 const planningAttendeeInputSchema = z.object({
@@ -126,7 +131,7 @@ const saveSprintPlanningDraftSchema = z
       .array(
         z.object({
           pbiId: z.string().uuid('Invalid PBI ID'),
-        })
+        }),
       )
       .optional(),
     tasks: z
@@ -139,7 +144,7 @@ const saveSprintPlanningDraftSchema = z
           assigneeId: z.string().uuid().optional().nullable(),
           estimatedHours: z.number().min(0).optional(),
           remainingHours: z.number().min(0).optional(),
-        })
+        }),
       )
       .optional(),
     sprintGoal: z.string().max(500).optional(),
@@ -149,7 +154,7 @@ const saveSprintPlanningDraftSchema = z
           memberId: z.string().uuid().optional().nullable(),
           userId: z.string().uuid('Invalid user ID'),
           availableHours: z.number().min(0),
-        })
+        }),
       )
       .optional(),
     attendees: z.array(planningAttendeeInputSchema).optional(),
@@ -243,7 +248,7 @@ router.put(
   '/:id',
   validateParams(sprintIdSchema),
   validateBody(updateSprintSchema),
-  sprintController.updateSprint
+  sprintController.updateSprint,
 );
 
 /**
@@ -255,7 +260,7 @@ router.post(
   '/:id/start',
   validateParams(sprintIdSchema),
   validateBody(startSprintSchema),
-  sprintController.startSprint
+  sprintController.startSprint,
 );
 
 /**
@@ -267,7 +272,7 @@ router.post(
   '/:id/backlog',
   validateParams(sprintIdSchema),
   validateBody(saveSprintBacklogSchema),
-  sprintController.saveSprintBacklog
+  sprintController.saveSprintBacklog,
 );
 
 /**
@@ -279,7 +284,7 @@ router.put(
   '/:id/backlog/draft',
   validateParams(sprintIdSchema),
   validateBody(saveSprintPlanningDraftSchema),
-  sprintController.saveSprintPlanningDraft
+  sprintController.saveSprintPlanningDraft,
 );
 
 /**
@@ -290,7 +295,7 @@ router.put(
 router.get(
   '/:id/planning-draft',
   validateParams(sprintIdSchema),
-  sprintController.getSprintPlanningDraft
+  sprintController.getSprintPlanningDraft,
 );
 
 /**
@@ -301,7 +306,7 @@ router.get(
 router.get(
   '/:id/planning-attendees',
   validateParams(sprintIdSchema),
-  sprintController.getPlanningParticipation
+  sprintController.getPlanningParticipation,
 );
 
 /**
@@ -313,7 +318,7 @@ router.post(
   '/:id/planning-attendees',
   validateParams(sprintIdSchema),
   validateBody(planningAttendeeInputSchema),
-  sprintController.addPlanningAttendee
+  sprintController.addPlanningAttendee,
 );
 
 /**
@@ -325,7 +330,7 @@ router.put(
   '/:id/planning-attendees/:attendeeId',
   validateParams(planningAttendeeIdSchema),
   validateBody(updatePlanningAttendeeSchema),
-  sprintController.updatePlanningAttendee
+  sprintController.updatePlanningAttendee,
 );
 
 /**
@@ -336,7 +341,7 @@ router.put(
 router.delete(
   '/:id/planning-attendees/:attendeeId',
   validateParams(planningAttendeeIdSchema),
-  sprintController.deletePlanningAttendee
+  sprintController.deletePlanningAttendee,
 );
 
 /**
@@ -362,7 +367,7 @@ router.post(
   '/:id/cancel',
   validateParams(sprintIdSchema),
   validateBody(cancelSprintSchema),
-  sprintController.cancelSprint
+  sprintController.cancelSprint,
 );
 
 /**
@@ -373,7 +378,7 @@ router.post(
 router.get(
   '/:sprintId/burndown',
   validateParams(sprintIdParamSchema),
-  sprintController.getBurndownData
+  sprintController.getBurndownData,
 );
 
 // ==================== Sprint Tasks ====================
@@ -386,7 +391,7 @@ router.get(
 router.get(
   '/:sprintId/tasks',
   validateParams(sprintIdParamSchema),
-  sprintController.getSprintTasks
+  sprintController.getSprintTasks,
 );
 
 /**
@@ -398,7 +403,7 @@ router.post(
   '/:sprintId/tasks',
   validateParams(sprintIdParamSchema),
   validateBody(createTaskSchema),
-  sprintController.createTask
+  sprintController.createTask,
 );
 
 /**
@@ -410,7 +415,7 @@ router.put(
   '/:sprintId/tasks/:taskId',
   validateParams(taskIdSchema),
   validateBody(updateTaskSchema),
-  sprintController.updateTask
+  sprintController.updateTask,
 );
 
 /**
@@ -421,7 +426,7 @@ router.put(
 router.delete(
   '/:sprintId/tasks/:taskId',
   validateParams(taskIdSchema),
-  sprintController.deleteTask
+  sprintController.deleteTask,
 );
 
 router.get(
@@ -434,7 +439,7 @@ router.get(
     }
     const pbis = await incrementSprintService.getEligiblePBIsForIncrement(sprintId);
     res.json(createSuccessResponse(pbis));
-  })
+  }),
 );
 
 router.get(
@@ -447,7 +452,7 @@ router.get(
     }
     const pbis = await incrementSprintService.getSprintBacklogPBIs(sprintId);
     res.json(createSuccessResponse(pbis));
-  })
+  }),
 );
 
 /**
@@ -460,7 +465,7 @@ router.post(
   '/:sprintId/backlog-items',
   validateParams(sprintIdParamSchema),
   validateBody(addPBIToSprintSchema),
-  sprintController.addPBIToSprint
+  sprintController.addPBIToSprint,
 );
 
 /**
@@ -473,13 +478,13 @@ router.delete(
   '/:sprintId/backlog-items/:pbiId',
   validateParams(pbiIdSchema),
   validateBody(removePBIFromSprintSchema),
-  sprintController.removePBIFromSprint
+  sprintController.removePBIFromSprint,
 );
 
 router.get(
   '/:sprintId/backlog-changes',
   validateParams(sprintIdParamSchema),
-  sprintController.getSprintBacklogChanges
+  sprintController.getSprintBacklogChanges,
 );
 
 /**
@@ -493,7 +498,7 @@ router.post(
   '/:sprintId/backlog-changes/:changeId/acknowledge',
   validateParams(backlogChangeIdSchema),
   validateBody(acknowledgeSprintBacklogChangeSchema),
-  sprintController.acknowledgeSprintBacklogChange
+  sprintController.acknowledgeSprintBacklogChange,
 );
 
 /**
@@ -504,14 +509,14 @@ router.post(
 router.get(
   '/:sprintId/dod-compliance',
   validateParams(sprintIdParamSchema),
-  sprintController.getDoDComplianceReport
+  sprintController.getDoDComplianceReport,
 );
 
 router.patch(
   '/:id/sm-notes',
   validateParams(sprintIdSchema),
   validateBody(z.object({ smNotes: z.string().max(5000).optional().default('') })),
-  smDashboardController.updateSprintSmNotes
+  smDashboardController.updateSprintSmNotes,
 );
 
 /**
@@ -522,7 +527,7 @@ router.patch(
 router.get(
   '/:id/sm-notes/revisions',
   validateParams(sprintIdSchema),
-  smDashboardController.getSprintSmNotesRevisions
+  smDashboardController.getSprintSmNotesRevisions,
 );
 
 export default router;

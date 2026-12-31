@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { sprintService } from './sprint.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { sprintService } from './sprint.service';
 
 // Mock the core API service
 vi.mock('../core/api.core', () => ({

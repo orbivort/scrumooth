@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { definitionService } from './definition.service';
+
 import { apiService } from '../index';
+
+import { definitionService } from './definition.service';
 
 vi.mock('../index', () => ({
   apiService: {

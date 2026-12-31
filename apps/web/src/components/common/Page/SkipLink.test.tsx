@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+
 import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { SkipLink } from './SkipLink';
@@ -226,7 +227,7 @@ describe('SkipLink Component', () => {
         <>
           <SkipLink targetId={mockTargetId} text="Skip to main" />
           <SkipLink targetId={secondTargetId} text="Skip to secondary" />
-        </>
+        </>,
       );
 
       const firstLink = screen.getByText('Skip to main');

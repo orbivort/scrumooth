@@ -79,7 +79,7 @@ describe('useDebounce', () => {
   it('should work with different types', () => {
     const { result: numberResult, rerender: rerenderNumber } = renderHook(
       ({ value }) => useDebounce(value, 100),
-      { initialProps: { value: 0 } }
+      { initialProps: { value: 0 } },
     );
 
     rerenderNumber({ value: 42 });
@@ -90,7 +90,7 @@ describe('useDebounce', () => {
 
     const { result: objectResult, rerender: rerenderObject } = renderHook(
       ({ value }) => useDebounce(value, 100),
-      { initialProps: { value: { a: 1 } } }
+      { initialProps: { value: { a: 1 } } },
     );
 
     const newObject = { a: 2 };

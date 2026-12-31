@@ -41,7 +41,7 @@ function incrementsOf(teamId: string, sprintId?: string | null): Increment[] {
   return database()
     .increments.filter(
       (increment) =>
-        increment.teamId === teamId && (sprintId == null || increment.sprintId === sprintId)
+        increment.teamId === teamId && (sprintId == null || increment.sprintId === sprintId),
     )
     .sort((left, right) => left.createdAt.localeCompare(right.createdAt));
 }
@@ -53,7 +53,7 @@ function pbiOf(id: string): ProductBacklogItem | undefined {
 /** Every Increment of the same team created before this one: what "additive" is measured against. */
 function priorIncrements(increment: Increment): Increment[] {
   return incrementsOf(increment.teamId).filter(
-    (candidate) => candidate.id !== increment.id && candidate.createdAt < increment.createdAt
+    (candidate) => candidate.id !== increment.id && candidate.createdAt < increment.createdAt,
   );
 }
 
@@ -79,7 +79,7 @@ function integrationVerdict(increment: Increment): {
 } {
   const priors = priorIncrements(increment);
   const tests = database().integrationTests.filter(
-    (test) => test.currentIncrementId === increment.id
+    (test) => test.currentIncrementId === increment.id,
   );
 
   const missingTests = priors
@@ -135,14 +135,14 @@ export const incrementHandlers: RequestHandler[] = [
 
     const increments = incrementsOf(teamId);
     const delivered = increments.filter(
-      (increment) => increment.status === IncrementStatus.DELIVERED
+      (increment) => increment.status === IncrementStatus.DELIVERED,
     );
     const deliveryDays = delivered
       .map((increment) =>
         increment.deliveredAt
           ? (new Date(increment.deliveredAt).getTime() - new Date(increment.createdAt).getTime()) /
             86_400_000
-          : null
+          : null,
       )
       .filter((days): days is number => days !== null);
 
@@ -158,13 +158,13 @@ export const incrementHandlers: RequestHandler[] = [
           ? 0
           : Math.round(
               increments.reduce((sum, increment) => sum + increment.totalStoryPoints, 0) /
-                increments.length
+                increments.length,
             ),
       earlyReleases: increments.filter(
-        (increment) => increment.deliveryMethod === DeliveryMethod.EARLY_RELEASE
+        (increment) => increment.deliveryMethod === DeliveryMethod.EARLY_RELEASE,
       ).length,
       sprintReviewDeliveries: increments.filter(
-        (increment) => increment.deliveryMethod === DeliveryMethod.SPRINT_REVIEW
+        (increment) => increment.deliveryMethod === DeliveryMethod.SPRINT_REVIEW,
       ).length,
     };
 
@@ -343,7 +343,7 @@ export const incrementHandlers: RequestHandler[] = [
       integrationVerifiedPriorCount: candidate.integrationVerifiedPriorCount,
       deliveredAt: candidate.deliveredAt ?? null,
       hasTests: database().integrationTests.some(
-        (test) => test.currentIncrementId === candidate.id
+        (test) => test.currentIncrementId === candidate.id,
       ),
       isCurrent: candidate.id === increment.id,
       sprintName:
@@ -416,7 +416,7 @@ export const incrementHandlers: RequestHandler[] = [
     if (prior.id === increment.id) {
       return problems.validation(
         'An Increment cannot be tested against itself',
-        'priorIncrementId'
+        'priorIncrementId',
       );
     }
     // "Additive to all prior Increments": testing against something newer than
@@ -424,7 +424,7 @@ export const incrementHandlers: RequestHandler[] = [
     if (prior.createdAt > increment.createdAt) {
       return problems.validation(
         'Prior Increments are the ones that came before this one',
-        'priorIncrementId'
+        'priorIncrementId',
       );
     }
     if (
@@ -435,7 +435,7 @@ export const incrementHandlers: RequestHandler[] = [
     }
 
     const existing = database().integrationTests.find(
-      (test) => test.currentIncrementId === increment.id && test.priorIncrementId === prior.id
+      (test) => test.currentIncrementId === increment.id && test.priorIncrementId === prior.id,
     );
 
     const record: IntegrationTestRecord = {
@@ -451,7 +451,7 @@ export const incrementHandlers: RequestHandler[] = [
     const db = database();
     if (existing) {
       db.integrationTests = db.integrationTests.map((test) =>
-        test.id === existing.id ? record : test
+        test.id === existing.id ? record : test,
       );
     } else {
       db.integrationTests.push(record);
@@ -534,7 +534,7 @@ export const incrementHandlers: RequestHandler[] = [
     if (
       database().increments.some(
         (increment) =>
-          increment.sprintId === sprintId && increment.status !== IncrementStatus.ARCHIVED
+          increment.sprintId === sprintId && increment.status !== IncrementStatus.ARCHIVED,
       )
     ) {
       return problems.conflict('That Sprint already has an Increment');
@@ -588,13 +588,13 @@ export const incrementHandlers: RequestHandler[] = [
       if (!verdict.integrationVerified) {
         return gate(
           GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
-          'An Increment is verified only once its integration with every prior Increment has passed'
+          'An Increment is verified only once its integration with every prior Increment has passed',
         );
       }
       if (!increment.usabilityVerified) {
         return gate(
           GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED,
-          'An Increment must be attested as usable, in writing, before it can be verified'
+          'An Increment must be attested as usable, in writing, before it can be verified',
         );
       }
     }
@@ -604,7 +604,7 @@ export const incrementHandlers: RequestHandler[] = [
     if (isTerminalStatus(updates.status) && updates.status !== increment.status) {
       return gate(
         GATE_CODES.INCREMENT_DELIVERY_METHOD_REQUIRED,
-        'An Increment is delivered through the deliver action, which records the method'
+        'An Increment is delivered through the deliver action, which records the method',
       );
     }
 
@@ -643,7 +643,7 @@ export const incrementHandlers: RequestHandler[] = [
     if (!method) {
       return gate(
         GATE_CODES.INCREMENT_DELIVERY_METHOD_REQUIRED,
-        'Delivery records how the value reached users: at the Sprint Review, or as an early release'
+        'Delivery records how the value reached users: at the Sprint Review, or as an early release',
       );
     }
 
@@ -651,13 +651,13 @@ export const incrementHandlers: RequestHandler[] = [
     if (!verdict.integrationVerified) {
       return gate(
         GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
-        'An Increment cannot be delivered before its integration with every prior Increment has passed'
+        'An Increment cannot be delivered before its integration with every prior Increment has passed',
       );
     }
     if (!increment.usabilityVerified) {
       return gate(
         GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED,
-        'An Increment must be attested as usable, in writing, before it can be delivered'
+        'An Increment must be attested as usable, in writing, before it can be delivered',
       );
     }
 

@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import { dailyScrumService } from '../services/dailyScrum.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';

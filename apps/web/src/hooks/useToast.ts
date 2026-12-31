@@ -31,35 +31,35 @@ export const useToast = () => {
 
       return id;
     },
-    [removeToast]
+    [removeToast],
   );
 
   const success = useCallback(
     (message: string, duration?: number) => {
       return addToast('success', message, duration);
     },
-    [addToast]
+    [addToast],
   );
 
   const error = useCallback(
     (message: string, duration?: number) => {
       return addToast('error', message, duration);
     },
-    [addToast]
+    [addToast],
   );
 
   const info = useCallback(
     (message: string, duration?: number) => {
       return addToast('info', message, duration);
     },
-    [addToast]
+    [addToast],
   );
 
   const warning = useCallback(
     (message: string, duration?: number) => {
       return addToast('warning', message, duration);
     },
-    [addToast]
+    [addToast],
   );
 
   const clearAll = useCallback(() => {

@@ -14,7 +14,7 @@ vi.mock('./SprintConfiguration.module.css', () => ({
     {},
     {
       get: (target, prop) => prop,
-    }
+    },
   ),
 }));
 
@@ -119,13 +119,13 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Sprint Configuration')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       expect(
         screen.getByText(
-          'Configure sprint duration and automatically generate sprint plans for the year'
-        )
+          'Configure sprint duration and automatically generate sprint plans for the year',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -136,7 +136,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Current Configuration')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       expect(screen.getByText('Sprint Duration')).toBeInTheDocument();
@@ -150,7 +150,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('1 Week')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       expect(screen.getByText('Rapid 1-week sprint cycle')).toBeInTheDocument();
@@ -170,7 +170,7 @@ describe('SprintConfiguration Component', () => {
           const yearSelect = screen.getByRole('combobox');
           expect(yearSelect).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const currentYear = new Date().getFullYear();
@@ -184,7 +184,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       expect(screen.queryByText('Save Configuration')).not.toBeInTheDocument();
@@ -197,7 +197,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
     });
   });
@@ -211,7 +211,7 @@ describe('SprintConfiguration Component', () => {
           const twoWeeksButton = screen.getByText('2 Weeks').closest('button');
           expect(twoWeeksButton).toHaveClass('duration-button-active');
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
     });
 
@@ -223,7 +223,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('2 Weeks')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const fourWeeksButton = screen.getByText('4 Weeks').closest('button');
@@ -240,7 +240,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('1 Week')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const oneWeekButton = screen.getByText('1 Week').closest('button');
@@ -257,7 +257,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('3 Weeks')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const threeWeeksButton = screen.getByText('3 Weeks').closest('button');
@@ -274,7 +274,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByRole('combobox')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const yearSelect = screen.getByRole('combobox');
@@ -298,7 +298,7 @@ describe('SprintConfiguration Component', () => {
           const fourWeeksButton = screen.getByText('4 Weeks').closest('button');
           expect(fourWeeksButton).toHaveClass('duration-button-active');
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
     });
   });
@@ -312,7 +312,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const previewButton = screen.getByText('Preview & Generate Sprints');
@@ -329,7 +329,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const previewButton = screen.getByText('Preview & Generate Sprints');
@@ -353,7 +353,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const previewButton = screen.getByText('Preview & Generate Sprints');
@@ -379,7 +379,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const previewButton = screen.getByText('Preview & Generate Sprints');
@@ -405,7 +405,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       // Find delete button for planned sprint
@@ -437,7 +437,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       // Find delete button and click
@@ -473,7 +473,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const previewButton = screen.getByText('Preview & Generate Sprints');
@@ -501,7 +501,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       // Find delete button and click
@@ -548,7 +548,7 @@ describe('SprintConfiguration Component', () => {
           const twoWeeksButton = screen.getByText('2 Weeks').closest('button');
           expect(twoWeeksButton).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const twoWeeksButton = screen.getByText('2 Weeks').closest('button');
@@ -576,18 +576,18 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByRole('combobox')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const currentYear = new Date().getFullYear();
 
       // Check all three years are available
       expect(
-        screen.getByRole('option', { name: (currentYear - 1).toString() })
+        screen.getByRole('option', { name: (currentYear - 1).toString() }),
       ).toBeInTheDocument();
       expect(screen.getByRole('option', { name: currentYear.toString() })).toBeInTheDocument();
       expect(
-        screen.getByRole('option', { name: (currentYear + 1).toString() })
+        screen.getByRole('option', { name: (currentYear + 1).toString() }),
       ).toBeInTheDocument();
     });
   });
@@ -610,7 +610,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByRole('combobox')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const yearSelect = screen.getByRole('combobox');
@@ -624,7 +624,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       const previewButton = screen.getByText('Preview & Generate Sprints').closest('button');
@@ -674,7 +674,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       expect(screen.getByText('Active')).toBeInTheDocument();
@@ -713,7 +713,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       await user.click(screen.getByRole('button', { name: 'Delete Sprint-2w-2602' }));
@@ -738,7 +738,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       await user.click(screen.getByRole('button', { name: 'Delete Sprint-2w-2602' }));
@@ -768,7 +768,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Generated Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       await user.click(screen.getByRole('button', { name: 'Delete Sprint-2w-2602' }));
@@ -788,7 +788,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       await user.click(screen.getByText('Preview & Generate Sprints'));
@@ -808,7 +808,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       await user.click(screen.getByText('Preview & Generate Sprints'));
@@ -828,7 +828,7 @@ describe('SprintConfiguration Component', () => {
         () => {
           expect(screen.getByText('Preview & Generate Sprints')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
 
       await user.click(screen.getByText('Preview & Generate Sprints'));

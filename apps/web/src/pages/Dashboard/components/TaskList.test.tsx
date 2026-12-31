@@ -1,9 +1,11 @@
 import React from 'react';
-import { renderWithProviders, screen, waitFor, initTestI18n, i18nT } from '../../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { TaskList, type TaskListProps } from './TaskList';
+
+import { renderWithProviders, screen, waitFor, initTestI18n, i18nT } from '../../../test-utils';
 import { TaskStatus } from '../../../types';
+
+import { TaskList, type TaskListProps } from './TaskList';
 
 const mockTasks: Array<{
   id: string;
@@ -256,7 +258,7 @@ describe('TaskList Component', () => {
       await user.keyboard('{Escape}');
 
       expect(document.activeElement).not.toBe(
-        screen.getByRole('list', { name: i18nT('dashboard:taskList.ariaLabel') })
+        screen.getByRole('list', { name: i18nT('dashboard:taskList.ariaLabel') }),
       );
     });
   });
@@ -276,7 +278,7 @@ describe('TaskList Component', () => {
     const tasksWithAssignee = mockTasks.map((task) =>
       task.assigneeId === 'user-1'
         ? { ...task, assignee: { firstName: 'John', lastName: 'Doe', id: 'user-1' } }
-        : { ...task, assignee: { firstName: 'Jane', lastName: 'Smith', id: 'user-2' } }
+        : { ...task, assignee: { firstName: 'Jane', lastName: 'Smith', id: 'user-2' } },
     );
 
     it('should render assignee names for tasks', () => {
@@ -289,7 +291,7 @@ describe('TaskList Component', () => {
 
     it('should render "You" for the current user\'s own tasks', () => {
       renderWithProviders(
-        <TaskList {...defaultProps} tasks={tasksWithAssignee} currentUserId="user-1" />
+        <TaskList {...defaultProps} tasks={tasksWithAssignee} currentUserId="user-1" />,
       );
 
       // user-1 owns 'Implement login', 'Implement logout' and 'Peer review login'

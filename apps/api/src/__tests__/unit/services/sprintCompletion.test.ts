@@ -40,7 +40,7 @@ const item = (pbiId: string, storyPoints: number | null, status: string) => ({
 /** The point for one Sprint. Fails loudly rather than returning undefined into an assertion. */
 const pointFor = (
   resolved: Map<string, SprintCompletionPoint>,
-  sprintId = 'sprint-1'
+  sprintId = 'sprint-1',
 ): SprintCompletionPoint => {
   const point = resolved.get(sprintId);
   if (!point) {
@@ -185,7 +185,7 @@ describe('sprintCompletion', () => {
           completedPoints: null,
           provenance: 'not_available',
         });
-      }
+      },
     );
 
     it('loads status history once for every Sprint needing reconstruction', async () => {
@@ -201,7 +201,7 @@ describe('sprintCompletion', () => {
             entityType: 'BacklogItem',
             entityId: { in: ['pbi-1', 'pbi-2'] },
           }),
-        })
+        }),
       );
     });
   });
@@ -213,7 +213,7 @@ describe('sprintCompletion', () => {
           { completedPoints: 10, provenance: 'recorded' },
           { completedPoints: null, provenance: 'not_available' },
           { completedPoints: 20, provenance: 'reconstructed' },
-        ] as never)
+        ] as never),
       ).toBe(15);
     });
 
@@ -229,13 +229,13 @@ describe('sprintCompletion', () => {
         summariseItemCompletion([
           { itemCount: 4, completedItemCount: 3 },
           { itemCount: 2, completedItemCount: 2 },
-        ] as never)
+        ] as never),
       ).toEqual({ totalItems: 6, completedItems: 5, rate: 83 });
     });
 
     it('has no rate when no Sprint could be observed', () => {
       expect(
-        summariseItemCompletion([{ itemCount: null, completedItemCount: null } as never])
+        summariseItemCompletion([{ itemCount: null, completedItemCount: null } as never]),
       ).toEqual({ totalItems: 0, completedItems: 0, rate: null });
     });
   });

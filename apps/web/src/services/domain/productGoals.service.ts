@@ -33,7 +33,7 @@ class ProductGoalsService {
 
   async updateProductGoal(
     id: string,
-    updates: ProductGoalUpdate
+    updates: ProductGoalUpdate,
   ): Promise<ApiResponse<ProductGoal>> {
     const { data } = await this.api.put(`/product-goals/${id}`, updates);
     return data;

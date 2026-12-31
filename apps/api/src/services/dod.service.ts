@@ -1,3 +1,6 @@
+import { DOD_DEFAULTS, GATE_CODES } from '@scrumooth/shared';
+import type { DoDVersionItem, DoDVersionSnapshot } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import {
   NotFoundError,
@@ -6,6 +9,8 @@ import {
   localizedError,
 } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
+import type { DoDItem, DoDChecklistVerification, Prisma } from '../generated/prisma/client.js';
+
 import { assertDoDTeamMember } from './incrementAccess.js';
 import {
   doDScopeFields,
@@ -15,9 +20,6 @@ import {
   resolveDoDScope,
   type DoDScope,
 } from './dodScope.js';
-import { DOD_DEFAULTS, GATE_CODES } from '@scrumooth/shared';
-import type { DoDVersionItem, DoDVersionSnapshot } from '@scrumooth/shared';
-import type { DoDItem, DoDChecklistVerification, Prisma } from '../generated/prisma/client.js';
 
 /**
  * Read a persisted snapshot's `items` JSON back into typed items.
@@ -70,7 +72,7 @@ type DefinitionOfDoneWithItems = Awaited<ReturnType<typeof prisma.definitionOfDo
  * that has always been a string.
  */
 function withRequestingTeam<T extends { teamId: string | null }>(dod: T, teamId: string): T {
-  return { ...dod, teamId } as T;
+  return { ...dod, teamId };
 }
 
 /**
@@ -220,12 +222,12 @@ class DefinitionOfDoneService {
       },
     });
 
-    return dod as DefinitionOfDoneWithItems | null;
+    return dod;
   }
 
   async createDefaultDefinitionOfDone(
     teamId: string,
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfDoneWithItems> {
     const scope = await resolveDoDScope(teamId);
 
@@ -247,14 +249,14 @@ class DefinitionOfDoneService {
    */
   async createDefaultSharedDefinitionOfDone(
     groupId: string,
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfDoneWithItems> {
     return this.createDefinitionOfDone(groupDoDScope(groupId), userId);
   }
 
   private async createDefinitionOfDone(
     scope: DoDScope,
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfDoneWithItems> {
     const dodId = generateUUIDv7();
 
@@ -285,7 +287,7 @@ class DefinitionOfDoneService {
       },
     });
 
-    return dod as DefinitionOfDoneWithItems;
+    return dod;
   }
 
   /**
@@ -298,7 +300,7 @@ class DefinitionOfDoneService {
   async updateDefinitionOfDone(
     teamId: string,
     items: DoDItemInput[],
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfDoneWithItems> {
     const scope = await resolveDoDScope(teamId);
 
@@ -324,7 +326,7 @@ class DefinitionOfDoneService {
   async updateSharedDefinitionOfDone(
     groupId: string,
     items: DoDItemInput[],
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfDoneWithItems> {
     return this.writeDefinitionOfDone(groupDoDScope(groupId), sanitizeItemPayload(items), userId);
   }
@@ -345,7 +347,7 @@ class DefinitionOfDoneService {
   async adoptDefinitionOfDoneAsOwn(
     teamId: string,
     items: SeededDoDItemInput[],
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfDoneWithItems> {
     return this.writeDefinitionOfDone({ kind: 'TEAM', teamId }, items, userId);
   }
@@ -378,7 +380,7 @@ class DefinitionOfDoneService {
   private async writeDefinitionOfDone(
     scope: DoDScope,
     items: SeededDoDItemInput[],
-    userId?: string
+    userId?: string,
   ): Promise<DefinitionOfDoneWithItems> {
     if (!items.some((item) => item.isActive)) {
       throw localizedError('errors:dodRequired', {}, 400, GATE_CODES.DOD_REQUIRED);
@@ -515,7 +517,7 @@ class DefinitionOfDoneService {
       });
     });
 
-    return dod as DefinitionOfDoneWithItems;
+    return dod;
   }
 
   /**
@@ -545,7 +547,7 @@ class DefinitionOfDoneService {
 
     // Resolve every author name in one lookup rather than one query per version.
     const authorIds = [...new Set([...snapshots.map((s) => s.createdBy), dod.updatedBy])].filter(
-      (id): id is string => typeof id === 'string'
+      (id): id is string => typeof id === 'string',
     );
 
     const authors =
@@ -556,7 +558,7 @@ class DefinitionOfDoneService {
           })
         : [];
     const authorNames = new Map(
-      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`])
+      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`]),
     );
 
     const current: DoDVersionSnapshot = {
@@ -614,7 +616,7 @@ class DefinitionOfDoneService {
   async verifyDoDForPBI(
     pbiId: string,
     userId: string,
-    verifications: DoDVerificationInput[]
+    verifications: DoDVerificationInput[],
   ): Promise<DoDChecklistVerification[]> {
     const pbi = await prisma.productBacklogItem.findUnique({
       where: { id: pbiId },
@@ -695,7 +697,7 @@ class DefinitionOfDoneService {
    */
   async getDoDVerificationsForPBI(
     pbiId: string,
-    userId: string
+    userId: string,
   ): Promise<DoDChecklistVerification[]> {
     const pbi = await prisma.productBacklogItem.findUnique({
       where: { id: pbiId },
@@ -823,7 +825,7 @@ class DefinitionOfDoneService {
             compliancePercentage,
             verifications: verificationsWithItems,
           };
-        })
+        }),
       );
 
       const totalPBIs = pbis.length;

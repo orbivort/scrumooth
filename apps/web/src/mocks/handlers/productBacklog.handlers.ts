@@ -241,7 +241,7 @@ export const productBacklogHandlers: RequestHandler[] = [
     const page = paginate(
       items,
       numberParam(query.get('page'), 1),
-      numberParam(query.get('limit'), 20)
+      numberParam(query.get('limit'), 20),
     );
 
     return paginated(page.slice, page);

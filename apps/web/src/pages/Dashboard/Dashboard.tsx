@@ -112,7 +112,7 @@ export const Dashboard: React.FC = () => {
 
       setSearchParams(nextParams);
     },
-    [searchParams, setSearchParams]
+    [searchParams, setSearchParams],
   );
 
   // Authentication redirect
@@ -190,7 +190,7 @@ export const Dashboard: React.FC = () => {
       // The strip is a single tab stop, so moving the selection has to carry focus with it.
       document.getElementById(`dashboard-${nextTab}-tab`)?.focus();
     },
-    [activeTab, selectTab]
+    [activeTab, selectTab],
   );
 
   // The shell owns the moment of a refresh: whichever panel is on screen does the work, and the

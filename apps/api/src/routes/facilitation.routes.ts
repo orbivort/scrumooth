@@ -5,6 +5,8 @@
 // Master's alone, the assessment is recorded by the Scrum Master, a working agreement may be
 // written by any member -- are asserted in the services, where the resource's own team is known.
 import { Router, type Router as RouterType } from 'express';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import {
   getCoachingEntries,
   createCoachingEntry,
@@ -19,8 +21,11 @@ import {
 } from '../controllers/facilitation.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { GATE_CODES } from '@scrumooth/shared';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 import {
   assessmentIdSchema,
   coachingEntryIdSchema,
@@ -47,37 +52,37 @@ router.get(
   '/cross-functionality',
   requireFacilitationTeamContext,
   validateQuery(teamQuerySchema),
-  getCrossFunctionality
+  getCrossFunctionality,
 );
 router.post(
   '/cross-functionality',
   requireFacilitationTeamContext,
   validateBody(createAssessmentSchema),
-  createCrossFunctionalityAssessment
+  createCrossFunctionalityAssessment,
 );
 router.get(
   '/cross-functionality/:id',
   validateParams(assessmentIdSchema),
-  getCrossFunctionalityAssessment
+  getCrossFunctionalityAssessment,
 );
 
 router.get(
   '/coaching',
   requireFacilitationTeamContext,
   validateQuery(teamQuerySchema),
-  getCoachingEntries
+  getCoachingEntries,
 );
 router.post(
   '/coaching',
   requireFacilitationTeamContext,
   validateBody(createCoachingEntrySchema),
-  createCoachingEntry
+  createCoachingEntry,
 );
 router.put(
   '/coaching/:id',
   validateParams(coachingEntryIdSchema),
   validateBody(updateCoachingEntrySchema),
-  updateCoachingEntry
+  updateCoachingEntry,
 );
 router.delete('/coaching/:id', validateParams(coachingEntryIdSchema), deleteCoachingEntry);
 
@@ -85,20 +90,20 @@ router.get(
   '/working-agreements',
   requireFacilitationTeamContext,
   validateQuery(teamQuerySchema),
-  getWorkingAgreements
+  getWorkingAgreements,
 );
 router.post(
   '/working-agreements',
   requireFacilitationTeamContext,
   validateBody(createWorkingAgreementSchema),
-  createWorkingAgreement
+  createWorkingAgreement,
 );
 // An agreement is retired, never deleted, so the team's change of mind stays visible.
 router.put(
   '/working-agreements/:id',
   validateParams(agreementIdSchema),
   validateBody(updateWorkingAgreementSchema),
-  updateWorkingAgreement
+  updateWorkingAgreement,
 );
 
 export default router;

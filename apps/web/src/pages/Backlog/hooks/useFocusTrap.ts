@@ -26,7 +26,7 @@ import { useEffect, useRef } from 'react';
  */
 export const useFocusTrap = (
   isActive: boolean,
-  modalRef: React.RefObject<HTMLElement | null>
+  modalRef: React.RefObject<HTMLElement | null>,
 ): React.MutableRefObject<HTMLElement | null> => {
   const previouslyFocusedElement = useRef<HTMLElement | null>(null);
 
@@ -43,8 +43,8 @@ export const useFocusTrap = (
         if (!modalRef.current) return [];
         return Array.from(
           modalRef.current.querySelectorAll<HTMLElement>(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          )
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          ),
         ).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
       };
 
@@ -53,7 +53,7 @@ export const useFocusTrap = (
       if (focusableElements.length > 0) {
         // Focus the close button if it exists, otherwise first element
         const closeButton = modalRef.current.querySelector(
-          '[data-modal-close]'
+          '[data-modal-close]',
         ) as HTMLElement | null;
         if (closeButton) {
           closeButton.focus();

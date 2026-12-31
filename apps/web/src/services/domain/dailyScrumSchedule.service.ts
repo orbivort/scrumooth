@@ -28,7 +28,7 @@ class DailyScrumScheduleService {
   /** Record or revise the team's commitment (Scrum Master only). */
   async saveSchedule(
     teamId: string,
-    schedule: DailyScrumScheduleInput
+    schedule: DailyScrumScheduleInput,
   ): Promise<ApiResponse<DailyScrumSchedule>> {
     const { data } = await this.api.put('/daily-scrum-schedule', { ...schedule, teamId });
     return data;
@@ -40,7 +40,7 @@ class DailyScrumScheduleService {
     params: {
       from: string;
       to: string;
-    }
+    },
   ): Promise<ApiResponse<TeamNonWorkingDay[]>> {
     const { data } = await this.api.get('/daily-scrum-schedule/non-working-days', {
       params: { ...params, teamId },
@@ -54,7 +54,7 @@ class DailyScrumScheduleService {
     exception: {
       date: string;
       name?: string | null;
-    }
+    },
   ): Promise<ApiResponse<TeamNonWorkingDay>> {
     const { data } = await this.api.post('/daily-scrum-schedule/non-working-days', {
       ...exception,

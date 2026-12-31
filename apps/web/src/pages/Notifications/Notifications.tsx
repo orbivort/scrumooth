@@ -132,7 +132,7 @@ export const Notifications: React.FC = () => {
       type: filter !== 'all' && filter !== 'unread' ? filter : undefined,
       isRead: filter === 'unread' ? false : undefined,
     }),
-    [page, filter]
+    [page, filter],
   );
 
   const { data, isLoading, error, refetch } = useNotifications(filters);

@@ -15,7 +15,6 @@ import {
   type ProductGoal,
 } from '../../../types';
 import { createMockBacklogItem, createMockProductGoal } from '../../../test-utils';
-
 import { BACKLOG_PROGRESS_SAMPLE_SIZE } from '../constants';
 
 import {
@@ -55,7 +54,7 @@ const createWrapper = () => {
 
 const paginated = (
   items: ProductBacklogItem[],
-  total: number
+  total: number,
 ): PaginatedResponse<ProductBacklogItem> => ({
   success: true,
   data: items,

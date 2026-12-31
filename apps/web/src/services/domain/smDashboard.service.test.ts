@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { SmNotesEntityType, type SmNotesRevisionPage } from '@scrumooth/shared';
 
-import { smDashboardService } from './smDashboard.service';
 import { coreApiService } from '../core/api.core';
+
+import { smDashboardService } from './smDashboard.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -192,7 +193,7 @@ describe('SmDashboardService', () => {
       vi.mocked(mockApi.patch).mockRejectedValue(new Error('Conflict'));
 
       await expect(smDashboardService.updateSprintSmNotes('sprint-1', 'notes')).rejects.toThrow(
-        'Conflict'
+        'Conflict',
       );
     });
   });
@@ -214,7 +215,7 @@ describe('SmDashboardService', () => {
       vi.mocked(mockApi.patch).mockRejectedValue(new Error('Not found'));
 
       await expect(
-        smDashboardService.updateSprintReviewSmNotes('review-1', 'notes')
+        smDashboardService.updateSprintReviewSmNotes('review-1', 'notes'),
       ).rejects.toThrow('Not found');
     });
   });
@@ -236,7 +237,7 @@ describe('SmDashboardService', () => {
       vi.mocked(mockApi.patch).mockRejectedValue(new Error('Server error'));
 
       await expect(
-        smDashboardService.updateRetrospectiveSmNotes('retro-1', 'notes')
+        smDashboardService.updateRetrospectiveSmNotes('retro-1', 'notes'),
       ).rejects.toThrow('Server error');
     });
   });
@@ -246,7 +247,7 @@ describe('SmDashboardService', () => {
    * matters is the URL shape, the query params it forwards, and that its refusals surface untouched.
    */
   const buildRevisionPage = (
-    overrides: Partial<SmNotesRevisionPage> = {}
+    overrides: Partial<SmNotesRevisionPage> = {},
   ): SmNotesRevisionPage => ({
     revisions: [
       {
@@ -305,7 +306,7 @@ describe('SmDashboardService', () => {
 
     it('should forward limit and offset as query params', async () => {
       vi.mocked(mockApi.get).mockResolvedValue(
-        wrapRevisionPage(buildRevisionPage({ limit: 5, offset: 10, total: 42 }))
+        wrapRevisionPage(buildRevisionPage({ limit: 5, offset: 10, total: 42 })),
       );
 
       const result = await smDashboardService.getSprintSmNotesRevisions('sprint-1', {
@@ -322,7 +323,7 @@ describe('SmDashboardService', () => {
 
     it('should return an empty page when the notes were never revised', async () => {
       vi.mocked(mockApi.get).mockResolvedValue(
-        wrapRevisionPage(buildRevisionPage({ revisions: [], total: 0 }))
+        wrapRevisionPage(buildRevisionPage({ revisions: [], total: 0 })),
       );
 
       const result = await smDashboardService.getSprintSmNotesRevisions('sprint-1');
@@ -336,7 +337,7 @@ describe('SmDashboardService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Forbidden'));
 
       await expect(smDashboardService.getSprintSmNotesRevisions('sprint-1')).rejects.toThrow(
-        'Forbidden'
+        'Forbidden',
       );
     });
   });
@@ -356,7 +357,7 @@ describe('SmDashboardService', () => {
 
     it('should forward limit and offset as query params', async () => {
       vi.mocked(mockApi.get).mockResolvedValue(
-        wrapRevisionPage(buildRevisionPage({ limit: 1, offset: 0 }))
+        wrapRevisionPage(buildRevisionPage({ limit: 1, offset: 0 })),
       );
 
       await smDashboardService.getSprintReviewSmNotesRevisions('review-1', {
@@ -373,7 +374,7 @@ describe('SmDashboardService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Not found'));
 
       await expect(smDashboardService.getSprintReviewSmNotesRevisions('review-1')).rejects.toThrow(
-        'Not found'
+        'Not found',
       );
     });
   });
@@ -393,7 +394,7 @@ describe('SmDashboardService', () => {
 
     it('should forward limit and offset as query params', async () => {
       vi.mocked(mockApi.get).mockResolvedValue(
-        wrapRevisionPage(buildRevisionPage({ limit: 50, offset: 100, total: 500 }))
+        wrapRevisionPage(buildRevisionPage({ limit: 50, offset: 100, total: 500 })),
       );
 
       const result = await smDashboardService.getRetrospectiveSmNotesRevisions('retro-1', {
@@ -412,7 +413,7 @@ describe('SmDashboardService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Unauthorized'));
 
       await expect(smDashboardService.getRetrospectiveSmNotesRevisions('retro-1')).rejects.toThrow(
-        'Unauthorized'
+        'Unauthorized',
       );
     });
   });

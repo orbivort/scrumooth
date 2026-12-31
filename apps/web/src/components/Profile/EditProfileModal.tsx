@@ -75,7 +75,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
         [field]: value,
       },
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Dynamic validation key
-      (key, options) => (t as any)(key, options) as string
+      (key, options) => (t as any)(key, options) as string,
     );
     setErrors(validationErrors);
   };
@@ -86,7 +86,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
     const validationErrors = validateProfileUpdate(
       formData,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Dynamic validation key
-      (key, options) => (t as any)(key, options) as string
+      (key, options) => (t as any)(key, options) as string,
     );
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);

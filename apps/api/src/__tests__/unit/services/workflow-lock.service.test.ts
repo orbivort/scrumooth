@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+
 import {
   WorkflowLockService,
   WorkflowLockKey,
@@ -39,7 +40,7 @@ describe('WorkflowLockService', () => {
       expect(prisma.$queryRaw).toHaveBeenCalledTimes(1);
       expect(logger.info).toHaveBeenCalledWith(
         'Workflow lock acquired successfully',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
 
@@ -52,7 +53,7 @@ describe('WorkflowLockService', () => {
       expect(result.entityType).toBe('task');
       expect(logger.warn).toHaveBeenCalledWith(
         'Failed to acquire workflow lock within timeout',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
 
@@ -64,7 +65,7 @@ describe('WorkflowLockService', () => {
       expect(result.acquired).toBe(false);
       expect(logger.error).toHaveBeenCalledWith(
         'Error during lock acquisition attempt',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
 
@@ -108,7 +109,7 @@ describe('WorkflowLockService', () => {
       expect(result.lockKey).toBeGreaterThan(LOCK_KEY_PREFIX);
       expect(logger.warn).toHaveBeenCalledWith(
         'Unknown entity type for lock, using hash-based key',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
   });
@@ -134,7 +135,7 @@ describe('WorkflowLockService', () => {
       expect(result).toBe(false);
       expect(logger.warn).toHaveBeenCalledWith(
         'Workflow lock release returned false (lock may not have been held)',
-        { lockKey: WorkflowLockKey.Task }
+        { lockKey: WorkflowLockKey.Task },
       );
     });
 
@@ -146,7 +147,7 @@ describe('WorkflowLockService', () => {
       expect(result).toBe(false);
       expect(logger.error).toHaveBeenCalledWith(
         'Error releasing workflow lock',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
   });
@@ -165,7 +166,7 @@ describe('WorkflowLockService', () => {
       expect(callback).toHaveBeenCalledTimes(1);
       expect(logger.debug).toHaveBeenCalledWith(
         'Executing callback with lock held',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
 
@@ -177,7 +178,7 @@ describe('WorkflowLockService', () => {
       const callback = vi.fn().mockRejectedValue(new Error('Callback error'));
 
       await expect(WorkflowLockService.withLock('task', callback)).rejects.toThrow(
-        'Callback error'
+        'Callback error',
       );
 
       // Lock should still be released
@@ -190,7 +191,7 @@ describe('WorkflowLockService', () => {
       const callback = vi.fn().mockResolvedValue('result');
 
       await expect(WorkflowLockService.withLock('task', callback, 50)).rejects.toThrow(
-        "Failed to acquire lock for entity type 'task'"
+        "Failed to acquire lock for entity type 'task'",
       );
 
       expect(callback).not.toHaveBeenCalled();
@@ -238,7 +239,7 @@ describe('WorkflowLockService', () => {
       expect(result).toBe(false);
       expect(logger.error).toHaveBeenCalledWith(
         'Error checking lock availability',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
   });

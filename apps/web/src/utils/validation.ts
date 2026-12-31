@@ -17,7 +17,7 @@ export interface ValidationErrors {
 
 export const validateProfileUpdate = (
   data: ProfileUpdateData,
-  t?: TranslateFunction
+  t?: TranslateFunction,
 ): ValidationErrors => {
   const errors: ValidationErrors = {};
 
@@ -42,7 +42,7 @@ export const validateProfileUpdate = (
 
 export const validatePasswordChange = (
   data: PasswordChangeData,
-  t?: TranslateFunction
+  t?: TranslateFunction,
 ): ValidationErrors => {
   const errors: ValidationErrors = {};
 
@@ -59,7 +59,7 @@ export const validatePasswordChange = (
 
     if (data.newPassword.length < 12) {
       passwordErrors.push(
-        t ? t('validation:passwordMinLength', { min: 12 }) : 'at least 12 characters'
+        t ? t('validation:passwordMinLength', { min: 12 }) : 'at least 12 characters',
       );
     }
     if (!/[A-Z]/.test(data.newPassword)) {

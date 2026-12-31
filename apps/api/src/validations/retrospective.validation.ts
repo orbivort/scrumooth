@@ -158,7 +158,7 @@ export const updateRetrospectiveSchema = z
     {
       message:
         'At least one field (summary, dodEvolutionNotes, dodReflections, or status) is required',
-    }
+    },
   );
 
 // Applying the Definition of Done changes takes no body: the accepted change set lives in the

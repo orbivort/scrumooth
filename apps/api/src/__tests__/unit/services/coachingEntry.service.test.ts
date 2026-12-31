@@ -31,11 +31,12 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { coachingEntryService } from '../../../services/coachingEntry.service.js';
 import prisma from '../../../utils/prisma.js';
 import { auditResourceEvent } from '../../../utils/auditLogger.js';
 import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;
 
@@ -74,7 +75,7 @@ describe('CoachingEntryService', () => {
       callerIsDeveloper();
 
       await expect(
-        coachingEntryService.getCoachingEntries('team-1', 'user-1')
+        coachingEntryService.getCoachingEntries('team-1', 'user-1'),
       ).rejects.toMatchObject({ code: GATE_CODES.COACHING_SM_ONLY });
       expect(prisma.coachingEntry.findMany).not.toHaveBeenCalled();
     });
@@ -83,7 +84,7 @@ describe('CoachingEntryService', () => {
       callerIsNotAMember();
 
       await expect(
-        coachingEntryService.getCoachingEntries('team-1', 'outsider')
+        coachingEntryService.getCoachingEntries('team-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.COACHING_SM_ONLY });
     });
 
@@ -99,7 +100,7 @@ describe('CoachingEntryService', () => {
           orderBy: { createdAt: 'desc' },
           take: 50,
           skip: 0,
-        })
+        }),
       );
       expect(page.total).toBe(1);
       expect(page.entries[0]).toMatchObject({
@@ -120,7 +121,7 @@ describe('CoachingEntryService', () => {
       });
 
       expect(prisma.coachingEntry.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({ take: 200, skip: 0 })
+        expect.objectContaining({ take: 200, skip: 0 }),
       );
     });
 
@@ -161,7 +162,7 @@ describe('CoachingEntryService', () => {
           teamId: 'team-1',
           topic: 'OTHER',
           note: 'Coaching note',
-        })
+        }),
       ).rejects.toMatchObject({ code: GATE_CODES.COACHING_SM_ONLY });
       expect(prisma.coachingEntry.create).not.toHaveBeenCalled();
     });
@@ -191,7 +192,7 @@ describe('CoachingEntryService', () => {
             authorId: 'sm-1',
             followUpDate: new Date('2026-10-01T00:00:00.000Z'),
           }),
-        })
+        }),
       );
       expect(result.id).toBe('entry-1');
     });
@@ -205,7 +206,7 @@ describe('CoachingEntryService', () => {
           topic: 'OTHER',
           note: 'Coaching note',
           sprintId: 'sprint-of-another-team',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
       expect(prisma.coachingEntry.create).not.toHaveBeenCalled();
     });
@@ -224,7 +225,7 @@ describe('CoachingEntryService', () => {
         'CREATE',
         'SUCCESS',
         expect.objectContaining({ type: 'COACHING_ENTRY' }),
-        expect.objectContaining({ teamId: 'team-1', noteLength: entry.note.length })
+        expect.objectContaining({ teamId: 'team-1', noteLength: entry.note.length }),
       );
       expect(JSON.stringify(asMock(auditResourceEvent).mock.calls)).not.toContain(entry.note);
     });
@@ -244,7 +245,7 @@ describe('CoachingEntryService', () => {
           data: expect.objectContaining({
             followUpDate: new Date('2026-10-01T00:00:00.000Z'),
           }),
-        })
+        }),
       );
     });
 
@@ -255,7 +256,7 @@ describe('CoachingEntryService', () => {
           topic: 'OTHER',
           note: 'note',
           followUpDate: 'not-a-date',
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.coachingEntry.create).not.toHaveBeenCalled();
@@ -274,7 +275,7 @@ describe('CoachingEntryService', () => {
       asMock(prisma.coachingEntry.findUnique).mockResolvedValue(null);
 
       await expect(
-        coachingEntryService.updateCoachingEntry('missing', 'sm-1', { note: 'x' })
+        coachingEntryService.updateCoachingEntry('missing', 'sm-1', { note: 'x' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -282,7 +283,7 @@ describe('CoachingEntryService', () => {
       callerIsDeveloper();
 
       await expect(
-        coachingEntryService.updateCoachingEntry('entry-1', 'user-1', { note: 'x' })
+        coachingEntryService.updateCoachingEntry('entry-1', 'user-1', { note: 'x' }),
       ).rejects.toMatchObject({ code: GATE_CODES.COACHING_SM_ONLY });
       expect(prisma.coachingEntry.update).not.toHaveBeenCalled();
     });
@@ -301,7 +302,7 @@ describe('CoachingEntryService', () => {
         expect.objectContaining({
           where: { id: 'entry-1' },
           data: expect.objectContaining({ topic: 'CROSS_FUNCTIONALITY' }),
-        })
+        }),
       );
       expect(result.topic).toBe('CROSS_FUNCTIONALITY');
     });
@@ -322,7 +323,7 @@ describe('CoachingEntryService', () => {
       asMock(prisma.sprint.findFirst).mockResolvedValue(null);
 
       await expect(
-        coachingEntryService.updateCoachingEntry('entry-1', 'sm-1', { sprintId: 'foreign-sprint' })
+        coachingEntryService.updateCoachingEntry('entry-1', 'sm-1', { sprintId: 'foreign-sprint' }),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.coachingEntry.update).not.toHaveBeenCalled();
@@ -345,7 +346,7 @@ describe('CoachingEntryService', () => {
             sprintId: 'sprint-1',
             followUpDate: new Date('2026-11-01T00:00:00.000Z'),
           }),
-        })
+        }),
       );
     });
   });
@@ -355,7 +356,7 @@ describe('CoachingEntryService', () => {
       asMock(prisma.coachingEntry.findUnique).mockResolvedValue(null);
 
       await expect(coachingEntryService.deleteCoachingEntry('missing', 'sm-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 

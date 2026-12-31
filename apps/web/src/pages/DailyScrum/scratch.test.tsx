@@ -1,11 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { QueryClient } from '@tanstack/react-query';
 
-import { DailyScrum } from './DailyScrum';
+import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
 import { UserRole } from '../../types';
+
+import { DailyScrum } from './DailyScrum';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),

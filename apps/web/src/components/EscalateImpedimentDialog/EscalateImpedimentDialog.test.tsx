@@ -9,6 +9,7 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 import { axe } from 'vi-axe';
+
 import {
   screen,
   fireEvent,
@@ -17,10 +18,10 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-
-import { EscalateImpedimentDialog, type EscalationSource } from './EscalateImpedimentDialog';
 import { organizationalBarriersService } from '../../services';
 import { useTeamStore } from '../../store';
+
+import { EscalateImpedimentDialog, type EscalationSource } from './EscalateImpedimentDialog';
 
 // The dialog owns no data fetching of its own; the store supplies the team and the service the
 // write. Both are mocked so the tests describe the dialog, not the API layer.
@@ -222,7 +223,7 @@ describe('EscalateImpedimentDialog', () => {
       // The dialog states which impediment is being escalated before the barrier fields.
       expect(screen.getByText(`${i18nT('barriers:escalate.impediment')}:`)).toBeInTheDocument();
       expect(
-        screen.getByText('Legacy build server blocks the release', { selector: 'strong' })
+        screen.getByText('Legacy build server blocks the release', { selector: 'strong' }),
       ).toBeInTheDocument();
     });
 
@@ -262,7 +263,7 @@ describe('EscalateImpedimentDialog', () => {
             description: null,
             priority: 'LOW',
           }),
-        })
+        }),
       );
 
       await waitFor(() => {
@@ -346,7 +347,7 @@ describe('EscalateImpedimentDialog', () => {
       renderDialog({ source: makeSource({ alreadyEscalatedTo: 'Platform board' }) });
 
       expect(screen.getByRole('alert')).toHaveTextContent(
-        i18nT('barriers:escalate.alreadyEscalated', { title: 'Platform board' })
+        i18nT('barriers:escalate.alreadyEscalated', { title: 'Platform board' }),
       );
     });
 
@@ -404,7 +405,7 @@ describe('EscalateImpedimentDialog', () => {
           expect.objectContaining({
             title: 'Procurement backlog',
             description: 'Legal review stalls.',
-          })
+          }),
         );
       });
     });
@@ -486,7 +487,7 @@ describe('EscalateImpedimentDialog', () => {
       submitForm();
 
       expect(await screen.findByRole('alert')).toHaveTextContent(
-        'This impediment was already escalated to “Platform board”.'
+        'This impediment was already escalated to “Platform board”.',
       );
     });
 

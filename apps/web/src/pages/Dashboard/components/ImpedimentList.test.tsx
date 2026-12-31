@@ -1,9 +1,11 @@
 import React from 'react';
-import { renderWithProviders, screen, waitFor, initTestI18n, i18nT } from '../../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import userEvent from '@testing-library/user-event';
-import { ImpedimentList, type ImpedimentListProps } from './ImpedimentList';
+
+import { renderWithProviders, screen, waitFor, initTestI18n, i18nT } from '../../../test-utils';
 import { ImpedimentStatus } from '../../../types';
+
+import { ImpedimentList, type ImpedimentListProps } from './ImpedimentList';
 
 const mockImpediments = [
   {
@@ -62,7 +64,8 @@ describe('ImpedimentList Component', () => {
 
     it('should not display resolved impediments when filtering for open only', () => {
       const openImpediments = mockImpediments.filter(
-        (imp) => imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS
+        (imp) =>
+          imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS,
       );
       renderWithProviders(<ImpedimentList {...defaultProps} impediments={openImpediments} />);
 
@@ -73,7 +76,8 @@ describe('ImpedimentList Component', () => {
 
     it('should display impediment status badges', () => {
       const openImpediments = mockImpediments.filter(
-        (imp) => imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS
+        (imp) =>
+          imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS,
       );
       renderWithProviders(<ImpedimentList {...defaultProps} impediments={openImpediments} />);
 
@@ -101,7 +105,7 @@ describe('ImpedimentList Component', () => {
     it('should call onImpedimentClick when impediment is clicked', async () => {
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const impedimentItem = screen.getByText('API downtime').closest('[role="button"]');
@@ -133,7 +137,7 @@ describe('ImpedimentList Component', () => {
     it('should have aria-activedescendant when onImpedimentClick is provided', () => {
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const list = screen.getByRole('list', { name: 'Impediments list' });
@@ -144,7 +148,7 @@ describe('ImpedimentList Component', () => {
       const user = userEvent.setup();
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const list = screen.getByRole('list', { name: 'Impediments list' });
@@ -169,7 +173,7 @@ describe('ImpedimentList Component', () => {
       const user = userEvent.setup();
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const firstItem = screen.getByText('API downtime').closest('[role="button"]') as HTMLElement;
@@ -186,7 +190,7 @@ describe('ImpedimentList Component', () => {
       const user = userEvent.setup();
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const list = screen.getByRole('list', { name: 'Impediments list' });
@@ -205,7 +209,7 @@ describe('ImpedimentList Component', () => {
       const user = userEvent.setup();
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const list = screen.getByRole('list', { name: 'Impediments list' });
@@ -219,7 +223,7 @@ describe('ImpedimentList Component', () => {
       const user = userEvent.setup();
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const firstItem = screen.getByText('API downtime').closest('[role="button"]') as HTMLElement;
@@ -233,7 +237,7 @@ describe('ImpedimentList Component', () => {
       const user = userEvent.setup();
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const firstItem = screen.getByText('API downtime').closest('[role="button"]') as HTMLElement;
@@ -247,7 +251,7 @@ describe('ImpedimentList Component', () => {
       const user = userEvent.setup();
       const mockOnImpedimentClick = vi.fn();
       renderWithProviders(
-        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />
+        <ImpedimentList {...defaultProps} onImpedimentClick={mockOnImpedimentClick} />,
       );
 
       const list = screen.getByRole('list', { name: 'Impediments list' });
@@ -265,7 +269,8 @@ describe('ImpedimentList Component', () => {
   describe('Status Filtering', () => {
     it('should only display open impediments', () => {
       const openImpediments = mockImpediments.filter(
-        (imp) => imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS
+        (imp) =>
+          imp.status === ImpedimentStatus.OPEN || imp.status === ImpedimentStatus.IN_PROGRESS,
       );
       renderWithProviders(<ImpedimentList {...defaultProps} impediments={openImpediments} />);
 

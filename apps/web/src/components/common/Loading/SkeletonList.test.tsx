@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 
-import { i18nT } from '@/test-utils';
-
 import { SkeletonList } from './SkeletonList';
+
+import { i18nT } from '@/test-utils';
 
 // Mock the CSS module
 vi.mock('./Skeleton.module.css', () => ({
@@ -120,7 +120,7 @@ describe('SkeletonList', () => {
       render(<SkeletonList />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        i18nT('loadingStates.loadingListItems')
+        i18nT('loadingStates.loadingListItems'),
       );
     });
 
@@ -167,7 +167,7 @@ describe('SkeletonList', () => {
       render(<SkeletonList />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        i18nT('loadingStates.loadingListItems')
+        i18nT('loadingStates.loadingListItems'),
       );
     });
   });

@@ -54,7 +54,7 @@ describe('persisted stores - migrate from an older version', () => {
       persistedAtOlderVersion({
         user: { id: 'user-1', email: 'test@example.com' },
         isAuthenticated: true,
-      })
+      }),
     );
     localStorage.setItem('ui-storage', persistedAtOlderVersion({ sidebarCollapsed: true }));
     localStorage.setItem(
@@ -64,7 +64,7 @@ describe('persisted stores - migrate from an older version', () => {
         currentTeam: null,
         userRoleInCurrentTeam: null,
         userTeamsWithRoles: [],
-      })
+      }),
     );
 
     const { useAuthStore, useUIStore, useTeamStore } = await import('./index');

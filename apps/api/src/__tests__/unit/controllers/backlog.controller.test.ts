@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getProductBacklog,
   getPBIById,
@@ -220,7 +221,7 @@ describe('Backlog Controller', () => {
       expect(productBacklogService.updatePBI).toHaveBeenCalledWith(
         'pbi-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -282,7 +283,7 @@ describe('Backlog Controller', () => {
       expect(productBacklogService.updatePriority).toHaveBeenCalledWith(
         'pbi-123',
         'user-123',
-        'MUST_HAVE'
+        'MUST_HAVE',
       );
       expect(mockRes._json).toEqual({
         success: true,

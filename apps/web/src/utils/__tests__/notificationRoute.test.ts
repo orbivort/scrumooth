@@ -24,7 +24,7 @@ describe('buildSprintBacklogManagerRoute', () => {
 
     expect(route).toContain('/sprint?');
     expect(
-      new URLSearchParams(route.split('?')[1]).get(SPRINT_BOARD_QUERY_PARAMS.openBacklogManager)
+      new URLSearchParams(route.split('?')[1]).get(SPRINT_BOARD_QUERY_PARAMS.openBacklogManager),
     ).toBe('1');
   });
 
@@ -48,7 +48,7 @@ describe('buildSprintBacklogManagerRoute', () => {
 
   it('ignores identifiers that are not usable strings', () => {
     const params = new URLSearchParams(
-      buildSprintBacklogManagerRoute({ sprintId: '', changeId: 42 }).split('?')[1]
+      buildSprintBacklogManagerRoute({ sprintId: '', changeId: 42 }).split('?')[1],
     );
 
     expect(params.get(SPRINT_BOARD_QUERY_PARAMS.sprintId)).toBeNull();
@@ -86,7 +86,7 @@ describe('getNotificationRoute', () => {
       createNotification({
         type: NotificationType.SPRINT_BACKLOG_CHANGE_PENDING,
         data: { sprintId: 'sprint-1', changeId: 'change-1', teamId: 'team-1' },
-      })
+      }),
     );
 
     expect(route).toBe('/sprint?openBacklogManager=1&sprintId=sprint-1&changeId=change-1');
@@ -96,7 +96,7 @@ describe('getNotificationRoute', () => {
     const route = getNotificationRoute(
       createNotification({
         type: NotificationType.SPRINT_BACKLOG_CHANGE_PENDING,
-      })
+      }),
     );
 
     expect(route).toBe('/sprint?openBacklogManager=1');
@@ -104,22 +104,22 @@ describe('getNotificationRoute', () => {
 
   it('routes feedback and adjustment owners to the Product Backlog', () => {
     expect(getNotificationRoute(createNotification({ data: { feedbackId: 'fb-1' } }))).toBe(
-      '/backlog'
+      '/backlog',
     );
     expect(getNotificationRoute(createNotification({ data: { adjustmentId: 'adj-1' } }))).toBe(
-      '/backlog'
+      '/backlog',
     );
   });
 
   it('routes the remaining notification types to their section', () => {
     expect(
-      getNotificationRoute(createNotification({ type: NotificationType.TEAM_INVITATION }))
+      getNotificationRoute(createNotification({ type: NotificationType.TEAM_INVITATION })),
     ).toBe('/team');
     expect(
-      getNotificationRoute(createNotification({ type: NotificationType.TASK_ASSIGNMENT }))
+      getNotificationRoute(createNotification({ type: NotificationType.TASK_ASSIGNMENT })),
     ).toBe('/sprint');
     expect(getNotificationRoute(createNotification({ type: NotificationType.TEAM_DELETED }))).toBe(
-      '/settings/team-management'
+      '/settings/team-management',
     );
   });
 
@@ -129,14 +129,14 @@ describe('getNotificationRoute', () => {
       // how every seeded notification behaved while the mock spoke a vocabulary the
       // route table did not know.
       expect(getNotificationRoute(createNotification({ type })), `${type} routes nowhere`).not.toBe(
-        '/'
+        '/',
       );
     }
   });
 
   it('falls back to the home route for a type the interface does not know', () => {
     expect(
-      getNotificationRoute(createNotification({ type: 'UNKNOWN_TYPE' as NotificationType }))
+      getNotificationRoute(createNotification({ type: 'UNKNOWN_TYPE' as NotificationType })),
     ).toBe('/');
   });
 });

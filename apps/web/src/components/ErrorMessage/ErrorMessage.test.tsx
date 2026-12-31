@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+
 import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import { ErrorMessage } from './ErrorMessage';
@@ -49,7 +50,7 @@ describe('ErrorMessage Component', () => {
 
     it('should render with custom className', () => {
       const { container } = renderWithProviders(
-        <ErrorMessage message="Test error message" className="custom-class" />
+        <ErrorMessage message="Test error message" className="custom-class" />,
       );
 
       expect(container.firstChild).toHaveClass('custom-class');
@@ -81,7 +82,7 @@ describe('ErrorMessage Component', () => {
 
     it('should render error type explicitly', () => {
       const { container } = renderWithProviders(
-        <ErrorMessage message="Test error message" type="error" />
+        <ErrorMessage message="Test error message" type="error" />,
       );
 
       expect(container.firstChild).toHaveClass('error-message-error');
@@ -90,7 +91,7 @@ describe('ErrorMessage Component', () => {
 
     it('should render warning type', () => {
       const { container } = renderWithProviders(
-        <ErrorMessage message="Test warning message" type="warning" />
+        <ErrorMessage message="Test warning message" type="warning" />,
       );
 
       expect(container.firstChild).toHaveClass('error-message-warning');
@@ -99,7 +100,7 @@ describe('ErrorMessage Component', () => {
 
     it('should render info type', () => {
       const { container } = renderWithProviders(
-        <ErrorMessage message="Test info message" type="info" />
+        <ErrorMessage message="Test info message" type="info" />,
       );
 
       expect(container.firstChild).toHaveClass('error-message-info');
@@ -196,7 +197,7 @@ describe('ErrorMessage Component', () => {
 
     it('should handle special characters in title', () => {
       renderWithProviders(
-        <ErrorMessage message="Test message" title={'Error: <test> & \'quotes\' "double"'} />
+        <ErrorMessage message="Test message" title={'Error: <test> & \'quotes\' "double"'} />,
       );
 
       expect(screen.getByText('Error: <test> & \'quotes\' "double"')).toBeInTheDocument();

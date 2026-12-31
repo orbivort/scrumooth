@@ -107,7 +107,7 @@ describe('dbTransaction', () => {
       vi.mocked(prisma.$transaction).mockRejectedValue(retryableError);
 
       await expect(withTransaction(mockCallback, { retries: 2, retryDelay: 10 })).rejects.toEqual(
-        retryableError
+        retryableError,
       );
 
       expect(prisma.$transaction).toHaveBeenCalledTimes(3);
@@ -201,7 +201,7 @@ describe('dbTransaction', () => {
 
       expect(logger.info).toHaveBeenCalledWith(
         'Transaction succeeded after retry',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
   });
@@ -230,7 +230,7 @@ describe('dbTransaction', () => {
 
       // Circuit breaker should now be open
       await expect(withCircuitBreaker(mockOperation, 'test-operation')).rejects.toThrow(
-        'Database circuit breaker is OPEN'
+        'Database circuit breaker is OPEN',
       );
     });
 
@@ -268,7 +268,7 @@ describe('dbTransaction', () => {
 
       expect(logger.error).toHaveBeenCalledWith(
         'Database circuit breaker opened due to repeated failures',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
   });
@@ -304,7 +304,7 @@ describe('dbTransaction', () => {
       const mockCallback = vi.fn().mockResolvedValue('result');
 
       await expect(
-        withTransactionAndCircuitBreaker(mockCallback, { operationName: 'test-transaction' })
+        withTransactionAndCircuitBreaker(mockCallback, { operationName: 'test-transaction' }),
       ).rejects.toThrow('Database circuit breaker is OPEN');
     });
   });
@@ -426,7 +426,7 @@ describe('dbTransaction', () => {
       await expect(
         withTransaction(async () => {
           throw new Error('Callback error');
-        })
+        }),
       ).rejects.toThrow('Callback error');
     });
 
@@ -469,7 +469,7 @@ describe('dbTransaction', () => {
         'Transaction failed',
         expect.objectContaining({
           operation: 'custom-operation',
-        })
+        }),
       );
     });
 
@@ -521,7 +521,7 @@ describe('dbTransaction', () => {
 
       expect(logger.error).toHaveBeenCalledWith(
         'Transaction exhausted all retries',
-        expect.any(Object)
+        expect.any(Object),
       );
     });
   });

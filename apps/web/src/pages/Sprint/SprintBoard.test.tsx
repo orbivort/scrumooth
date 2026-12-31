@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
 import { I18nextProvider } from 'react-i18next';
 
-import { initTestI18n, i18nT } from '@/test-utils';
 import { getTestI18nInstance } from '../../i18n/testConfig';
 import { useTeamStore } from '../../store';
 import {
@@ -18,6 +17,8 @@ import {
 import { TaskStatus, type Task, type Sprint, ImpedimentStatus } from '../../types';
 
 import { SprintBoard } from './SprintBoard';
+
+import { initTestI18n, i18nT } from '@/test-utils';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -197,7 +198,7 @@ const renderSprintBoard = (queryClient = createTestQueryClient(), initialRoute =
           <SprintBoard />
         </MemoryRouter>
       </QueryClientProvider>
-    </I18nextProvider>
+    </I18nextProvider>,
   );
 };
 
@@ -305,7 +306,7 @@ describe('SprintBoard Component', () => {
       renderSprintBoard(queryClient);
 
       expect(
-        screen.getByRole('status', { name: i18nT('sprint:board.loadingBoard') })
+        screen.getByRole('status', { name: i18nT('sprint:board.loadingBoard') }),
       ).toBeInTheDocument();
     });
 
@@ -343,7 +344,7 @@ describe('SprintBoard Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('common:emptyState.noActiveSprint.title'))
+          screen.getByText(i18nT('common:emptyState.noActiveSprint.title')),
         ).toBeInTheDocument();
       });
     });
@@ -366,16 +367,16 @@ describe('SprintBoard Component', () => {
       });
 
       expect(
-        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.todo') })
+        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.todo') }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.inProgress') })
+        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.inProgress') }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.review') })
+        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.review') }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.done') })
+        screen.getByRole('heading', { name: i18nT('sprint:taskStatus.done') }),
       ).toBeInTheDocument();
     });
   });
@@ -486,7 +487,7 @@ describe('SprintBoard Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('common:emptyState.noActiveSprint.title'))
+          screen.getByText(i18nT('common:emptyState.noActiveSprint.title')),
         ).toBeInTheDocument();
       });
     });
@@ -1049,7 +1050,7 @@ describe('SprintBoard Component', () => {
     it('opens the Sprint Backlog Manager on the notified change', async () => {
       renderSprintBoard(
         queryClient,
-        '/sprint?openBacklogManager=1&sprintId=sprint-1&changeId=change-1'
+        '/sprint?openBacklogManager=1&sprintId=sprint-1&changeId=change-1',
       );
 
       await waitFor(() => {
@@ -1058,7 +1059,7 @@ describe('SprintBoard Component', () => {
 
       expect(screen.getByTestId('sprint-backlog-manager')).toHaveAttribute(
         'data-highlight-change-id',
-        'change-1'
+        'change-1',
       );
     });
 
@@ -1071,14 +1072,14 @@ describe('SprintBoard Component', () => {
 
       expect(screen.getByTestId('sprint-backlog-manager')).toHaveAttribute(
         'data-highlight-change-id',
-        ''
+        '',
       );
     });
 
     it('stays on the board when the notification names another Sprint', async () => {
       renderSprintBoard(
         queryClient,
-        '/sprint?openBacklogManager=1&sprintId=sprint-2&changeId=change-9'
+        '/sprint?openBacklogManager=1&sprintId=sprint-2&changeId=change-9',
       );
 
       await waitFor(() => {
@@ -1135,7 +1136,7 @@ describe('SprintBoard Helper Functions', () => {
       ];
 
       const outstanding = impediments.filter(
-        (imp) => imp.status !== ImpedimentStatus.RESOLVED && imp.status !== ImpedimentStatus.CLOSED
+        (imp) => imp.status !== ImpedimentStatus.RESOLVED && imp.status !== ImpedimentStatus.CLOSED,
       );
       expect(outstanding).toHaveLength(2);
     });

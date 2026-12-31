@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { QueryClient } from '@tanstack/react-query';
 
+import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import * as storeModule from '../../store';
 import * as hooksModule from '../../hooks';
 import { apiService } from '../../services';
@@ -74,7 +74,7 @@ vi.mock('./TeamSwitcher.module.css', () => ({
 const createMockTeam = (
   id: string,
   name: string,
-  userRole: string
+  userRole: string,
 ): Team & { userRole: string } => ({
   id,
   name,
@@ -176,7 +176,7 @@ describe('TeamSwitcher Component', () => {
         () => {
           expect(screen.queryByText('No Team')).toBeInTheDocument();
         },
-        { timeout: 3000 }
+        { timeout: 3000 },
       );
     });
 
@@ -207,7 +207,7 @@ describe('TeamSwitcher Component', () => {
       const singleTeam = createMockTeam('team-1', 'Alpha Team', 'scrum_master');
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: singleTeam, userTeamsWithRoles: [singleTeam] }) as any
+        createMockTeamStore({ currentTeam: singleTeam, userTeamsWithRoles: [singleTeam] }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -238,7 +238,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -268,7 +268,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -298,7 +298,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -331,7 +331,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -369,7 +369,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -414,7 +414,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -458,7 +458,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -504,7 +504,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: storeTeams[0], userTeamsWithRoles: storeTeams }) as any
+        createMockTeamStore({ currentTeam: storeTeams[0], userTeamsWithRoles: storeTeams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -537,7 +537,7 @@ describe('TeamSwitcher Component', () => {
 
       // First render with first team
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -557,7 +557,7 @@ describe('TeamSwitcher Component', () => {
 
       // Update store to return second team as current
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[1], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[1], userTeamsWithRoles: teams }) as any,
       );
 
       // Act
@@ -576,14 +576,14 @@ describe('TeamSwitcher Component', () => {
       const longNameTeam = createMockTeam(
         'team-1',
         'Very Long Team Name That Should Be Truncated',
-        'scrum_master'
+        'scrum_master',
       );
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
         createMockTeamStore({
           currentTeam: longNameTeam,
           userTeamsWithRoles: [longNameTeam],
-        }) as any
+        }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -601,7 +601,7 @@ describe('TeamSwitcher Component', () => {
       // Assert
       await waitFor(() => {
         expect(
-          screen.getByText('Very Long Team Name That Should Be Truncated')
+          screen.getByText('Very Long Team Name That Should Be Truncated'),
         ).toBeInTheDocument();
         expect(screen.getByText('VL')).toBeInTheDocument();
       });
@@ -612,7 +612,7 @@ describe('TeamSwitcher Component', () => {
       const specialTeam = createMockTeam('team-1', 'Team @#$%^&*()', 'developers');
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: specialTeam, userTeamsWithRoles: [specialTeam] }) as any
+        createMockTeamStore({ currentTeam: specialTeam, userTeamsWithRoles: [specialTeam] }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -642,7 +642,7 @@ describe('TeamSwitcher Component', () => {
         createMockTeamStore({
           currentTeam: singleWordTeam,
           userTeamsWithRoles: [singleWordTeam],
-        }) as any
+        }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -672,7 +672,7 @@ describe('TeamSwitcher Component', () => {
         createMockTeamStore({
           currentTeam: multiWordTeam,
           userTeamsWithRoles: [multiWordTeam],
-        }) as any
+        }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -705,7 +705,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -750,7 +750,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -827,7 +827,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -859,7 +859,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -897,7 +897,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -935,7 +935,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -972,7 +972,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -1000,7 +1000,7 @@ describe('TeamSwitcher Component', () => {
       const team = createMockTeam('team-1', 'Alpha Team', 'scrum_master');
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: team, userTeamsWithRoles: [team] }) as any
+        createMockTeamStore({ currentTeam: team, userTeamsWithRoles: [team] }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -1031,7 +1031,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({
@@ -1063,7 +1063,7 @@ describe('TeamSwitcher Component', () => {
       ];
 
       vi.mocked(storeModule.useTeamStore).mockReturnValue(
-        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any
+        createMockTeamStore({ currentTeam: teams[0], userTeamsWithRoles: teams }) as any,
       );
 
       vi.mocked(storeModule.useAuthStore).mockReturnValue({

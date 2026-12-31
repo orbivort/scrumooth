@@ -91,7 +91,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
         handleCloseAttempt();
       }
     },
-    [handleCloseAttempt]
+    [handleCloseAttempt],
   );
 
   // Handle escape key for unsaved changes
@@ -313,7 +313,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
                     onChange={(e) =>
                       handleFormChange(
                         'businessValue',
-                        e.target.value ? parseInt(e.target.value) : undefined
+                        e.target.value ? parseInt(e.target.value) : undefined,
                       )
                     }
                     className={formErrors.businessValue ? styles['input-error'] : ''}
@@ -353,7 +353,7 @@ export const EditItemModal: React.FC<EditItemModalProps> = ({
                     onChange={(e) =>
                       handleFormChange(
                         'estimate',
-                        e.target.value ? parseInt(e.target.value) : undefined
+                        e.target.value ? parseInt(e.target.value) : undefined,
                       )
                     }
                     disabled={!isDeveloper}

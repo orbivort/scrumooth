@@ -31,7 +31,7 @@ export const SprintSmNotes: React.FC<SprintSmNotesProps> = ({ sprintId, smNotes 
       // The notes hang off the Sprint, so the board's active-sprint query is what has to refresh.
       await queryClient.invalidateQueries({ queryKey: queryKeys.sprint.all });
     },
-    [sprintId, queryClient]
+    [sprintId, queryClient],
   );
 
   const loadHistory = useCallback(async () => {

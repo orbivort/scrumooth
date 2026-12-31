@@ -8,10 +8,11 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
 import bcrypt from 'bcrypt';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, replaceCsrfCookie } from '../helpers/test-helpers.js';
 
@@ -38,7 +39,7 @@ describe('Team Definitions Integration Tests', () => {
   const createTeamWithMember = async (
     name: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const team = await prisma.team.create({
       data: {
@@ -269,7 +270,7 @@ describe('Team Definitions Integration Tests', () => {
       expect(updated.body.data.items).toHaveLength(1);
       expect(updated.body.data.items[0].id).toBe(keptCriterion.id);
       expect(updated.body.data.items[0].description).toBe(
-        'Acceptance criteria agreed and testable'
+        'Acceptance criteria agreed and testable',
       );
 
       const verifications = await request(app)

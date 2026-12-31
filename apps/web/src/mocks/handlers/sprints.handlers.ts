@@ -77,7 +77,7 @@ function windowFrom(start: Date): { startDate: string; endDate: string } {
 function participationOf(sprintId: string): SprintPlanningParticipation {
   const attendees = attendeeStore.get(sprintId) ?? [];
   const developerCount = attendees.filter(
-    (attendee) => attendee.role.toUpperCase() === 'DEVELOPERS'
+    (attendee) => attendee.role.toUpperCase() === 'DEVELOPERS',
   ).length;
 
   return {
@@ -93,7 +93,7 @@ function participationOf(sprintId: string): SprintPlanningParticipation {
 /** Sprints other than this one that already carry one of these items. */
 function conflictsFor(
   sprintId: string,
-  pbiIds: string[]
+  pbiIds: string[],
 ): Array<{ pbiId: string; sprintName: string }> {
   const db = database();
   const conflicts: Array<{ pbiId: string; sprintName: string }> = [];
@@ -166,7 +166,7 @@ export const sprintHandlers: RequestHandler[] = [
             sprint.status !== SprintStatus.CANCELLED
           );
         })
-        .map((entry) => entry.pbiId)
+        .map((entry) => entry.pbiId),
     );
 
     const available = database()
@@ -174,7 +174,7 @@ export const sprintHandlers: RequestHandler[] = [
         (item) =>
           item.teamId === teamId &&
           !claimed.has(item.id) &&
-          (item.status === ItemStatus.READY || item.status === ItemStatus.REFINED)
+          (item.status === ItemStatus.READY || item.status === ItemStatus.REFINED),
       )
       .sort((left, right) => left.rank - right.rank);
 
@@ -320,7 +320,7 @@ export const sprintHandlers: RequestHandler[] = [
       participation: participationOf(sprintId),
       conflicts: conflictsFor(
         sprintId,
-        items.map((item) => item.pbiId)
+        items.map((item) => item.pbiId),
       ),
     });
   }),
@@ -367,7 +367,7 @@ export const sprintHandlers: RequestHandler[] = [
           email: attendee.email ?? null,
           role: attendee.role,
           attended: attendee.attended,
-        }))
+        })),
       );
     }
 
@@ -409,7 +409,7 @@ export const sprintHandlers: RequestHandler[] = [
     }
 
     const body = await bodyOf<{ name: string; email?: string; role: string; attended: boolean }>(
-      request
+      request,
     );
     const name = (body.name ?? '').trim();
     if (name === '') {
@@ -480,7 +480,7 @@ export const sprintHandlers: RequestHandler[] = [
     const attendeeId = String(params.attendeeId ?? '');
     attendeeStore.set(
       sprintId,
-      (attendeeStore.get(sprintId) ?? []).filter((candidate) => candidate.id !== attendeeId)
+      (attendeeStore.get(sprintId) ?? []).filter((candidate) => candidate.id !== attendeeId),
     );
 
     return accepted({ message: 'Attendee removed' });
@@ -524,7 +524,7 @@ export const sprintHandlers: RequestHandler[] = [
         continue;
       }
       const already = db.sprintBacklogItems.some(
-        (candidate) => candidate.sprintId === sprintId && candidate.pbiId === entry.pbiId
+        (candidate) => candidate.sprintId === sprintId && candidate.pbiId === entry.pbiId,
       );
       if (!already) {
         db.sprintBacklogItems.push({
@@ -597,7 +597,7 @@ export const sprintHandlers: RequestHandler[] = [
 
     const db = database();
     db.sprintBacklogItems = db.sprintBacklogItems.filter(
-      (entry) => !(body.createdSprintBacklogItemIds ?? []).includes(entry.id)
+      (entry) => !(body.createdSprintBacklogItemIds ?? []).includes(entry.id),
     );
     db.tasks = db.tasks.filter((task) => !(body.createdTaskIds ?? []).includes(task.id));
 
@@ -712,7 +712,7 @@ export const sprintHandlers: RequestHandler[] = [
 
     for (const entry of body.items ?? []) {
       const exists = db.sprintBacklogItems.some(
-        (candidate) => candidate.sprintId === sprintId && candidate.pbiId === entry.pbiId
+        (candidate) => candidate.sprintId === sprintId && candidate.pbiId === entry.pbiId,
       );
       if (exists) {
         backlogItems.push(entry.pbiId);
@@ -772,11 +772,11 @@ function withRelations(sprint: Sprint): Sprint {
       items: sprintItems(sprint.id),
       tasks: tasksOf(sprint.id),
       sprintBacklogItems: database().sprintBacklogItems.filter(
-        (entry) => entry.sprintId === sprint.id
+        (entry) => entry.sprintId === sprint.id,
       ),
     },
     sprint.teamId,
-    currentUser()?.id ?? ''
+    currentUser()?.id ?? '',
   );
 }
 
@@ -832,7 +832,7 @@ function burndownFor(sprint: Sprint): {
 
   const steps = dates.length - 1;
   const ideal = dates.map((_, index) =>
-    roundToTenth(totalEstimated * (1 - (steps > 0 ? index / steps : 0)))
+    roundToTenth(totalEstimated * (1 - (steps > 0 ? index / steps : 0))),
   );
 
   // The last working day that has already happened, as an index into `dates`.

@@ -22,14 +22,14 @@ const FALLBACK_TEXT = {
 function safeT(
   t: WithTranslation['t'],
   key: keyof typeof FALLBACK_TEXT,
-  options?: Record<string, string>
+  options?: Record<string, string>,
 ): string {
   try {
     const i18nKey = `pageError.${key}`;
     // Cast t to a loose signature to bypass i18next's strict key types.
     const result = (t as (key: string, options?: Record<string, string>) => string)(
       i18nKey,
-      options
+      options,
     );
     return result === i18nKey
       ? FALLBACK_TEXT[key].replace(/\{(\w+)\}/g, (_, k) => options?.[k] ?? k)

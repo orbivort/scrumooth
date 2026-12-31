@@ -5,17 +5,19 @@
 // wrote them is recorded. An agreement is *retired* rather than deleted -- a working agreement that
 // silently disappears hides the fact that the team changed its mind, which is itself something the
 // team should be able to see.
+import { GATE_CODES } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import { WorkingAgreementStatus } from '../generated/prisma/client.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import {
   AuditEventTypes,
   AuditActions,
   AuditResults,
   auditResourceEvent,
 } from '../utils/auditLogger.js';
+
 import { assertTeamMembership, type TeamRoleRefusal } from './teamRoleAccess.js';
 
 /** Working agreements describe how one specific team works, so they belong to that team. */
@@ -57,7 +59,7 @@ class WorkingAgreementService {
   private async buildNameMap(rows: AgreementRow[]): Promise<Map<string, string>> {
     const authorIds = [
       ...new Set(
-        rows.flatMap((row) => [row.createdBy, row.updatedBy]).filter((id): id is string => !!id)
+        rows.flatMap((row) => [row.createdBy, row.updatedBy]).filter((id): id is string => !!id),
       ),
     ];
 
@@ -69,7 +71,7 @@ class WorkingAgreementService {
       : [];
 
     return new Map(
-      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`.trim()])
+      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`.trim()]),
     );
   }
 
@@ -139,7 +141,7 @@ class WorkingAgreementService {
       AuditActions.CREATE,
       AuditResults.SUCCESS,
       { type: 'WORKING_AGREEMENT', id: agreement.id, name: agreement.title },
-      { teamId: agreement.teamId }
+      { teamId: agreement.teamId },
     );
 
     return this.formatOne(agreement);
@@ -186,7 +188,7 @@ class WorkingAgreementService {
       AuditActions.UPDATE,
       AuditResults.SUCCESS,
       { type: 'WORKING_AGREEMENT', id: agreement.id, name: agreement.title },
-      { teamId: agreement.teamId, status: agreement.status }
+      { teamId: agreement.teamId, status: agreement.status },
     );
 
     return this.formatOne(agreement);

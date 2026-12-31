@@ -1,6 +1,7 @@
 // Data Export Controller for GDPR Article 20 Compliance
 
 import { type Request, type Response } from 'express';
+
 import { dataExportService } from '../services/dataExport.service.js';
 import {
   asyncHandler,
@@ -36,7 +37,7 @@ export const initiateExport = asyncHandler(async (req: Request, res: Response) =
       status: job.status,
       estimatedCompletionTime: estimatedCompletionTime.toISOString(),
       message: 'Data export initiated. You can check the status using the job ID.',
-    })
+    }),
   );
 });
 
@@ -85,7 +86,7 @@ export const getExportStatus = asyncHandler(async (req: Request, res: Response) 
       completedAt: job.completedAt?.toISOString() ?? null,
       expiresAt: job.expiresAt?.toISOString() ?? null,
       errorMessage: job.errorMessage,
-    })
+    }),
   );
 });
 
@@ -139,7 +140,7 @@ export const cancelExport = asyncHandler(async (req: Request, res: Response) => 
     createSuccessResponse({
       message: 'Export cancelled successfully',
       jobId,
-    })
+    }),
   );
 });
 
@@ -163,6 +164,6 @@ export const getActiveExports = asyncHandler(async (req: Request, res: Response)
         createdAt: job.createdAt.toISOString(),
       })),
       count: activeExports.length,
-    })
+    }),
   );
 });

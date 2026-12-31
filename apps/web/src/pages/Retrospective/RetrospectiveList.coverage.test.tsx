@@ -8,6 +8,8 @@
  * the status helpers are observable too.
  */
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   waitFor,
@@ -16,13 +18,12 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
-
-import { RetrospectiveList } from './RetrospectiveList';
 import { SprintStatus, RetrospectiveStatus } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as storeModule from '../../store';
 import { logger } from '../../utils/logger';
+
+import { RetrospectiveList } from './RetrospectiveList';
 
 vi.mock('./RetrospectiveList.module.css', () => ({ default: {} }));
 
@@ -123,7 +124,7 @@ describe('RetrospectiveList coverage', () => {
 
   it('should report progress on the card whose Retrospective is being created', async () => {
     vi.spyOn(apiServiceModule.apiService, 'createRetrospective').mockImplementation(
-      () => new Promise(() => {})
+      () => new Promise(() => {}),
     );
 
     renderWithProviders(<RetrospectiveList />);
@@ -134,7 +135,7 @@ describe('RetrospectiveList coverage', () => {
     fireEvent.click(screen.getByText(i18nT('retrospective:list.createConfirm')));
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('retrospective:list.creating'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('retrospective:list.creating'))).toBeInTheDocument(),
     );
   });
 

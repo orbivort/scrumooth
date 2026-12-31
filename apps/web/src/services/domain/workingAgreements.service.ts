@@ -25,7 +25,7 @@ class WorkingAgreementsService {
   }
 
   async createAgreement(
-    payload: Required<Pick<WorkingAgreementPayload, 'teamId' | 'title' | 'description'>>
+    payload: Required<Pick<WorkingAgreementPayload, 'teamId' | 'title' | 'description'>>,
   ): Promise<ApiResponse<WorkingAgreement>> {
     const { data } = await this.api.post('/facilitation/working-agreements', payload);
     return data;
@@ -33,7 +33,7 @@ class WorkingAgreementsService {
 
   async updateAgreement(
     id: string,
-    payload: WorkingAgreementPayload
+    payload: WorkingAgreementPayload,
   ): Promise<ApiResponse<WorkingAgreement>> {
     const { data } = await this.api.put(`/facilitation/working-agreements/${id}`, payload);
     return data;

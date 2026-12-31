@@ -17,11 +17,12 @@
 //
 // A group is a product-collaboration device, not a team decomposition: nothing inside a Scrum Team
 // changes, so *"no sub-teams or hierarchies"* is not infringed.
+import { GATE_CODES } from '@scrumooth/shared';
+import type { SharedDefinitionOfDone, TeamGroupDetail, TeamGroupSummary } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { ConflictError, NotFoundError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
-import { GATE_CODES } from '@scrumooth/shared';
-import type { SharedDefinitionOfDone, TeamGroupDetail, TeamGroupSummary } from '@scrumooth/shared';
 import { UserRole } from '../generated/prisma/client.js';
 import { logger } from '../utils/logger.js';
 import {
@@ -30,6 +31,7 @@ import {
   AuditResults,
   auditResourceEvent,
 } from '../utils/auditLogger.js';
+
 import { assertTeamMembership, type TeamRoleRefusal } from './teamRoleAccess.js';
 import { definitionOfDoneService, type DoDItemInput } from './dod.service.js';
 
@@ -204,7 +206,7 @@ class TeamGroupService {
       AuditActions.CREATE,
       AuditResults.SUCCESS,
       { type: 'TEAM_GROUP', id: groupId, name },
-      { createdBy: userId }
+      { createdBy: userId },
     );
 
     return this.readGroupDetail(groupId);
@@ -219,7 +221,7 @@ class TeamGroupService {
   async updateGroup(
     groupId: string,
     userId: string,
-    data: UpdateGroupInput
+    data: UpdateGroupInput,
   ): Promise<TeamGroupDetail> {
     await this.assertGroupLeadership(groupId, userId);
 
@@ -246,7 +248,7 @@ class TeamGroupService {
       AuditActions.UPDATE,
       AuditResults.SUCCESS,
       { type: 'TEAM_GROUP', id: groupId },
-      { updatedBy: userId }
+      { updatedBy: userId },
     );
 
     return this.getGroup(groupId, userId);
@@ -284,7 +286,7 @@ class TeamGroupService {
       AuditActions.DELETE,
       AuditResults.SUCCESS,
       { type: 'TEAM_GROUP', id: groupId, name: group.name },
-      { deletedBy: userId }
+      { deletedBy: userId },
     );
   }
 
@@ -301,14 +303,14 @@ class TeamGroupService {
   async updateSharedDefinitionOfDone(
     groupId: string,
     userId: string,
-    items: DoDItemInput[]
+    items: DoDItemInput[],
   ): Promise<SharedDefinitionOfDone> {
     await this.assertGroupLeadership(groupId, userId);
 
     const updated = await definitionOfDoneService.updateSharedDefinitionOfDone(
       groupId,
       items,
-      userId
+      userId,
     );
 
     auditResourceEvent(
@@ -316,7 +318,7 @@ class TeamGroupService {
       AuditActions.UPDATE,
       AuditResults.SUCCESS,
       { type: 'TEAM_GROUP_DEFINITION_OF_DONE', id: groupId },
-      { version: updated.version, itemCount: items.length, updatedBy: userId }
+      { version: updated.version, itemCount: items.length, updatedBy: userId },
     );
 
     return this.readSharedDefinitionOfDone(groupId);
@@ -338,7 +340,7 @@ class TeamGroupService {
   async joinGroup(
     teamId: string,
     userId: string,
-    input: JoinGroupInput
+    input: JoinGroupInput,
   ): Promise<TeamGroupSummary> {
     await this.assertTeamLeadership(teamId, userId);
 
@@ -356,7 +358,7 @@ class TeamGroupService {
         'errors:teamGroup.alreadyMember',
         {},
         409,
-        GATE_CODES.TEAM_GROUP_ALREADY_MEMBER
+        GATE_CODES.TEAM_GROUP_ALREADY_MEMBER,
       );
     }
 
@@ -381,7 +383,7 @@ class TeamGroupService {
         'errors:teamGroup.dodAcknowledgementRequired',
         { version: dodVersion },
         400,
-        GATE_CODES.TEAM_GROUP_DOD_ACKNOWLEDGEMENT_REQUIRED
+        GATE_CODES.TEAM_GROUP_DOD_ACKNOWLEDGEMENT_REQUIRED,
       );
     }
 
@@ -409,7 +411,7 @@ class TeamGroupService {
       AuditActions.UPDATE,
       AuditResults.SUCCESS,
       { type: 'TEAM_GROUP_MEMBERSHIP', id: teamId },
-      { groupId: group.id, groupName: group.name, adoptedDodVersion: dodVersion, joinedBy: userId }
+      { groupId: group.id, groupName: group.name, adoptedDodVersion: dodVersion, joinedBy: userId },
     );
 
     return this.formatSummary({
@@ -459,7 +461,7 @@ class TeamGroupService {
         // own language once it holds the agreement itself rather than the group's copy.
         defaultKey: item.defaultKey ?? undefined,
       })),
-      userId
+      userId,
     );
 
     await prisma.team.update({
@@ -477,7 +479,7 @@ class TeamGroupService {
       AuditActions.UPDATE,
       AuditResults.SUCCESS,
       { type: 'TEAM_GROUP_MEMBERSHIP', id: teamId },
-      { leftGroupId: team.groupId, adoptedDodVersion: shared.version, leftBy: userId }
+      { leftGroupId: team.groupId, adoptedDodVersion: shared.version, leftBy: userId },
     );
   }
 
@@ -541,7 +543,7 @@ class TeamGroupService {
   private async readGroupDetail(groupId: string): Promise<TeamGroupDetail> {
     return this.formatDetail(
       await this.loadGroupTeams(groupId),
-      await this.readSharedDefinitionOfDone(groupId)
+      await this.readSharedDefinitionOfDone(groupId),
     );
   }
 
@@ -601,7 +603,7 @@ class TeamGroupService {
         GROUP_MEMBERSHIP_REFUSAL.messageKey,
         {},
         403,
-        GROUP_MEMBERSHIP_REFUSAL.gateCode
+        GROUP_MEMBERSHIP_REFUSAL.gateCode,
       );
     }
   }
@@ -628,7 +630,7 @@ class TeamGroupService {
       GROUP_LEADERSHIP_REFUSAL.messageKey,
       {},
       403,
-      GROUP_LEADERSHIP_REFUSAL.gateCode
+      GROUP_LEADERSHIP_REFUSAL.gateCode,
     );
   }
 
@@ -654,7 +656,7 @@ class TeamGroupService {
         GROUP_LEADERSHIP_REFUSAL.messageKey,
         {},
         403,
-        GROUP_LEADERSHIP_REFUSAL.gateCode
+        GROUP_LEADERSHIP_REFUSAL.gateCode,
       );
     }
   }
@@ -671,7 +673,7 @@ class TeamGroupService {
 
   private prismaErrorCode(error: unknown): string | undefined {
     return typeof error === 'object' && error !== null && 'code' in error
-      ? String((error as { code: unknown }).code)
+      ? String(error.code)
       : undefined;
   }
 }

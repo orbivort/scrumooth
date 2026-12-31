@@ -52,11 +52,12 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 // Now import the service and other dependencies
 import { sprintConfigurationService } from '../../../services/sprintConfiguration.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 describe('SprintConfigurationService', () => {
   beforeEach(() => {
@@ -155,7 +156,7 @@ describe('SprintConfigurationService', () => {
           teamId: 'team-id',
           duration: 'TWO_WEEKS',
           year: 2024,
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -229,7 +230,7 @@ describe('SprintConfigurationService', () => {
       await expect(
         sprintConfigurationService.updateSprintConfiguration(configId, userId, {
           duration: 'FOUR_WEEKS',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -273,7 +274,7 @@ describe('SprintConfigurationService', () => {
         Promise.resolve({
           id: 'test-uuid',
           ...args.data,
-        } as any)
+        } as any),
       );
 
       const result = await sprintConfigurationService.generateSprintsForYear(userId, {
@@ -388,7 +389,7 @@ describe('SprintConfigurationService', () => {
       vi.mocked(prisma.generatedSprint.delete).mockResolvedValue(mockSprint as any);
 
       await expect(
-        sprintConfigurationService.deleteGeneratedSprint(sprintId)
+        sprintConfigurationService.deleteGeneratedSprint(sprintId),
       ).resolves.not.toThrow();
       expect(prisma.generatedSprint.delete).toHaveBeenCalledWith({
         where: { id: sprintId },
@@ -401,7 +402,7 @@ describe('SprintConfigurationService', () => {
       vi.mocked(prisma.generatedSprint.findUnique).mockResolvedValue(null as any);
 
       await expect(sprintConfigurationService.deleteGeneratedSprint(sprintId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -417,7 +418,7 @@ describe('SprintConfigurationService', () => {
       vi.mocked(prisma.generatedSprint.findUnique).mockResolvedValue(mockSprint as any);
 
       await expect(sprintConfigurationService.deleteGeneratedSprint(sprintId)).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
   });
@@ -507,7 +508,7 @@ describe('SprintConfigurationService', () => {
       await expect(
         sprintConfigurationService.updateGeneratedSprint(sprintId, userId, {
           sprintGoal: 'New goal',
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -522,7 +523,7 @@ describe('SprintConfigurationService', () => {
       await expect(
         sprintConfigurationService.updateGeneratedSprint('sprint-id', 'outsider-1', {
           sprintGoal: 'Rewritten by an outsider',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY,
@@ -539,7 +540,7 @@ describe('SprintConfigurationService', () => {
       await expect(
         sprintConfigurationService.updateGeneratedSprint('sprint-id', 'user-1', {
           sprintGoal: 'Rewritten mid-Sprint',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_GOAL_LOCKED,
@@ -560,7 +561,7 @@ describe('SprintConfigurationService', () => {
       await expect(
         sprintConfigurationService.updateGeneratedSprint('sprint-id', 'user-1', {
           sprintGoal: 'Rewritten mid-Sprint',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.SPRINT_GOAL_LOCKED,

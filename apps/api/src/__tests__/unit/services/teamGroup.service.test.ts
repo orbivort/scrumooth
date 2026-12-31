@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { teamGroupService } from '../../../services/teamGroup.service.js';
 import { definitionOfDoneService } from '../../../services/dod.service.js';
 import prisma from '../../../utils/prisma.js';
 import { logger } from '../../../utils/logger.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 vi.mock('../../../utils/prisma', () => ({
   default: {
@@ -202,7 +203,7 @@ describe('TeamGroupService', () => {
       });
       expect(definitionOfDoneService.createDefaultSharedDefinitionOfDone).toHaveBeenCalledWith(
         'new-group-id',
-        PO_ID
+        PO_ID,
       );
       expect(group.id).toBe(GROUP_ID);
     });
@@ -211,7 +212,7 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.teamGroup.findUnique).mockResolvedValue({ id: GROUP_ID } as never);
 
       await expect(
-        teamGroupService.createGroup(PO_ID, { name: 'Payments product' })
+        teamGroupService.createGroup(PO_ID, { name: 'Payments product' }),
       ).rejects.toThrow('already exists');
       expect(prisma.teamGroup.create).not.toHaveBeenCalled();
     });
@@ -220,7 +221,7 @@ describe('TeamGroupService', () => {
   describe('updateGroup', () => {
     it("refuses a member who does not lead one of the group's teams", async () => {
       await expect(
-        teamGroupService.updateGroup(GROUP_ID, DEV_ID, { name: 'Renamed' })
+        teamGroupService.updateGroup(GROUP_ID, DEV_ID, { name: 'Renamed' }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
@@ -292,7 +293,7 @@ describe('TeamGroupService', () => {
       await expect(
         teamGroupService.updateSharedDefinitionOfDone(GROUP_ID, DEV_ID, [
           { description: 'Reviewed', isActive: true, order: 0 },
-        ])
+        ]),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
@@ -308,7 +309,7 @@ describe('TeamGroupService', () => {
       expect(definitionOfDoneService.updateSharedDefinitionOfDone).toHaveBeenCalledWith(
         GROUP_ID,
         [{ description: 'Reviewed', isActive: true, order: 0 }],
-        PO_ID
+        PO_ID,
       );
     });
   });
@@ -321,7 +322,7 @@ describe('TeamGroupService', () => {
         teamGroupService.joinGroup(TEAM_ID, DEV_ID, {
           groupId: GROUP_ID,
           acknowledgedDodVersion: 3,
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.TEAM_GROUP_LEADERSHIP_ONLY,
@@ -337,7 +338,10 @@ describe('TeamGroupService', () => {
       } as never);
 
       await expect(
-        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID, acknowledgedDodVersion: 3 })
+        teamGroupService.joinGroup(TEAM_ID, PO_ID, {
+          groupId: GROUP_ID,
+          acknowledgedDodVersion: 3,
+        }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: GATE_CODES.TEAM_GROUP_ALREADY_MEMBER,
@@ -349,7 +353,10 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.team.findUnique).mockResolvedValue({ id: TEAM_ID, groupId: null } as never);
 
       await expect(
-        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID, acknowledgedDodVersion: 2 })
+        teamGroupService.joinGroup(TEAM_ID, PO_ID, {
+          groupId: GROUP_ID,
+          acknowledgedDodVersion: 2,
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.TEAM_GROUP_DOD_ACKNOWLEDGEMENT_REQUIRED,
@@ -362,7 +369,7 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.team.findUnique).mockResolvedValue({ id: TEAM_ID, groupId: null } as never);
 
       await expect(
-        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID })
+        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.TEAM_GROUP_DOD_ACKNOWLEDGEMENT_REQUIRED,
@@ -409,7 +416,7 @@ describe('TeamGroupService', () => {
           { description: 'Reviewed', category: 'review', isActive: true, order: 0 },
           { description: 'Tested', category: 'testing', isActive: true, order: 1 },
         ],
-        PO_ID
+        PO_ID,
       );
       expect(prisma.team.update).toHaveBeenCalledWith({
         where: { id: TEAM_ID },
@@ -431,7 +438,7 @@ describe('TeamGroupService', () => {
       } as never);
 
       await expect(teamGroupService.leaveGroup(TEAM_ID, PO_ID)).rejects.toThrow(
-        'does not work in a group'
+        'does not work in a group',
       );
       expect(definitionOfDoneService.adoptDefinitionOfDoneAsOwn).not.toHaveBeenCalled();
     });
@@ -464,11 +471,11 @@ describe('TeamGroupService', () => {
     it('should answer a racing duplicate name with a conflict', async () => {
       vi.mocked(prisma.teamGroup.findUnique).mockResolvedValueOnce(null as never);
       vi.mocked(prisma.teamGroup.create).mockRejectedValue(
-        Object.assign(new Error('unique'), { code: 'P2002' })
+        Object.assign(new Error('unique'), { code: 'P2002' }),
       );
 
       await expect(
-        teamGroupService.createGroup(PO_ID, { name: 'Payments product' })
+        teamGroupService.createGroup(PO_ID, { name: 'Payments product' }),
       ).rejects.toThrow('already exists');
     });
 
@@ -478,7 +485,7 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.teamGroup.create).mockRejectedValue(boom);
 
       await expect(teamGroupService.createGroup(PO_ID, { name: 'Payments product' })).rejects.toBe(
-        boom
+        boom,
       );
     });
 
@@ -487,7 +494,7 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.teamGroup.create).mockRejectedValue('boom');
 
       await expect(teamGroupService.createGroup(PO_ID, { name: 'Payments product' })).rejects.toBe(
-        'boom'
+        'boom',
       );
     });
 
@@ -496,7 +503,7 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.teamGroup.create).mockRejectedValue(null);
 
       await expect(
-        teamGroupService.createGroup(PO_ID, { name: 'Payments product' })
+        teamGroupService.createGroup(PO_ID, { name: 'Payments product' }),
       ).rejects.toBeNull();
     });
 
@@ -506,7 +513,7 @@ describe('TeamGroupService', () => {
         .mockResolvedValueOnce({ id: 'other-group' } as never);
 
       await expect(
-        teamGroupService.updateGroup(GROUP_ID, PO_ID, { name: 'Taken' })
+        teamGroupService.updateGroup(GROUP_ID, PO_ID, { name: 'Taken' }),
       ).rejects.toThrow('already exists');
       expect(prisma.teamGroup.update).not.toHaveBeenCalled();
     });
@@ -527,7 +534,7 @@ describe('TeamGroupService', () => {
         teams: [],
       } as never);
       vi.mocked(prisma.teamGroup.delete).mockRejectedValue(
-        Object.assign(new Error('fk'), { code: 'P2003' })
+        Object.assign(new Error('fk'), { code: 'P2003' }),
       );
 
       await expect(teamGroupService.deleteGroup(GROUP_ID, PO_ID)).rejects.toMatchObject({
@@ -553,7 +560,10 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.team.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID, acknowledgedDodVersion: 3 })
+        teamGroupService.joinGroup(TEAM_ID, PO_ID, {
+          groupId: GROUP_ID,
+          acknowledgedDodVersion: 3,
+        }),
       ).rejects.toMatchObject({ statusCode: 404 });
     });
 
@@ -563,7 +573,10 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.teamGroup.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID, acknowledgedDodVersion: 3 })
+        teamGroupService.joinGroup(TEAM_ID, PO_ID, {
+          groupId: GROUP_ID,
+          acknowledgedDodVersion: 3,
+        }),
       ).rejects.toMatchObject({ statusCode: 404 });
     });
 
@@ -585,10 +598,10 @@ describe('TeamGroupService', () => {
 
       expect(definitionOfDoneService.createDefaultSharedDefinitionOfDone).toHaveBeenCalledWith(
         GROUP_ID,
-        PO_ID
+        PO_ID,
       );
       expect(prisma.team.update).toHaveBeenCalledWith(
-        expect.objectContaining({ data: expect.objectContaining({ groupDodVersionAtJoin: 7 }) })
+        expect.objectContaining({ data: expect.objectContaining({ groupDodVersionAtJoin: 7 }) }),
       );
       expect(summary.teamCount).toBe(3);
     });
@@ -597,11 +610,14 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.teamMember.findFirst).mockResolvedValue({ role: 'PRODUCT_OWNER' } as never);
       vi.mocked(prisma.team.findUnique).mockResolvedValue({ id: TEAM_ID, groupId: null } as never);
       vi.mocked(prisma.team.update).mockRejectedValue(
-        Object.assign(new Error('fk'), { code: 'P2003' })
+        Object.assign(new Error('fk'), { code: 'P2003' }),
       );
 
       await expect(
-        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID, acknowledgedDodVersion: 3 })
+        teamGroupService.joinGroup(TEAM_ID, PO_ID, {
+          groupId: GROUP_ID,
+          acknowledgedDodVersion: 3,
+        }),
       ).rejects.toMatchObject({ statusCode: 404 });
     });
 
@@ -612,7 +628,10 @@ describe('TeamGroupService', () => {
       vi.mocked(prisma.team.update).mockRejectedValue(boom);
 
       await expect(
-        teamGroupService.joinGroup(TEAM_ID, PO_ID, { groupId: GROUP_ID, acknowledgedDodVersion: 3 })
+        teamGroupService.joinGroup(TEAM_ID, PO_ID, {
+          groupId: GROUP_ID,
+          acknowledgedDodVersion: 3,
+        }),
       ).rejects.toBe(boom);
     });
 
@@ -660,7 +679,7 @@ describe('TeamGroupService', () => {
             defaultKey: undefined,
           },
         ],
-        PO_ID
+        PO_ID,
       );
     });
 

@@ -207,7 +207,7 @@ export const SprintReview: React.FC = () => {
       { id: 'feedback', label: t('tabs.feedback') },
       { id: 'adjustments', label: t('tabs.backlogAdjustments') },
     ],
-    [t]
+    [t],
   );
 
   const [sprintId, setSprintId] = useState<string | undefined>(urlSprintId);
@@ -360,7 +360,7 @@ export const SprintReview: React.FC = () => {
   const increments = useMemo(() => {
     const all = incrementsData?.data ?? [];
     const deliveredOrVerified = all.filter(
-      (inc) => inc.status === IncrementStatus.DELIVERED || inc.status === IncrementStatus.VERIFIED
+      (inc) => inc.status === IncrementStatus.DELIVERED || inc.status === IncrementStatus.VERIFIED,
     );
     return deliveredOrVerified.length > 0 ? deliveredOrVerified : all;
   }, [incrementsData]);
@@ -414,7 +414,7 @@ export const SprintReview: React.FC = () => {
     const pbis = sprintBacklogItems?.data ?? [];
     const committedStoryPoints = pbis.reduce(
       (sum: number, pbi: ProductBacklogItem) => sum + (pbi.storyPoints ?? 0),
-      0
+      0,
     );
     const completedStoryPoints = pbis
       .filter((pbi: ProductBacklogItem) => pbi.status === 'DONE')
@@ -531,7 +531,7 @@ export const SprintReview: React.FC = () => {
         queryKey: queryKeys.sprintReview.byTeamAndSprint(teamId, sprintId),
       });
       const previousReviews = queryClient.getQueryData(
-        queryKeys.sprintReview.byTeamAndSprint(teamId, sprintId)
+        queryKeys.sprintReview.byTeamAndSprint(teamId, sprintId),
       );
 
       if (updates.status === 'completed') {
@@ -545,10 +545,10 @@ export const SprintReview: React.FC = () => {
           return {
             ...old,
             data: old.data.map((r: SprintReviewType) =>
-              r.id === review?.id ? { ...r, ...updates } : r
+              r.id === review?.id ? { ...r, ...updates } : r,
             ),
           };
-        }
+        },
       );
 
       return { previousReviews };
@@ -568,7 +568,7 @@ export const SprintReview: React.FC = () => {
       if (context?.previousReviews) {
         queryClient.setQueryData(
           queryKeys.sprintReview.byTeamAndSprint(teamId, sprintId),
-          context.previousReviews
+          context.previousReviews,
         );
       }
     },
@@ -658,7 +658,7 @@ export const SprintReview: React.FC = () => {
     if (!validateAdjustmentForm()) return;
 
     const newAdjustment: Partial<BacklogAdjustment> = {
-      action: adjustmentForm.action as BacklogAdjustment['action'],
+      action: adjustmentForm.action,
       description: adjustmentForm.description,
       reason: adjustmentForm.reason,
       implemented: false,
@@ -691,7 +691,7 @@ export const SprintReview: React.FC = () => {
           setShowAdjustmentForm(false);
           setAdjustmentForm(initialAdjustmentForm);
         },
-      }
+      },
     );
   }, [validateAdjustmentForm, adjustmentForm, review?.backlogAdjustments, updateReviewMutation]);
 
@@ -749,10 +749,10 @@ export const SprintReview: React.FC = () => {
     }
 
     const markedMemberNames = new Set(
-      attendeesList.map((a: ReviewAttendee) => a.name.toLowerCase())
+      attendeesList.map((a: ReviewAttendee) => a.name.toLowerCase()),
     );
     const markedMemberEmails = new Set(
-      attendeesList.map((a: ReviewAttendee) => a.email?.toLowerCase()).filter(Boolean)
+      attendeesList.map((a: ReviewAttendee) => a.email?.toLowerCase()).filter(Boolean),
     );
 
     const unmarkedTeamMembers = teamMembers.filter((member) => {
@@ -774,7 +774,7 @@ export const SprintReview: React.FC = () => {
         t('completeReview.confirmationModal.validationTeamMembers', {
           names: unmarkedNames,
           remaining,
-        })
+        }),
       );
     }
 
@@ -872,7 +872,7 @@ export const SprintReview: React.FC = () => {
           break;
       }
     },
-    [activeSection]
+    [activeSection],
   );
 
   const isLoading = isLoadingSprint || isLoadingReviews;
@@ -968,7 +968,7 @@ export const SprintReview: React.FC = () => {
                                   | 'sprintStatus.ACTIVE'
                                   | 'sprintStatus.COMPLETED'
                                   | 'sprintStatus.PLANNED'
-                                  | 'sprintStatus.CANCELLED'
+                                  | 'sprintStatus.CANCELLED',
                               )}
                             </span>
                             <span className={styles['sprint-name']}>{s.name}</span>
@@ -1298,15 +1298,15 @@ export const SprintReview: React.FC = () => {
             )}
 
             <AttendeesSection
-              entityId={review.id || ''}
-              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- sprintId is guaranteed to be defined after the guard at line 653
-              sprintId={sprintId!}
+              entityId={review.id}
+
+              sprintId={sprintId}
               attendees={review.attendees}
               teamMembers={teamMembers}
               isCompleted={isReviewCompleted}
               apiConfig={{
                 addAttendee: (data: AttendeeFormData) =>
-                  apiService.addAttendee(review.id || '', {
+                  apiService.addAttendee(review.id, {
                     userId: data.userId ?? null,
                     name: data.name,
                     email: data.email,
@@ -1436,7 +1436,7 @@ export const SprintReview: React.FC = () => {
                           <span className={styles['stat-value']}>
                             {activeIncrementPbis.reduce(
                               (sum, pbi) => sum + (pbi.storyPoints ?? 0),
-                              0
+                              0,
                             )}
                           </span>
                         </div>

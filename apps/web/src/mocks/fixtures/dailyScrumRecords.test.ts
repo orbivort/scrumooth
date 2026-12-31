@@ -84,7 +84,7 @@ describe('the Daily Scrum history', () => {
   it('describes each Sprint with fixed dates', () => {
     for (const window of SPRINT_WINDOWS) {
       const sprint = DAILY_SCRUM_RECORD_SPRINTS.find(
-        (candidate) => candidate.id === sprintId(window.teamKey, window.number)
+        (candidate) => candidate.id === sprintId(window.teamKey, window.number),
       );
 
       expect(sprint?.name).toBe(window.name);
@@ -106,7 +106,7 @@ describe('the Daily Scrum history', () => {
     for (const window of SPRINT_WINDOWS) {
       const sprint = sprintId(window.teamKey, window.number);
       const recorded = DAILY_SCRUM_RECORDS.filter((record) => record.sprintId === sprint).map(
-        (record) => record.scrumDate
+        (record) => record.scrumDate,
       );
       // The Sprint's working days, cut off at the demo's frozen day.
       const lastRecorded = window.lastDay < FROZEN_DATE ? window.lastDay : FROZEN_DATE;
@@ -138,7 +138,7 @@ describe('the Daily Scrum history', () => {
       const sprint = sprintId(window.teamKey, window.number);
 
       for (const record of DAILY_SCRUM_RECORDS.filter(
-        (candidate) => candidate.sprintId === sprint
+        (candidate) => candidate.sprintId === sprint,
       )) {
         expect(record.scrumDate >= window.firstDay, record.scrumDate).toBe(true);
         expect(record.scrumDate <= window.lastDay, record.scrumDate).toBe(true);
@@ -167,11 +167,11 @@ describe('the Daily Scrum history', () => {
   it('freezes the Sprint Goal the Developers inspected onto every record', () => {
     for (const window of SPRINT_WINDOWS) {
       const goal = DAILY_SCRUM_RECORD_SPRINTS.find(
-        (sprint) => sprint.id === sprintId(window.teamKey, window.number)
+        (sprint) => sprint.id === sprintId(window.teamKey, window.number),
       )?.sprintGoal;
 
       for (const record of DAILY_SCRUM_RECORDS.filter(
-        (candidate) => candidate.sprintId === sprintId(window.teamKey, window.number)
+        (candidate) => candidate.sprintId === sprintId(window.teamKey, window.number),
       )) {
         expect(record.sprintGoal).toBe(goal);
         expect(record.focusMode, record.scrumDate).toBeTruthy();
@@ -186,7 +186,7 @@ describe('the Daily Scrum history', () => {
     const teamOf = (sprint: string): string =>
       teamId(
         SPRINT_WINDOWS.find((window) => sprintId(window.teamKey, window.number) === sprint)
-          ?.teamKey ?? 'cindra'
+          ?.teamKey ?? 'cindra',
       );
 
     for (const record of DAILY_SCRUM_RECORDS) {
@@ -198,7 +198,7 @@ describe('the Daily Scrum history', () => {
       expect(record.participants.length, record.scrumDate).toBeGreaterThan(0);
       expect(
         record.participants.filter((participant) => developers.has(participant.userId)).length,
-        record.scrumDate
+        record.scrumDate,
       ).toBeGreaterThan(0);
 
       for (const participant of record.participants) {
@@ -218,9 +218,9 @@ describe('the Daily Scrum history', () => {
       const members = seededMembersOf(
         teamId(
           SPRINT_WINDOWS.find(
-            (window) => sprintId(window.teamKey, window.number) === record.sprintId
-          )?.teamKey ?? 'cindra'
-        )
+            (window) => sprintId(window.teamKey, window.number) === record.sprintId,
+          )?.teamKey ?? 'cindra',
+        ),
       );
 
       return record.participants.length < members.length;
@@ -250,7 +250,7 @@ describe('the Daily Scrum history', () => {
     expect(dailyScrumRecordOn(sprint, '2026-09-26')).toBeUndefined();
     // The other team's Sprint is a different record set, not the same dates.
     expect(dailyScrumRecordOn(sprintId('pell', 10), FROZEN_DATE)?.sprintId).toBe(
-      sprintId('pell', 10)
+      sprintId('pell', 10),
     );
   });
 });

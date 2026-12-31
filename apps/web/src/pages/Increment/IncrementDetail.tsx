@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { formatLocaleDate } from '@scrumooth/shared';
 
 import { apiService } from '../../services';
-import { IncrementStatus, DeliveryMethod, type DoDChecklistVerification } from '../../types';
+import { IncrementStatus, DeliveryMethod } from '../../types';
 import { useModalFocus } from '../../hooks/useModalFocus';
 import { useToast } from '../../hooks/useToast';
 import { queryKeys } from '../../hooks/queryKeys';
@@ -43,7 +43,7 @@ export const IncrementDetail: React.FC = () => {
   const { toasts, success, error: showError, removeToast } = useToast();
   const [showDeliverModal, setShowDeliverModal] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>(
-    DeliveryMethod.SPRINT_REVIEW
+    DeliveryMethod.SPRINT_REVIEW,
   );
   const [deliveryNotes, setDeliveryNotes] = useState('');
   const [confirmDelivery, setConfirmDelivery] = useState(false);
@@ -111,7 +111,7 @@ export const IncrementDetail: React.FC = () => {
   const verificationStats = useMemo(() => {
     if (!increment?.dodVerifications)
       return { total: 0, verified: 0, percentage: 0, byCategory: {}, byPbi: {} };
-    const verifications = increment.dodVerifications as DoDChecklistVerification[];
+    const verifications = increment.dodVerifications;
     const total = verifications.length;
     const verified = verifications.filter((v) => v.isVerified).length;
     const percentage = total > 0 ? Math.round((verified / total) * 100) : 0;

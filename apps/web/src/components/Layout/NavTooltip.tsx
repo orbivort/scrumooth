@@ -52,6 +52,6 @@ export const NavTooltip: React.FC<NavTooltipProps> = ({ label, sectionLabel, anc
       <span className={styles.label}>{label}</span>
       {sectionLabel && <span className={styles.section}>{sectionLabel}</span>}
     </div>,
-    document.body
+    document.body,
   );
 };

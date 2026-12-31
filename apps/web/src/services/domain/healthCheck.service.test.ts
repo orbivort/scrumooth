@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { healthCheckService } from './healthCheck.service';
-import { coreApiService } from '../core/api.core';
 import { ScrumValue, HealthCheckStatus } from '@scrumooth/shared';
+
+import { coreApiService } from '../core/api.core';
+
+import { healthCheckService } from './healthCheck.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -110,7 +112,7 @@ describe('HealthCheckService', () => {
       vi.mocked(mockApi.post).mockRejectedValue(new Error('Server error'));
 
       await expect(healthCheckService.submitResponses('hc-1', responses)).rejects.toThrow(
-        'Server error'
+        'Server error',
       );
     });
   });

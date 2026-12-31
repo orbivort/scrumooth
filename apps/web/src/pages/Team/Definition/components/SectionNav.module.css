@@ -132,7 +132,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .link[aria-current='true'] {
     border-bottom-width: var(--border-width-4);
   }

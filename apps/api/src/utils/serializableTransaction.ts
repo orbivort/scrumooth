@@ -10,9 +10,10 @@
 // The abort is expected, not exceptional: it is the mechanism working. So it is retried with a
 // short jittered backoff and logged at `warn` with the attempt number only -- never with the
 // payload, which for these callers would mean a member's email address.
+import { Prisma } from '../generated/prisma/client.js';
+
 import prisma from './prisma.js';
 import { logger } from './logger.js';
-import { Prisma } from '../generated/prisma/client.js';
 
 /** How many times a serialization conflict is re-attempted before it is reported as a failure. */
 const MAX_ATTEMPTS = 3;
@@ -94,7 +95,7 @@ const isSerializationConflict = (error: unknown): boolean => {
  * decision, not a conflict.
  */
 export async function withSerializableTransaction<T>(
-  operation: (tx: TransactionClient) => Promise<T>
+  operation: (tx: TransactionClient) => Promise<T>,
 ): Promise<T> {
   let attempt = 0;
 

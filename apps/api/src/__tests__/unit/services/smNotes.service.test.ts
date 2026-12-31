@@ -32,7 +32,7 @@ vi.mock('../../../utils/prisma', () => {
   client.$transaction.mockImplementation((arg: unknown) =>
     typeof arg === 'function'
       ? (arg as (tx: unknown) => Promise<unknown>)(client)
-      : Promise.all(arg as unknown[])
+      : Promise.all(arg as unknown[]),
   );
 
   return { default: client };
@@ -50,11 +50,12 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
+import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
+
 import { smNotesService } from '../../../services/smNotes.service.js';
 import prisma from '../../../utils/prisma.js';
 import { auditResourceEvent } from '../../../utils/auditLogger.js';
 import { NotFoundError } from '../../../utils/errors.js';
-import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
 
 const callerIsScrumMaster = () =>
   vi.mocked(prisma.teamMember.findUnique).mockResolvedValue({ role: 'SCRUM_MASTER' } as any);
@@ -138,7 +139,7 @@ describe('SM Notes Service', () => {
       const result = await smNotesService.updateSprintNotes(sprintId, notes, 'user-1');
 
       expect(prisma.smNotesRevision.create).toHaveBeenCalledWith(
-        expect.objectContaining({ data: expect.objectContaining({ revision: 4 }) })
+        expect.objectContaining({ data: expect.objectContaining({ revision: 4 }) }),
       );
       expect(result.revision).toBe(4);
     });
@@ -174,7 +175,7 @@ describe('SM Notes Service', () => {
         'UPDATE',
         'SUCCESS',
         { type: 'SPRINT_SM_NOTES', id: sprintId },
-        expect.objectContaining({ teamId: 'team-1', noteLength: notes.length, revision: 1 })
+        expect.objectContaining({ teamId: 'team-1', noteLength: notes.length, revision: 1 }),
       );
       expect(JSON.stringify(vi.mocked(auditResourceEvent).mock.calls)).not.toContain(notes);
     });
@@ -183,7 +184,7 @@ describe('SM Notes Service', () => {
       callerIsDeveloper();
 
       await expect(
-        smNotesService.updateSprintNotes(sprintId, notes, 'user-2')
+        smNotesService.updateSprintNotes(sprintId, notes, 'user-2'),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_SM_NOTES_SM_ONLY });
       expect(prisma.sprint.update).not.toHaveBeenCalled();
       expect(prisma.smNotesRevision.create).not.toHaveBeenCalled();
@@ -193,13 +194,13 @@ describe('SM Notes Service', () => {
       noMembership();
 
       await expect(
-        smNotesService.updateSprintNotes(sprintId, notes, 'outsider')
+        smNotesService.updateSprintNotes(sprintId, notes, 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_SM_NOTES_SM_ONLY });
     });
 
     it('should refuse notes from a caller with no identity', async () => {
       await expect(
-        smNotesService.updateSprintNotes(sprintId, notes, undefined)
+        smNotesService.updateSprintNotes(sprintId, notes, undefined),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_SM_NOTES_SM_ONLY });
       expect(prisma.sprint.findUnique).not.toHaveBeenCalled();
     });
@@ -208,7 +209,7 @@ describe('SM Notes Service', () => {
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue(null as any);
 
       await expect(smNotesService.updateSprintNotes(sprintId, notes, 'user-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(prisma.sprint.update).not.toHaveBeenCalled();
     });
@@ -232,7 +233,7 @@ describe('SM Notes Service', () => {
       vi.mocked(prisma.sprint.update).mockRejectedValue(new Error('db failure'));
 
       await expect(smNotesService.updateSprintNotes(sprintId, notes, 'user-1')).rejects.toThrow(
-        'db failure'
+        'db failure',
       );
       expect(prisma.$transaction).toHaveBeenCalledTimes(1);
     });
@@ -270,7 +271,7 @@ describe('SM Notes Service', () => {
             entityType: SmNotesEntityType.SPRINT_REVIEW,
             revision: 1,
           }),
-        })
+        }),
       );
       expect(result).toMatchObject({ id: reviewId, smNotes: notes, revision: 1 });
     });
@@ -279,14 +280,14 @@ describe('SM Notes Service', () => {
       callerIsDeveloper();
 
       await expect(
-        smNotesService.updateSprintReviewNotes(reviewId, notes, 'user-2')
+        smNotesService.updateSprintReviewNotes(reviewId, notes, 'user-2'),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_REVIEW_SM_NOTES_SM_ONLY });
       expect(prisma.sprintReview.update).not.toHaveBeenCalled();
     });
 
     it('should refuse notes from a caller with no identity', async () => {
       await expect(
-        smNotesService.updateSprintReviewNotes(reviewId, notes, undefined)
+        smNotesService.updateSprintReviewNotes(reviewId, notes, undefined),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_REVIEW_SM_NOTES_SM_ONLY });
       expect(prisma.sprintReview.findUnique).not.toHaveBeenCalled();
     });
@@ -295,7 +296,7 @@ describe('SM Notes Service', () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        smNotesService.updateSprintReviewNotes(reviewId, notes, 'user-1')
+        smNotesService.updateSprintReviewNotes(reviewId, notes, 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -337,14 +338,14 @@ describe('SM Notes Service', () => {
         'UPDATE',
         'SUCCESS',
         { type: 'SPRINT_RETROSPECTIVE_SM_NOTES', id: retroId },
-        expect.objectContaining({ teamId: 'team-1', noteLength: notes.length })
+        expect.objectContaining({ teamId: 'team-1', noteLength: notes.length }),
       );
       expect(JSON.stringify(vi.mocked(auditResourceEvent).mock.calls)).not.toContain(notes);
     });
 
     it('should refuse notes from a caller with no identity', async () => {
       await expect(
-        smNotesService.updateRetrospectiveNotes(retroId, notes, undefined)
+        smNotesService.updateRetrospectiveNotes(retroId, notes, undefined),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY });
     });
 
@@ -352,7 +353,7 @@ describe('SM Notes Service', () => {
       callerIsDeveloper();
 
       await expect(
-        smNotesService.updateRetrospectiveNotes(retroId, notes, 'user-2')
+        smNotesService.updateRetrospectiveNotes(retroId, notes, 'user-2'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY });
       expect(prisma.sprintRetrospective.update).not.toHaveBeenCalled();
     });
@@ -361,7 +362,7 @@ describe('SM Notes Service', () => {
       noMembership();
 
       await expect(
-        smNotesService.updateRetrospectiveNotes(retroId, notes, 'user-2')
+        smNotesService.updateRetrospectiveNotes(retroId, notes, 'user-2'),
       ).rejects.toMatchObject({ code: GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY });
     });
 
@@ -369,7 +370,7 @@ describe('SM Notes Service', () => {
       vi.mocked(prisma.sprintRetrospective.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        smNotesService.updateRetrospectiveNotes(retroId, notes, 'user-1')
+        smNotesService.updateRetrospectiveNotes(retroId, notes, 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -410,7 +411,7 @@ describe('SM Notes Service', () => {
       const page = await smNotesService.getRevisions(
         SmNotesEntityType.SPRINT,
         'sprint-1',
-        'user-1'
+        'user-1',
       );
 
       expect(prisma.smNotesRevision.findMany).toHaveBeenCalledWith({
@@ -436,7 +437,7 @@ describe('SM Notes Service', () => {
       });
 
       expect(prisma.smNotesRevision.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({ take: 100, skip: 0 })
+        expect.objectContaining({ take: 100, skip: 0 }),
       );
     });
 
@@ -444,14 +445,14 @@ describe('SM Notes Service', () => {
       callerIsDeveloper();
 
       await expect(
-        smNotesService.getRevisions(SmNotesEntityType.SPRINT, 'sprint-1', 'user-2')
+        smNotesService.getRevisions(SmNotesEntityType.SPRINT, 'sprint-1', 'user-2'),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_SM_NOTES_SM_ONLY });
       expect(prisma.smNotesRevision.findMany).not.toHaveBeenCalled();
     });
 
     it('should refuse the history to a caller with no identity', async () => {
       await expect(
-        smNotesService.getRevisions(SmNotesEntityType.SPRINT, 'sprint-1', undefined)
+        smNotesService.getRevisions(SmNotesEntityType.SPRINT, 'sprint-1', undefined),
       ).rejects.toMatchObject({ code: GATE_CODES.SPRINT_SM_NOTES_SM_ONLY });
     });
 
@@ -459,7 +460,7 @@ describe('SM Notes Service', () => {
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        smNotesService.getRevisions(SmNotesEntityType.SPRINT, 'missing', 'user-1')
+        smNotesService.getRevisions(SmNotesEntityType.SPRINT, 'missing', 'user-1'),
       ).rejects.toThrow(NotFoundError);
     });
   });

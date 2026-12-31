@@ -20,10 +20,10 @@ export class RetrospectivesPage extends BasePage {
     this.retroList = page.locator('[class*="retro-list"], [class*="retrospectives-list"]');
     this.retroCard = page.locator('[class*="retro-card"], [class*="retrospective-item"]');
     this.createModal = page.locator(
-      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))'
+      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))',
     );
     this.actionItemModal = page.locator(
-      '[class*="action-item-modal"], [class*="modal"]:has(h2:has-text("Action"))'
+      '[class*="action-item-modal"], [class*="modal"]:has(h2:has-text("Action"))',
     );
     this.emptyState = page.locator('[class*="empty-state"]').first();
     this.searchInput = page.locator('input[type="search"], input[placeholder*="search" i]');

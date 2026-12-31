@@ -1,12 +1,13 @@
 import React from 'react';
-import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll, beforeEach } from 'vitest';
 
-import { PbiPreviewModal, type PbiPreviewModalProps } from './PbiPreviewModal';
+import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { ItemStatus, MoSCoWPriority, TaskStatus, type ProductBacklogItem } from '../../../../types';
 import { apiService, definitionService } from '../../../../services';
+
+import { PbiPreviewModal, type PbiPreviewModalProps } from './PbiPreviewModal';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -67,7 +68,10 @@ describe('PbiPreviewModal', () => {
 
   it('should render the translated status label (not a raw i18n key)', () => {
     renderWithProviders(
-      <PbiPreviewModal {...defaultProps} item={createMockPBI({ status: ItemStatus.IN_PROGRESS })} />
+      <PbiPreviewModal
+        {...defaultProps}
+        item={createMockPBI({ status: ItemStatus.IN_PROGRESS })}
+      />,
     );
 
     // "In Progress" is the backlog-namespace translation for status.inProgress.
@@ -83,7 +87,7 @@ describe('PbiPreviewModal', () => {
 
   it('should render a "done" notice for an already-done PBI', () => {
     renderWithProviders(
-      <PbiPreviewModal {...defaultProps} item={createMockPBI({ status: ItemStatus.DONE })} />
+      <PbiPreviewModal {...defaultProps} item={createMockPBI({ status: ItemStatus.DONE })} />,
     );
 
     expect(screen.getByText(/already been marked as done/i)).toBeInTheDocument();
@@ -99,7 +103,7 @@ describe('PbiPreviewModal', () => {
 
   it('should not render the mark-done action for a PBI that is not ready to be done', () => {
     renderWithProviders(
-      <PbiPreviewModal {...defaultProps} item={createMockPBI({ status: ItemStatus.NEW })} />
+      <PbiPreviewModal {...defaultProps} item={createMockPBI({ status: ItemStatus.NEW })} />,
     );
 
     expect(screen.queryByRole('button', { name: /Mark PBI as done/i })).not.toBeInTheDocument();
@@ -116,7 +120,7 @@ describe('PbiPreviewModal', () => {
       expect(screen.getByText(/Not all child tasks are done yet/i)).toBeInTheDocument();
     });
     expect(
-      screen.queryByRole('button', { name: /Open the Definition of Done check/i })
+      screen.queryByRole('button', { name: /Open the Definition of Done check/i }),
     ).not.toBeInTheDocument();
   });
 
@@ -162,7 +166,7 @@ describe('PbiPreviewModal', () => {
     const user = userEvent.setup();
 
     renderWithProviders(
-      <PbiPreviewModal {...defaultProps} onClose={onClose} onMarkedDone={onMarkedDone} />
+      <PbiPreviewModal {...defaultProps} onClose={onClose} onMarkedDone={onMarkedDone} />,
     );
 
     // The mark-done action appears once the child-task check completes.
@@ -368,7 +372,7 @@ describe('PbiPreviewModal - mark-as-done edge cases', () => {
     renderWithProviders(<PbiPreviewModal {...defaultProps} />);
 
     await user.click(
-      await screen.findByRole('button', { name: /Open the Definition of Done check/i })
+      await screen.findByRole('button', { name: /Open the Definition of Done check/i }),
     );
 
     const checkbox = await screen.findByRole('checkbox');

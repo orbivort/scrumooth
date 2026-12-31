@@ -127,7 +127,7 @@ export const SprintRetrospective: React.FC = () => {
   const { locale } = useI18nStore();
 
   const [activeCategory, setActiveCategory] = useState<RetrospectiveCategory>(
-    RetrospectiveCategory.WENT_WELL
+    RetrospectiveCategory.WENT_WELL,
   );
 
   const [uiState, setUiState] = useState({
@@ -260,14 +260,14 @@ export const SprintRetrospective: React.FC = () => {
         logger.error('Error', undefined, { error });
       }
     },
-    [showNotification, t]
+    [showNotification, t],
   );
 
   const handleSuccess = useCallback(
     (message: string) => {
       showNotification('success', message);
     },
-    [showNotification]
+    [showNotification],
   );
 
   const { data: teamData, isLoading: isLoadingTeam } = useQuery({
@@ -393,7 +393,7 @@ export const SprintRetrospective: React.FC = () => {
               }),
             },
           };
-        }
+        },
       );
 
       return { previousData };
@@ -443,7 +443,7 @@ export const SprintRetrospective: React.FC = () => {
               }),
             },
           };
-        }
+        },
       );
 
       return { previousData };
@@ -617,7 +617,7 @@ export const SprintRetrospective: React.FC = () => {
           return undefined;
       }
     },
-    [t]
+    [t],
   );
 
   const validateActionForm = useCallback((): boolean => {
@@ -770,7 +770,7 @@ export const SprintRetrospective: React.FC = () => {
       retrospective?.items,
       user?.id,
       t,
-    ]
+    ],
   );
 
   const handleDeleteItem = useCallback(
@@ -783,7 +783,7 @@ export const SprintRetrospective: React.FC = () => {
 
       setDeleteConfirmation({ show: true, itemId, itemContent });
     },
-    [deleteItemMutation, showNotification, retrospective?.id, t]
+    [deleteItemMutation, showNotification, retrospective?.id, t],
   );
 
   const confirmDeleteItem = useCallback(() => {
@@ -931,7 +931,7 @@ export const SprintRetrospective: React.FC = () => {
 
       setDeleteActionConfirmation({ show: true, actionItemId, actionItemTitle });
     },
-    [deleteActionMutation, showNotification, retrospective?.id, t]
+    [deleteActionMutation, showNotification, retrospective?.id, t],
   );
 
   const confirmDeleteActionItem = useCallback(() => {
@@ -978,7 +978,7 @@ export const SprintRetrospective: React.FC = () => {
 
     const markedMemberNames = new Set(attendees.map((a: RetroAttendee) => a.name.toLowerCase()));
     const markedMemberEmails = new Set(
-      attendees.map((a: RetroAttendee) => a.email?.toLowerCase()).filter(Boolean)
+      attendees.map((a: RetroAttendee) => a.email?.toLowerCase()).filter(Boolean),
     );
 
     const unmarkedTeamMembers = teamMembers.filter((member) => {
@@ -1313,7 +1313,7 @@ export const SprintRetrospective: React.FC = () => {
                           | 'sprintStatus.ACTIVE'
                           | 'sprintStatus.COMPLETED'
                           | 'sprintStatus.PLANNED'
-                          | 'sprintStatus.CANCELLED'
+                          | 'sprintStatus.CANCELLED',
                       )}
                     </span>
                   </div>
@@ -1397,7 +1397,7 @@ export const SprintRetrospective: React.FC = () => {
                       <span className={styles['info-card-sub']}>
                         {(() => {
                           const taskCompletionParts = calculateTaskCompletion(sprint.tasks).split(
-                            '/'
+                            '/',
                           );
                           const completedTasks = taskCompletionParts[0] ?? '0';
                           const totalTasks = taskCompletionParts[1] ?? '0';
@@ -1497,7 +1497,7 @@ export const SprintRetrospective: React.FC = () => {
               {Object.values(RetrospectiveCategory).map((category) => {
                 const config = getCategoryConfig(category);
                 const items = retrospective.items.filter(
-                  (item: RetrospectiveItem) => item.category === category
+                  (item: RetrospectiveItem) => item.category === category,
                 );
 
                 return (
@@ -1738,7 +1738,7 @@ export const SprintRetrospective: React.FC = () => {
                                 data-status={actionItem.status}
                               >
                                 {t(
-                                  `actionItems.status.${actionItem.status.toUpperCase()}` as never
+                                  `actionItems.status.${actionItem.status.toUpperCase()}` as never,
                                 )}
                               </span>
                             ) : (
@@ -1993,8 +1993,8 @@ export const SprintRetrospective: React.FC = () => {
 
             <AttendeesSection
               entityId={retrospective.id}
-              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- sprintId is guaranteed to be defined after the guard at line 969
-              sprintId={sprintId!}
+
+              sprintId={sprintId}
               attendees={retrospective.attendees}
               teamMembers={teamMembers}
               isCompleted={retrospective.status === RetrospectiveStatus.COMPLETED}

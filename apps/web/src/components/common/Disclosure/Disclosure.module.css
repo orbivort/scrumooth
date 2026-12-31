@@ -182,7 +182,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .trigger {
     border-width: var(--border-width-2);
   }

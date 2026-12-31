@@ -1,7 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
-import prisma from '../../utils/prisma.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -24,6 +22,9 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
 
 describe('E2E: Retrospective Management', () => {
   const testEmails: string[] = [];
@@ -55,7 +56,7 @@ describe('E2E: Retrospective Management', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Retro Team ${uniqueTestId()}`;
@@ -74,7 +75,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -126,7 +127,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -168,7 +169,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -191,7 +192,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -215,7 +216,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -246,7 +247,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -296,7 +297,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -347,7 +348,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -381,7 +382,7 @@ describe('E2E: Retrospective Management', () => {
         `Sprint ${uniqueTestId()}`,
         SPRINT_STATUSES.COMPLETED,
         new Date(now - 28 * day),
-        new Date(now - 14 * day)
+        new Date(now - 14 * day),
       );
 
       // The Sprint Review is the second-to-last event, so it must be completed before the
@@ -393,7 +394,7 @@ describe('E2E: Retrospective Management', () => {
         increment.id,
         user.id,
         undefined,
-        'completed'
+        'completed',
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id, 'IN_PROGRESS');
@@ -427,7 +428,7 @@ describe('E2E: Retrospective Management', () => {
         `Sprint ${uniqueTestId()}`,
         SPRINT_STATUSES.COMPLETED,
         new Date(now - 28 * day),
-        new Date(now - 14 * day)
+        new Date(now - 14 * day),
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id, 'IN_PROGRESS');
@@ -477,7 +478,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -508,7 +509,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -541,7 +542,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -572,14 +573,14 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
         const item = await createTestRetrospectiveItemInDb(
           retro.id,
           'WENT_WELL',
-          'Item to vote for'
+          'Item to vote for',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -603,7 +604,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -613,7 +614,7 @@ describe('E2E: Retrospective Management', () => {
 
         const response = await request(app)
           .post(
-            `/api/v1/retrospectives/${retro.id}/items/00000000-0000-0000-0000-000000000000/vote`
+            `/api/v1/retrospectives/${retro.id}/items/00000000-0000-0000-0000-000000000000/vote`,
           )
           .set('Cookie', cookies)
           .set(CSRF_CONSTANTS.HEADER_NAME, csrfToken)
@@ -632,7 +633,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -665,14 +666,14 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
         const item = await createTestRetrospectiveItemInDb(
           retro.id,
           'WENT_WELL',
-          'Original content'
+          'Original content',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -701,7 +702,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -736,7 +737,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -768,7 +769,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -800,7 +801,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -828,7 +829,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -858,7 +859,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -866,7 +867,7 @@ describe('E2E: Retrospective Management', () => {
           retro.id,
           user.id,
           'Test',
-          'IN_PROGRESS'
+          'IN_PROGRESS',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -895,7 +896,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -929,7 +930,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -957,7 +958,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -989,7 +990,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -1020,7 +1021,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -1066,7 +1067,7 @@ describe('E2E: Retrospective Management', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -1107,7 +1108,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -1148,7 +1149,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user1.id);
@@ -1182,7 +1183,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -1215,7 +1216,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -1244,7 +1245,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -1270,7 +1271,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -1301,7 +1302,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
 
@@ -1325,7 +1326,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
 
@@ -1362,7 +1363,7 @@ describe('E2E: Retrospective Management', () => {
       });
 
       expect(dod?.items.map((item) => item.description)).toContain(
-        'Deployed to staging and smoke-tested'
+        'Deployed to staging and smoke-tested',
       );
     });
 
@@ -1376,7 +1377,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
 
@@ -1404,7 +1405,7 @@ describe('E2E: Retrospective Management', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
       const actionItem = await createTestRetroActionItemInDb(retro.id, user.id);

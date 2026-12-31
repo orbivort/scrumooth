@@ -146,7 +146,7 @@ test.describe('Backlog Page', () => {
     await test.step('Search for backlog items if available', async () => {
       const searchInput = page
         .locator(
-          'input[type="search"], input[placeholder*="search" i], [data-testid="backlog-search"]'
+          'input[type="search"], input[placeholder*="search" i], [data-testid="backlog-search"]',
         )
         .first();
 

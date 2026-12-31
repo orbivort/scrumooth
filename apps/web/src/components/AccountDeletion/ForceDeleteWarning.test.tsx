@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, renderWithProviders, initTestI18n } from '../../test-utils';
 
+import { screen, renderWithProviders, initTestI18n } from '../../test-utils';
 import type { TeamMembership } from '../../types/auth.types';
 
 import { ForceDeleteWarning } from './ForceDeleteWarning';

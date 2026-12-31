@@ -179,7 +179,7 @@ const renderPanel = (registerRefresh = vi.fn()) => {
       <DashboardOverviewPanel registerRefresh={registerRefresh} />
       <LocationProbe />
     </>,
-    { queryClient: createTestQueryClient() }
+    { queryClient: createTestQueryClient() },
   );
 
   return { registerRefresh, ...utils };
@@ -311,7 +311,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        screen.getByRole('status', { name: i18nT('dashboard:loadingDashboard') })
+        screen.getByRole('status', { name: i18nT('dashboard:loadingDashboard') }),
       ).toBeInTheDocument();
     });
 
@@ -340,7 +340,7 @@ describe('DashboardOverviewPanel', () => {
       });
 
       await waitFor(() =>
-        expect(mockGetActiveSprint.mock.calls.length).toBeGreaterThan(sprintCallsBeforeRetry)
+        expect(mockGetActiveSprint.mock.calls.length).toBeGreaterThan(sprintCallsBeforeRetry),
       );
       // The artifacts refresh is the second half of the panel's awaited handler.
       await waitFor(() => expect(artifactsHarness.refetch).toHaveBeenCalled());
@@ -352,7 +352,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        await screen.findByText(i18nT('common:emptyState.noActiveSprint.title'))
+        await screen.findByText(i18nT('common:emptyState.noActiveSprint.title')),
       ).toBeInTheDocument();
     });
   });
@@ -364,7 +364,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        await screen.findByText(i18nT('common:emptyState.noActiveSprint.title'))
+        await screen.findByText(i18nT('common:emptyState.noActiveSprint.title')),
       ).toBeInTheDocument();
       expect(mockGetActiveSprint).not.toHaveBeenCalled();
       expect(mockGetImpediments).not.toHaveBeenCalled();
@@ -377,7 +377,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        await screen.findByText(i18nT('common:emptyState.noActiveSprint.title'))
+        await screen.findByText(i18nT('common:emptyState.noActiveSprint.title')),
       ).toBeInTheDocument();
       expect(mockGetActiveSprint).not.toHaveBeenCalled();
     });
@@ -406,7 +406,7 @@ describe('DashboardOverviewPanel', () => {
       expect(screen.getByText(i18nT('dashboard:tasksDoneLabel'))).toBeInTheDocument();
       expect(screen.getByText(i18nT('dashboard:tasksDone'))).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('dashboard:tasksOf', { completed: 1, total: 3 }))
+        screen.getByText(i18nT('dashboard:tasksOf', { completed: 1, total: 3 })),
       ).toBeInTheDocument();
       expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '33');
     });
@@ -431,11 +431,11 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(await screen.findByTestId('task-list')).toHaveTextContent(
-        i18nT('dashboard:noTasksYet')
+        i18nT('dashboard:noTasksYet'),
       );
       expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
       expect(
-        screen.getByText(i18nT('dashboard:tasksOf', { completed: 0, total: 0 }))
+        screen.getByText(i18nT('dashboard:tasksOf', { completed: 0, total: 0 })),
       ).toBeInTheDocument();
     });
 
@@ -527,10 +527,10 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        await screen.findByRole('link', { name: i18nT('dashboard:viewSprintBoard') })
+        await screen.findByRole('link', { name: i18nT('dashboard:viewSprintBoard') }),
       ).toHaveAttribute('href', '/sprint');
       expect(
-        screen.getByRole('link', { name: i18nT('dashboard:viewAllDeveloperTasks') })
+        screen.getByRole('link', { name: i18nT('dashboard:viewAllDeveloperTasks') }),
       ).toHaveAttribute('href', '/sprint');
     });
 
@@ -560,7 +560,7 @@ describe('DashboardOverviewPanel', () => {
       expect(screen.getByText(i18nT('dashboard:forecastBurndown'))).toBeInTheDocument();
       expect(screen.getByText(i18nT('dashboard:actualProgress'))).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('dashboard:burndownInsight.onTrackDescription'))
+        screen.getByText(i18nT('dashboard:burndownInsight.onTrackDescription')),
       ).toBeInTheDocument();
     });
 
@@ -573,8 +573,8 @@ describe('DashboardOverviewPanel', () => {
       // Forecast 30 vs actual 10 is a 20-point gap on a 40-point start: 50% ahead.
       expect(
         await screen.findByText(
-          i18nT('dashboard:burndownInsight.aheadDescription', { percentage: 50 })
-        )
+          i18nT('dashboard:burndownInsight.aheadDescription', { percentage: 50 }),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -586,8 +586,8 @@ describe('DashboardOverviewPanel', () => {
 
       expect(
         await screen.findByText(
-          i18nT('dashboard:burndownInsight.behindDescription', { percentage: 25 })
-        )
+          i18nT('dashboard:burndownInsight.behindDescription', { percentage: 25 }),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -599,7 +599,7 @@ describe('DashboardOverviewPanel', () => {
 
       expect(await screen.findByTestId('burndown-chart')).toBeInTheDocument();
       expect(
-        screen.queryByText(i18nT('dashboard:burndownInsight.forecastNote'))
+        screen.queryByText(i18nT('dashboard:burndownInsight.forecastNote')),
       ).not.toBeInTheDocument();
     });
 
@@ -611,7 +611,7 @@ describe('DashboardOverviewPanel', () => {
 
       expect(await screen.findByTestId('burndown-chart')).toBeInTheDocument();
       expect(
-        screen.queryByText(i18nT('dashboard:burndownInsight.forecastNote'))
+        screen.queryByText(i18nT('dashboard:burndownInsight.forecastNote')),
       ).not.toBeInTheDocument();
     });
 
@@ -622,8 +622,8 @@ describe('DashboardOverviewPanel', () => {
 
       expect(
         await screen.findByText((content) =>
-          content.includes(i18nT('dashboard:unableToLoadBurndown'))
-        )
+          content.includes(i18nT('dashboard:unableToLoadBurndown')),
+        ),
       ).toBeInTheDocument();
       expect(screen.queryByTestId('burndown-chart')).not.toBeInTheDocument();
       expect(screen.getByTestId('artifacts-band')).toBeInTheDocument();
@@ -648,7 +648,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(await screen.findByTestId('daily-scrum-summary')).toHaveTextContent(
-        'Finish the overview'
+        'Finish the overview',
       );
     });
 
@@ -664,7 +664,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        (await screen.findAllByLabelText(i18nT('dashboard:loadingTeamUpdates'))).length
+        (await screen.findAllByLabelText(i18nT('dashboard:loadingTeamUpdates'))).length,
       ).toBeGreaterThan(0);
     });
 
@@ -675,8 +675,8 @@ describe('DashboardOverviewPanel', () => {
 
       expect(
         await screen.findByText((content) =>
-          content.includes(i18nT('dashboard:unableToLoadUpdates'))
-        )
+          content.includes(i18nT('dashboard:unableToLoadUpdates')),
+        ),
       ).toBeInTheDocument();
 
       const retry = screen.getByRole('button', {
@@ -695,7 +695,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        await screen.findByRole('link', { name: i18nT('dashboard:viewAllTeamUpdates') })
+        await screen.findByRole('link', { name: i18nT('dashboard:viewAllTeamUpdates') }),
       ).toHaveAttribute('href', '/daily-scrum');
     });
   });
@@ -739,7 +739,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(await screen.findByTestId('impediment-list')).toHaveTextContent(
-        i18nT('dashboard:noOpenImpediments')
+        i18nT('dashboard:noOpenImpediments'),
       );
     });
 
@@ -749,7 +749,7 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        (await screen.findAllByLabelText(i18nT('dashboard:loadingImpediments'))).length
+        (await screen.findAllByLabelText(i18nT('dashboard:loadingImpediments'))).length,
       ).toBeGreaterThan(0);
     });
 
@@ -760,8 +760,8 @@ describe('DashboardOverviewPanel', () => {
 
       expect(
         await screen.findByText((content) =>
-          content.includes(i18nT('dashboard:unableToLoadImpediments'))
-        )
+          content.includes(i18nT('dashboard:unableToLoadImpediments')),
+        ),
       ).toBeInTheDocument();
 
       const retry = screen.getByRole('button', {
@@ -772,7 +772,7 @@ describe('DashboardOverviewPanel', () => {
       fireEvent.click(retry);
 
       await waitFor(() =>
-        expect(mockGetImpediments.mock.calls.length).toBeGreaterThan(callsBeforeRetry)
+        expect(mockGetImpediments.mock.calls.length).toBeGreaterThan(callsBeforeRetry),
       );
     });
 
@@ -801,13 +801,13 @@ describe('DashboardOverviewPanel', () => {
       renderPanel();
 
       expect(
-        await screen.findByRole('link', { name: i18nT('dashboard:updateDailyScrum') })
+        await screen.findByRole('link', { name: i18nT('dashboard:updateDailyScrum') }),
       ).toHaveAttribute('href', '/daily-scrum');
       expect(
-        screen.getByRole('link', { name: i18nT('dashboard:createNewBacklogItem') })
+        screen.getByRole('link', { name: i18nT('dashboard:createNewBacklogItem') }),
       ).toHaveAttribute('href', '/backlog');
       expect(
-        screen.getByRole('link', { name: i18nT('dashboard:reportNewImpediment') })
+        screen.getByRole('link', { name: i18nT('dashboard:reportNewImpediment') }),
       ).toHaveAttribute('href', '/impediments');
     });
   });

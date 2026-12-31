@@ -3,8 +3,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 
-import { DeleteAccountModal } from './DeleteAccountModal';
 import type { TeamMembership } from '../../types/auth.types';
+
+import { DeleteAccountModal } from './DeleteAccountModal';
 
 // Mock react-i18next for tests
 vi.mock('react-i18next', () => ({
@@ -491,7 +492,7 @@ describe('DeleteAccountModal Component', () => {
     it('should show DeletionRightsNotice when isBlocked=true and pendingDeletion=null', () => {
       const teams: TeamMembership[] = [createMockTeam({ isLastPO: true })];
       renderWithRouter(
-        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />
+        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />,
       );
 
       expect(screen.getByText('Your Right to Erasure')).toBeInTheDocument();
@@ -500,7 +501,7 @@ describe('DeleteAccountModal Component', () => {
     it('should show Schedule Deletion button when isBlocked=true and pendingDeletion=null', () => {
       const teams: TeamMembership[] = [createMockTeam({ isLastPO: true })];
       renderWithRouter(
-        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />
+        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />,
       );
 
       expect(screen.getByRole('button', { name: 'Schedule Deletion' })).toBeInTheDocument();
@@ -509,7 +510,7 @@ describe('DeleteAccountModal Component', () => {
     it('should have Schedule Deletion button disabled by default', () => {
       const teams: TeamMembership[] = [createMockTeam({ isLastPO: true })];
       renderWithRouter(
-        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />
+        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />,
       );
 
       const scheduleButton = screen.getByRole('button', { name: 'Schedule Deletion' });
@@ -519,7 +520,7 @@ describe('DeleteAccountModal Component', () => {
     it('should not show Delete Account button in schedule deletion state', () => {
       const teams: TeamMembership[] = [createMockTeam({ isLastPO: true })];
       renderWithRouter(
-        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />
+        <DeleteAccountModal {...defaultProps} teams={teams} isBlocked pendingDeletion={null} />,
       );
 
       expect(screen.queryByRole('button', { name: 'Delete My Account' })).not.toBeInTheDocument();
@@ -541,7 +542,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={futurePendingDeletion}
-        />
+        />,
       );
 
       expect(screen.getByText('Deletion Scheduled')).toBeInTheDocument();
@@ -555,7 +556,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={futurePendingDeletion}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: 'Cancel Deletion' })).toBeInTheDocument();
@@ -569,7 +570,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={futurePendingDeletion}
-        />
+        />,
       );
 
       expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
@@ -583,7 +584,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={futurePendingDeletion}
-        />
+        />,
       );
 
       expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
@@ -597,7 +598,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={futurePendingDeletion}
-        />
+        />,
       );
 
       expect(screen.queryByRole('button', { name: 'Delete My Account' })).not.toBeInTheDocument();
@@ -619,7 +620,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       expect(screen.getByText('Grace Period Complete')).toBeInTheDocument();
@@ -633,7 +634,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: 'Delete Anyway' })).toBeInTheDocument();
@@ -647,7 +648,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       const forceDeleteButton = screen.getByRole('button', { name: 'Delete Anyway' });
@@ -662,7 +663,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       expect(screen.getByRole('textbox')).toBeInTheDocument();
@@ -676,7 +677,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       expect(screen.getByRole('checkbox')).toBeInTheDocument();
@@ -690,7 +691,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: 'Cancel Deletion' })).toBeInTheDocument();
@@ -704,13 +705,13 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       expect(
         screen.getByText(
-          /I understand that teams will lose their Product Owner and I want to permanently delete my account anyway./
-        )
+          /I understand that teams will lose their Product Owner and I want to permanently delete my account anyway./,
+        ),
       ).toBeInTheDocument();
     });
 
@@ -723,7 +724,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -744,7 +745,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={pastPendingDeletion}
           onForceDelete={mockOnForceDelete}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -767,7 +768,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -786,7 +787,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -808,7 +809,7 @@ describe('DeleteAccountModal Component', () => {
           teams={teams}
           isBlocked
           pendingDeletion={pastPendingDeletion}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -835,7 +836,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={pastPendingDeletion}
           onForceDelete={mockOnForceDelete}
-        />
+        />,
       );
 
       const forceDeleteButton = screen.getByRole('button', { name: 'Delete Anyway' });
@@ -853,7 +854,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={pastPendingDeletion}
           isDeleting
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: 'Deleting...' })).toBeInTheDocument();
@@ -868,7 +869,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={pastPendingDeletion}
           isDeleting
-        />
+        />,
       );
 
       const checkbox = screen.getByRole('checkbox');
@@ -884,7 +885,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={pastPendingDeletion}
           isDeleting
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -992,7 +993,7 @@ describe('DeleteAccountModal Component', () => {
 
     it('should handle many teams', () => {
       const teams: TeamMembership[] = Array.from({ length: 10 }, (_, i) =>
-        createMockTeam({ id: `team-${i}`, name: `Team ${i}` })
+        createMockTeam({ id: `team-${i}`, name: `Team ${i}` }),
       );
       renderWithRouter(<DeleteAccountModal {...defaultProps} teams={teams} />);
 
@@ -1032,7 +1033,7 @@ describe('DeleteAccountModal Component', () => {
           teams={scheduleTeams}
           isBlocked
           pendingDeletion={null}
-        />
+        />,
       );
 
       const input = screen.getByRole('textbox');
@@ -1051,7 +1052,7 @@ describe('DeleteAccountModal Component', () => {
           teams={scheduleTeams}
           isBlocked
           pendingDeletion={null}
-        />
+        />,
       );
 
       const checkbox = screen.getByRole('checkbox');
@@ -1074,7 +1075,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={null}
           onScheduleDeletion={mockOnScheduleDeletion}
-        />
+        />,
       );
 
       await user.type(screen.getByRole('textbox'), schedulePhrase);
@@ -1095,7 +1096,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={null}
           onScheduleDeletion={mockOnScheduleDeletion}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: 'Schedule Deletion' }));
@@ -1122,7 +1123,7 @@ describe('DeleteAccountModal Component', () => {
           isBlocked
           pendingDeletion={gracePeriodPendingDeletion}
           onCancelDeletion={mockOnCancelDeletion}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: 'Cancel Deletion' }));
@@ -1143,7 +1144,7 @@ describe('DeleteAccountModal Component', () => {
           pendingDeletion={gracePeriodPendingDeletion}
           onCancelDeletion={mockOnCancelDeletion}
           isDeleting
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: 'Cancel Deletion' }));

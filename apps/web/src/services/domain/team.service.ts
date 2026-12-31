@@ -51,7 +51,7 @@ class TeamService {
   async addTeamMember(
     teamId: string,
     email: string,
-    role: string
+    role: string,
   ): Promise<ApiResponse<TeamMember>> {
     const upperRole = role.toUpperCase();
     const { data } = await this.api.post(`/teams/${teamId}/members`, {
@@ -69,7 +69,7 @@ class TeamService {
   async updateTeamMemberRole(
     teamId: string,
     memberId: string,
-    role: string
+    role: string,
   ): Promise<ApiResponse<TeamMember>> {
     const { data } = await this.api.put(`/teams/${teamId}/members/${memberId}`, { role });
     return data;

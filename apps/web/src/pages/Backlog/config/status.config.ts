@@ -12,7 +12,7 @@ type TranslateFunction = (key: string) => any;
  * Defines visual styling, icons, and descriptions for each backlog item status
  */
 export const getStatusConfig = (
-  t: TranslateFunction
+  t: TranslateFunction,
 ): Record<
   ItemStatus,
   {

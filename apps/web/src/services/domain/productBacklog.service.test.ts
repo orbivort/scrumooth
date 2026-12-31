@@ -1,8 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+
 import { MoSCoWPriority } from '../../types';
 import type { BulkUploadItem } from '../../pages/Backlog/BulkUpload/bulkUploadUtils';
-import { productBacklogService } from './productBacklog.service';
 import { coreApiService } from '../core/api.core';
+
+import { productBacklogService } from './productBacklog.service';
 
 // Mock the core API service
 vi.mock('../core/api.core', () => ({
@@ -333,13 +335,13 @@ describe('ProductBacklogService', () => {
       const result = await productBacklogService.bulkCreateProductBacklogItems(
         items,
         teamId,
-        goalId
+        goalId,
       );
 
       expect(mockApi.post).toHaveBeenCalledWith(
         '/product-backlog/bulk',
         expect.any(Array),
-        expect.any(Object)
+        expect.any(Object),
       );
       expect(result.success).toBe(true);
       expect(result.data?.successful).toBe(2);
@@ -365,7 +367,7 @@ describe('ProductBacklogService', () => {
       expect(mockApi.post).toHaveBeenCalledWith(
         '/product-backlog/bulk',
         expect.any(Array),
-        expect.any(Object)
+        expect.any(Object),
       );
     });
 
@@ -411,7 +413,7 @@ describe('ProductBacklogService', () => {
             _rowNumber: 1,
           },
         ],
-        expect.any(Object)
+        expect.any(Object),
       );
     });
 
@@ -431,13 +433,13 @@ describe('ProductBacklogService', () => {
       const result = await productBacklogService.bulkCreateProductBacklogItems(
         items,
         teamId,
-        goalId
+        goalId,
       );
 
       expect(mockApi.post).toHaveBeenCalledWith(
         '/product-backlog/bulk',
         expect.any(Array),
-        expect.any(Object)
+        expect.any(Object),
       );
       expect(result.success).toBe(false);
       expect(result.error?.code).toBe('VALIDATION_ERROR');

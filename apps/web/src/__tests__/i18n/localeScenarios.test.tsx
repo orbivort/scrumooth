@@ -21,7 +21,6 @@ import {
   i18nMatchersForAllLocales,
   createLocaleTestHelper,
 } from '@/test-utils/i18nHelpers';
-
 import { EmptyState } from '@/components/EmptyState/EmptyState';
 
 vi.mock('@/components/EmptyState/EmptyState.module.css', () => ({
@@ -109,7 +108,7 @@ describe('i18n Locale-Specific Tests', () => {
               <MemoryRouter>
                 <EmptyState type="no-team" />
               </MemoryRouter>
-            </I18nextProvider>
+            </I18nextProvider>,
           );
 
           const helper = createLocaleTestHelper(locale);
@@ -128,7 +127,7 @@ describe('i18n Locale-Specific Tests', () => {
               <MemoryRouter>
                 <EmptyState type="no-active-goal" />
               </MemoryRouter>
-            </I18nextProvider>
+            </I18nextProvider>,
           );
 
           const helper = createLocaleTestHelper(locale);

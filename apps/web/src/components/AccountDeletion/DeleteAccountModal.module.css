@@ -271,7 +271,7 @@
 }
 
 .team-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: var(--font-size-xs);
   color: var(--color-text-tertiary);
   background: var(--color-background-card);
@@ -587,7 +587,7 @@
   height: var(--space-4-5);
   top: 50%;
   left: 50%;
-  margin-left: calc(var(--space-4-5) / -2);
+  margin-inline-start: calc(var(--space-4-5) / -2);
   margin-top: calc(var(--space-4-5) / -2);
   border: var(--border-width-2) solid transparent;
   border-top-color: var(--color-text-inverse);
@@ -643,7 +643,7 @@
 
 .what-happens-next-list li::before {
   content: '\2022';
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
   color: var(--color-warning-600);
 }
 

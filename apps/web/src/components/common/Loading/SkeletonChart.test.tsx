@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 
-import { i18nT } from '@/test-utils';
-
 import { SkeletonChart } from './SkeletonChart';
+
+import { i18nT } from '@/test-utils';
 
 // Mock the CSS module
 vi.mock('./Skeleton.module.css', () => ({
@@ -81,7 +81,7 @@ describe('SkeletonChart', () => {
       render(<SkeletonChart />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        i18nT('loadingStates.loadingChart')
+        i18nT('loadingStates.loadingChart'),
       );
     });
 
@@ -128,7 +128,7 @@ describe('SkeletonChart', () => {
       render(<SkeletonChart />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        i18nT('loadingStates.loadingChart')
+        i18nT('loadingStates.loadingChart'),
       );
     });
 
@@ -136,7 +136,7 @@ describe('SkeletonChart', () => {
       render(<SkeletonChart label="Loading burndown chart for Sprint 5" />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        'Loading burndown chart for Sprint 5'
+        'Loading burndown chart for Sprint 5',
       );
     });
   });
@@ -174,7 +174,7 @@ describe('SkeletonChart', () => {
       render(<SkeletonChart label="Loading chart: <data> & 'values'" />);
       expect(screen.getByRole('status')).toHaveAttribute(
         'aria-label',
-        "Loading chart: <data> & 'values'"
+        "Loading chart: <data> & 'values'",
       );
     });
   });

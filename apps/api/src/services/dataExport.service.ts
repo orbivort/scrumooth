@@ -6,7 +6,6 @@ import { generateUUIDv7 } from '../utils/uuid.js';
 import { NotFoundError, ForbiddenError, ConflictError } from '../utils/errors.js';
 import type {
   ExportJob,
-  ExportStatus,
   GDPRDataExport,
   ExportMetadata,
   UserProfileExport,
@@ -18,7 +17,10 @@ import type {
   TeamMembershipExport,
   SessionExport,
 } from '../types/dataExport.types.js';
-import { EXPORT_SCHEMA_VERSION, DATA_CONTROLLER_INFO } from '../validations/dataExport.validation.js';
+import {
+  EXPORT_SCHEMA_VERSION,
+  DATA_CONTROLLER_INFO,
+} from '../validations/dataExport.validation.js';
 
 // In-memory job queue (can be replaced with Redis/Bull for production)
 const jobQueue = new Map<string, JobQueueItem>();
@@ -42,7 +44,7 @@ class DataExportService {
 
     // Check for existing active exports
     const existingJobs = Array.from(jobQueue.values()).filter(
-      (job) => job.userId === userId && ['pending', 'processing'].includes(job.status)
+      (job) => job.userId === userId && ['pending', 'processing'].includes(job.status),
     );
 
     if (existingJobs.length > 0) {
@@ -109,7 +111,7 @@ class DataExportService {
     return {
       id: jobId,
       userId,
-      status: job.status as ExportStatus,
+      status: job.status,
       filePath: job.status === 'completed' ? `/exports/${jobId}` : null,
       fileSize: fileData ? fileData.content.length : null,
       startedAt: job.startedAt ?? job.createdAt,
@@ -189,7 +191,7 @@ class DataExportService {
   private async processExportJob(
     jobId: string,
     userId: string,
-    options?: ExportOptions
+    options?: ExportOptions,
   ): Promise<void> {
     const job = jobQueue.get(jobId);
     if (!job) return;
@@ -286,7 +288,7 @@ class DataExportService {
   private async formatExportData(
     exportId: string,
     data: UserDataCollection,
-    _options?: ExportOptions
+    _options?: ExportOptions,
   ): Promise<GDPRDataExport> {
     const now = new Date();
 
@@ -384,7 +386,7 @@ class DataExportService {
       () => {
         void this.cleanupExpiredExports();
       },
-      60 * 60 * 1000
+      60 * 60 * 1000,
     );
 
     // Initial cleanup
@@ -449,7 +451,7 @@ class DataExportService {
         jobs.push({
           id: jobId,
           userId,
-          status: job.status as ExportStatus,
+          status: job.status,
           filePath: null,
           fileSize: null,
           startedAt: job.startedAt ?? job.createdAt,

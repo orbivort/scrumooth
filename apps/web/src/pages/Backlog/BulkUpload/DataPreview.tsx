@@ -138,10 +138,10 @@ export const DataPreview: React.FC<DataPreviewProps> = ({ items, showStoryPoints
                   {item.priority && Object.values(MoSCoWPriority).includes(item.priority) ? (
                     <span
                       className={`${styles['priority-badge']} ${
-                        PRIORITY_LABELS[item.priority as MoSCoWPriority].className || ''
+                        PRIORITY_LABELS[item.priority].className
                       }`}
                     >
-                      {PRIORITY_LABELS[item.priority as MoSCoWPriority].label || item.priority}
+                      {PRIORITY_LABELS[item.priority].label || item.priority}
                     </span>
                   ) : (
                     <span className={styles['text-tertiary']}>-</span>

@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CoachingTopic } from '@scrumooth/shared';
 
-import { coachingService } from './coaching.service';
 import { coreApiService } from '../core/api.core';
+
+import { coachingService } from './coaching.service';
 
 // The service is a thin transport: it owns the URL shape and the request body, nothing else.
 vi.mock('../core/api.core', () => ({
@@ -166,7 +167,7 @@ describe('CoachingService', () => {
           teamId: 'team-1',
           topic: CoachingTopic.OTHER,
           note: '',
-        })
+        }),
       ).rejects.toThrow('Note is required');
     });
   });
@@ -229,7 +230,7 @@ describe('CoachingService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Coaching entry not found'));
 
       await expect(coachingService.updateEntry('missing', { note: 'x' })).rejects.toThrow(
-        'Coaching entry not found'
+        'Coaching entry not found',
       );
     });
   });
@@ -252,7 +253,7 @@ describe('CoachingService', () => {
       vi.mocked(mockApi.delete).mockRejectedValue(new Error('Not the team Scrum Master'));
 
       await expect(coachingService.deleteEntry('entry-1')).rejects.toThrow(
-        'Not the team Scrum Master'
+        'Not the team Scrum Master',
       );
     });
   });

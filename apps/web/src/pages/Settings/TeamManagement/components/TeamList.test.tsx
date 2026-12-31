@@ -1,9 +1,9 @@
 import React from 'react';
-import { screen, fireEvent, within, renderWithProviders, i18nT } from '@/test-utils';
 import { vi, beforeAll } from 'vitest';
 
-import { initTestI18n } from '@/test-utils';
 import { TeamList } from './TeamList';
+
+import { screen, fireEvent, within, renderWithProviders, i18nT, initTestI18n } from '@/test-utils';
 import type { Team } from '@/types/teamManagement.types';
 
 const mockTeams: Team[] = [
@@ -66,28 +66,28 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).toBeInTheDocument();
     });
 
@@ -101,14 +101,14 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={false}
           canDelete={false}
-        />
+        />,
       );
 
       expect(
-        screen.queryByRole('button', { name: i18nT('settings:teamList.card.edit') })
+        screen.queryByRole('button', { name: i18nT('settings:teamList.card.edit') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('settings:teamList.card.delete') })
+        screen.queryByRole('button', { name: i18nT('settings:teamList.card.delete') }),
       ).not.toBeInTheDocument();
     });
 
@@ -126,33 +126,33 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           canEditTeam={canEditTeam}
-        />
+        />,
       );
 
       // Team Alpha has PRODUCT_OWNER role, should show edit button
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
 
       // Team Beta has DEVELOPERS role, should NOT show edit button
       expect(
         screen.queryByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).not.toBeInTheDocument();
 
       // Both teams should show delete buttons (no canDeleteTeam restriction)
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).toBeInTheDocument();
     });
 
@@ -170,33 +170,33 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           canDeleteTeam={canDeleteTeam}
-        />
+        />,
       );
 
       // Both teams should show edit buttons (no canEditTeam restriction)
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).toBeInTheDocument();
 
       // Team Alpha has PRODUCT_OWNER role, should show delete button
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
 
       // Team Beta has DEVELOPERS role, should NOT show delete button
       expect(
         screen.queryByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).not.toBeInTheDocument();
     });
 
@@ -215,31 +215,31 @@ describe('TeamList', () => {
           canDelete={true}
           canEditTeam={canEditTeam}
           canDeleteTeam={canDeleteTeam}
-        />
+        />,
       );
 
       // Team Alpha has PRODUCT_OWNER role, should show both buttons
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
         screen.getByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Alpha' }),
-        })
+        }),
       ).toBeInTheDocument();
 
       // Team Beta has DEVELOPERS role, should NOT show any buttons
       expect(
         screen.queryByRole('button', {
           name: i18nT('settings:teamList.card.editTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).not.toBeInTheDocument();
       expect(
         screen.queryByRole('button', {
           name: i18nT('settings:teamList.card.deleteTeam', { name: 'Team Beta' }),
-        })
+        }),
       ).not.toBeInTheDocument();
     });
 
@@ -253,7 +253,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       const editButton = screen.getByRole('button', {
@@ -274,7 +274,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       const deleteButton = screen.getByRole('button', {
@@ -296,7 +296,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           editingTeamId="team-1"
-        />
+        />,
       );
 
       const editButton = screen.getByRole('button', {
@@ -321,7 +321,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           deletingTeamId="team-1"
-        />
+        />,
       );
 
       const editButton = screen.getByRole('button', {
@@ -347,7 +347,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(screen.getByRole('status')).toHaveTextContent(i18nT('settings:teamList.loading'));
@@ -363,7 +363,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(screen.queryByRole('listitem')).not.toBeInTheDocument();
@@ -384,7 +384,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           onRetry={mockOnRetry}
-        />
+        />,
       );
 
       expect(screen.getByRole('alert')).toHaveTextContent(i18nT('settings:teamList.error'));
@@ -403,7 +403,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           onRetry={mockOnRetry}
-        />
+        />,
       );
 
       const retryButton = screen.getByRole('button', { name: i18nT('settings:teamList.retry') });
@@ -424,11 +424,11 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(screen.getByRole('status')).toHaveTextContent(
-        i18nT('settings:teamList.empty.defaultTitle')
+        i18nT('settings:teamList.empty.defaultTitle'),
       );
     });
 
@@ -443,11 +443,11 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           search="nonexistent"
-        />
+        />,
       );
 
       expect(screen.getByRole('status')).toHaveTextContent(
-        i18nT('settings:teamList.empty.searchNoResults', { search: 'nonexistent' })
+        i18nT('settings:teamList.empty.searchNoResults', { search: 'nonexistent' }),
       );
     });
 
@@ -462,7 +462,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           onCreateTeam={mockOnCreateTeam}
-        />
+        />,
       );
 
       const createLink = screen.getByRole('button', {
@@ -488,7 +488,7 @@ describe('TeamList', () => {
           search="nonexistent"
           onClearSearch={mockOnClearSearch}
           onCreateTeam={mockOnCreateTeam}
-        />
+        />,
       );
 
       const clearButton = screen.getByRole('button', {
@@ -511,7 +511,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       // Check team names
@@ -520,10 +520,10 @@ describe('TeamList', () => {
 
       // Check member counts (plural form for 5 and 3)
       expect(
-        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 5 }))
+        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 5 })),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 3 }))
+        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 3 })),
       ).toBeInTheDocument();
 
       // Check descriptions
@@ -533,13 +533,13 @@ describe('TeamList', () => {
       // Check creator names
       expect(
         screen.getByText(
-          i18nT('settings:teamList.card.createdBy', { firstName: 'John', lastName: 'Doe' })
-        )
+          i18nT('settings:teamList.card.createdBy', { firstName: 'John', lastName: 'Doe' }),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          i18nT('settings:teamList.card.createdBy', { firstName: 'Jane', lastName: 'Smith' })
-        )
+          i18nT('settings:teamList.card.createdBy', { firstName: 'Jane', lastName: 'Smith' }),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -558,11 +558,11 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(
-        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 1 }))
+        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 1 })),
       ).toBeInTheDocument();
     });
 
@@ -582,11 +582,11 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(
-        screen.getByText(i18nT('settings:teamList.card.memberCountLimit', { count: 5, max: 10 }))
+        screen.getByText(i18nT('settings:teamList.card.memberCountLimit', { count: 5, max: 10 })),
       ).toBeInTheDocument();
     });
 
@@ -600,7 +600,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       const cards = screen.getAllByRole('listitem');
@@ -628,7 +628,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       const cards = screen.getAllByRole('listitem');
@@ -663,7 +663,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       const cards = screen.getAllByRole('listitem');
@@ -672,11 +672,11 @@ describe('TeamList', () => {
       expect(cards[0]).toHaveAttribute('aria-label', expect.stringContaining('Team Alpha'));
       expect(cards[0]).toHaveAttribute(
         'aria-label',
-        expect.stringContaining(i18nT('settings:teamList.card.memberCount', { count: 5 }))
+        expect.stringContaining(i18nT('settings:teamList.card.memberCount', { count: 5 })),
       );
       expect(cards[0]).toHaveAttribute(
         'aria-label',
-        expect.stringContaining('Use arrow keys to navigate')
+        expect.stringContaining('Use arrow keys to navigate'),
       );
     });
 
@@ -691,7 +691,7 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(screen.getByRole('heading', { name: /team alpha/i })).toBeInTheDocument();
@@ -708,11 +708,11 @@ describe('TeamList', () => {
           onDelete={mockOnDelete}
           canEdit={true}
           canDelete={true}
-        />
+        />,
       );
 
       expect(
-        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 0 }))
+        screen.getByText(i18nT('settings:teamList.card.memberCount', { count: 0 })),
       ).toBeInTheDocument();
     });
 
@@ -727,7 +727,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           editingTeamId="team-1"
-        />
+        />,
       );
 
       const editButton = screen.getByRole('button', {
@@ -748,7 +748,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={true}
           deletingTeamId="team-1"
-        />
+        />,
       );
 
       const deleteButton = screen.getByRole('button', {
@@ -770,7 +770,7 @@ describe('TeamList', () => {
           canEdit={true}
           canDelete={false}
           canEditTeam={canEditTeam}
-        />
+        />,
       );
 
       const cards = screen.getAllByRole('listitem');
@@ -796,7 +796,7 @@ describe('TeamList', () => {
           canEdit={false}
           canDelete={true}
           canDeleteTeam={canDeleteTeam}
-        />
+        />,
       );
 
       const cards = screen.getAllByRole('listitem');

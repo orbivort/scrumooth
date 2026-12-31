@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import { retrospectiveService } from '../services/retrospective.service.js';
 import { AppError } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
@@ -89,7 +90,7 @@ export const getRetrospectiveBySprintId = async (req: Request, res: Response) =>
     }
     const retrospective = await retrospectiveService.getRetrospectiveBySprintId(
       sprintId,
-      req.userId
+      req.userId,
     );
 
     res.json({
@@ -264,7 +265,7 @@ export const updateActionItem = async (req: Request, res: Response) => {
       retroId,
       actionItemId,
       req.body,
-      req.userId
+      req.userId,
     );
     res.json({
       success: true,
@@ -347,7 +348,7 @@ export const addRetroAttendee = async (req: Request, res: Response) => {
         role,
         attended: attended ?? true,
       },
-      req.userId
+      req.userId,
     );
 
     res.status(201).json({
@@ -377,7 +378,7 @@ export const updateRetroAttendee = async (req: Request, res: Response) => {
         role,
         attended,
       },
-      req.userId
+      req.userId,
     );
 
     res.json({
@@ -450,7 +451,7 @@ export const linkActionItemToPbi = async (req: Request, res: Response) => {
     const actionItem = await retrospectiveService.linkActionItemToPbi(
       actionItemId,
       req.body.pbiId,
-      req.userId
+      req.userId,
     );
     res.json({
       success: true,

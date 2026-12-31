@@ -745,7 +745,7 @@ All page components are lazy-loaded using React's `lazy()` function with a consi
 export const LazyDashboard = lazy(() =>
   import('../pages/Dashboard/Dashboard').then((module) => ({
     default: module.default,
-  }))
+  })),
 );
 ```
 

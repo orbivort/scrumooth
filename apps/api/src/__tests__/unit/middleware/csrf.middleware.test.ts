@@ -1,6 +1,8 @@
-import { type Request, type Response } from 'express';
 import crypto from 'node:crypto';
+
+import { type Request, type Response } from 'express';
 import { describe, it, expect, beforeEach, vi, type Mock } from 'vitest';
+
 import {
   generateCsrfTokenHandler,
   csrfProtectionMiddleware,
@@ -52,7 +54,7 @@ describe('CSRF Middleware', () => {
           secure: config.nodeEnv === 'production',
           sameSite: 'strict',
           path: '/',
-        })
+        }),
       );
 
       expect(mockResponse.json).toHaveBeenCalledWith({
@@ -129,7 +131,7 @@ describe('CSRF Middleware', () => {
         mockRequest.headers = { 'x-csrf-token': 'some-token' };
 
         expect(() =>
-          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext)
+          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext),
         ).toThrow(ForbiddenError);
 
         expect(mockNext).not.toHaveBeenCalled();
@@ -142,7 +144,7 @@ describe('CSRF Middleware', () => {
         mockRequest.headers = {};
 
         expect(() =>
-          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext)
+          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext),
         ).toThrow(ForbiddenError);
       });
 
@@ -152,7 +154,7 @@ describe('CSRF Middleware', () => {
         mockRequest.headers = { 'x-csrf-token': 'invalid-token' };
 
         expect(() =>
-          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext)
+          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext),
         ).toThrow(ForbiddenError);
       });
 
@@ -164,7 +166,7 @@ describe('CSRF Middleware', () => {
         mockRequest.headers = { 'x-csrf-token': token2 };
 
         expect(() =>
-          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext)
+          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext),
         ).toThrow(ForbiddenError);
       });
 
@@ -228,7 +230,7 @@ describe('CSRF Middleware', () => {
         mockRequest.headers = { 'x-csrf-token': tamperedToken };
 
         expect(() =>
-          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext)
+          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext),
         ).toThrow(ForbiddenError);
       });
 
@@ -245,7 +247,7 @@ describe('CSRF Middleware', () => {
         mockRequest.headers = { 'x-csrf-token': invalidToken };
 
         expect(() =>
-          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext)
+          csrfProtectionMiddleware(mockRequest as Request, mockResponse as Response, mockNext),
         ).toThrow(ForbiddenError);
       });
     });
@@ -260,7 +262,7 @@ describe('CSRF Middleware', () => {
       expect(mockResponse.cookie).toHaveBeenCalledWith(
         CSRF_CONSTANTS.COOKIE_NAME,
         expect.any(String),
-        expect.any(Object)
+        expect.any(Object),
       );
       expect(mockNext).toHaveBeenCalled();
     });
@@ -283,7 +285,7 @@ describe('CSRF Middleware', () => {
       expect(mockResponse.cookie).toHaveBeenCalledWith(
         CSRF_CONSTANTS.COOKIE_NAME,
         expect.any(String),
-        expect.any(Object)
+        expect.any(Object),
       );
       expect(mockNext).toHaveBeenCalled();
     });

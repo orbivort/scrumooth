@@ -1,9 +1,8 @@
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
-import { TaskEditModal, type TaskEditModalProps } from './TaskEditModal';
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import {
   TaskStatus,
   type Task,
@@ -12,6 +11,8 @@ import {
   type User,
 } from '../../../../types';
 import { hasUnsavedChangesForEdit } from '../../utils/formChangeDetection';
+
+import { TaskEditModal, type TaskEditModalProps } from './TaskEditModal';
 
 vi.mock('../../utils/formChangeDetection', () => ({
   hasUnsavedChangesForEdit: vi.fn(() => false),
@@ -48,7 +49,7 @@ const createMockPBI = (overrides: Partial<ProductBacklogItem> = {}): ProductBack
 });
 
 const createMockTeamMember = (
-  overrides: Partial<TeamMember & { user?: User }> = {}
+  overrides: Partial<TeamMember & { user?: User }> = {},
 ): TeamMember & { user?: User } => ({
   id: 'tm-1',
   teamId: 'team-1',
@@ -209,7 +210,7 @@ describe('TaskEditModal', () => {
           {...defaultProps}
           teamMembers={teamMembers}
           onFormDataChange={onFormDataChange}
-        />
+        />,
       );
 
       const select = screen.getByLabelText(/Assignee/);
@@ -275,42 +276,42 @@ describe('TaskEditModal', () => {
   describe('Form Validation', () => {
     it('should display error message when title has error', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} formErrors={{ title: 'Title is required' }} />
+        <TaskEditModal {...defaultProps} formErrors={{ title: 'Title is required' }} />,
       );
       expect(screen.getByText('Title is required')).toBeInTheDocument();
     });
 
     it('should display error message when description has error', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} formErrors={{ description: 'Description is required' }} />
+        <TaskEditModal {...defaultProps} formErrors={{ description: 'Description is required' }} />,
       );
       expect(screen.getByText('Description is required')).toBeInTheDocument();
     });
 
     it('should display error message when assignee has error', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} formErrors={{ assigneeId: 'Assignee is required' }} />
+        <TaskEditModal {...defaultProps} formErrors={{ assigneeId: 'Assignee is required' }} />,
       );
       expect(screen.getByText('Assignee is required')).toBeInTheDocument();
     });
 
     it('should display error message when estimated hours has error', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} formErrors={{ estimatedHours: 'Invalid hours' }} />
+        <TaskEditModal {...defaultProps} formErrors={{ estimatedHours: 'Invalid hours' }} />,
       );
       expect(screen.getByText('Invalid hours')).toBeInTheDocument();
     });
 
     it('should display error message when remaining hours has error', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} formErrors={{ remainingHours: 'Invalid hours' }} />
+        <TaskEditModal {...defaultProps} formErrors={{ remainingHours: 'Invalid hours' }} />,
       );
       expect(screen.getByText('Invalid hours')).toBeInTheDocument();
     });
 
     it('should apply error class to title input', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} formErrors={{ title: 'Title is required' }} />
+        <TaskEditModal {...defaultProps} formErrors={{ title: 'Title is required' }} />,
       );
       const input = screen.getByLabelText(/Title/);
       expect(input.className).toContain('error');
@@ -325,7 +326,7 @@ describe('TaskEditModal', () => {
   describe('Workflow Error', () => {
     it('should display workflow error when present', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} workflowError="Failed to update task" />
+        <TaskEditModal {...defaultProps} workflowError="Failed to update task" />,
       );
       expect(screen.getByText('Failed to update task')).toBeInTheDocument();
       expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -412,7 +413,7 @@ describe('TaskEditModal', () => {
 
     it('should have aria-describedby for error messages', () => {
       renderWithProviders(
-        <TaskEditModal {...defaultProps} formErrors={{ title: 'Title is required' }} />
+        <TaskEditModal {...defaultProps} formErrors={{ title: 'Title is required' }} />,
       );
       const input = screen.getByLabelText(/Title/);
       expect(input).toHaveAttribute('aria-describedby', 'edit-task-title-error');
@@ -429,7 +430,7 @@ describe('TaskEditModal', () => {
     it('should call handleCloseAttempt when overlay is clicked', () => {
       const onClose = vi.fn();
       const { container } = renderWithProviders(
-        <TaskEditModal {...defaultProps} onClose={onClose} />
+        <TaskEditModal {...defaultProps} onClose={onClose} />,
       );
 
       const overlay = container.querySelector('[role="dialog"]');
@@ -484,7 +485,7 @@ describe('TaskEditModal', () => {
     it('should display hint for estimated hours', () => {
       renderWithProviders(<TaskEditModal {...defaultProps} />);
       expect(
-        screen.getByText('Remaining hours will default to estimated hours')
+        screen.getByText('Remaining hours will default to estimated hours'),
       ).toBeInTheDocument();
     });
 
@@ -516,7 +517,7 @@ describe('TaskEditModal', () => {
           {...defaultProps}
           task={taskWithoutDesc}
           formData={{ ...defaultFormData, description: '' }}
-        />
+        />,
       );
       expect(screen.getByLabelText(/Description/)).toBeInTheDocument();
     });
@@ -540,7 +541,7 @@ describe('TaskEditModal', () => {
           {...defaultProps}
           formData={{ ...defaultFormData, estimatedHours: 8, remainingHours: 8 }}
           onFormDataChange={onFormDataChange}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/Remaining Hours/);

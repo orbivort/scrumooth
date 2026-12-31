@@ -1,4 +1,7 @@
 // Product Backlog Service
+import { GATE_CODES } from '@scrumooth/shared';
+import type { IncrementCompositionResult } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import {
   AppError,
@@ -8,11 +11,6 @@ import {
   localizedError,
 } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
-import { GATE_CODES } from '@scrumooth/shared';
-import type { IncrementCompositionResult } from '@scrumooth/shared';
-import { workflowService } from './workflow.service.js';
-import { incrementService } from './increment.service.js';
-import { checkDoDEligibility } from './incrementAccess.js';
 import { logger } from '../utils/logger.js';
 import { BACKLOG_CONFIG, isBacklogLimitEnabled } from '../config/backlog.config.js';
 import { PRODUCT_BACKLOG_ORDER } from '../config/backlogOrder.js';
@@ -23,6 +21,10 @@ import type {
   Prisma,
   TeamMember,
 } from '../generated/prisma/client.js';
+
+import { workflowService } from './workflow.service.js';
+import { incrementService } from './increment.service.js';
+import { checkDoDEligibility } from './incrementAccess.js';
 
 // PBI with relations
 export type PBIWithRelations = ProductBacklogItem & {
@@ -129,7 +131,7 @@ class ProductBacklogService {
       labels?: string;
       page?: number;
       limit?: number;
-    }
+    },
   ): Promise<PaginatedResponse<ProductBacklogItem>> {
     const page = params?.page ?? 1;
     const limit = params?.limit ?? 20;
@@ -288,7 +290,7 @@ class ProductBacklogService {
   async updatePBI(
     pbiId: string,
     userId: string,
-    data: UpdatePBIData
+    data: UpdatePBIData,
   ): Promise<ProductBacklogItem & { composition?: IncrementCompositionResult }> {
     // Check if PBI exists
     const existing = await prisma.productBacklogItem.findUnique({
@@ -302,7 +304,7 @@ class ProductBacklogService {
     // Prevent modifications to items with 'DONE' status
     if (existing.status === 'DONE') {
       throw new BadRequestError(
-        'Cannot modify backlog items that have been marked as Done. Items in Done status are locked and cannot be edited.'
+        'Cannot modify backlog items that have been marked as Done. Items in Done status are locked and cannot be edited.',
       );
     }
 
@@ -334,7 +336,7 @@ class ProductBacklogService {
         'errors:backlogOrder.productOwnerOnly',
         {},
         403,
-        GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER
+        GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
       );
     }
 
@@ -358,7 +360,7 @@ class ProductBacklogService {
         existing.status,
         data.status,
         userId,
-        userRoles
+        userRoles,
       );
 
       if (!validationResult.isValid) {
@@ -438,7 +440,7 @@ class ProductBacklogService {
   async updatePriority(
     pbiId: string,
     userId: string,
-    priority: MoSCoWPriority
+    priority: MoSCoWPriority,
   ): Promise<ProductBacklogItem> {
     const existing = await prisma.productBacklogItem.findUnique({
       where: { id: pbiId },
@@ -472,13 +474,13 @@ class ProductBacklogService {
     // Prevent deletion of items with 'IN_PROGRESS' or 'DONE' status
     if (pbi.status === 'IN_PROGRESS') {
       throw new BadRequestError(
-        'Cannot delete backlog items that are currently in progress. Please move the item to a different status before deleting.'
+        'Cannot delete backlog items that are currently in progress. Please move the item to a different status before deleting.',
       );
     }
 
     if (pbi.status === 'DONE') {
       throw new BadRequestError(
-        'Cannot delete backlog items that have been marked as Done. Completed items cannot be removed from the backlog.'
+        'Cannot delete backlog items that have been marked as Done. Completed items cannot be removed from the backlog.',
       );
     }
 
@@ -499,7 +501,7 @@ class ProductBacklogService {
    */
   async createPBIBulk(
     userId: string,
-    items: Array<CreatePBIData & { _rowNumber?: number }>
+    items: Array<CreatePBIData & { _rowNumber?: number }>,
   ): Promise<BulkCreateResult> {
     const result: BulkCreateResult = {
       successful: 0,
@@ -553,7 +555,7 @@ class ProductBacklogService {
 
     // Validate capacity against the resolved anchor so auto-linked rows are counted too.
     await this.validateBulkImportCapacity(
-      processedItems.map((item) => ({ goalId: item.goalId ?? anchorGoalId }))
+      processedItems.map((item) => ({ goalId: item.goalId ?? anchorGoalId })),
     );
 
     for (const item of processedItems) {
@@ -565,7 +567,7 @@ class ProductBacklogService {
             'errors:productGoal.notActive',
             {},
             409,
-            GATE_CODES.PRODUCT_GOAL_NOT_ACTIVE
+            GATE_CODES.PRODUCT_GOAL_NOT_ACTIVE,
           );
         }
 
@@ -688,7 +690,7 @@ class ProductBacklogService {
         'errors:backlogOrder.productOwnerOnly',
         {},
         403,
-        GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER
+        GATE_CODES.PRODUCT_OWNER_ONLY_BACKLOG_ORDER,
       );
     }
   }
@@ -810,7 +812,7 @@ class ProductBacklogService {
         throw localizedError(
           'errors:backlogOrder.incompleteList',
           { expected: currentIds.length, received: requestedSet.size },
-          400
+          400,
         );
       }
 
@@ -831,8 +833,8 @@ class ProductBacklogService {
           prisma.productBacklogItem.update({
             where: { id: entry.id },
             data: { rank: entry.rank },
-          })
-        )
+          }),
+        ),
       );
 
       logger.info('Product Backlog reordered', {
@@ -898,7 +900,7 @@ class ProductBacklogService {
           { field: 'current', message: String(currentCount) },
           { field: 'available', message: String(available) },
           { field: 'requested', message: String(additionalItems) },
-        ]
+        ],
       );
     }
   }
@@ -961,7 +963,7 @@ class ProductBacklogService {
           'errors:productGoal.notActive',
           {},
           409,
-          GATE_CODES.PRODUCT_GOAL_NOT_ACTIVE
+          GATE_CODES.PRODUCT_GOAL_NOT_ACTIVE,
         );
       }
 
@@ -981,7 +983,7 @@ class ProductBacklogService {
         'errors:productGoal.requiredForBacklog',
         {},
         400,
-        GATE_CODES.PRODUCT_GOAL_REQUIRED_FOR_BACKLOG
+        GATE_CODES.PRODUCT_GOAL_REQUIRED_FOR_BACKLOG,
       );
     }
 
@@ -1014,7 +1016,7 @@ class ProductBacklogService {
       'errors:dodNotVerified',
       { count: eligibility.unverifiedCount },
       400,
-      GATE_CODES.DOD_NOT_VERIFIED
+      GATE_CODES.DOD_NOT_VERIFIED,
     );
   }
 
@@ -1031,7 +1033,7 @@ class ProductBacklogService {
   private async assertCanSizeOrResolve(
     teamId: string,
     userId: string,
-    isSizingAttempt: boolean
+    isSizingAttempt: boolean,
   ): Promise<TeamMember | null> {
     const teamMember = await prisma.teamMember.findFirst({
       where: { teamId, userId },

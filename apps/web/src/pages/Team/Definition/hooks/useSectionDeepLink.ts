@@ -103,7 +103,7 @@ export interface SectionHeading {
 export function resolveActiveSection(
   headings: readonly SectionHeading[],
   offsetPx: number,
-  atScrollEnd: boolean
+  atScrollEnd: boolean,
 ): DefinitionSectionId {
   const first = headings[0];
 
@@ -172,7 +172,7 @@ export function useSectionDeepLink(): DefinitionSectionsHandle {
   // Seeded from the fragment so a link that names a section starts with the navigation already on it,
   // before any scroll has happened.
   const [activeSectionId, setActiveSectionId] = useState<DefinitionSectionId>(
-    () => readDefinitionSection(hash) ?? DEFAULT_SECTION_ID
+    () => readDefinitionSection(hash) ?? DEFAULT_SECTION_ID,
   );
 
   // What was last published, so a measurement that changed nothing costs no style recalculation -- and
@@ -215,7 +215,7 @@ export function useSectionDeepLink(): DefinitionSectionsHandle {
       const next = resolveActiveSection(
         headings,
         topbarHeight + navHeight + ANCHOR_GAP_PX,
-        atScrollEnd
+        atScrollEnd,
       );
 
       // Written only when it actually changes, so scrolling inside one section costs no re-render.

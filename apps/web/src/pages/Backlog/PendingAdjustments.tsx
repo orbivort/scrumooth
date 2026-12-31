@@ -39,7 +39,7 @@ export const PendingAdjustments: React.FC = () => {
   const queryClient = useQueryClient();
   const [isExpanded, setIsExpanded] = useState(true);
   const [filter, setFilter] = useState<'all' | 'add' | 'modify' | 'remove' | 'reorder' | 'split'>(
-    'all'
+    'all',
   );
   const [linkingAdjustmentId, setLinkingAdjustmentId] = useState<string | null>(null);
   const [selectedPbiId, setSelectedPbiId] = useState('');
@@ -198,7 +198,7 @@ export const PendingAdjustments: React.FC = () => {
             </button>
             {['add', 'modify', 'remove', 'reorder', 'split'].map((action) => {
               const count = adjustments.filter(
-                (a: BacklogAdjustment) => a.action === action
+                (a: BacklogAdjustment) => a.action === action,
               ).length;
               if (count === 0) return null;
               const config = getActionConfig(action);

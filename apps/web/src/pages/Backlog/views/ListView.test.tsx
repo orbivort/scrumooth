@@ -1,9 +1,14 @@
-import { screen, renderWithProviders } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import {
+  screen,
+  renderWithProviders,
+  createMockBacklogItem,
+  initTestI18n,
+  i18nT,
+} from '../../../test-utils';
 import { MoSCoWPriority, ItemStatus } from '../../../types';
-import { createMockBacklogItem, initTestI18n, i18nT } from '../../../test-utils';
 
 import { ListView } from './ListView';
 
@@ -63,7 +68,7 @@ describe('ListView', () => {
 
     it('should keep the header and the rows in a single table so columns stay aligned', () => {
       const { container } = renderWithProviders(
-        <ListView items={mockItems} onItemClick={mockOnItemClick} />
+        <ListView items={mockItems} onItemClick={mockOnItemClick} />,
       );
 
       // Separate tables would be laid out independently and drift out of alignment.
@@ -148,7 +153,7 @@ describe('ListView', () => {
       await userEvent.click(screen.getByText('Feature A'));
 
       expect(mockOnItemClick).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 'pbi-1', title: 'Feature A' })
+        expect.objectContaining({ id: 'pbi-1', title: 'Feature A' }),
       );
     });
   });
@@ -206,7 +211,7 @@ describe('ListView', () => {
             title: `Feature ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
             status: ItemStatus.NEW,
-          })
+          }),
         );
 
       renderWithProviders(<ListView items={manyItems} onItemClick={mockOnItemClick} />);
@@ -225,7 +230,7 @@ describe('ListView', () => {
             title: `Feature ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
             status: ItemStatus.NEW,
-          })
+          }),
         );
 
       renderWithProviders(<ListView items={manyItems} onItemClick={mockOnItemClick} />);
@@ -246,7 +251,7 @@ describe('ListView', () => {
             title: `Feature ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
             status: ItemStatus.NEW,
-          })
+          }),
         );
 
       renderWithProviders(<ListView items={fewItems} onItemClick={mockOnItemClick} />);
@@ -265,11 +270,11 @@ describe('ListView', () => {
             title: `Feature ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
             status: ItemStatus.NEW,
-          })
+          }),
         );
 
       const { container } = renderWithProviders(
-        <ListView items={manyItems} onItemClick={mockOnItemClick} />
+        <ListView items={manyItems} onItemClick={mockOnItemClick} />,
       );
 
       // Should have virtualized CSS class on the list-view container
@@ -287,11 +292,11 @@ describe('ListView', () => {
             title: `Feature ${i}`,
             priority: MoSCoWPriority.MUST_HAVE,
             status: ItemStatus.NEW,
-          })
+          }),
         );
 
       const { container } = renderWithProviders(
-        <ListView items={fewItems} onItemClick={mockOnItemClick} />
+        <ListView items={fewItems} onItemClick={mockOnItemClick} />,
       );
 
       // Should not have virtualized CSS class
@@ -317,7 +322,7 @@ describe('ListView', () => {
             title: `Feature ${i}`,
             priority: MoSCoWPriority.SHOULD_HAVE,
             status: ItemStatus.NEW,
-          })
+          }),
         );
 
       renderWithProviders(<ListView items={fewItems} onItemClick={mockOnItemClick} />);
@@ -341,11 +346,11 @@ describe('ListView', () => {
       const onMove = vi.fn();
 
       renderWithProviders(
-        <ListView items={mockItems} onItemClick={mockOnItemClick} onMove={onMove} canOrder />
+        <ListView items={mockItems} onItemClick={mockOnItemClick} onMove={onMove} canOrder />,
       );
 
       await user.click(
-        screen.getByLabelText(i18nT('backlog:order.moveDownAria', { title: 'Feature A' }))
+        screen.getByLabelText(i18nT('backlog:order.moveDownAria', { title: 'Feature A' })),
       );
 
       expect(onMove).toHaveBeenCalledWith('pbi-1', 'down');
@@ -353,14 +358,14 @@ describe('ListView', () => {
 
     it('should disable the move controls at the ends of the backlog', () => {
       renderWithProviders(
-        <ListView items={mockItems} onItemClick={mockOnItemClick} onMove={vi.fn()} canOrder />
+        <ListView items={mockItems} onItemClick={mockOnItemClick} onMove={vi.fn()} canOrder />,
       );
 
       expect(
-        screen.getByLabelText(i18nT('backlog:order.moveUpAria', { title: 'Feature A' }))
+        screen.getByLabelText(i18nT('backlog:order.moveUpAria', { title: 'Feature A' })),
       ).toBeDisabled();
       expect(
-        screen.getByLabelText(i18nT('backlog:order.moveDownAria', { title: 'Feature C' }))
+        screen.getByLabelText(i18nT('backlog:order.moveDownAria', { title: 'Feature C' })),
       ).toBeDisabled();
     });
 
@@ -371,7 +376,7 @@ describe('ListView', () => {
           onItemClick={mockOnItemClick}
           onMove={vi.fn()}
           canOrder={false}
-        />
+        />,
       );
 
       // The position stays readable; only the affordance is withheld.
@@ -384,11 +389,11 @@ describe('ListView', () => {
       const onMove = vi.fn();
 
       renderWithProviders(
-        <ListView items={mockItems} onItemClick={mockOnItemClick} onMove={onMove} canOrder />
+        <ListView items={mockItems} onItemClick={mockOnItemClick} onMove={onMove} canOrder />,
       );
 
       await user.click(
-        screen.getByLabelText(i18nT('backlog:order.moveUpAria', { title: 'Feature B' }))
+        screen.getByLabelText(i18nT('backlog:order.moveUpAria', { title: 'Feature B' })),
       );
 
       expect(onMove).toHaveBeenCalledWith('pbi-2', 'up');
@@ -406,7 +411,7 @@ describe('ListView', () => {
           businessValue: i === 0 ? undefined : 5,
           storyPoints: i === 0 ? undefined : 3,
           labels: i === 0 ? ['a', 'b', 'c', 'd'] : ['x'],
-        })
+        }),
       );
 
     it('should render fallbacks and support row click plus move controls', async () => {
@@ -419,7 +424,7 @@ describe('ListView', () => {
           onItemClick={mockOnItemClick}
           onMove={onMove}
           canOrder
-        />
+        />,
       );
 
       // Unknown status falls back to the raw value; missing value/estimate render a dash and
@@ -431,15 +436,15 @@ describe('ListView', () => {
       // Clicking a virtualized row opens the item.
       await user.click(screen.getByText('Feature 0'));
       expect(mockOnItemClick).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 'pbi-0', title: 'Feature 0' })
+        expect.objectContaining({ id: 'pbi-0', title: 'Feature 0' }),
       );
 
       // Move controls in the virtualized body.
       await user.click(
-        screen.getByLabelText(i18nT('backlog:order.moveUpAria', { title: 'Feature 1' }))
+        screen.getByLabelText(i18nT('backlog:order.moveUpAria', { title: 'Feature 1' })),
       );
       await user.click(
-        screen.getByLabelText(i18nT('backlog:order.moveDownAria', { title: 'Feature 1' }))
+        screen.getByLabelText(i18nT('backlog:order.moveDownAria', { title: 'Feature 1' })),
       );
 
       expect(onMove).toHaveBeenCalledWith('pbi-1', 'up');

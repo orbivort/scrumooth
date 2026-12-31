@@ -1,8 +1,9 @@
 // Workflow Management Routes
 import { Router, type Router as RouterType } from 'express';
+import { UserRole } from '@scrumooth/shared';
+
 import * as workflowController from '../controllers/workflow.controller.js';
 import { authenticate, requireRoles } from '../middleware/auth.middleware.js';
-import { UserRole } from '@scrumooth/shared';
 
 const router: RouterType = Router();
 
@@ -17,24 +18,24 @@ router.post('/status-change', workflowController.executeStatusChange);
 router.post(
   '/admin/create',
   requireRoles(UserRole.PRODUCT_OWNER),
-  workflowController.createWorkflow
+  workflowController.createWorkflow,
 );
 router.post(
   '/admin/states',
   requireRoles(UserRole.PRODUCT_OWNER),
-  workflowController.addWorkflowState
+  workflowController.addWorkflowState,
 );
 router.post(
   '/admin/transitions',
   requireRoles(UserRole.PRODUCT_OWNER),
-  workflowController.addWorkflowTransition
+  workflowController.addWorkflowTransition,
 );
 
 // Dynamic routes with parameters - more specific routes first
 router.get('/:entityType/:entityId/history', workflowController.getStatusChangeHistory);
 router.get(
   '/:entityType/allowed-transitions/:fromStatus',
-  workflowController.getAllowedTransitions
+  workflowController.getAllowedTransitions,
 );
 router.get('/:entityType/states', workflowController.getWorkflowStates);
 router.get('/:entityType/transitions', workflowController.getWorkflowTransitions);

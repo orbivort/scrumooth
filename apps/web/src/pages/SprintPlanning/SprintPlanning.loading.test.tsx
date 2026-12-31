@@ -14,11 +14,11 @@ import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vite
 import { screen, waitFor, act } from '@testing-library/react';
 
 import { renderWithProviders, initTestI18n } from '../../test-utils';
-
-import { SprintPlanning } from './SprintPlanning';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
 import { ItemStatus, SprintStatus } from '../../types';
+
+import { SprintPlanning } from './SprintPlanning';
 
 // Initialize i18n before all tests
 beforeAll(async () => {
@@ -245,7 +245,7 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprints = resolve;
-          })
+          }),
       );
       mockApiService.getProductBacklog.mockImplementation(() => new Promise(() => {}));
       mockApiService.getProductGoals.mockImplementation(() => new Promise(() => {}));
@@ -267,7 +267,7 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(() => new Promise(() => {}));
 
@@ -289,7 +289,7 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<SprintPlanning />);
@@ -335,19 +335,19 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprints = resolve;
-          })
+          }),
       );
       mockApiService.getProductBacklog.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       const { container } = renderWithProviders(<SprintPlanning />);
@@ -453,7 +453,7 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             setTimeout(() => resolve({ data: mockGeneratedSprints }), 10000);
-          })
+          }),
       );
       mockApiService.getProductBacklog.mockImplementation(() => new Promise(() => {}));
       mockApiService.getProductGoals.mockImplementation(() => new Promise(() => {}));
@@ -498,19 +498,19 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprints = resolve;
-          })
+          }),
       );
       mockApiService.getProductBacklog.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveGoals = resolve;
-          })
+          }),
       );
 
       const { container } = renderWithProviders(<SprintPlanning />);
@@ -617,7 +617,7 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprints = resolve;
-          })
+          }),
       );
       mockApiService.getProductBacklog.mockImplementation(() => new Promise(() => {}));
       mockApiService.getProductGoals.mockImplementation(() => new Promise(() => {}));
@@ -697,7 +697,7 @@ describe('SprintPlanning - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveBacklog = resolve;
-          })
+          }),
       );
       mockApiService.getProductGoals.mockResolvedValue({ data: [mockActiveGoal] });
 

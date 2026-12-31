@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, waitFor, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import {
   AttendeesSection,
@@ -248,7 +249,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={mockAttendees}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getByText('All (3)')).toBeInTheDocument();
@@ -272,7 +273,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[mockAttendees[0]]} // Only John is marked
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getByText(/team members not yet marked/i)).toBeInTheDocument();
@@ -288,7 +289,7 @@ describe('AttendeesSection Component', () => {
             { ...mockAttendees[2], name: 'Charlie Brown' },
           ]}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.queryByText(/team members not yet marked/i)).not.toBeInTheDocument();
@@ -301,7 +302,7 @@ describe('AttendeesSection Component', () => {
           attendees={[mockAttendees[0]]}
           teamMembers={mockTeamMembers}
           isCompleted={true}
-        />
+        />,
       );
 
       expect(screen.queryByText(/team members not yet marked/i)).not.toBeInTheDocument();
@@ -317,7 +318,7 @@ describe('AttendeesSection Component', () => {
           attendees={[mockAttendees[0]]}
           teamMembers={mockTeamMembers}
           onAddTeamMember={onAddTeamMember}
-        />
+        />,
       );
 
       // Find the first attended button in the unmarked section
@@ -337,7 +338,7 @@ describe('AttendeesSection Component', () => {
           attendees={[mockAttendees[0]]}
           teamMembers={mockTeamMembers}
           onAddTeamMember={onAddTeamMember}
-        />
+        />,
       );
 
       // Find the first absent button in the unmarked section
@@ -346,7 +347,7 @@ describe('AttendeesSection Component', () => {
 
       expect(onAddTeamMember).toHaveBeenCalledWith(
         expect.objectContaining({ id: 'team-2' }),
-        false
+        false,
       );
     });
   });
@@ -396,7 +397,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[mockAttendees[1]]}
           onToggleAttendance={onToggleAttendance}
-        />
+        />,
       );
 
       const attendedButton = screen.getByRole('button', { name: /mark as attended/i });
@@ -425,7 +426,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[mockAttendees[0]]}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       const editButton = screen.getByRole('button', { name: /team members cannot be edited/i });
@@ -454,7 +455,7 @@ describe('AttendeesSection Component', () => {
 
     it('does not render edit/delete buttons when completed', () => {
       renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={mockAttendees} isCompleted={true} />
+        <AttendeesSection {...defaultProps} attendees={mockAttendees} isCompleted={true} />,
       );
 
       expect(screen.queryByRole('button', { name: /edit attendee/i })).not.toBeInTheDocument();
@@ -463,7 +464,7 @@ describe('AttendeesSection Component', () => {
 
     it('disables attendance toggle buttons when completed', () => {
       renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={[mockAttendees[0]]} isCompleted={true} />
+        <AttendeesSection {...defaultProps} attendees={[mockAttendees[0]]} isCompleted={true} />,
       );
 
       const attendedButton = screen.getByRole('button', { name: /mark as attended/i });
@@ -584,7 +585,7 @@ describe('AttendeesSection Component', () => {
 
     it('disables attendance buttons when isUpdating is true', () => {
       renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={mockAttendees} isUpdating={true} />
+        <AttendeesSection {...defaultProps} attendees={mockAttendees} isUpdating={true} />,
       );
 
       const attendedButtons = screen.getAllByRole('button', { name: /mark as attended/i });
@@ -600,7 +601,7 @@ describe('AttendeesSection Component', () => {
           attendees={[mockAttendees[0]]}
           teamMembers={mockTeamMembers}
           isAdding={true}
-        />
+        />,
       );
 
       // Quick action buttons in unmarked section should be disabled
@@ -662,7 +663,7 @@ describe('AttendeesSection Component', () => {
     it('handles attendee with no email', () => {
       const attendeeWithoutEmail = { ...mockAttendees[2] };
       renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={[attendeeWithoutEmail]} />
+        <AttendeesSection {...defaultProps} attendees={[attendeeWithoutEmail]} />,
       );
 
       expect(screen.getByText('Bob Wilson')).toBeInTheDocument();
@@ -671,7 +672,7 @@ describe('AttendeesSection Component', () => {
     it('handles attendee with no userId', () => {
       const attendeeWithoutUserId = { ...mockAttendees[1], userId: undefined };
       renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={[attendeeWithoutUserId]} />
+        <AttendeesSection {...defaultProps} attendees={[attendeeWithoutUserId]} />,
       );
 
       expect(screen.getByText('Jane Smith')).toBeInTheDocument();
@@ -684,7 +685,7 @@ describe('AttendeesSection Component', () => {
       } as TeamMember;
 
       renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={[]} teamMembers={[teamMemberWithoutUser]} />
+        <AttendeesSection {...defaultProps} attendees={[]} teamMembers={[teamMemberWithoutUser]} />,
       );
 
       // Should not crash
@@ -710,7 +711,7 @@ describe('AttendeesSection Component', () => {
   describe('Custom ClassName Tests', () => {
     it('applies custom className to section', () => {
       const { container } = renderWithProviders(
-        <AttendeesSection {...defaultProps} className="custom-section" />
+        <AttendeesSection {...defaultProps} className="custom-section" />,
       );
 
       const section = container.querySelector('.attendees-section');
@@ -726,7 +727,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={mockAttendees}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       // Click on Guests tab
@@ -739,7 +740,7 @@ describe('AttendeesSection Component', () => {
 
     it('maintains state when props change', () => {
       const { rerender } = renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={mockAttendees} />
+        <AttendeesSection {...defaultProps} attendees={mockAttendees} />,
       );
 
       expect(screen.getByText('John Doe')).toBeInTheDocument();
@@ -775,7 +776,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           apiConfig={{ ...defaultProps.apiConfig, addAttendee }}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /add attendees/i }));
@@ -793,7 +794,7 @@ describe('AttendeesSection Component', () => {
       });
       // React Query passes the mutation context as a second argument, so assert the payload.
       expect(addAttendee.mock.calls[0]![0]).toEqual(
-        expect.objectContaining({ userId: 'user-2', name: 'Alice Johnson' })
+        expect.objectContaining({ userId: 'user-2', name: 'Alice Johnson' }),
       );
     });
 
@@ -805,7 +806,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           apiConfig={{ ...defaultProps.apiConfig, addAttendee }}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /add attendees/i }));
@@ -819,7 +820,7 @@ describe('AttendeesSection Component', () => {
         expect(addAttendee).toHaveBeenCalled();
       });
       expect(addAttendee.mock.calls[0]![0]).toEqual(
-        expect.objectContaining({ userId: null, name: 'External Person' })
+        expect.objectContaining({ userId: null, name: 'External Person' }),
       );
     });
   });
@@ -834,7 +835,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[mockAttendees[0]!]}
           onToggleAttendance={onToggleAttendance}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /mark as absent/i }));
@@ -869,7 +870,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[mockAttendees[1]!]}
           apiConfig={{ ...defaultProps.apiConfig, updateAttendee }}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /edit attendee/i }));
@@ -891,7 +892,7 @@ describe('AttendeesSection Component', () => {
           email: 'jane@example.com',
           role: 'scrum_master',
           attended: true,
-        })
+        }),
       );
 
       await waitFor(() => {
@@ -910,7 +911,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[mockAttendees[0]!]}
           apiConfig={{ ...defaultProps.apiConfig, deleteAttendee }}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /remove attendee/i }));
@@ -935,7 +936,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[mockAttendees[0]!]}
           apiConfig={{ ...defaultProps.apiConfig, deleteAttendee }}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /remove attendee/i }));
@@ -956,7 +957,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={mockAttendees}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('radio', { name: /team/i }));
@@ -976,7 +977,7 @@ describe('AttendeesSection Component', () => {
         <AttendeesSection
           {...defaultProps}
           apiConfig={{ ...defaultProps.apiConfig, addAttendee }}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /add attendees/i }));
@@ -988,7 +989,7 @@ describe('AttendeesSection Component', () => {
         expect(addAttendee).toHaveBeenCalled();
       });
       expect(addAttendee.mock.calls[0]![0]).toEqual(
-        expect.objectContaining({ name: 'New Person', role: 'developers', attended: true })
+        expect.objectContaining({ name: 'New Person', role: 'developers', attended: true }),
       );
     });
 
@@ -1039,7 +1040,7 @@ describe('AttendeesSection Component', () => {
         <AttendeesSection
           {...defaultProps}
           apiConfig={{ ...defaultProps.apiConfig, addAttendee }}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: /add attendees/i }));
@@ -1047,7 +1048,7 @@ describe('AttendeesSection Component', () => {
       await user.click(screen.getByRole('button', { name: /^add attendee$/i }));
 
       expect(
-        await screen.findByText('Failed to save attendee. Please try again.')
+        await screen.findByText('Failed to save attendee. Please try again.'),
       ).toBeInTheDocument();
     });
   });
@@ -1094,7 +1095,7 @@ describe('AttendeesSection Component', () => {
           {...defaultProps}
           attendees={[attendeeLinkedByEmail]}
           teamMembers={mockTeamMembers}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: /team members cannot be edited/i })).toBeDisabled();
@@ -1112,7 +1113,7 @@ describe('AttendeesSection Component', () => {
       };
 
       renderWithProviders(
-        <AttendeesSection {...defaultProps} attendees={[]} teamMembers={[memberWithoutRole]} />
+        <AttendeesSection {...defaultProps} attendees={[]} teamMembers={[memberWithoutRole]} />,
       );
 
       expect(screen.getByText('Team Member')).toBeInTheDocument();

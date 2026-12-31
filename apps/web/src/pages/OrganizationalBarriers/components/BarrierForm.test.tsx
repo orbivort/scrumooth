@@ -8,8 +8,9 @@
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../../test-utils';
 import { BarrierStatus, type BarrierPriority } from '@scrumooth/shared';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../../test-utils';
 
 import { BarrierForm, type BarrierFormValues } from './BarrierForm';
 
@@ -95,7 +96,7 @@ const renderForm = (props: Partial<BarrierFormProps> = {}) => {
       onSubmit={onSubmit}
       onCancel={onCancel}
       {...props}
-    />
+    />,
   );
 
   return { onSubmit, onCancel };
@@ -111,7 +112,7 @@ describe('BarrierForm', () => {
       renderForm();
 
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:form.createTitle') })
+        screen.getByRole('heading', { name: i18nT('barriers:form.createTitle') }),
       ).toBeInTheDocument();
       // A barrier that does not exist yet has no lifecycle to edit and nothing to resolve.
       expect(screen.queryByLabelText(i18nT('barriers:form.status'))).not.toBeInTheDocument();
@@ -155,7 +156,7 @@ describe('BarrierForm', () => {
       renderForm({ isEdit: true, initial: makeInitial() });
 
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:form.editTitle') })
+        screen.getByRole('heading', { name: i18nT('barriers:form.editTitle') }),
       ).toBeInTheDocument();
       expect(titleInput().value).toBe('Staging environment is not shared');
       expect(descriptionInput().value).toBe('The platform group controls the only staging slot.');
@@ -187,7 +188,7 @@ describe('BarrierForm', () => {
 
       expect(resolutionInput()).toHaveAttribute(
         'placeholder',
-        i18nT('barriers:form.resolutionPlaceholder')
+        i18nT('barriers:form.resolutionPlaceholder'),
       );
     });
 
@@ -275,7 +276,7 @@ describe('BarrierForm', () => {
       submitForm();
 
       expect(onSubmit).toHaveBeenCalledWith(
-        expect.objectContaining({ status: BarrierStatus.IN_PROGRESS, resolution: '' })
+        expect.objectContaining({ status: BarrierStatus.IN_PROGRESS, resolution: '' }),
       );
     });
 
@@ -334,7 +335,7 @@ describe('BarrierForm', () => {
         expect.objectContaining({
           status: BarrierStatus.RESOLVED,
           resolution: 'The platform group agreed to a shared slot.',
-        })
+        }),
       );
     });
 

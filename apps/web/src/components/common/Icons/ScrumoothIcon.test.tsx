@@ -30,7 +30,7 @@ describe('ScrumoothIcon', () => {
     expect(container.querySelectorAll('rect').length).toBe(3);
     // With a plate, the flow group is scaled and centred inside it.
     expect(container.querySelector('g')?.getAttribute('transform')).toBe(
-      'translate(50 50) scale(0.9) translate(-50 -50)'
+      'translate(50 50) scale(0.9) translate(-50 -50)',
     );
     // The plate gradient becomes part of the <defs>.
     expect(container.querySelectorAll('linearGradient').length).toBe(3);

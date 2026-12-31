@@ -148,7 +148,7 @@
     border-color var(--transition-fast),
     transform var(--transition-fast);
   flex-shrink: 0;
-  margin-left: var(--space-4);
+  margin-inline-start: var(--space-4);
 }
 
 .close-button:hover {
@@ -216,7 +216,7 @@
   background: var(--color-background-hover);
   padding: var(--space-0-5) var(--space-2);
   border-radius: var(--radius-full);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* Form Inputs - Modern Style */
@@ -619,7 +619,7 @@
 }
 
 /* High Contrast Mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .form-input,
   .form-textarea {
     border-width: var(--border-width-2);

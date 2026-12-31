@@ -313,7 +313,7 @@ test.describe('Sprint Board Page', () => {
 
       if (hasBoard) {
         const reviewColumn = page.locator(
-          '[class*="kanban"]:has-text("Review"), [data-status="review"], h3:has-text("Review")'
+          '[class*="kanban"]:has-text("Review"), [data-status="review"], h3:has-text("Review")',
         );
         // The column must exist (visible or not, the locator should resolve to an element).
         await expect(reviewColumn.first())

@@ -4,14 +4,15 @@
 // writes, one barrier per impediment, a written resolution to close) live in the service, so a
 // route cannot be added that bypasses them.
 import { type Request, type Response } from 'express';
+import type { BarrierPriority, BarrierStatus } from '@scrumooth/shared';
+
 import { organizationalBarrierService } from '../services/organizationalBarrier.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
-import type { BarrierPriority, BarrierStatus } from '@scrumooth/shared';
 
 /** The team the request is acting in: the route guard's context, or the body/query. */
 const resolveTeamId = (req: Request): string | undefined =>
-  (req.currentTeamId as string | undefined) ??
+  req.currentTeamId ??
   (typeof req.query.teamId === 'string' ? req.query.teamId : undefined) ??
   (typeof req.body?.teamId === 'string' ? req.body.teamId : undefined);
 
@@ -61,7 +62,7 @@ export const getEscalatableImpediments = asyncHandler(async (req: Request, res: 
 
   const impediments = await organizationalBarrierService.getEscalatableImpediments(
     teamId,
-    req.userId
+    req.userId,
   );
 
   return res.json(createSuccessResponse(impediments));

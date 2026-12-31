@@ -179,7 +179,7 @@
   height: var(--space-8);
   transition: all 0.2s ease;
   flex-shrink: 0;
-  margin-left: var(--space-3);
+  margin-inline-start: var(--space-3);
 }
 
 .modal-close:hover {
@@ -602,8 +602,7 @@
   .modal-header,
   .modal-body,
   .modal-footer {
-    padding-left: var(--space-4);
-    padding-right: var(--space-4);
+    padding-inline: var(--space-4);
   }
 
   .modal-header {
@@ -696,7 +695,7 @@
    HIGH CONTRAST MODE
    ======================================== */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .modal {
     border-width: var(--border-width-2);
   }

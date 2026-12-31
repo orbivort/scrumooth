@@ -27,7 +27,7 @@ describe('BacklogFilterBar', () => {
   describe('Rendering', () => {
     it('should render search input', () => {
       renderWithProviders(
-        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />,
       );
 
       expect(screen.getByPlaceholderText(/search items/i)).toBeInTheDocument();
@@ -35,7 +35,7 @@ describe('BacklogFilterBar', () => {
 
     it('should render status filter chips', () => {
       renderWithProviders(
-        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />,
       );
 
       expect(screen.getByRole('button', { name: /all/i })).toBeInTheDocument();
@@ -46,7 +46,7 @@ describe('BacklogFilterBar', () => {
 
     it('should show active state for selected status chips', () => {
       renderWithProviders(
-        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />,
       );
 
       const newChip = screen.getByRole('button', { name: /^new$/i });
@@ -55,7 +55,7 @@ describe('BacklogFilterBar', () => {
 
     it('should not show clear button when search is empty', () => {
       renderWithProviders(
-        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />,
       );
 
       expect(screen.queryByRole('button', { name: /clear search/i })).not.toBeInTheDocument();
@@ -68,7 +68,7 @@ describe('BacklogFilterBar', () => {
       };
 
       renderWithProviders(
-        <BacklogFilterBar filters={filtersWithSearch} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={filtersWithSearch} onFiltersChange={mockOnFiltersChange} />,
       );
 
       expect(screen.getByRole('button', { name: /clear search/i })).toBeInTheDocument();
@@ -78,7 +78,7 @@ describe('BacklogFilterBar', () => {
   describe('Search Functionality', () => {
     it('should update search value on input', async () => {
       renderWithProviders(
-        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />,
       );
 
       const searchInput = screen.getByPlaceholderText(/search items/i);
@@ -94,7 +94,7 @@ describe('BacklogFilterBar', () => {
       };
 
       renderWithProviders(
-        <BacklogFilterBar filters={filtersWithSearch} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={filtersWithSearch} onFiltersChange={mockOnFiltersChange} />,
       );
 
       const clearButton = screen.getByRole('button', { name: /clear search/i });
@@ -110,7 +110,7 @@ describe('BacklogFilterBar', () => {
   describe('Status Filtering', () => {
     it('should toggle status chip on click', async () => {
       renderWithProviders(
-        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />,
       );
 
       const newStatusChip = screen.getByRole('button', { name: /^new$/i });
@@ -129,7 +129,7 @@ describe('BacklogFilterBar', () => {
       };
 
       renderWithProviders(
-        <BacklogFilterBar filters={filtersWithoutNew} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={filtersWithoutNew} onFiltersChange={mockOnFiltersChange} />,
       );
 
       const newStatusChip = screen.getByRole('button', { name: /^new$/i });
@@ -143,7 +143,7 @@ describe('BacklogFilterBar', () => {
 
     it('should clear all status filters when clicking ALL', async () => {
       renderWithProviders(
-        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />
+        <BacklogFilterBar filters={defaultFilters} onFiltersChange={mockOnFiltersChange} />,
       );
 
       const allChip = screen.getByRole('button', { name: /all/i });

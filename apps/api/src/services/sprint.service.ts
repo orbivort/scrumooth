@@ -1,6 +1,4 @@
 // Sprint Service
-import prisma from '../utils/prisma.js';
-import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
 import {
   GATE_CODES,
   SPRINT_CHANGE_APPROVAL_STATUSES,
@@ -20,8 +18,10 @@ import {
   type SprintChangeDecision,
   type SprintGoalImpact,
 } from '@scrumooth/shared';
+
+import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
+import prisma from '../utils/prisma.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
-import { workflowService } from './workflow.service.js';
 import {
   withTransaction,
   TRANSACTION_CONFIG,
@@ -43,12 +43,14 @@ import {
 } from '../generated/prisma/client.js';
 import { logger } from '../utils/logger.js';
 import { processBatch } from '../utils/batch.js';
-import { notificationService } from './notification.service.js';
-import { reportsService } from './reports.service.js';
-import { captureSprintCompletion } from './sprintCompletion.js';
 import { config } from '../config/index.js';
 import { PRODUCT_BACKLOG_ORDER } from '../config/backlogOrder.js';
 import { t as requestT } from '../i18n/requestT.js';
+
+import { captureSprintCompletion } from './sprintCompletion.js';
+import { reportsService } from './reports.service.js';
+import { notificationService } from './notification.service.js';
+import { workflowService } from './workflow.service.js';
 import { redactSmNotesForCaller } from './smNotesAccess.js';
 import { getActiveDoDItemIds, getDoRShortfall } from './incrementAccess.js';
 import { assertTeamMembership } from './teamRoleAccess.js';
@@ -231,7 +233,7 @@ const buildPlanningParticipation = (attendees: PlanningAttendeeView[]): Planning
   const present = attendees.filter((attendee) => attendee.attended);
   const hasProductOwner = present.some((attendee) => attendee.role === PRODUCT_OWNER_ATTENDEE_ROLE);
   const developerCount = present.filter(
-    (attendee) => attendee.role === DEVELOPER_ATTENDEE_ROLE
+    (attendee) => attendee.role === DEVELOPER_ATTENDEE_ROLE,
   ).length;
 
   return {
@@ -383,9 +385,9 @@ class SprintService {
         {
           ...sprint,
           items: sprint.sprintBacklogItems.map((sbi) => sbi.pbi),
-        } as SprintWithRelations,
+        },
       ],
-      actorUserId
+      actorUserId,
     );
 
     return visible ?? null;
@@ -469,9 +471,9 @@ class SprintService {
         {
           ...sprint,
           items: sprint.sprintBacklogItems.map((sbi) => sbi.pbi),
-        } as SprintWithRelations,
+        },
       ],
-      actorUserId
+      actorUserId,
     );
 
     return visible as SprintWithRelations;
@@ -562,7 +564,7 @@ class SprintService {
         'errors:sprint.notReplannable',
         { status: sprint.status },
         400,
-        GATE_CODES.SPRINT_GOAL_LOCKED
+        GATE_CODES.SPRINT_GOAL_LOCKED,
       );
     }
 
@@ -572,7 +574,7 @@ class SprintService {
     await this.assertSprintContainerRules(
       sprint.teamId,
       { start: startDate, end: endDate },
-      { excludeSprintIds: [sprint.id] }
+      { excludeSprintIds: [sprint.id] },
     );
 
     const datesChanged =
@@ -605,7 +607,7 @@ class SprintService {
 
         return updated;
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'updateSprint' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'updateSprint' },
     );
   }
 
@@ -622,7 +624,7 @@ class SprintService {
   async saveSprintBacklog(
     sprintId: string,
     userId: string,
-    data?: SaveSprintBacklogData
+    data?: SaveSprintBacklogData,
   ): Promise<{ sprintId: string; backlogItems: string[]; taskIds: string[] }> {
     // Resolve the sprint by ID. Sprint Planning works against pre-generated sprints
     // (GeneratedSprint), which may not have a real `Sprint` record until it is started.
@@ -666,7 +668,7 @@ class SprintService {
     // paths cannot disagree about what is selectable.
     await this.assertSelectedPBIsAreReady(
       sprint.teamId,
-      items.map((item) => item.pbiId)
+      items.map((item) => item.pbiId),
     );
 
     // The Sprint Backlog is *the* commitment of the Sprint, so it cannot be committed while the team
@@ -675,7 +677,7 @@ class SprintService {
     await this.assertDefinitionOfDoneIsConfigured(sprint.teamId);
     await this.assertSelectedPBIsMeetDoR(
       sprint.teamId,
-      items.map((item) => item.pbiId)
+      items.map((item) => item.pbiId),
     );
 
     // Validate self-assignment for every provided task assignment.
@@ -760,7 +762,7 @@ class SprintService {
   async saveSprintPlanningDraft(
     sprintId: string,
     userId: string,
-    data?: SaveSprintPlanningDraftData
+    data?: SaveSprintPlanningDraftData,
   ): Promise<{ sprintId: string; sprintGoal: string | null }> {
     let sprint = await prisma.sprint.findUnique({
       where: { id: sprintId },
@@ -802,7 +804,7 @@ class SprintService {
     // the mid-Sprint addition rule so an unrefined item cannot be smuggled in during planning.
     await this.assertSelectedPBIsAreReady(
       sprint.teamId,
-      items.map((item) => item.pbiId)
+      items.map((item) => item.pbiId),
     );
 
     // Validate self-assignment for every provided task assignment.
@@ -849,7 +851,7 @@ class SprintService {
           requestT('errors:sprint.pbiAlreadyCommitted', {
             pbiTitle: committed[0]?.pbi.title ?? '',
             sprintName: committed[0]?.sprint.name ?? '',
-          })
+          }),
         );
       }
     }
@@ -860,7 +862,7 @@ class SprintService {
     };
 
     const resolvedSprintId = sprint.id;
-    const sprintGoal = data?.sprintGoal ?? sprint.sprintGoal ?? null;
+    const sprintGoal = data?.sprintGoal ?? sprint.sprintGoal;
 
     await withTransaction(async (tx) => {
       // Update the working Sprint Goal (the "why" of the Sprint).
@@ -917,7 +919,7 @@ class SprintService {
       });
       const existingTaskById = new Map(existingTasks.map((t) => [t.id, t]));
       const existingTaskByPbiTitle = new Map(
-        existingTasks.map((t) => [`${t.pbiId}::${t.title}`, t])
+        existingTasks.map((t) => [`${t.pbiId}::${t.title}`, t]),
       );
 
       // Whole-PBI removal: drop every task of a PBI that is no longer selected.
@@ -929,7 +931,7 @@ class SprintService {
       // that PBI on each save, silently erasing another developer's decomposition work.
       const incomingPbiIds = new Set(items.map((item) => item.pbiId));
       const taskToDeletePbiIds = Array.from(new Set(existingTasks.map((t) => t.pbiId))).filter(
-        (p) => !incomingPbiIds.has(p)
+        (p) => !incomingPbiIds.has(p),
       );
       if (taskToDeletePbiIds.length > 0) {
         await tx.task.deleteMany({
@@ -987,7 +989,7 @@ class SprintService {
         (t) =>
           !matchedTaskIds.has(t.id) &&
           incomingPbiIds.has(t.pbiId) &&
-          (t.assigneeId === null || t.assigneeId === userId)
+          (t.assigneeId === null || t.assigneeId === userId),
       );
       if (staleOwnTasks.length > 0) {
         await tx.task.deleteMany({
@@ -1169,7 +1171,7 @@ class SprintService {
 
     return {
       sprintId: sprint.id,
-      sprintGoal: sprint.sprintGoal ?? null,
+      sprintGoal: sprint.sprintGoal,
       items: backlogItems,
       tasks: tasks.map((task) => ({
         id: task.id,
@@ -1204,7 +1206,7 @@ class SprintService {
    */
   private async resolvePlanningSprint(
     sprintId: string,
-    options?: { materialize?: boolean; userId?: string }
+    options?: { materialize?: boolean; userId?: string },
   ): Promise<Sprint | null> {
     const sprint = await prisma.sprint.findUnique({ where: { id: sprintId } });
     if (sprint) {
@@ -1237,7 +1239,7 @@ class SprintService {
   async addPlanningAttendee(
     sprintId: string,
     userId: string,
-    data: PlanningAttendeeInput
+    data: PlanningAttendeeInput,
   ): Promise<PlanningAttendeeView> {
     this.assertValidAttendeeRole(data.role);
 
@@ -1271,7 +1273,7 @@ class SprintService {
     sprintId: string,
     attendeeId: string,
     userId: string,
-    data: Partial<PlanningAttendeeInput>
+    data: Partial<PlanningAttendeeInput>,
   ): Promise<PlanningAttendeeView> {
     if (data.role !== undefined) {
       this.assertValidAttendeeRole(data.role);
@@ -1304,7 +1306,7 @@ class SprintService {
   async deletePlanningAttendee(
     sprintId: string,
     attendeeId: string,
-    userId: string
+    userId: string,
   ): Promise<void> {
     const sprint = await this.resolvePlanningSprint(sprintId);
     if (!sprint) {
@@ -1472,7 +1474,7 @@ class SprintService {
         'errors:sprint.productGoalRequired',
         {},
         400,
-        GATE_CODES.PRODUCT_GOAL_REQUIRED
+        GATE_CODES.PRODUCT_GOAL_REQUIRED,
       );
     }
 
@@ -1503,7 +1505,7 @@ class SprintService {
 
     const totalEstimatedHours = persistedTasks.reduce(
       (sum, task) => sum + (task.estimatedHours ?? 0),
-      0
+      0,
     );
 
     const pbiIds = savedBacklog.map((item) => item.pbiId);
@@ -1652,7 +1654,7 @@ class SprintService {
                 data: { status: 'IN_PROGRESS' },
               });
             },
-            5
+            5,
           );
         }
       }
@@ -1661,7 +1663,7 @@ class SprintService {
         tx,
         currentSprintId,
         totalEstimatedHours,
-        userId
+        userId,
       );
 
       return updated;
@@ -1680,7 +1682,7 @@ class SprintService {
       previousPbiStatuses: Map<string, string>;
       createdSprintBacklogItemIds: string[];
       createdTaskIds: string[];
-    }
+    },
   ): Promise<void> {
     await withTransaction(
       async (tx) => {
@@ -1717,7 +1719,7 @@ class SprintService {
           where: { sprintId },
         });
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'rollbackSprintStart' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'rollbackSprintStart' },
     );
   }
 
@@ -1732,7 +1734,7 @@ class SprintService {
     >,
     sprintId: string,
     totalHours: number,
-    userId: string
+    userId: string,
   ): Promise<void> {
     const sprint = await tx.sprint.findUnique({
       where: { id: sprintId },
@@ -1766,7 +1768,7 @@ class SprintService {
   private async convertGeneratedSprintToSprint(
     generatedSprint: GeneratedSprint,
     userId?: string,
-    status: 'DRAFT' | 'PLANNED' = 'PLANNED'
+    status: 'DRAFT' | 'PLANNED' = 'PLANNED',
   ): Promise<Sprint> {
     if (generatedSprint.sprintId) {
       const existingSprint = await prisma.sprint.findUnique({
@@ -1808,7 +1810,7 @@ class SprintService {
       sprint.id,
       generatedSprint.startDate,
       generatedSprint.endDate,
-      creatorId
+      creatorId,
     );
 
     await prisma.generatedSprint.update({
@@ -1885,7 +1887,7 @@ class SprintService {
         'errors:sprint.prerequisiteEventsMissing',
         { events: missingPrerequisites.join(', ') },
         400,
-        GATE_CODES.SPRINT_EVENTS_MISSING
+        GATE_CODES.SPRINT_EVENTS_MISSING,
       );
     }
 
@@ -1896,7 +1898,7 @@ class SprintService {
           impediments: unresolvedImpediments.map((impediment) => impediment.title).join(', '),
         },
         400,
-        GATE_CODES.IMPEDIMENTS_UNRESOLVED
+        GATE_CODES.IMPEDIMENTS_UNRESOLVED,
       );
     }
 
@@ -1923,7 +1925,7 @@ class SprintService {
 
         return sprint;
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'completeSprint' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'completeSprint' },
     );
 
     // The reports are cached per team, and closing a Sprint changes every one of them.
@@ -1999,7 +2001,7 @@ class SprintService {
 
         return updated;
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'cancelSprint' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'cancelSprint' },
     );
 
     return updatedSprint;
@@ -2093,7 +2095,7 @@ class SprintService {
   private async assertDeveloperRole(
     teamId: string,
     userId: string,
-    options?: { messageKey?: string; gateCode?: GateCode }
+    options?: { messageKey?: string; gateCode?: GateCode },
   ): Promise<void> {
     const teamMember = await prisma.teamMember.findFirst({
       where: { teamId, userId },
@@ -2165,7 +2167,7 @@ class SprintService {
         'errors:backlogItem.notReady',
         { count: notReady.length, items: `${named}${truncated}` },
         400,
-        GATE_CODES.PBI_NOT_READY
+        GATE_CODES.PBI_NOT_READY,
       );
     }
   }
@@ -2235,7 +2237,7 @@ class SprintService {
       'errors:dorNotVerified',
       { count: shortfall.incompletePbiIds.length, items: `${named}${truncated}` },
       400,
-      GATE_CODES.DOR_NOT_VERIFIED
+      GATE_CODES.DOR_NOT_VERIFIED,
     );
   }
 
@@ -2258,7 +2260,7 @@ class SprintService {
         'errors:sprint.participationRequired',
         {},
         400,
-        GATE_CODES.PLANNING_PARTICIPATION_REQUIRED
+        GATE_CODES.PLANNING_PARTICIPATION_REQUIRED,
       );
     }
   }
@@ -2273,7 +2275,7 @@ class SprintService {
    */
   private async assertPlanFitsRecordedCapacity(
     sprintId: string,
-    plannedHours: number
+    plannedHours: number,
   ): Promise<void> {
     const capacity = await prisma.sprintCapacity.findMany({
       where: { sprintId },
@@ -2301,7 +2303,7 @@ class SprintService {
           tolerance: tolerancePct,
         },
         400,
-        GATE_CODES.CAPACITY_EXCEEDED
+        GATE_CODES.CAPACITY_EXCEEDED,
       );
     }
   }
@@ -2312,7 +2314,7 @@ class SprintService {
    */
   private async assertCapacityUsersAreTeamDevelopers(
     teamId: string,
-    capacity: Array<{ userId: string }>
+    capacity: Array<{ userId: string }>,
   ): Promise<void> {
     const uniqueUserIds = [...new Set(capacity.map((entry) => entry.userId))];
     if (uniqueUserIds.length === 0) {
@@ -2325,7 +2327,7 @@ class SprintService {
     });
 
     const developerIds = new Set(
-      members.filter((member) => member.role === 'DEVELOPERS').map((member) => member.userId)
+      members.filter((member) => member.role === 'DEVELOPERS').map((member) => member.userId),
     );
 
     if (uniqueUserIds.some((userId) => !developerIds.has(userId))) {
@@ -2354,7 +2356,7 @@ class SprintService {
         'errors:sprint.cancelRequiresProductOwner',
         {},
         403,
-        GATE_CODES.PRODUCT_OWNER_ONLY_CANCELLATION
+        GATE_CODES.PRODUCT_OWNER_ONLY_CANCELLATION,
       );
     }
   }
@@ -2371,7 +2373,7 @@ class SprintService {
   private async assertTeamMember(
     teamId: string,
     userId: string,
-    options?: { messageKey?: string; gateCode?: GateCode }
+    options?: { messageKey?: string; gateCode?: GateCode },
   ): Promise<void> {
     const teamMember = await prisma.teamMember.findFirst({
       where: { teamId, userId },
@@ -2384,7 +2386,7 @@ class SprintService {
           options.messageKey,
           {},
           403,
-          options.gateCode ?? GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY
+          options.gateCode ?? GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY,
         );
       }
       throw new ForbiddenError(requestT('errors:notTeamMember'));
@@ -2412,7 +2414,7 @@ class SprintService {
   private async assertSprintContainerRules(
     teamId: string,
     range: { start: Date; end: Date },
-    options?: { excludeSprintIds?: string[] }
+    options?: { excludeSprintIds?: string[] },
   ): Promise<void> {
     const duration = sprintDurationDays(range.start, range.end);
     if (duration === null) {
@@ -2420,7 +2422,7 @@ class SprintService {
         'errors:sprint.invalidDateRange',
         {},
         400,
-        GATE_CODES.SPRINT_DURATION_LIMIT
+        GATE_CODES.SPRINT_DURATION_LIMIT,
       );
     }
 
@@ -2429,7 +2431,7 @@ class SprintService {
         'errors:sprint.durationLimit',
         { days: duration, max: SPRINT_MAX_DURATION_DAYS },
         400,
-        GATE_CODES.SPRINT_DURATION_LIMIT
+        GATE_CODES.SPRINT_DURATION_LIMIT,
       );
     }
 
@@ -2471,14 +2473,14 @@ class SprintService {
       if (
         rangesOverlap(
           { start: range.start, end: range.end },
-          { start: entry.startDate, end: entry.endDate }
+          { start: entry.startDate, end: entry.endDate },
         )
       ) {
         throw localizedError(
           'errors:sprint.datesOverlap',
           { sprintName: entry.name },
           409,
-          GATE_CODES.SPRINT_DATES_OVERLAP
+          GATE_CODES.SPRINT_DATES_OVERLAP,
         );
       }
     }
@@ -2519,7 +2521,7 @@ class SprintService {
           'errors:sprint.notContiguous',
           { sprintName: neighbour.name, max: SPRINT_CONTIGUITY_MAX_GAP_DAYS },
           400,
-          GATE_CODES.SPRINT_NOT_CONTIGUOUS
+          GATE_CODES.SPRINT_NOT_CONTIGUOUS,
         );
       }
     }
@@ -2538,7 +2540,7 @@ class SprintService {
   private async assertAssigneeIsSameTeamDeveloper(
     teamId: string,
     userId: string,
-    assigneeId?: string | null
+    assigneeId?: string | null,
   ): Promise<void> {
     if (!assigneeId) return;
 
@@ -2653,7 +2655,7 @@ class SprintService {
     sprintId: string,
     taskId: string,
     data: UpdateTaskData,
-    userId?: string
+    userId?: string,
   ): Promise<Task> {
     const task = await prisma.task.findFirst({
       where: { id: taskId, sprintId },
@@ -2719,7 +2721,7 @@ class SprintService {
         task.status,
         data.status,
         userId,
-        userRoles
+        userRoles,
       );
 
       if (!validationResult.isValid) {
@@ -2841,7 +2843,7 @@ class SprintService {
     startDate: Date,
     endDate: Date,
     userId: string,
-    totalHours: number = 0
+    totalHours: number = 0,
   ): Promise<void> {
     const days = this.getWorkingDays(startDate, endDate);
     const totalDays = days.length;
@@ -2882,7 +2884,7 @@ class SprintService {
 
     const totalRemainingHours = tasks.reduce(
       (sum, task) => sum + (task.remainingHours ?? task.estimatedHours ?? 0),
-      0
+      0,
     );
 
     const startDate = this.getStartOfDay(new Date(sprint.startDate));
@@ -3112,7 +3114,7 @@ class SprintBacklogManagerService {
         'errors:sprint.changeNeedsPo',
         {},
         403,
-        GATE_CODES.SPRINT_SCOPE_CHANGE_NEEDS_PO
+        GATE_CODES.SPRINT_SCOPE_CHANGE_NEEDS_PO,
       );
     }
   }
@@ -3139,7 +3141,7 @@ class SprintBacklogManagerService {
   async addPBIToActiveSprint(
     sprintId: string,
     userId: string,
-    data: AddPBIToSprintData
+    data: AddPBIToSprintData,
   ): Promise<SprintBacklogChangeResult> {
     const sprint = await prisma.sprint.findUnique({
       where: { id: sprintId },
@@ -3183,7 +3185,7 @@ class SprintBacklogManagerService {
         'errors:backlogItem.notReady',
         { count: 1, items: pbi.title },
         400,
-        GATE_CODES.PBI_NOT_READY
+        GATE_CODES.PBI_NOT_READY,
       );
     }
 
@@ -3201,7 +3203,7 @@ class SprintBacklogManagerService {
         changeType: 'ADDED',
         reason: data.reason,
         goalImpact: data.goalImpact,
-        sprintGoalAtChange: sprint.sprintGoal ?? null,
+        sprintGoalAtChange: sprint.sprintGoal,
         previousStatus: pbi.status,
         newStatus: 'IN_PROGRESS',
         taskCount: 0,
@@ -3292,7 +3294,7 @@ class SprintBacklogManagerService {
             approvalStatus: SPRINT_CHANGE_APPROVAL_STATUSES.APPLIED,
             // The commitment in force at the time of the change, so a later goal edit cannot
             // retroactively rewrite what the team inspected.
-            sprintGoalAtChange: sprint.sprintGoal ?? null,
+            sprintGoalAtChange: sprint.sprintGoal,
             taskCount: adHocTaskIds.length,
             createdBy: userId,
           },
@@ -3324,7 +3326,7 @@ class SprintBacklogManagerService {
 
         return { sprintBacklogItem, change, pending: false };
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'addPBIToActiveSprint' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'addPBIToActiveSprint' },
     );
 
     await this.recordAdHocTaskCreation(adHocTaskIds, {
@@ -3343,7 +3345,7 @@ class SprintBacklogManagerService {
     sprintId: string,
     pbiId: string,
     userId: string,
-    data: RemovePBIFromSprintData
+    data: RemovePBIFromSprintData,
   ): Promise<SprintBacklogChangeResult> {
     const sprint = await prisma.sprint.findUnique({
       where: { id: sprintId },
@@ -3403,7 +3405,7 @@ class SprintBacklogManagerService {
         changeType: 'REMOVED',
         reason: data.reason,
         goalImpact: data.goalImpact,
-        sprintGoalAtChange: sprint.sprintGoal ?? null,
+        sprintGoalAtChange: sprint.sprintGoal,
         previousStatus: pbi.status,
         newStatus: predictedStatus,
         taskAction: data.taskAction,
@@ -3426,7 +3428,7 @@ class SprintBacklogManagerService {
         const newStatus = data.taskAction === 'return_to_backlog' ? 'READY' : pbi.status;
         await tx.productBacklogItem.update({
           where: { id: pbiId },
-          data: { status: newStatus as ItemStatus },
+          data: { status: newStatus },
         });
 
         if (newStatus !== pbi.status) {
@@ -3484,7 +3486,7 @@ class SprintBacklogManagerService {
             approvalStatus: SPRINT_CHANGE_APPROVAL_STATUSES.APPLIED,
             // The commitment in force at the time of the change, so a later goal edit cannot
             // retroactively rewrite what the team inspected.
-            sprintGoalAtChange: sprint.sprintGoal ?? null,
+            sprintGoalAtChange: sprint.sprintGoal,
             taskCount: tasks.length,
             createdBy: userId,
           },
@@ -3516,7 +3518,7 @@ class SprintBacklogManagerService {
 
         return { sprintBacklogItem: null, change, pending: false };
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'removePBIFromActiveSprint' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'removePBIFromActiveSprint' },
     );
 
     await this.updateBurndownData(sprintId);
@@ -3550,7 +3552,7 @@ class SprintBacklogManagerService {
       creator?: { firstName: string; lastName: string } | null;
       acknowledger?: { firstName: string; lastName: string } | null;
     },
-    fallbackTitle: string
+    fallbackTitle: string,
   ): SprintBacklogChange {
     return {
       id: record.id,
@@ -3600,7 +3602,7 @@ class SprintBacklogManagerService {
       pbiTitle: string;
       storyPoints: number | null;
       userId: string;
-    }
+    },
   ): Promise<string[]> {
     const drafts = generateAdHocTaskDrafts(input.pbiTitle, input.storyPoints);
     const taskIds: string[] = [];
@@ -3614,7 +3616,7 @@ class SprintBacklogManagerService {
           title: draft.title,
           estimatedHours: draft.estimatedHours,
           remainingHours: draft.remainingHours,
-          status: 'TODO',
+          status: 'TODO' as TaskStatus,
           createdBy: input.userId,
         },
         select: { id: true },
@@ -3637,7 +3639,7 @@ class SprintBacklogManagerService {
    */
   private async recordAdHocTaskCreation(
     taskIds: string[],
-    input: { teamId: string; sprintId: string; pbiId: string; userId: string }
+    input: { teamId: string; sprintId: string; pbiId: string; userId: string },
   ): Promise<void> {
     if (taskIds.length === 0) {
       return;
@@ -3664,8 +3666,8 @@ class SprintBacklogManagerService {
               pbiId: input.pbiId,
               source: 'sprint_backlog_addition',
             },
-          })
-        )
+          }),
+        ),
       );
     } catch (error) {
       logger.error('Failed to record initial status change history for ad-hoc tasks', {
@@ -3715,7 +3717,7 @@ class SprintBacklogManagerService {
         'errors:sprint.scopeChangeAlreadyPending',
         {},
         409,
-        GATE_CODES.SPRINT_SCOPE_CHANGE_ALREADY_PENDING
+        GATE_CODES.SPRINT_SCOPE_CHANGE_ALREADY_PENDING,
       );
     }
 
@@ -3829,8 +3831,8 @@ class SprintBacklogManagerService {
               pbiTitle: input.pbiTitle,
             },
             createdBy: input.createdBy,
-          })
-        )
+          }),
+        ),
       );
     } catch (error) {
       logger.error('Failed to notify the Product Owner of a pending Sprint Backlog change', {
@@ -3857,7 +3859,7 @@ class SprintBacklogManagerService {
     sprintId: string,
     changeId: string,
     userId: string,
-    data: AcknowledgeChangeData
+    data: AcknowledgeChangeData,
   ): Promise<{ change: SprintBacklogChange; sprint: Sprint | null; applied: boolean }> {
     const change = await prisma.sprintBacklogChange.findFirst({
       where: { id: changeId, sprintId },
@@ -3878,7 +3880,7 @@ class SprintBacklogManagerService {
 
     if (change.approvalStatus !== SPRINT_CHANGE_APPROVAL_STATUSES.PENDING) {
       throw new BadRequestError(
-        requestT('errors:sprint.changeNotPending', { status: change.approvalStatus })
+        requestT('errors:sprint.changeNotPending', { status: change.approvalStatus }),
       );
     }
 
@@ -3943,7 +3945,7 @@ class SprintBacklogManagerService {
               'errors:backlogItem.notReady',
               { count: 1, items: pbi.title },
               400,
-              GATE_CODES.PBI_NOT_READY
+              GATE_CODES.PBI_NOT_READY,
             );
           }
 
@@ -4045,7 +4047,7 @@ class SprintBacklogManagerService {
 
         return { acknowledged, updatedSprint };
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'acknowledgeSprintBacklogChange' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'acknowledgeSprintBacklogChange' },
     );
 
     await this.recordAdHocTaskCreation(adHocTaskIds, {
@@ -4078,7 +4080,7 @@ class SprintBacklogManagerService {
       userId: string;
       reason: string;
       source: string;
-    }
+    },
   ): Promise<void> {
     if (input.fromStatus === input.toStatus) {
       return;
@@ -4113,7 +4115,7 @@ class SprintBacklogManagerService {
 
   async getSprintBacklogChanges(
     sprintId: string,
-    limit: number = 20
+    limit: number = 20,
   ): Promise<SprintBacklogChange[]> {
     const sprint = await prisma.sprint.findUnique({
       where: { id: sprintId },
@@ -4181,7 +4183,7 @@ class SprintBacklogManagerService {
 
     const totalRemainingHours = tasks.reduce(
       (sum, task) => sum + (task.remainingHours ?? task.estimatedHours ?? 0),
-      0
+      0,
     );
 
     const today = new Date();

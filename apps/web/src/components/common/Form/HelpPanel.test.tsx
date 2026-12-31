@@ -1,5 +1,6 @@
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { beforeAll } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { HelpPanel } from './HelpPanel';
 

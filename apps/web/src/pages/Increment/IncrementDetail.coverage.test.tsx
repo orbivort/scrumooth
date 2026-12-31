@@ -6,6 +6,8 @@
  * Escape-to-close wiring is covered.
  */
 import React from 'react';
+import { vi, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -14,12 +16,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, beforeAll } from 'vitest';
-
-import { IncrementDetail } from './IncrementDetail';
 import { apiService } from '../../services';
 import { useToast } from '../../hooks/useToast';
 import { IncrementStatus, DeliveryMethod } from '../../types';
+
+import { IncrementDetail } from './IncrementDetail';
 
 vi.mock('../../services');
 vi.mock('../../hooks/useToast');
@@ -90,7 +91,7 @@ describe('IncrementDetail coverage', () => {
     await openDeliverModal();
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.closeDialog') })
+      screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.closeDialog') }),
     );
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
 
@@ -112,20 +113,20 @@ describe('IncrementDetail coverage', () => {
     fireEvent.click(radios[1]);
     fireEvent.change(
       screen.getByPlaceholderText(i18nT('increments:detail.deliverModal.notesPlaceholder')),
-      { target: { value: 'Shipped early' } }
+      { target: { value: 'Shipped early' } },
     );
 
     fireEvent.click(screen.getByLabelText(/I understand this action/i));
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') })
+      screen.getByRole('button', { name: i18nT('increments:detail.deliverModal.confirm') }),
     );
 
     await waitFor(() =>
       expect(apiService.deliverIncrement).toHaveBeenCalledWith(
         'inc-1',
         DeliveryMethod.EARLY_RELEASE,
-        'Shipped early'
-      )
+        'Shipped early',
+      ),
     );
   });
 
@@ -153,7 +154,7 @@ describe('IncrementDetail coverage', () => {
     await waitFor(() => expect(screen.getByText('Sparse Increment')).toBeInTheDocument());
     expect(screen.getByText(i18nT('increments:detail.overview.noDescription'))).toBeInTheDocument();
     expect(
-      screen.getByText(i18nT('increments:detail.dodVerification.noVerifications'))
+      screen.getByText(i18nT('increments:detail.dodVerification.noVerifications')),
     ).toBeInTheDocument();
   });
 
@@ -176,8 +177,8 @@ describe('IncrementDetail coverage', () => {
 
     await waitFor(() =>
       expect(
-        screen.getByText(i18nT('increments:detail.timeline.deliveredViaEarlyRelease'))
-      ).toBeInTheDocument()
+        screen.getByText(i18nT('increments:detail.timeline.deliveredViaEarlyRelease')),
+      ).toBeInTheDocument(),
     );
   });
 });

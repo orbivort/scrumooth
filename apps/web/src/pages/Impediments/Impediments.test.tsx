@@ -1,4 +1,7 @@
 import React from 'react';
+import { vi, beforeAll } from 'vitest';
+import { useSearchParams } from 'react-router';
+
 import {
   screen,
   fireEvent,
@@ -8,9 +11,6 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, beforeAll } from 'vitest';
-import { useSearchParams } from 'react-router';
-
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
 import { SprintStatus, ImpedimentStatus } from '../../types';
@@ -272,7 +272,7 @@ describe('Impediments Component', () => {
       });
 
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockImplementation(
-        () => sprintPromise
+        () => sprintPromise,
       );
       (apiService.getImpediments as ReturnType<typeof vi.fn>).mockResolvedValue({
         success: true,
@@ -368,7 +368,7 @@ describe('Impediments Component', () => {
       await waitFor(() => {
         expect(screen.getByText('No Active Sprint')).toBeInTheDocument();
         expect(
-          screen.getByText('Start a new sprint from Sprint Planning to continue.')
+          screen.getByText('Start a new sprint from Sprint Planning to continue.'),
         ).toBeInTheDocument();
         expect(screen.getByText('Go to Sprint Planning')).toBeInTheDocument();
       });
@@ -406,7 +406,7 @@ describe('Impediments Component', () => {
   describe('Error State', () => {
     it('should show no active sprint state when sprint fetch fails', async () => {
       (apiService.getActiveSprint as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network Error')
+        new Error('Network Error'),
       );
       (apiService.getImpediments as ReturnType<typeof vi.fn>).mockResolvedValue({
         success: true,
@@ -423,7 +423,7 @@ describe('Impediments Component', () => {
         expect(
           content.includes(i18nT('common:emptyState.noActiveSprint.title')) ||
             content.includes(i18nT('impediments:errorState.title')) ||
-            content.includes(i18nT('impediments:title'))
+            content.includes(i18nT('impediments:title')),
         ).toBe(true);
       });
     });
@@ -461,7 +461,7 @@ describe('Impediments Component', () => {
       await waitFor(() => {
         expect(screen.getByText('API downtime')).toBeInTheDocument();
         expect(
-          screen.getByText('External API is experiencing intermittent downtime')
+          screen.getByText('External API is experiencing intermittent downtime'),
         ).toBeInTheDocument();
       });
     });
@@ -503,7 +503,7 @@ describe('Impediments Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Fixed by restarting the server and clearing the cache')
+          screen.getByText('Fixed by restarting the server and clearing the cache'),
         ).toBeInTheDocument();
       });
     });
@@ -728,7 +728,7 @@ describe('Impediments Component', () => {
       await waitFor(() => {
         expect(screen.getByText(/No Impediments for Sprint 1/)).toBeInTheDocument();
         expect(
-          screen.getByText(/No impediments reported for the current active sprint/)
+          screen.getByText(/No impediments reported for the current active sprint/),
         ).toBeInTheDocument();
       });
     });
@@ -1144,7 +1144,7 @@ describe('Impediments Component', () => {
 
       // The description should appear in the modal (there may be multiple instances in the list and modal)
       const descriptions = screen.getAllByText(
-        'External API is experiencing intermittent downtime'
+        'External API is experiencing intermittent downtime',
       );
       expect(descriptions.length).toBeGreaterThan(0);
       // Verify the modal shows the title
@@ -1280,7 +1280,7 @@ describe('Impediments Component', () => {
       await waitFor(() => {
         // After canceling, the confirmation message should be gone
         expect(
-          screen.queryByRole('heading', { name: /Delete Impediment/i })
+          screen.queryByRole('heading', { name: /Delete Impediment/i }),
         ).not.toBeInTheDocument();
         expect(screen.getByText('Impediment Details')).toBeInTheDocument();
       });
@@ -1363,7 +1363,7 @@ describe('Impediments Component', () => {
       await waitFor(() => {
         // Component shows toast notification instead of alert
         expect(
-          screen.getByText('Team ID is required. Please select a team first.')
+          screen.getByText('Team ID is required. Please select a team first.'),
         ).toBeInTheDocument();
       });
     });
@@ -1456,7 +1456,7 @@ describe('Impediments Component', () => {
         data: mockImpediments,
       });
       (apiService.createImpediment as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network error')
+        new Error('Network error'),
       );
 
       renderWithProviders(<Impediments />);
@@ -1484,7 +1484,7 @@ describe('Impediments Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Failed to create impediment. Please try again.')
+          screen.getByText('Failed to create impediment. Please try again.'),
         ).toBeInTheDocument();
       });
     });
@@ -1499,7 +1499,7 @@ describe('Impediments Component', () => {
         data: mockImpediments,
       });
       (apiService.deleteImpediment as ReturnType<typeof vi.fn>).mockRejectedValue(
-        new Error('Network error')
+        new Error('Network error'),
       );
 
       renderWithProviders(<Impediments />);
@@ -1527,7 +1527,7 @@ describe('Impediments Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText('Failed to delete impediment. Please try again.')
+          screen.getByText('Failed to delete impediment. Please try again.'),
         ).toBeInTheDocument();
       });
     });
@@ -1788,7 +1788,7 @@ describe('Impediments Component', () => {
 
       // Verify the correct impediment is displayed (may find multiple due to test isolation issues)
       const descriptions = screen.getAllByText(
-        'External API is experiencing intermittent downtime'
+        'External API is experiencing intermittent downtime',
       );
       expect(descriptions.length).toBeGreaterThan(0);
     });
@@ -1811,7 +1811,7 @@ describe('Impediments Component', () => {
       renderWithProviders(
         <SearchParamsCapture>
           <Impediments />
-        </SearchParamsCapture>
+        </SearchParamsCapture>,
       );
 
       await waitFor(() => {

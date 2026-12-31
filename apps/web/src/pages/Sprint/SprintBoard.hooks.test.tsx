@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
 import { initTestI18n } from '../../test-utils';
+import { TaskStatus, ItemStatus, type Task, type ProductBacklogItem } from '../../types';
+import { apiService } from '../../services';
 
 import {
   useSprintBoardData,
@@ -13,8 +15,6 @@ import {
   useDragAndDrop,
   useTaskFormValidation,
 } from './SprintBoard.hooks';
-import { TaskStatus, ItemStatus, type Task, type ProductBacklogItem } from '../../types';
-import { apiService } from '../../services';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -116,7 +116,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     expect(result.current.sprint).toBeNull();
@@ -170,7 +170,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -216,7 +216,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -280,7 +280,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -343,7 +343,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: 'authentication',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -407,7 +407,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'assignee',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -487,7 +487,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -553,7 +553,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -606,7 +606,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -649,7 +649,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -693,7 +693,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -741,7 +741,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -790,7 +790,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: 'login',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -849,7 +849,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: 'authentication',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -899,7 +899,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'pbi',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -976,7 +976,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -1037,7 +1037,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -1085,7 +1085,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -1134,7 +1134,7 @@ describe('useSprintBoardData Hook', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -1352,7 +1352,7 @@ describe('useKeyboardNavigation Hook', () => {
           key: ' ',
           preventDefault: vi.fn(),
         } as unknown as React.KeyboardEvent,
-        task
+        task,
       );
     });
 
@@ -1371,7 +1371,7 @@ describe('useKeyboardNavigation Hook', () => {
           key: 'Enter',
           preventDefault: vi.fn(),
         } as unknown as React.KeyboardEvent,
-        task
+        task,
       );
     });
 
@@ -1389,7 +1389,7 @@ describe('useKeyboardNavigation Hook', () => {
           key: 'ArrowDown',
           preventDefault: vi.fn(),
         } as unknown as React.KeyboardEvent,
-        task
+        task,
       );
     });
 
@@ -1407,7 +1407,7 @@ describe('useKeyboardNavigation Hook', () => {
           key: ' ',
           preventDefault: vi.fn(),
         } as unknown as React.KeyboardEvent,
-        task
+        task,
       );
     });
 
@@ -1419,7 +1419,7 @@ describe('useKeyboardNavigation Hook', () => {
           key: 'Escape',
           preventDefault: vi.fn(),
         } as unknown as React.KeyboardEvent,
-        task
+        task,
       );
     });
 
@@ -1435,7 +1435,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       expect(result.current.keyboardGrabState).toBe('grabbed');
@@ -1443,7 +1443,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       expect(result.current.keyboardDropTargetStatus).toBe(TaskStatus.IN_PROGRESS);
@@ -1456,7 +1456,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       const initialTarget = result.current.keyboardDropTargetStatus;
@@ -1464,7 +1464,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       expect(result.current.keyboardDropTargetStatus).toBe(initialTarget);
@@ -1477,7 +1477,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       const initialTarget = result.current.keyboardDropTargetStatus;
@@ -1485,7 +1485,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       expect(result.current.keyboardDropTargetStatus).toBe(initialTarget);
@@ -1498,14 +1498,14 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       // REVIEW is the column immediately to the left of DONE in the board order.
@@ -1519,20 +1519,20 @@ describe('useKeyboardNavigation Hook', () => {
         updates: { status: TaskStatus.IN_PROGRESS },
       }));
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, onMoveTask, validateAndPrepareTransition })
+        useKeyboardNavigation({ ...mockOptions, onMoveTask, validateAndPrepareTransition }),
       );
       const task = createMockTask({ id: 'task-1', status: TaskStatus.TODO });
 
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       expect(result.current.keyboardDropTargetStatus).toBe(TaskStatus.IN_PROGRESS);
@@ -1540,7 +1540,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'Enter', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1556,7 +1556,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       expect(result.current.keyboardDropTargetStatus).toBe(TaskStatus.TODO);
@@ -1564,7 +1564,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'Enter', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1580,27 +1580,27 @@ describe('useKeyboardNavigation Hook', () => {
         error: 'Cannot move to this status',
       }));
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition })
+        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition }),
       );
       const task = createMockTask({ id: 'task-1', status: TaskStatus.TODO });
 
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'Enter', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1614,14 +1614,14 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowDown', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1635,14 +1635,14 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          lastTask
+          lastTask,
         );
       });
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowDown', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          lastTask
+          lastTask,
         );
       });
 
@@ -1656,14 +1656,14 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowUp', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1677,14 +1677,14 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          firstTask
+          firstTask,
         );
       });
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowUp', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          firstTask
+          firstTask,
         );
       });
 
@@ -1705,7 +1705,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: true,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1719,7 +1719,7 @@ describe('useKeyboardNavigation Hook', () => {
         error: 'Cannot move right',
       }));
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition })
+        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition }),
       );
       const task = createMockTask({ id: 'task-1', status: TaskStatus.TODO });
 
@@ -1730,7 +1730,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: true,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1741,7 +1741,7 @@ describe('useKeyboardNavigation Hook', () => {
       const onMoveTask = vi.fn();
       const showToast = vi.fn();
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, onMoveTask, showToast })
+        useKeyboardNavigation({ ...mockOptions, onMoveTask, showToast }),
       );
       const task = createMockTask({ id: 'task-3', status: TaskStatus.DONE });
 
@@ -1752,7 +1752,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: true,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1772,7 +1772,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: true,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1787,7 +1787,7 @@ describe('useKeyboardNavigation Hook', () => {
         error: 'Cannot move left',
       }));
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition })
+        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition }),
       );
       const task = createMockTask({ id: 'task-3', status: TaskStatus.DONE });
 
@@ -1798,7 +1798,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: true,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1809,7 +1809,7 @@ describe('useKeyboardNavigation Hook', () => {
       const onMoveTask = vi.fn();
       const showToast = vi.fn();
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, onMoveTask, showToast })
+        useKeyboardNavigation({ ...mockOptions, onMoveTask, showToast }),
       );
       const task = createMockTask({ id: 'task-1', status: TaskStatus.TODO });
 
@@ -1820,7 +1820,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: true,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1842,7 +1842,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: false,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1856,7 +1856,7 @@ describe('useKeyboardNavigation Hook', () => {
         error: 'Invalid transition',
       }));
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition })
+        useKeyboardNavigation({ ...mockOptions, showToast, validateAndPrepareTransition }),
       );
       const task = createMockTask({ id: 'task-1', status: TaskStatus.TODO });
 
@@ -1867,7 +1867,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: false,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1878,7 +1878,7 @@ describe('useKeyboardNavigation Hook', () => {
       const onMoveTask = vi.fn();
       const showToast = vi.fn();
       const { result } = renderHook(() =>
-        useKeyboardNavigation({ ...mockOptions, onMoveTask, showToast })
+        useKeyboardNavigation({ ...mockOptions, onMoveTask, showToast }),
       );
       const task = createMockTask({ id: 'task-2', status: TaskStatus.IN_PROGRESS });
 
@@ -1889,7 +1889,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: false,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1911,7 +1911,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: false,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1930,7 +1930,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: false,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1950,7 +1950,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: false,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1969,7 +1969,7 @@ describe('useKeyboardNavigation Hook', () => {
             ctrlKey: false,
             preventDefault: vi.fn(),
           } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1985,7 +1985,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowDown', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -1999,7 +1999,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowDown', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -2013,7 +2013,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowUp', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -2027,7 +2027,7 @@ describe('useKeyboardNavigation Hook', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowUp', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          task
+          task,
         );
       });
 
@@ -2102,7 +2102,7 @@ describe('useKeyboardNavigation Hook', () => {
           onOpenKeyboardHelp,
           onOpenCreateModal,
           onToggleBurndown,
-        })
+        }),
       );
 
       document.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }));
@@ -2255,7 +2255,7 @@ describe('useTaskMutations Hook', () => {
           ...mockOptions,
           sprintId: undefined,
         }),
-      { wrapper }
+      { wrapper },
     );
 
     await act(async () => {
@@ -2377,7 +2377,7 @@ describe('useDragAndDrop Hook', () => {
   it('should show toast on drop when teamId is undefined', () => {
     const showToast = vi.fn();
     const { result } = renderHook(() =>
-      useDragAndDrop({ ...mockOptions, teamId: undefined, showToast })
+      useDragAndDrop({ ...mockOptions, teamId: undefined, showToast }),
     );
 
     const mockEvent = {
@@ -2391,7 +2391,7 @@ describe('useDragAndDrop Hook', () => {
 
     expect(showToast).toHaveBeenCalledWith(
       'error',
-      'Team ID is required. Please select a team first.'
+      'Team ID is required. Please select a team first.',
     );
     expect(mockEvent.preventDefault).toHaveBeenCalled();
   });
@@ -2426,7 +2426,7 @@ describe('useDragAndDrop Hook', () => {
         showToast,
         onSetWorkflowError,
         validateAndPrepareTransition,
-      })
+      }),
     );
 
     const mockEvent = {
@@ -2453,7 +2453,7 @@ describe('useDragAndDrop Hook', () => {
     const onMoveTask = vi.fn();
     const onSetWorkflowError = vi.fn();
     const { result } = renderHook(() =>
-      useDragAndDrop({ ...mockOptions, onMoveTask, onSetWorkflowError })
+      useDragAndDrop({ ...mockOptions, onMoveTask, onSetWorkflowError }),
     );
 
     const mockEvent = {
@@ -2500,7 +2500,7 @@ describe('useTaskFormValidation Hook', () => {
           ...mockOptions.formData,
           title: '',
         },
-      })
+      }),
     );
 
     const isValid = result.current.validateForm();
@@ -2514,7 +2514,7 @@ describe('useTaskFormValidation Hook', () => {
 
     const transitionResult = result.current.validateTaskStatusTransition(
       TaskStatus.TODO,
-      TaskStatus.IN_PROGRESS
+      TaskStatus.IN_PROGRESS,
     );
 
     expect(transitionResult.valid).toBe(true);
@@ -2525,7 +2525,7 @@ describe('useTaskFormValidation Hook', () => {
 
     const transitionResult = result.current.validateTaskStatusTransition(
       TaskStatus.TODO,
-      TaskStatus.DONE
+      TaskStatus.DONE,
     );
 
     expect(transitionResult.valid).toBe(false);
@@ -2556,7 +2556,7 @@ describe('useTaskFormValidation Hook', () => {
           review: [],
           done: [],
         },
-      }
+      },
     );
 
     expect(transitionResult.valid).toBe(true);
@@ -2578,7 +2578,7 @@ describe('useTaskFormValidation Hook', () => {
           review: [],
           done: [],
         },
-      }
+      },
     );
 
     expect(transitionResult.valid).toBe(false);
@@ -2599,7 +2599,7 @@ describe('useTaskFormValidation Hook', () => {
       TaskStatus.IN_PROGRESS,
       {
         checkRequiredFields: true,
-      }
+      },
     );
 
     expect(transitionResult.valid).toBe(false);
@@ -2623,7 +2623,7 @@ describe('useTaskFormValidation Hook', () => {
 
     const transitionResult = result.current.validateTaskStatusTransition(
       TaskStatus.TODO,
-      TaskStatus.TODO
+      TaskStatus.TODO,
     );
 
     expect(transitionResult.valid).toBe(false);
@@ -2635,7 +2635,7 @@ describe('useTaskFormValidation Hook', () => {
 
     const transitionResult = result.current.validateTaskStatusTransition(
       TaskStatus.DONE,
-      TaskStatus.TODO
+      TaskStatus.TODO,
     );
 
     expect(transitionResult.valid).toBe(false);
@@ -2661,14 +2661,14 @@ describe('useTaskFormValidation Hook', () => {
           ...mockOptions.formData,
           title: 'A'.repeat(101),
         },
-      })
+      }),
     );
 
     const isValid = result.current.validateForm();
 
     expect(isValid).toBe(false);
     expect(mockOptions.onSetFormErrors).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'Title must be 100 characters or less' })
+      expect.objectContaining({ title: 'Title must be 100 characters or less' }),
     );
   });
 
@@ -2680,14 +2680,14 @@ describe('useTaskFormValidation Hook', () => {
           ...mockOptions.formData,
           description: '',
         },
-      })
+      }),
     );
 
     const isValid = result.current.validateForm();
 
     expect(isValid).toBe(false);
     expect(mockOptions.onSetFormErrors).toHaveBeenCalledWith(
-      expect.objectContaining({ description: 'Description is required' })
+      expect.objectContaining({ description: 'Description is required' }),
     );
   });
 
@@ -2700,14 +2700,14 @@ describe('useTaskFormValidation Hook', () => {
           pbiId: '',
         },
         selectedTask: null,
-      })
+      }),
     );
 
     const isValid = result.current.validateForm();
 
     expect(isValid).toBe(false);
     expect(mockOptions.onSetFormErrors).toHaveBeenCalledWith(
-      expect.objectContaining({ pbiId: 'Please select a parent backlog item' })
+      expect.objectContaining({ pbiId: 'Please select a parent backlog item' }),
     );
   });
 
@@ -2719,14 +2719,14 @@ describe('useTaskFormValidation Hook', () => {
           ...mockOptions.formData,
           assigneeId: '',
         },
-      })
+      }),
     );
 
     const isValid = result.current.validateForm();
 
     expect(isValid).toBe(false);
     expect(mockOptions.onSetFormErrors).toHaveBeenCalledWith(
-      expect.objectContaining({ assigneeId: 'Assignee is required' })
+      expect.objectContaining({ assigneeId: 'Assignee is required' }),
     );
   });
 
@@ -2738,14 +2738,14 @@ describe('useTaskFormValidation Hook', () => {
           ...mockOptions.formData,
           remainingHours: 0,
         },
-      })
+      }),
     );
 
     const isValid = result.current.validateForm();
 
     expect(isValid).toBe(false);
     expect(mockOptions.onSetFormErrors).toHaveBeenCalledWith(
-      expect.objectContaining({ remainingHours: 'Remaining hours must be greater than 0' })
+      expect.objectContaining({ remainingHours: 'Remaining hours must be greater than 0' }),
     );
   });
 
@@ -2758,14 +2758,14 @@ describe('useTaskFormValidation Hook', () => {
           estimatedHours: 5,
           remainingHours: 10,
         },
-      })
+      }),
     );
 
     const isValid = result.current.validateForm();
 
     expect(isValid).toBe(false);
     expect(mockOptions.onSetFormErrors).toHaveBeenCalledWith(
-      expect.objectContaining({ remainingHours: 'Remaining hours cannot exceed estimated hours' })
+      expect.objectContaining({ remainingHours: 'Remaining hours cannot exceed estimated hours' }),
     );
   });
 

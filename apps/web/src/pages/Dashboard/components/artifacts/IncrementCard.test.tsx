@@ -20,7 +20,7 @@ vi.mock('../../../../hooks', async (importOriginal) => {
 
 const makeGroup = (
   data: SprintIncrementSummary | null,
-  overrides: Partial<ArtifactGroup<SprintIncrementSummary>> = {}
+  overrides: Partial<ArtifactGroup<SprintIncrementSummary>> = {},
 ): ArtifactGroup<SprintIncrementSummary> => ({
   data,
   isLoading: false,
@@ -56,7 +56,7 @@ describe('IncrementCard', () => {
       <IncrementCard
         group={makeGroup({ latest: deliveredIncrement, total: 2, delivered: 1 })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('Checkout flow')).toBeInTheDocument();
@@ -67,7 +67,7 @@ describe('IncrementCard', () => {
     expect(screen.getByText('13')).toBeInTheDocument();
     expect(screen.getByText('Verified against prior Increments')).toBeInTheDocument();
     expect(
-      screen.getByText(formatLocaleDate('2026-02-10T17:00:00Z', DEFAULT_LOCALE))
+      screen.getByText(formatLocaleDate('2026-02-10T17:00:00Z', DEFAULT_LOCALE)),
     ).toBeInTheDocument();
     expect(screen.getByText('This Sprint: 2 in total, 1 delivered')).toBeInTheDocument();
   });
@@ -87,7 +87,7 @@ describe('IncrementCard', () => {
           delivered: 0,
         })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('Draft')).toBeInTheDocument();
@@ -109,7 +109,7 @@ describe('IncrementCard', () => {
           delivered: 1,
         })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('Verified')).toBeInTheDocument();
@@ -125,7 +125,7 @@ describe('IncrementCard', () => {
           delivered: 2,
         })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('Archived')).toBeInTheDocument();
@@ -137,7 +137,7 @@ describe('IncrementCard', () => {
       <IncrementCard
         group={makeGroup({ latest: null, total: 0, delivered: 0 })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('No Increment yet')).toBeInTheDocument();
@@ -145,7 +145,7 @@ describe('IncrementCard', () => {
 
   it('explains that the Increment needs an active Sprint', () => {
     renderWithProviders(
-      <IncrementCard group={makeGroup(null, { isEnabled: false })} onRetry={vi.fn()} />
+      <IncrementCard group={makeGroup(null, { isEnabled: false })} onRetry={vi.fn()} />,
     );
 
     expect(screen.getByText('No active Sprint')).toBeInTheDocument();
@@ -153,12 +153,12 @@ describe('IncrementCard', () => {
 
   it('shows a loading state while the Increment is fetched', () => {
     renderWithProviders(
-      <IncrementCard group={makeGroup(null, { isLoading: true })} onRetry={vi.fn()} />
+      <IncrementCard group={makeGroup(null, { isLoading: true })} onRetry={vi.fn()} />,
     );
 
     // LoadingState renders nested status regions (outer wrapper + skeleton list).
     expect(
-      screen.getAllByRole('status', { name: /Loading the Increment/i }).length
+      screen.getAllByRole('status', { name: /Loading the Increment/i }).length,
     ).toBeGreaterThan(0);
   });
 
@@ -168,7 +168,7 @@ describe('IncrementCard', () => {
       <IncrementCard
         group={makeGroup(null, { isError: true, error: new Error('boom') })}
         onRetry={onRetry}
-      />
+      />,
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Unable to load Increment.');
@@ -191,7 +191,7 @@ describe('IncrementCard', () => {
           delivered: undefined as unknown as number,
         })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     // The status label still renders (translation key fallback) and the counts collapse to 0.

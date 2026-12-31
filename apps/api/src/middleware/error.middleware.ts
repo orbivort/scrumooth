@@ -1,6 +1,8 @@
 // Error Handling Middleware
 import crypto from 'node:crypto';
+
 import { type Request, type Response, type NextFunction } from 'express';
+
 import { Prisma } from '../generated/prisma/client.js';
 import {
   AppError,
@@ -56,7 +58,7 @@ const sanitizeObject = <T extends Record<string, unknown>>(obj: T): Record<strin
   for (const [key, value] of Object.entries(obj)) {
     const lowerKey = key.toLowerCase();
     const isSensitive = SENSITIVE_FIELDS.some(
-      (field) => lowerKey === field.toLowerCase() || lowerKey.includes(field.toLowerCase())
+      (field) => lowerKey === field.toLowerCase() || lowerKey.includes(field.toLowerCase()),
     );
 
     if (isSensitive) {
@@ -65,7 +67,7 @@ const sanitizeObject = <T extends Record<string, unknown>>(obj: T): Record<strin
       sanitized[key] = sanitizeObject(value as Record<string, unknown>);
     } else if (Array.isArray(value)) {
       sanitized[key] = value.map((item) =>
-        item && typeof item === 'object' ? sanitizeObject(item as Record<string, unknown>) : item
+        item && typeof item === 'object' ? sanitizeObject(item as Record<string, unknown>) : item,
       );
     } else {
       sanitized[key] = value;
@@ -86,7 +88,7 @@ export const errorHandler = (
   error: Error,
   req: Request,
   res: Response,
-  _next: NextFunction
+  _next: NextFunction,
 ): void => {
   // Generate error fingerprint for tracking and grouping
   const fingerprint = generateErrorFingerprint(error, req);
@@ -136,7 +138,7 @@ export const errorHandler = (
       .json(
         createErrorResponse(error.code, error.message, [
           { field: 'session', message: t('errors:pleaseLoginAgain') },
-        ])
+        ]),
       );
     return;
   }
@@ -147,7 +149,7 @@ export const errorHandler = (
       .json(
         createErrorResponse(error.code, error.message, [
           { field: 'session', message: t('errors:pleaseLoginAgain') },
-        ])
+        ]),
       );
     return;
   }
@@ -158,7 +160,7 @@ export const errorHandler = (
       .json(
         createErrorResponse(error.code, error.message, [
           { field: 'session', message: 'This session is no longer valid' },
-        ])
+        ]),
       );
     return;
   }
@@ -169,7 +171,7 @@ export const errorHandler = (
       .json(
         createErrorResponse(error.code, error.message, [
           { field: 'session', message: t('errors:pleaseLoginAgain') },
-        ])
+        ]),
       );
     return;
   }
@@ -181,15 +183,15 @@ export const errorHandler = (
     .json(
       createErrorResponse(
         'INTERNAL_ERROR',
-        isProduction ? t('errors:unexpectedError') : error.message
-      )
+        isProduction ? t('errors:unexpectedError') : error.message,
+      ),
     );
 };
 
 const handlePrismaError = (
   error: Prisma.PrismaClientKnownRequestError,
   res: Response,
-  fingerprint: string
+  fingerprint: string,
 ): void => {
   switch (error.code) {
     case 'P2002': {
@@ -199,7 +201,7 @@ const handlePrismaError = (
         .json(
           createErrorResponse('CONFLICT', t('errors:fieldAlreadyExists', { field }), [
             { field, message: t('errors:fieldAlreadyTaken', { field }) },
-          ])
+          ]),
         );
       break;
     }
@@ -232,8 +234,8 @@ export const notFoundHandler = (req: Request, res: Response): void => {
     .json(
       createErrorResponse(
         'NOT_FOUND',
-        t('errors:routeNotFound', { method: req.method, path: req.path })
-      )
+        t('errors:routeNotFound', { method: req.method, path: req.path }),
+      ),
     );
 };
 

@@ -1,7 +1,9 @@
 // Winston Logger Configuration
 import winston from 'winston';
 import DailyRotateFile from 'winston-daily-rotate-file';
+
 import config from '../config/index.js';
+
 import { getRequestContext } from './requestContext.js';
 
 const { combine, timestamp, printf, colorize, json } = winston.format;
@@ -70,7 +72,7 @@ export const logger = winston.createLogger({
         contextFormat(),
         colorize(),
         timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-        logFormat
+        logFormat,
       ),
     }),
   ],
@@ -98,7 +100,7 @@ export const auditLogger = winston.createLogger({
         contextFormat(),
         colorize(),
         timestamp({ format: 'YYYY-MM-DD HH:mm:ss' }),
-        logFormat
+        logFormat,
       ),
     }),
   ],
@@ -115,7 +117,7 @@ export const logRequest = (
   path: string,
   statusCode: number,
   duration: number,
-  requestId?: string
+  requestId?: string,
 ) => {
   logger.info('HTTP Request', {
     method,
@@ -143,7 +145,7 @@ export const logError = (error: Error, context?: Record<string, unknown>) => {
 export const logWithContext = (
   level: 'error' | 'warn' | 'info' | 'debug',
   message: string,
-  context?: Record<string, unknown>
+  context?: Record<string, unknown>,
 ): void => {
   const requestContext = getRequestContext();
   const logData = {

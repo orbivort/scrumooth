@@ -48,7 +48,7 @@ export const logAction = (
   action: string,
   message: string,
   data?: Record<string, unknown>,
-  context?: LogContext
+  context?: LogContext,
 ): ActionLogEntry => {
   const entry: ActionLogEntry = {
     timestamp: new Date().toISOString(),
@@ -108,7 +108,7 @@ export const startActionTrack = (actionId: string, action: string, context?: Log
 export const endActionTrack = (
   actionId: string,
   message: string,
-  data?: Record<string, unknown>
+  data?: Record<string, unknown>,
 ): ActionLogEntry | null => {
   const tracker = activeActions.get(actionId);
 
@@ -166,7 +166,7 @@ export const trackAction = async <T>(
   action: string,
   message: string,
   fn: () => Promise<T>,
-  context?: LogContext
+  context?: LogContext,
 ): Promise<T> => {
   const startTime = performance.now();
 
@@ -188,7 +188,7 @@ export const trackAction = async <T>(
       {
         error: error instanceof Error ? error.message : String(error),
         duration,
-      }
+      },
     );
 
     throw error;
@@ -221,7 +221,7 @@ export const trackActionSync = <T>(
   action: string,
   message: string,
   fn: () => T,
-  context?: LogContext
+  context?: LogContext,
 ): T => {
   const startTime = performance.now();
 
@@ -243,7 +243,7 @@ export const trackActionSync = <T>(
       {
         error: error instanceof Error ? error.message : String(error),
         duration,
-      }
+      },
     );
 
     throw error;
@@ -273,7 +273,7 @@ export const createActionLogger = (namespace: string) => {
       action: string,
       message: string,
       data?: Record<string, unknown>,
-      context?: LogContext
+      context?: LogContext,
     ) => logAction(namespacedAction(action), message, data, context),
 
     startActionTrack: (actionId: string, action: string, context?: LogContext) =>

@@ -1,5 +1,6 @@
 // Workflow Controller
 import { type Request, type Response } from 'express';
+
 import { workflowService } from '../services/workflow.service.js';
 import { logger } from '../utils/logger.js';
 import { getParamValue } from '../utils/validation.js';
@@ -135,7 +136,7 @@ export const validateTransition = async (req: Request, res: Response): Promise<v
       fromStatus,
       toStatus,
       userId,
-      userRoles
+      userRoles,
     );
 
     res.json({
@@ -240,7 +241,7 @@ export const getStatusChangeHistory = async (req: Request, res: Response): Promi
       entityType,
       entityId,
       limit,
-      offset
+      offset,
     );
 
     res.json({
@@ -293,7 +294,7 @@ export const getAllowedTransitions = async (req: Request, res: Response): Promis
       entityType,
       fromStatus,
       userId,
-      userRoles
+      userRoles,
     );
 
     res.json({
@@ -330,7 +331,7 @@ export const createWorkflow = async (req: Request, res: Response): Promise<void>
       name,
       description ?? null,
       defaultStatus,
-      createdBy
+      createdBy,
     );
 
     res.status(201).json({
@@ -366,7 +367,7 @@ export const addWorkflowState = async (req: Request, res: Response): Promise<voi
       color ?? null,
       icon ?? null,
       isFinal,
-      orderIndex
+      orderIndex,
     );
 
     res.status(201).json({
@@ -406,7 +407,7 @@ export const addWorkflowTransition = async (req: Request, res: Response): Promis
       toStateName,
       requiresApproval,
       allowedRoles ?? [],
-      allowedUserIds ?? []
+      allowedUserIds ?? [],
     );
 
     res.status(201).json({

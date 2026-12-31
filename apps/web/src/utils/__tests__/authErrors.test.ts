@@ -112,7 +112,7 @@ describe('authErrors i18n fallback resilience', () => {
           expect.objectContaining({
             key: 'auth:login.failed',
             error: expect.any(Error),
-          })
+          }),
         );
       });
     });
@@ -141,7 +141,7 @@ describe('authErrors i18n fallback resilience', () => {
 
       // Assert
       expect(result).toBe(
-        'Invalid email or password. Please check your credentials and try again.'
+        'Invalid email or password. Please check your credentials and try again.',
       );
     });
 
@@ -323,7 +323,7 @@ describe('authErrors i18n fallback resilience', () => {
 
       // Assert
       expect(result).toBe(
-        'Password does not meet requirements. Please use at least 12 characters with uppercase, lowercase, numbers, and special characters.'
+        'Password does not meet requirements. Please use at least 12 characters with uppercase, lowercase, numbers, and special characters.',
       );
     });
 

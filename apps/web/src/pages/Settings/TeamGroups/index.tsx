@@ -64,7 +64,7 @@ export function TeamGroupsPage(): React.JSX.Element {
   const groups = useMemo(
     () =>
       directoryQuery.data?.success && directoryQuery.data.data ? directoryQuery.data.data : [],
-    [directoryQuery.data]
+    [directoryQuery.data],
   );
 
   const detailQuery = useTeamGroupDetail(selectedGroupId ?? '');
@@ -128,7 +128,7 @@ export function TeamGroupsPage(): React.JSX.Element {
       setFormError(null);
       setIsDeleteOpen(false);
     },
-    [setSearchParams]
+    [setSearchParams],
   );
 
   const handleOpenCreate = useCallback(() => {
@@ -183,7 +183,7 @@ export function TeamGroupsPage(): React.JSX.Element {
       t,
       setSearchParams,
       handleError,
-    ]
+    ],
   );
 
   const handleSubmitForm = useCallback(
@@ -191,7 +191,7 @@ export function TeamGroupsPage(): React.JSX.Element {
       setFormError(null);
       void submitGroupForm(input);
     },
-    [submitGroupForm]
+    [submitGroupForm],
   );
 
   const handleConfirmDelete = useCallback((): void => {

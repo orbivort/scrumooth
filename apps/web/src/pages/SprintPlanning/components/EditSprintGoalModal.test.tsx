@@ -225,7 +225,7 @@ describe('EditSprintGoalModal', () => {
 
     it('should trim whitespace from goal', async () => {
       renderWithProviders(
-        <EditSprintGoalModal {...defaultProps} initialGoal="  Goal with spaces  " />
+        <EditSprintGoalModal {...defaultProps} initialGoal="  Goal with spaces  " />,
       );
 
       const saveButton = screen.getByRole('button', { name: /Save Goal/i });
@@ -447,7 +447,7 @@ describe('EditSprintGoalModal', () => {
   describe('Form Reset', () => {
     it('should reset form when modal reopens', () => {
       const { rerender } = renderWithProviders(
-        <EditSprintGoalModal {...defaultProps} isOpen={false} />
+        <EditSprintGoalModal {...defaultProps} isOpen={false} />,
       );
 
       // Open modal
@@ -467,7 +467,7 @@ describe('EditSprintGoalModal', () => {
 
     it('should update initialGoal when prop changes', () => {
       const { rerender } = renderWithProviders(
-        <EditSprintGoalModal {...defaultProps} initialGoal="First Goal" />
+        <EditSprintGoalModal {...defaultProps} initialGoal="First Goal" />,
       );
 
       expect(getTextarea()).toHaveValue('First Goal');
@@ -562,7 +562,7 @@ describe('EditSprintGoalModal', () => {
 
     it('should handle initialGoal as undefined', () => {
       renderWithProviders(
-        <EditSprintGoalModal {...defaultProps} initialGoal={undefined as unknown as string} />
+        <EditSprintGoalModal {...defaultProps} initialGoal={undefined as unknown as string} />,
       );
 
       const textarea = getTextarea();
@@ -594,7 +594,7 @@ describe('EditSprintGoalModal', () => {
 
     it('should reset goal on modal reopen with different initialGoal', () => {
       const { rerender } = renderWithProviders(
-        <EditSprintGoalModal {...defaultProps} isOpen={false} initialGoal="First" />
+        <EditSprintGoalModal {...defaultProps} isOpen={false} initialGoal="First" />,
       );
 
       rerender(<EditSprintGoalModal {...defaultProps} isOpen={true} initialGoal="First" />);

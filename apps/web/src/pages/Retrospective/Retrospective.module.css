@@ -441,7 +441,7 @@
   color: var(--color-primary-700);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
 }
 
 .goal-text {
@@ -1251,7 +1251,6 @@
 }
 
 /* Character counter for forms */
-/* stylelint-disable-next-line no-descending-specificity */
 .add-item-form .char-counter,
 .edit-item-form .char-counter {
   display: inline-flex;
@@ -1259,7 +1258,7 @@
   font-size: var(--font-size-xs);
   color: var(--color-text-tertiary);
   font-variant-numeric: tabular-nums;
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 
 /* ========================================
@@ -1277,7 +1276,7 @@
 }
 
 /* Enhanced Button Styles for Forms */
-/* stylelint-disable no-descending-specificity */
+/* stylelint-disable no-descending-specificity -- selector order follows DOM nesting */
 .add-item-form .button,
 .edit-item-form .button {
   min-width: 90px;
@@ -1351,7 +1350,7 @@
 /* stylelint-enable no-descending-specificity */
 
 /* Form Actions */
-/* stylelint-disable-next-line no-descending-specificity */
+/* stylelint-disable-next-line no-descending-specificity -- selector order follows DOM nesting */
 .form-actions {
   display: flex;
   gap: var(--space-2);
@@ -1542,7 +1541,7 @@
   margin-bottom: var(--space-2);
 }
 
-/* stylelint-disable no-descending-specificity */
+/* stylelint-disable no-descending-specificity -- selector order follows DOM nesting */
 .form-group input,
 .form-group select,
 .form-group textarea {
@@ -1791,7 +1790,7 @@
 
 /* Textarea Enhancements */
 
-/* stylelint-disable no-descending-specificity */
+/* stylelint-disable no-descending-specificity -- selector order follows DOM nesting */
 .summary-form textarea {
   width: 100%;
   padding: var(--space-4);
@@ -1850,7 +1849,7 @@
 }
 
 /* Character Counter */
-/* stylelint-disable-next-line no-descending-specificity */
+/* stylelint-disable-next-line no-descending-specificity -- selector order follows DOM nesting */
 .char-counter {
   display: inline-flex;
   align-items: center;
@@ -2026,7 +2025,7 @@
   box-shadow: var(--shadow-md);
 }
 
-/* stylelint-disable no-descending-specificity */
+/* stylelint-disable no-descending-specificity -- selector order follows DOM nesting */
 .summary-header .icon-button.edit:disabled {
   opacity: 0.4;
   cursor: not-allowed;
@@ -2038,7 +2037,7 @@
    BUTTONS
    ======================================== */
 
-/* stylelint-disable no-descending-specificity */
+/* stylelint-disable no-descending-specificity -- selector order follows DOM nesting */
 .button {
   display: inline-flex;
   align-items: center;
@@ -2764,7 +2763,7 @@
     gap: var(--space-2);
   }
 
-  /* stylelint-disable no-descending-specificity */
+  /* stylelint-disable no-descending-specificity -- selector order follows DOM nesting */
   .modal-actions .button {
     width: 100%;
   }
@@ -2833,7 +2832,7 @@
 
   .item-count {
     order: 1;
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 
   .column-items {
@@ -3492,7 +3491,7 @@
 }
 
 /* High Contrast Mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .confirm-btn {
     border-width: var(--border-width-2);
   }

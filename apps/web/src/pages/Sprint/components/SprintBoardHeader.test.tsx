@@ -1,10 +1,11 @@
-import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
+import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../test-utils';
+import type { Sprint } from '../../../types';
+
 import { SprintBoardHeader } from './SprintBoardHeader';
 import type { SprintBoardHeaderProps } from './SprintBoardHeader';
-import type { Sprint } from '../../../types';
 
 const mockSprint: Sprint = {
   id: 'sprint-1',
@@ -65,7 +66,7 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} />);
 
       expect(
-        screen.getByText(new RegExp(i18nT('sprint:daysRemaining', { count: 7 })))
+        screen.getByText(new RegExp(i18nT('sprint:daysRemaining', { count: 7 }))),
       ).toBeInTheDocument();
     });
 
@@ -73,16 +74,16 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} />);
 
       expect(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.burndown') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.burndown') }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.addTask') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.addTask') }),
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.completeSprint') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.completeSprint') }),
       ).toBeInTheDocument();
     });
   });
@@ -122,7 +123,7 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} />);
 
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.burndown') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.burndown') }),
       );
 
       expect(mockOnToggleBurndown).toHaveBeenCalledTimes(1);
@@ -132,7 +133,7 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} />);
 
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') }),
       );
 
       expect(mockOnOpenBacklogManager).toHaveBeenCalledTimes(1);
@@ -142,7 +143,7 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} />);
 
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.addTask') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.addTask') }),
       );
 
       expect(mockOnOpenCreateModal).toHaveBeenCalledTimes(1);
@@ -152,7 +153,7 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} />);
 
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.completeSprint') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.completeSprint') }),
       );
 
       expect(mockOnCompleteSprint).toHaveBeenCalledTimes(1);
@@ -218,34 +219,34 @@ describe('SprintBoardHeader', () => {
   describe('Role-based Controls', () => {
     it('should hide Add Task and Manage Backlog from a non-Product-Owner who cannot mutate', () => {
       renderWithProviders(
-        <SprintBoardHeader {...defaultProps} canMutate={false} isProductOwner={false} />
+        <SprintBoardHeader {...defaultProps} canMutate={false} isProductOwner={false} />,
       );
 
       expect(
-        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.addTask') })
+        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.addTask') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') })
+        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') }),
       ).not.toBeInTheDocument();
       // Complete Sprint stays available to all Scrum Team members.
       expect(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.completeSprint') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.completeSprint') }),
       ).toBeInTheDocument();
     });
 
     it('should show Manage Backlog to the Product Owner so a pending change can be decided', () => {
       renderWithProviders(
-        <SprintBoardHeader {...defaultProps} canMutate={false} isProductOwner={true} />
+        <SprintBoardHeader {...defaultProps} canMutate={false} isProductOwner={true} />,
       );
 
       // The approval gate lives inside the Sprint Backlog Manager, so the Product Owner must be
       // able to open it even though they may not mutate the Sprint Backlog.
       expect(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.manageBacklog') }),
       ).toBeInTheDocument();
       // Add Task stays Developers-only.
       expect(
-        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.addTask') })
+        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.addTask') }),
       ).not.toBeInTheDocument();
     });
 
@@ -256,7 +257,7 @@ describe('SprintBoardHeader', () => {
           canMutate={false}
           isProductOwner={true}
           pendingApprovalCount={2}
-        />
+        />,
       );
 
       const button = screen.getByRole('button', {
@@ -268,7 +269,7 @@ describe('SprintBoardHeader', () => {
 
     it('should not badge the entry point when nothing awaits the Product Owner', () => {
       renderWithProviders(
-        <SprintBoardHeader {...defaultProps} canMutate={false} isProductOwner={true} />
+        <SprintBoardHeader {...defaultProps} canMutate={false} isProductOwner={true} />,
       );
 
       const button = screen.getByRole('button', {
@@ -279,7 +280,7 @@ describe('SprintBoardHeader', () => {
 
     it('should not badge the entry point for a Developer even when changes are pending', () => {
       renderWithProviders(
-        <SprintBoardHeader {...defaultProps} canMutate={true} pendingApprovalCount={3} />
+        <SprintBoardHeader {...defaultProps} canMutate={true} pendingApprovalCount={3} />,
       );
 
       // A Developer cannot decide a pending change, so the count is not theirs to act on.
@@ -312,7 +313,7 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} isProductOwner={false} />);
 
       expect(
-        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.cancelSprint') })
+        screen.queryByRole('button', { name: i18nT('sprint:boardHeader.cancelSprint') }),
       ).not.toBeInTheDocument();
     });
 
@@ -320,7 +321,7 @@ describe('SprintBoardHeader', () => {
       renderWithProviders(<SprintBoardHeader {...defaultProps} isProductOwner={true} />);
 
       await userEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint:boardHeader.cancelSprint') })
+        screen.getByRole('button', { name: i18nT('sprint:boardHeader.cancelSprint') }),
       );
 
       expect(mockOnCancelSprint).toHaveBeenCalledTimes(1);
@@ -342,7 +343,7 @@ describe('SprintBoardHeader', () => {
         endDate: '2027-01-08T23:59:59Z',
       };
       renderWithProviders(
-        <SprintBoardHeader {...defaultProps} sprint={sprintWithDifferentDates} />
+        <SprintBoardHeader {...defaultProps} sprint={sprintWithDifferentDates} />,
       );
 
       // Check that dates are rendered (format depends on locale)
@@ -366,7 +367,7 @@ describe('SprintBoardHeader', () => {
 
       // The component displays whatever is passed, styling logic may vary
       expect(
-        screen.getByText(new RegExp(i18nT('sprint:daysRemaining', { count: -5 })))
+        screen.getByText(new RegExp(i18nT('sprint:daysRemaining', { count: -5 }))),
       ).toBeInTheDocument();
     });
   });

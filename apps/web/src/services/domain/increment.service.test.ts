@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { incrementService } from './increment.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { incrementService } from './increment.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -195,7 +197,7 @@ describe('IncrementService', () => {
       const result = await incrementService.deliverIncrement(
         'increment-1',
         'early_release',
-        'Early delivery requested'
+        'Early delivery requested',
       );
 
       expect(mockApi.post).toHaveBeenCalledWith('/increments/increment-1/deliver', {
@@ -285,7 +287,7 @@ describe('IncrementService', () => {
 
       expect(mockApi.post).toHaveBeenCalledWith(
         '/increments/increment-1/integration-tests',
-        payload
+        payload,
       );
       expect(result.success).toBe(true);
       expect(result.data?.id).toBe('it-2');
@@ -405,7 +407,7 @@ describe('IncrementService', () => {
 
       const result = await incrementService.verifyUsability(
         'increment-1',
-        'Usable in the demo environment'
+        'Usable in the demo environment',
       );
 
       expect(mockApi.post).toHaveBeenCalledWith('/increments/increment-1/verify-usability', {

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+
 import { screen, fireEvent, act, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import { SessionWarningModal } from './SessionWarningModal';
@@ -63,7 +64,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.queryByText('Session Timeout Warning')).not.toBeInTheDocument();
@@ -76,7 +77,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('Session Timeout Warning')).toBeInTheDocument();
@@ -89,13 +90,13 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(
         screen.getByText(
-          'Your session will expire soon due to inactivity. You will be automatically logged out in:'
-        )
+          'Your session will expire soon due to inactivity. You will be automatically logged out in:',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -106,7 +107,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('Stay Logged In')).toBeInTheDocument();
@@ -119,7 +120,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('Log Out')).toBeInTheDocument();
@@ -134,7 +135,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={120000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('2:00')).toBeInTheDocument();
@@ -147,7 +148,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={10000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('0:10')).toBeInTheDocument();
@@ -166,7 +167,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={1000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       act(() => {
@@ -183,7 +184,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={90000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('1:30')).toBeInTheDocument();
@@ -194,7 +195,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={45000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('0:45')).toBeInTheDocument();
@@ -207,7 +208,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={5000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('0:05')).toBeInTheDocument();
@@ -222,7 +223,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={25000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const modal = container.querySelector('.modal');
@@ -236,7 +237,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const modal = container.querySelector('.modal');
@@ -250,7 +251,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={32000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const modal = container.querySelector('.modal');
@@ -274,7 +275,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const extendButton = screen.getByText('Stay Logged In');
@@ -290,7 +291,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const logoutButton = screen.getByText('Log Out');
@@ -305,7 +306,7 @@ describe('SessionWarningModal Component', () => {
         () =>
           new Promise((resolve) => {
             resolvePromise = resolve;
-          })
+          }),
       );
 
       renderWithProviders(
@@ -314,7 +315,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const extendButton = screen.getByText('Stay Logged In');
@@ -333,7 +334,7 @@ describe('SessionWarningModal Component', () => {
         () =>
           new Promise((resolve) => {
             resolvePromise = resolve;
-          })
+          }),
       );
 
       renderWithProviders(
@@ -342,7 +343,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const extendButton = screen.getByText('Stay Logged In');
@@ -364,7 +365,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const extendButton = screen.getByText('Stay Logged In');
@@ -388,7 +389,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const extendButton = screen.getByText('Stay Logged In');
@@ -412,7 +413,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByRole('heading', { level: 3 })).toBeInTheDocument();
@@ -425,7 +426,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: 'Stay Logged In' })).toBeInTheDocument();
@@ -439,7 +440,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const dialog = container.querySelector('[role="alertdialog"]');
@@ -453,7 +454,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const dialog = container.querySelector('[aria-modal="true"]');
@@ -467,7 +468,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const dialog = container.querySelector('[aria-labelledby="session-warning-title"]');
@@ -484,7 +485,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const dialog = container.querySelector('[aria-describedby="session-warning-message"]');
@@ -502,7 +503,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={0}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('0:00')).toBeInTheDocument();
@@ -515,7 +516,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={3600000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('60:00')).toBeInTheDocument();
@@ -528,7 +529,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('1:00')).toBeInTheDocument();
@@ -539,7 +540,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={30000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(screen.getByText('0:30')).toBeInTheDocument();
@@ -552,7 +553,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={10000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       rerender(
@@ -561,7 +562,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={10000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       act(() => {
@@ -580,7 +581,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={60000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       act(() => {
@@ -598,7 +599,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={0}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       expect(container.querySelector('.overlay')).not.toBeInTheDocument();
@@ -609,7 +610,7 @@ describe('SessionWarningModal Component', () => {
           timeRemaining={120000}
           onExtendSession={mockOnExtendSession}
           onLogout={mockOnLogout}
-        />
+        />,
       );
 
       const overlay = container.querySelector('.overlay');

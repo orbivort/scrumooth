@@ -1,12 +1,12 @@
+import { GATE_CODES } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import type {
   SprintConfiguration,
   GeneratedSprint,
   SprintDuration,
-  SprintStatus,
 } from '../generated/prisma/client.js';
 
 const DURATION_MAP: Record<SprintDuration, { days: number; label: string; offset: number }> = {
@@ -63,7 +63,7 @@ class SprintConfigurationService {
 
   async createSprintConfiguration(
     userId: string,
-    data: CreateSprintConfigData
+    data: CreateSprintConfigData,
   ): Promise<SprintConfiguration> {
     const existingConfig = await prisma.sprintConfiguration.findUnique({
       where: { teamId: data.teamId },
@@ -93,7 +93,7 @@ class SprintConfigurationService {
   async updateSprintConfiguration(
     id: string,
     userId: string,
-    data: UpdateSprintConfigData
+    data: UpdateSprintConfigData,
   ): Promise<SprintConfiguration> {
     const existingConfig = await prisma.sprintConfiguration.findUnique({
       where: { id },
@@ -116,7 +116,7 @@ class SprintConfigurationService {
 
   async generateSprintsForYear(
     userId: string,
-    data: GenerateSprintsData
+    data: GenerateSprintsData,
   ): Promise<SprintGenerationResult> {
     const { teamId, duration, year } = data;
 
@@ -170,7 +170,7 @@ class SprintConfigurationService {
           year,
           startDate,
           endDate,
-          status: 'PLANNED' as SprintStatus,
+          status: 'PLANNED',
           createdBy: userId,
         },
       });
@@ -233,7 +233,7 @@ class SprintConfigurationService {
   async updateGeneratedSprint(
     sprintId: string,
     userId: string,
-    updates: { sprintGoal?: string }
+    updates: { sprintGoal?: string },
   ): Promise<GeneratedSprint> {
     const sprint = await prisma.generatedSprint.findUnique({
       where: { id: sprintId },
@@ -255,7 +255,7 @@ class SprintConfigurationService {
         'errors:sprint.teamMembersOnly',
         {},
         403,
-        GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY
+        GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY,
       );
     }
 
@@ -278,7 +278,7 @@ class SprintConfigurationService {
         'errors:sprint.goalLocked',
         { status: authoritativeStatus },
         400,
-        GATE_CODES.SPRINT_GOAL_LOCKED
+        GATE_CODES.SPRINT_GOAL_LOCKED,
       );
     }
 

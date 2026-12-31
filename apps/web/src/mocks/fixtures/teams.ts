@@ -77,35 +77,35 @@ export function findTeam(teamId: string): Team | undefined {
  */
 export function seededRoleOf(userId: string, teamId: string): ApiRole | undefined {
   return MEMBERSHIP_SEEDS.find(
-    (membership) => membership.userId === userId && membership.teamId === teamId
+    (membership) => membership.userId === userId && membership.teamId === teamId,
   )?.role;
 }
 
 /** Every team a person belongs to. */
 export function seededTeamsOf(userId: string): readonly string[] {
   return MEMBERSHIP_SEEDS.filter((membership) => membership.userId === userId).map(
-    (membership) => membership.teamId
+    (membership) => membership.teamId,
   );
 }
 
 /** The person holding a given role in a team, or `undefined` when nobody does. */
 export function seededHolderOf(teamId: string, role: ApiRole): string | undefined {
   return MEMBERSHIP_SEEDS.find(
-    (membership) => membership.teamId === teamId && membership.role === role
+    (membership) => membership.teamId === teamId && membership.role === role,
   )?.userId;
 }
 
 /** Everyone in a team, in the order `TEAMS` lists them. */
 export function seededMembersOf(teamId: string): readonly string[] {
   return MEMBERSHIP_SEEDS.filter((membership) => membership.teamId === teamId).map(
-    (membership) => membership.userId
+    (membership) => membership.userId,
   );
 }
 
 /** The Developers of a team. The Sprint Backlog belongs to them. */
 export function seededDevelopersOf(teamId: string): readonly string[] {
   return MEMBERSHIP_SEEDS.filter(
-    (membership) => membership.teamId === teamId && membership.role === 'DEVELOPERS'
+    (membership) => membership.teamId === teamId && membership.role === 'DEVELOPERS',
   ).map((membership) => membership.userId);
 }
 

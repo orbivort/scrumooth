@@ -1,8 +1,9 @@
-import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
-import { DataPreview } from './DataPreview';
+import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { MoSCoWPriority } from '../../../types';
+
+import { DataPreview } from './DataPreview';
 import type { BulkUploadItem } from './bulkUploadUtils';
 
 describe('DataPreview', () => {

@@ -60,7 +60,7 @@ describe('notificationCleanupJob', () => {
       startNotificationCleanup();
       expect(mockSchedule).not.toHaveBeenCalled();
       expect(mockError).toHaveBeenCalledWith(
-        'Invalid cron expression for notification cleanup: 0 4 * * *'
+        'Invalid cron expression for notification cleanup: 0 4 * * *',
       );
     });
 
@@ -116,7 +116,7 @@ describe('notificationCleanupJob', () => {
 
       expect(mockSchedule).not.toHaveBeenCalled();
       expect(mockInfo).toHaveBeenCalledWith(
-        'Notification cleanup is disabled (NOTIFICATION_RETENTION_DAYS=0)'
+        'Notification cleanup is disabled (NOTIFICATION_RETENTION_DAYS=0)',
       );
 
       // Reset the mock back to default

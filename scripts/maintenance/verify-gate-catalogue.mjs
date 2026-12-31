@@ -129,7 +129,7 @@ export function parseGateOrigins(source, codes) {
 export function parseCatalogueRows(markdown) {
   const rows = new Map();
   for (const [, code, status] of markdown.matchAll(
-    /^\|\s*`(GATE_[A-Z0-9_]+)`\s*\|\s*(\d{3})\s*\|/gm
+    /^\|\s*`(GATE_[A-Z0-9_]+)`\s*\|\s*(\d{3})\s*\|/gm,
   )) {
     rows.set(code, Number(status));
   }
@@ -191,7 +191,7 @@ export function verifyGateCatalogue(rootDir) {
   }
   if (definitions.size !== declaredCodes.length) {
     errors.push(
-      `GATE_DEFINITIONS holds ${definitions.size} entries for ${declaredCodes.length} codes`
+      `GATE_DEFINITIONS holds ${definitions.size} entries for ${declaredCodes.length} codes`,
     );
   }
 
@@ -217,7 +217,7 @@ export function verifyGateCatalogue(rootDir) {
     const declaredStatus = definitions.get(code)?.httpStatus;
     if (row !== declaredStatus) {
       errors.push(
-        `${code} is published as HTTP ${row} but the contract declares ${declaredStatus}`
+        `${code} is published as HTTP ${row} but the contract declares ${declaredStatus}`,
       );
     }
   }
@@ -256,18 +256,18 @@ export function verifyGateCatalogue(rootDir) {
   const totals = parseReadmeTotals(readmeMarkdown);
   if (totals === null) {
     errors.push(
-      `${README_PATHS[0]} no longer carries the countable totals sentence; restore it or update the patterns in this script`
+      `${README_PATHS[0]} no longer carries the countable totals sentence; restore it or update the patterns in this script`,
     );
   } else {
     if (totals.total !== declaredCodes.length) {
       errors.push(
-        `${README_PATHS[0]} claims ${totals.total} refusal codes; the contract defines ${declaredCodes.length}`
+        `${README_PATHS[0]} claims ${totals.total} refusal codes; the contract defines ${declaredCodes.length}`,
       );
     }
     for (const origin of Object.keys(counts)) {
       if (totals[origin] !== counts[origin]) {
         errors.push(
-          `${README_PATHS[0]} claims ${totals[origin]} ${origin} gates; the taxonomy holds ${counts[origin]}`
+          `${README_PATHS[0]} claims ${totals[origin]} ${origin} gates; the taxonomy holds ${counts[origin]}`,
         );
       }
     }

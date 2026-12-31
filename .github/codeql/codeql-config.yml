@@ -1,4 +1,4 @@
-name: "Custom CodeQL Configuration"
+name: 'Custom CodeQL Configuration'
 
 # Path patterns to exclude from analysis
 # This helps focus on production code and reduces false positives
@@ -11,34 +11,34 @@ paths-ignore:
   - '**/__tests__/**'
   - '**/test/**'
   - '**/tests/**'
-  
+
   # E2E tests
   - '**/e2e/**'
   - '**/*.e2e.ts'
   - '**/*.e2e.tsx'
   - '**/*.spec.ts'
   - '**/*.spec.tsx'
-  
+
   # Test utilities and setup
   - '**/setupTests.ts'
   - '**/test-utils.tsx'
   - '**/test-utils.ts'
   - '**/*.mock.ts'
-  
+
   # Performance testing scripts (k6)
   - 'k6/**'
-  
+
   # Build output and compiled files
   - '**/dist/**'
   - '**/build/**'
   - '**/*.js'
   - '**/*.d.ts'
-  
+
   # Generated code
   - '**/generated/**'
   - '**/*.generated.ts'
   - '**/prisma/index-browser.js'
-  
+
   # Configuration files
   - '**/vite.config.ts'
   - '**/vitest.config.ts'
@@ -46,10 +46,10 @@ paths-ignore:
   - '**/eslint.config.js'
   - '**/*.config.js'
   - '**/*.config.ts'
-  
+
   # Build scripts and utilities
   - 'scripts/**'
-  
+
   # Documentation
   - 'docs/**'
   - '**/*.md'
@@ -64,8 +64,8 @@ queries:
 query-filters:
   - exclude:
       id: js/useless-assignment-to-local
-      reason: "Often flags legitimate patterns in React hooks and test setup"
-  
+      reason: 'Often flags legitimate patterns in React hooks and test setup'
+
   - exclude:
       id: js/superfluous-trailing-arguments
-      reason: "False positives with certain constructor patterns (e.g., StorageEvent)"
+      reason: 'False positives with certain constructor patterns (e.g., StorageEvent)'

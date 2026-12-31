@@ -1,16 +1,18 @@
-import prisma from '../utils/prisma.js';
-import { NotFoundError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { IncrementCompositionResult } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { NotFoundError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
+import { logger } from '../utils/logger.js';
+import type { IncrementStatus, DeliveryMethod } from '../generated/prisma/client.js';
+
 import { incrementIntegrationService } from './incrementIntegration.service.js';
 import {
   assertIncrementTeamMember,
   getFullyDoDVerifiedPbiIds,
   isFullyDoDVerified,
 } from './incrementAccess.js';
-import { logger } from '../utils/logger.js';
-import type { IncrementStatus, DeliveryMethod } from '../generated/prisma/client.js';
 
 interface CreateIncrementData {
   name: string;
@@ -194,7 +196,7 @@ export const incrementService = {
         'errors:increment.deliveredLocked',
         {},
         400,
-        GATE_CODES.INCREMENT_LOCKED
+        GATE_CODES.INCREMENT_LOCKED,
       );
     }
 
@@ -207,7 +209,7 @@ export const incrementService = {
         'errors:increment.deliveryRequiresMethod',
         {},
         400,
-        GATE_CODES.INCREMENT_DELIVERY_METHOD_REQUIRED
+        GATE_CODES.INCREMENT_DELIVERY_METHOD_REQUIRED,
       );
     }
 
@@ -225,7 +227,7 @@ export const incrementService = {
 
       contentChanged = !sameIdSet(
         currentPbiIds.map((link) => link.pbiId),
-        data.includedPBIs
+        data.includedPBIs,
       );
     }
 
@@ -239,7 +241,7 @@ export const incrementService = {
           'errors:increment.integrationRequired',
           {},
           400,
-          GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED
+          GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
         );
       }
 
@@ -256,7 +258,7 @@ export const incrementService = {
             'errors:increment.integrationRequired',
             {},
             400,
-            GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED
+            GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
           );
         }
       }
@@ -266,7 +268,7 @@ export const incrementService = {
           'errors:increment.usabilityRequired',
           {},
           400,
-          GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED
+          GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED,
         );
       }
     }
@@ -363,7 +365,7 @@ export const incrementService = {
         'errors:increment.deliveredLocked',
         {},
         400,
-        GATE_CODES.INCREMENT_LOCKED
+        GATE_CODES.INCREMENT_LOCKED,
       );
     }
 
@@ -488,7 +490,7 @@ export const incrementService = {
   async reconcileSprintIncrement(
     teamId: string,
     sprintId: string,
-    userId: string
+    userId: string,
   ): Promise<ReconcileIncrementResult> {
     await assertIncrementTeamMember(userId, teamId);
 
@@ -568,7 +570,7 @@ export const incrementService = {
         'errors:increment.alreadyDelivered',
         {},
         400,
-        GATE_CODES.INCREMENT_LOCKED
+        GATE_CODES.INCREMENT_LOCKED,
       );
     }
 
@@ -577,7 +579,7 @@ export const incrementService = {
         'errors:increment.deliveredLocked',
         {},
         400,
-        GATE_CODES.INCREMENT_LOCKED
+        GATE_CODES.INCREMENT_LOCKED,
       );
     }
 
@@ -587,7 +589,7 @@ export const incrementService = {
         'errors:increment.integrationRequired',
         {},
         400,
-        GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED
+        GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
       );
     }
 
@@ -597,7 +599,7 @@ export const incrementService = {
         'errors:increment.usabilityRequired',
         {},
         400,
-        GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED
+        GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED,
       );
     }
 
@@ -634,7 +636,7 @@ export const incrementService = {
     const deliveredIncrements = increments.filter((i) => i.status === 'DELIVERED').length;
     const earlyReleases = increments.filter((i) => i.deliveryMethod === 'EARLY_RELEASE').length;
     const sprintReviewDeliveries = increments.filter(
-      (i) => i.deliveryMethod === 'SPRINT_REVIEW'
+      (i) => i.deliveryMethod === 'SPRINT_REVIEW',
     ).length;
 
     const deliveredWithDates = increments.filter((i) => i.status === 'DELIVERED' && i.deliveredAt);
@@ -819,7 +821,7 @@ export const incrementService = {
       integrationVerified: boolean;
       usabilityVerified: boolean;
     },
-    userId?: string
+    userId?: string,
   ): Promise<void> {
     if (
       increment.status === 'DRAFT' &&

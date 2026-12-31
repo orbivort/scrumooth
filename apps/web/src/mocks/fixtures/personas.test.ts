@@ -18,7 +18,7 @@ import { FICTIONAL_DOMAIN, FAMILY_NAME_PARTS, PEOPLE_SEEDS, PERSONA_SEEDS } from
  */
 describe('the demo universe names', () => {
   const composition = new RegExp(
-    `^(${FAMILY_NAME_PARTS.roots.join('|')})(${FAMILY_NAME_PARTS.endings.join('|')})$`
+    `^(${FAMILY_NAME_PARTS.roots.join('|')})(${FAMILY_NAME_PARTS.endings.join('|')})$`,
   );
 
   it('builds every family name out of the closed inventory', () => {

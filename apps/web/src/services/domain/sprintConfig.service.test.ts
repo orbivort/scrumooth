@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { sprintConfigService } from './sprintConfig.service';
+
 import { coreApiService } from '../core/api.core';
 import {
   mapSprintConfigToBackend,
@@ -9,6 +9,8 @@ import {
   mapSprintsResponse,
   mapDurationToBackend,
 } from '../utils/mapping.utils';
+
+import { sprintConfigService } from './sprintConfig.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {

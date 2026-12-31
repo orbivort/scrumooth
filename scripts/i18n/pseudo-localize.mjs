@@ -57,7 +57,6 @@ function expandString(str, ratio = 0.3) {
   const chars = [...str];
   const expansionCount = Math.max(1, Math.ceil(chars.length * ratio));
   let expanded = '';
-  let expansionsApplied = 0;
 
   // Distribute expansions roughly evenly across alphabetic characters
   const alphaIndices = [];
@@ -77,9 +76,7 @@ function expandString(str, ratio = 0.3) {
   const expansionMap = new Map();
   let remaining = expansionCount;
   for (let i = 0; i < alphaIndices.length; i++) {
-    const extra = i === alphaIndices.length - 1
-      ? remaining
-      : Math.round(extraPerAlpha);
+    const extra = i === alphaIndices.length - 1 ? remaining : Math.round(extraPerAlpha);
     expansionMap.set(alphaIndices[i], extra);
     remaining -= extra;
   }

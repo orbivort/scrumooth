@@ -45,7 +45,7 @@ const TaskList: React.FC<TaskListProps> = memo(
           }
         }
       },
-      [onTaskClick, tasks.length]
+      [onTaskClick, tasks.length],
     );
 
     useEffect(() => {
@@ -115,7 +115,7 @@ const TaskList: React.FC<TaskListProps> = memo(
                     | 'taskStatus.TODO'
                     | 'taskStatus.IN_PROGRESS'
                     | 'taskStatus.REVIEW'
-                    | 'taskStatus.DONE'
+                    | 'taskStatus.DONE',
                 )}
               </span>
             </li>
@@ -123,7 +123,7 @@ const TaskList: React.FC<TaskListProps> = memo(
         })}
       </ul>
     );
-  }
+  },
 );
 
 TaskList.displayName = 'TaskList';

@@ -131,7 +131,7 @@ export const teamHandlers: RequestHandler[] = [
     const page = paginate(
       filtered,
       numberParam(query.get('page'), 1),
-      numberParam(query.get('limit'), 10)
+      numberParam(query.get('limit'), 10),
     );
 
     // `getTeams` reads a nested shape rather than the standard paginated envelope.
@@ -311,7 +311,7 @@ export const teamHandlers: RequestHandler[] = [
       return fail(
         404,
         'USER_NOT_FOUND',
-        'Nobody with that email address has an account yet. Ask them to register first.'
+        'Nobody with that email address has an account yet. Ask them to register first.',
       );
     }
     if (findMembershipByUser(teamId, candidate.id)) {
@@ -324,7 +324,7 @@ export const teamHandlers: RequestHandler[] = [
         'ROLE_TAKEN',
         role === 'PRODUCT_OWNER'
           ? 'This team already has a Product Owner'
-          : 'This team already has a Scrum Master'
+          : 'This team already has a Scrum Master',
       );
     }
 
@@ -371,7 +371,7 @@ export const teamHandlers: RequestHandler[] = [
     // two Product Owners, which the backend refuses too.
     if (role !== member.role.toUpperCase() && role !== 'DEVELOPERS') {
       const existing = (teamOf(teamId)?.members ?? []).find(
-        (candidate) => candidate.id !== member.id && candidate.role.toUpperCase() === role
+        (candidate) => candidate.id !== member.id && candidate.role.toUpperCase() === role,
       );
       if (existing) {
         return fail(
@@ -379,7 +379,7 @@ export const teamHandlers: RequestHandler[] = [
           'ROLE_TAKEN',
           role === 'PRODUCT_OWNER'
             ? 'This team already has a Product Owner'
-            : 'This team already has a Scrum Master'
+            : 'This team already has a Scrum Master',
         );
       }
     }
@@ -422,7 +422,7 @@ export const teamHandlers: RequestHandler[] = [
         'LAST_ROLEHOLDER',
         member.role.toUpperCase() === 'PRODUCT_OWNER'
           ? 'A team cannot be left without a Product Owner'
-          : 'A team cannot be left without a Scrum Master'
+          : 'A team cannot be left without a Scrum Master',
       );
     }
 

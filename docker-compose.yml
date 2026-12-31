@@ -16,10 +16,10 @@ services:
     container_name: scrumooth-caddy
     environment:
       # Public hostname (automatic HTTPS) or http://localhost for local HTTP.
-      DOMAIN: "${DOMAIN:-http://localhost}"
+      DOMAIN: '${DOMAIN:-http://localhost}'
     ports:
-      - "80:80"
-      - "443:443"
+      - '80:80'
+      - '443:443'
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -41,16 +41,20 @@ services:
     healthcheck:
       # Probe through Caddy with the configured Host header. HTTP sites return
       # the backend /health response; HTTPS sites return the redirect (2xx/3xx).
-      test: ["CMD-SHELL", "H=\"$${DOMAIN:-http://localhost}\"; H=\"$${H#*://}\"; H=\"$${H%%/*}\"; curl -fsS -o /dev/null -H \"Host: $$H\" http://127.0.0.1/health"]
+      test:
+        [
+          'CMD-SHELL',
+          'H="$${DOMAIN:-http://localhost}"; H="$${H#*://}"; H="$${H%%/*}"; curl -fsS -o /dev/null -H "Host: $$H" http://127.0.0.1/health',
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 10s
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "5"
+        max-size: '10m'
+        max-file: '5'
     deploy:
       resources:
         limits:
@@ -69,14 +73,14 @@ services:
       dockerfile: apps/api/Dockerfile
       target: production
       args:
-        BUILD_DATE: "${BUILD_DATE:-}"
-        VCS_REF: "${VCS_REF:-}"
-        NPM_REGISTRY: "${NPM_REGISTRY:-__default__}"
-        APT_MIRROR: "${APT_MIRROR:-}"
+        BUILD_DATE: '${BUILD_DATE:-}'
+        VCS_REF: '${VCS_REF:-}'
+        NPM_REGISTRY: '${NPM_REGISTRY:-__default__}'
+        APT_MIRROR: '${APT_MIRROR:-}'
     image: scrumooth-backend:${VERSION:-latest}
     container_name: scrumooth-backend
     expose:
-      - "5010"
+      - '5010'
     env_file:
       - ./apps/api/.env.production
     environment:
@@ -98,16 +102,22 @@ services:
       - /tmp
       - /app/logs:uid=1000,gid=1000
     healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5010/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "require('http').get('http://localhost:5010/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 60s
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "5"
+        max-size: '10m'
+        max-file: '5'
     deploy:
       resources:
         limits:
@@ -126,27 +136,27 @@ services:
       dockerfile: apps/web/Dockerfile
       target: production
       args:
-        BUILD_DATE: "${BUILD_DATE:-}"
-        VCS_REF: "${VCS_REF:-}"
-        NPM_REGISTRY: "${NPM_REGISTRY:-__default__}"
+        BUILD_DATE: '${BUILD_DATE:-}'
+        VCS_REF: '${VCS_REF:-}'
+        NPM_REGISTRY: '${NPM_REGISTRY:-__default__}'
         # Vite environment variables (non-sensitive only)
         # Resolved by Compose from the shell environment or a root .env
         # (interpolation only; app runtime env files stay under apps/*)
-        VITE_BASE_PATH: "${VITE_BASE_PATH:-/scrumooth/}"
+        VITE_BASE_PATH: '${VITE_BASE_PATH:-/scrumooth/}'
         # Use relative URL for API - nginx proxies /api to backend:5010
-        VITE_API_URL: "${VITE_API_URL:-/api/v1}"
+        VITE_API_URL: '${VITE_API_URL:-/api/v1}'
         # Mock mode is off by default and stays off in a release build: `vite build`
         # refuses VITE_USE_MOCK_API=true outside demo mode. A backend-free demo image
         # is built from the committed `apps/web/.env.demo` (--mode demo)
         # rather than by flipping this here.
-        VITE_USE_MOCK_API: "${VITE_USE_MOCK_API:-false}"
-        VITE_BACKLOG_ITEM_LIMIT: "${VITE_BACKLOG_ITEM_LIMIT:-100}"
-        VITE_BACKLOG_MAX_ITEMS_PER_GOAL: "${VITE_BACKLOG_MAX_ITEMS_PER_GOAL:-200}"
-        VITE_LOG_LEVEL: "${VITE_LOG_LEVEL:-info}"
+        VITE_USE_MOCK_API: '${VITE_USE_MOCK_API:-false}'
+        VITE_BACKLOG_ITEM_LIMIT: '${VITE_BACKLOG_ITEM_LIMIT:-100}'
+        VITE_BACKLOG_MAX_ITEMS_PER_GOAL: '${VITE_BACKLOG_MAX_ITEMS_PER_GOAL:-200}'
+        VITE_LOG_LEVEL: '${VITE_LOG_LEVEL:-info}'
     image: scrumooth-frontend:${VERSION:-latest}
     container_name: scrumooth-frontend
     expose:
-      - "80"
+      - '80'
     depends_on:
       backend:
         condition: service_healthy
@@ -163,16 +173,16 @@ services:
       - /var/cache/nginx:uid=101,gid=101
       - /var/run:uid=101,gid=101
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1/"]
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://127.0.0.1/']
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 10s
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "5"
+        max-size: '10m'
+        max-file: '5'
     deploy:
       resources:
         limits:
@@ -202,16 +212,20 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:?DB_USER must be set in .env} -d ${DB_NAME:?DB_NAME must be set in .env}"]
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${DB_USER:?DB_USER must be set in .env} -d ${DB_NAME:?DB_NAME must be set in .env}',
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 30s
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "5"
+        max-size: '10m'
+        max-file: '5'
     deploy:
       resources:
         limits:
@@ -305,10 +319,10 @@ services:
     security_opt:
       - no-new-privileges:true
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "3"
+        max-size: '10m'
+        max-file: '3'
 
   # ===========================================================================
   # Automated Volume Backup Service
@@ -338,10 +352,10 @@ services:
     security_opt:
       - no-new-privileges:true
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "3"
+        max-size: '10m'
+        max-file: '3'
 
 # =============================================================================
 # Volumes

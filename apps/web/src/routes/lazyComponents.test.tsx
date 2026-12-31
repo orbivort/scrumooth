@@ -100,7 +100,7 @@ const renderLazy = (Component: LazyComponent) =>
   render(
     <Suspense fallback={<span>route-loading</span>}>
       <Component />
-    </Suspense>
+    </Suspense>,
   );
 
 describe('lazyComponents', () => {
@@ -122,6 +122,6 @@ describe('lazyComponents', () => {
       // wrapper selected once the dynamic import settled.
       expect(screen.getByText('route-loading')).toBeInTheDocument();
       await waitFor(() => expect(screen.getByText(text)).toBeInTheDocument());
-    }
+    },
   );
 });

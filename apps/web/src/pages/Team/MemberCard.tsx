@@ -44,9 +44,7 @@ export const MemberCard: React.FC<MemberCardProps> = ({
 
   const user = member.user;
   const displayName = user
-    ? `${user.firstName || ''} ${user.lastName || ''}`.trim() ||
-      user.email ||
-      t('memberCard.unknownUser')
+    ? `${user.firstName} ${user.lastName}`.trim() || user.email || t('memberCard.unknownUser')
     : t('memberCard.unknownUser');
   const email = user?.email ?? '';
   const role = member.role;

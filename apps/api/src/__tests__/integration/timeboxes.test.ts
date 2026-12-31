@@ -4,10 +4,11 @@
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, replaceCsrfCookie } from '../helpers/test-helpers.js';
 
@@ -24,7 +25,7 @@ describe('Timebox Integration Tests', () => {
   const createUserInDb = async (
     email: string,
     firstName = 'Test',
-    lastName = 'User'
+    lastName = 'User',
   ): Promise<string> => {
     const hashedPassword = await bcrypt.hash('TestPassword123!', 12);
     const userId = generateUUIDv7();

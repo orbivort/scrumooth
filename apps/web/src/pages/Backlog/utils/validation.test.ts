@@ -1,12 +1,13 @@
 import { describe, it, expect } from 'vitest';
 
+import { ItemStatus, MoSCoWPriority, type ProductBacklogItem } from '../../../types';
+import type { ItemFormData } from '../types/backlog.types';
+
 import {
   validateFormData,
   validateStatusTransition,
   validateItemForStatusChange,
 } from './validation';
-import { ItemStatus, MoSCoWPriority, type ProductBacklogItem } from '../../../types';
-import type { ItemFormData } from '../types/backlog.types';
 
 // Mock translation function that returns the key for testing i18n-based validation
 const mockT = (key: string, options?: Record<string, unknown>): string => {
@@ -83,7 +84,7 @@ describe('validation', () => {
             teamId: undefined,
             activeGoalId: 'goal-1',
           },
-          mockT
+          mockT,
         );
 
         expect(result.isValid).toBe(false);
@@ -97,7 +98,7 @@ describe('validation', () => {
             teamId: 'team-1',
             activeGoalId: undefined,
           },
-          mockT
+          mockT,
         );
 
         expect(result.isValid).toBe(false);
@@ -128,7 +129,7 @@ describe('validation', () => {
         const result = validateFormData(
           { ...validFormData, title: 'a'.repeat(201) },
           validContext,
-          mockT
+          mockT,
         );
 
         expect(result.errors.title).toContain('exceeds maximum length');
@@ -147,7 +148,7 @@ describe('validation', () => {
           { ...validFormData, description: '' },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.description).toContain('Description is required');
@@ -158,7 +159,7 @@ describe('validation', () => {
           { ...validFormData, description: '' },
           validContext,
           mockT,
-          false
+          false,
         );
 
         expect(result.errors.description).toBeUndefined();
@@ -170,7 +171,7 @@ describe('validation', () => {
         const result = validateFormData(
           { ...validFormData, moscowPriority: undefined as unknown as MoSCoWPriority },
           validContext,
-          mockT
+          mockT,
         );
 
         expect(result.errors.moscowPriority).toContain('MoSCoW Priority is required');
@@ -183,7 +184,7 @@ describe('validation', () => {
           { ...validFormData, estimate: undefined },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.estimate).toContain('Estimate is required');
@@ -194,7 +195,7 @@ describe('validation', () => {
           { ...validFormData, estimate: 0 },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.estimate).toContain('at least 1 story point');
@@ -205,7 +206,7 @@ describe('validation', () => {
           { ...validFormData, estimate: 101 },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.estimate).toContain('exceeds maximum of 100');
@@ -219,7 +220,7 @@ describe('validation', () => {
           validContext,
           mockT,
           true,
-          false
+          false,
         );
 
         expect(result.errors.estimate).toBeUndefined();
@@ -233,7 +234,7 @@ describe('validation', () => {
           { ...validFormData, businessValue: undefined },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.businessValue).toContain('Business Value is required');
@@ -244,7 +245,7 @@ describe('validation', () => {
           { ...validFormData, businessValue: 0 },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.businessValue).toContain('at least 1 point');
@@ -255,7 +256,7 @@ describe('validation', () => {
           { ...validFormData, businessValue: 101 },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.businessValue).toContain('exceeds maximum of 100');
@@ -268,7 +269,7 @@ describe('validation', () => {
           { ...validFormData, labels: '' },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.labels).toContain('At least one label is required');
@@ -281,7 +282,7 @@ describe('validation', () => {
           { ...validFormData, acceptanceCriteria: '' },
           validContext,
           mockT,
-          true
+          true,
         );
 
         expect(result.errors.acceptanceCriteria).toContain('Acceptance Criteria is required');

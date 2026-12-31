@@ -39,7 +39,7 @@ export const TeamCapacityModal: React.FC<TeamCapacityModalProps> = ({
   const previousActiveElement = useRef<HTMLElement | null>(null);
   const [localAvailability, setLocalAvailability] = React.useState<TeamMemberAvailability[]>([]);
   const [originalAvailability, setOriginalAvailability] = React.useState<TeamMemberAvailability[]>(
-    []
+    [],
   );
   const [showUnsavedChangesModal, setShowUnsavedChangesModal] = React.useState(false);
 
@@ -84,7 +84,7 @@ export const TeamCapacityModal: React.FC<TeamCapacityModalProps> = ({
 
       if (event.key === 'Tab') {
         const focusableElements = modalRef.current?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
         );
 
         if (!focusableElements || focusableElements.length === 0) return;

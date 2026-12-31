@@ -1,8 +1,9 @@
 // Authentication Middleware
 import { type Request, type Response, type NextFunction } from 'express';
+import { type UserRole } from '@scrumooth/shared';
+
 import { authService } from '../services/auth.service.js';
 import { UnauthorizedError, ForbiddenError } from '../utils/errors.js';
-import { type UserRole } from '@scrumooth/shared';
 import { logger } from '../utils/logger.js';
 import prisma from '../utils/prisma.js';
 import { COOKIE_NAMES } from '../utils/cookieConfig.js';
@@ -18,7 +19,7 @@ import { t } from '../i18n/requestT.js';
 export const authenticate = async (
   req: Request,
   _res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     let token: string | undefined;
@@ -88,7 +89,7 @@ export const authenticate = async (
 export const optionalAuth = async (
   req: Request,
   _res: Response,
-  next: NextFunction
+  next: NextFunction,
 ): Promise<void> => {
   try {
     let token: string | undefined;

@@ -30,20 +30,20 @@ import styles from './BoardView.module.css';
  */
 const getMoscowLabels = (t: (key: string) => string) => ({
   [MoSCoWPriority.MUST_HAVE]: {
-    label: t('moscow.mustHave') as string,
-    description: t('moscow.mustHaveDesc') as string,
+    label: t('moscow.mustHave'),
+    description: t('moscow.mustHaveDesc'),
   },
   [MoSCoWPriority.SHOULD_HAVE]: {
-    label: t('moscow.shouldHave') as string,
-    description: t('moscow.shouldHaveDesc') as string,
+    label: t('moscow.shouldHave'),
+    description: t('moscow.shouldHaveDesc'),
   },
   [MoSCoWPriority.COULD_HAVE]: {
-    label: t('moscow.couldHave') as string,
-    description: t('moscow.couldHaveDesc') as string,
+    label: t('moscow.couldHave'),
+    description: t('moscow.couldHaveDesc'),
   },
   [MoSCoWPriority.WONT_HAVE]: {
-    label: t('moscow.wontHave') as string,
-    description: t('moscow.wontHaveDesc') as string,
+    label: t('moscow.wontHave'),
+    description: t('moscow.wontHaveDesc'),
   },
 });
 
@@ -135,7 +135,7 @@ const VirtualizedColumn: React.FC<VirtualizedColumnProps> = ({
     items,
     CARD_ESTIMATE_HEIGHT,
     OVERSCAN_COUNT,
-    { enabled: enableVirtualization }
+    { enabled: enableVirtualization },
   );
 
   const handleDrop = (e: React.DragEvent) => {

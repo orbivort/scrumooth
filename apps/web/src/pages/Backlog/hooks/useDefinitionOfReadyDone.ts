@@ -41,7 +41,7 @@ export interface UseDefinitionOfReadyDoneReturn {
  * ```
  */
 export const useDefinitionOfReadyDone = (
-  teamId: string | undefined
+  teamId: string | undefined,
 ): UseDefinitionOfReadyDoneReturn => {
   const [dorItems, setDorItems] = useState<DefinitionItem[]>([]);
   const [dodItems, setDodItems] = useState<DefinitionItem[]>([]);

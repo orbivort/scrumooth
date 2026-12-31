@@ -1,4 +1,6 @@
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -7,10 +9,9 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+import type { ApiResponse, ProductBacklogItem, TeamMember, User } from '../../types';
 
 import { AddFeedbackModal } from './AddFeedbackModal';
-import type { ApiResponse, ProductBacklogItem, TeamMember, User } from '../../types';
 
 // Initialize i18n before all tests
 beforeAll(async () => {
@@ -181,7 +182,7 @@ describe('AddFeedbackModal', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
       expect(
-        screen.getByRole('heading', { name: i18nT('sprint-review:addFeedbackModal.title') })
+        screen.getByRole('heading', { name: i18nT('sprint-review:addFeedbackModal.title') }),
       ).toBeInTheDocument();
     });
 
@@ -216,7 +217,7 @@ describe('AddFeedbackModal', () => {
       expect(cancelButtons.length).toBeGreaterThan(0);
       // Check for Add Feedback button
       expect(
-        screen.getByRole('button', { name: i18nT('sprint-review:addFeedbackModal.addFeedback') })
+        screen.getByRole('button', { name: i18nT('sprint-review:addFeedbackModal.addFeedback') }),
       ).toBeInTheDocument();
     });
 
@@ -224,7 +225,7 @@ describe('AddFeedbackModal', () => {
       renderWithProviders(<AddFeedbackModal {...defaultProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint-review:addFeedbackModal.subtitle'))
+        screen.getByText(i18nT('sprint-review:addFeedbackModal.subtitle')),
       ).toBeInTheDocument();
     });
   });
@@ -238,7 +239,7 @@ describe('AddFeedbackModal', () => {
       fireEvent.change(authorInput, { target: { value: 'John Stakeholder' } });
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ authorName: 'John Stakeholder' })
+        expect.objectContaining({ authorName: 'John Stakeholder' }),
       );
     });
 
@@ -250,7 +251,7 @@ describe('AddFeedbackModal', () => {
       fireEvent.change(contentInput, { target: { value: 'Great work!' } });
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ content: 'Great work!' })
+        expect.objectContaining({ content: 'Great work!' }),
       );
     });
 
@@ -259,12 +260,12 @@ describe('AddFeedbackModal', () => {
       renderWithProviders(<AddFeedbackModal {...defaultProps} setFeedbackForm={setFeedbackForm} />);
 
       const categorySelect = screen.getByLabelText(
-        i18nT('sprint-review:addFeedbackModal.category')
+        i18nT('sprint-review:addFeedbackModal.category'),
       );
       fireEvent.change(categorySelect, { target: { value: 'negative' } });
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ category: 'negative' })
+        expect.objectContaining({ category: 'negative' }),
       );
     });
 
@@ -276,7 +277,7 @@ describe('AddFeedbackModal', () => {
       fireEvent.change(pbiSelect, { target: { value: 'pbi-1' } });
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ relatedPbiId: 'pbi-1' })
+        expect.objectContaining({ relatedPbiId: 'pbi-1' }),
       );
     });
 
@@ -287,14 +288,14 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: false }}
           setFeedbackForm={setFeedbackForm}
-        />
+        />,
       );
 
       const toggle = screen.getByRole('checkbox');
       fireEvent.click(toggle);
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ actionRequired: true })
+        expect.objectContaining({ actionRequired: true }),
       );
     });
 
@@ -305,14 +306,14 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: false }}
           setFeedbackForm={setFeedbackForm}
-        />
+        />,
       );
 
       const toggle = screen.getByRole('checkbox');
       fireEvent.keyDown(toggle, { key: 'Enter' });
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ actionRequired: true })
+        expect.objectContaining({ actionRequired: true }),
       );
     });
 
@@ -323,14 +324,14 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: false }}
           setFeedbackForm={setFeedbackForm}
-        />
+        />,
       );
 
       const toggle = screen.getByRole('checkbox');
       fireEvent.keyDown(toggle, { key: ' ' });
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ actionRequired: true })
+        expect.objectContaining({ actionRequired: true }),
       );
     });
 
@@ -341,14 +342,14 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true, ownerId: 'user-1' }}
           setFeedbackForm={setFeedbackForm}
-        />
+        />,
       );
 
       const toggle = screen.getByRole('checkbox');
       fireEvent.click(toggle);
 
       expect(setFeedbackForm).toHaveBeenCalledWith(
-        expect.objectContaining({ actionRequired: false, ownerId: undefined })
+        expect.objectContaining({ actionRequired: false, ownerId: undefined }),
       );
     });
   });
@@ -359,7 +360,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Owner/i)).toBeInTheDocument();
@@ -370,7 +371,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: false }}
-        />
+        />,
       );
 
       expect(screen.queryByLabelText(/Owner/i)).not.toBeInTheDocument();
@@ -383,7 +384,7 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
           setFeedbackForm={setFeedbackForm}
-        />
+        />,
       );
 
       const ownerSelect = screen.getByLabelText(/Owner/i);
@@ -397,7 +398,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       expect(screen.getByText('John Doe')).toBeInTheDocument();
@@ -417,7 +418,7 @@ describe('AddFeedbackModal', () => {
             },
           ]}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       expect(screen.getByText('user-3')).toBeInTheDocument();
@@ -430,7 +431,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           formErrors={{ authorName: 'Author name is required' }}
-        />
+        />,
       );
 
       expect(screen.getByRole('alert')).toHaveTextContent('Author name is required');
@@ -441,12 +442,12 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           formErrors={{ content: 'Feedback content is required' }}
-        />
+        />,
       );
 
       const alerts = screen.getAllByRole('alert');
       expect(alerts.some((a) => a.textContent?.includes('Feedback content is required'))).toBe(
-        true
+        true,
       );
     });
 
@@ -456,7 +457,7 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           formErrors={{ ownerId: 'Owner is required' }}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       const alerts = screen.getAllByRole('alert');
@@ -465,7 +466,7 @@ describe('AddFeedbackModal', () => {
 
     it('should mark author input as invalid when error exists', () => {
       renderWithProviders(
-        <AddFeedbackModal {...defaultProps} formErrors={{ authorName: 'Required' }} />
+        <AddFeedbackModal {...defaultProps} formErrors={{ authorName: 'Required' }} />,
       );
 
       expect(screen.getByLabelText(/Author Name/i)).toHaveAttribute('aria-invalid', 'true');
@@ -473,7 +474,7 @@ describe('AddFeedbackModal', () => {
 
     it('should mark feedback textarea as invalid when error exists', () => {
       renderWithProviders(
-        <AddFeedbackModal {...defaultProps} formErrors={{ content: 'Required' }} />
+        <AddFeedbackModal {...defaultProps} formErrors={{ content: 'Required' }} />,
       );
 
       const textarea = screen.getByLabelText(/^Feedback/i);
@@ -486,7 +487,7 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           formErrors={{ ownerId: 'Required' }}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Owner/i)).toHaveAttribute('aria-invalid', 'true');
@@ -499,7 +500,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, authorName: 'John' }}
-        />
+        />,
       );
 
       expect(screen.getByText('4/100')).toBeInTheDocument();
@@ -510,7 +511,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, content: 'Great job' }}
-        />
+        />,
       );
 
       expect(screen.getByText('9/1000')).toBeInTheDocument();
@@ -522,7 +523,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, authorName: longName }}
-        />
+        />,
       );
 
       expect(screen.getByText('85/100')).toHaveClass('char-counter-warning');
@@ -534,7 +535,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, content: longContent }}
-        />
+        />,
       );
 
       expect(screen.getByText('850/1000')).toHaveClass('char-counter-warning');
@@ -546,7 +547,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, content: veryLongContent }}
-        />
+        />,
       );
 
       expect(screen.getByText('960/1000')).toHaveClass('char-counter-error');
@@ -559,7 +560,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, authorName: 'John' }}
-        />
+        />,
       );
 
       fireEvent.click(screen.getAllByRole('button', { name: /Cancel/i })[0]);
@@ -571,7 +572,7 @@ describe('AddFeedbackModal', () => {
 
     it('should not show unsaved changes modal when closing with empty form', () => {
       renderWithProviders(
-        <AddFeedbackModal {...defaultProps} feedbackForm={defaultFeedbackForm} />
+        <AddFeedbackModal {...defaultProps} feedbackForm={defaultFeedbackForm} />,
       );
 
       fireEvent.click(screen.getAllByRole('button', { name: /Cancel/i })[0]);
@@ -586,7 +587,7 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           onClose={onClose}
           feedbackForm={{ ...defaultFeedbackForm, authorName: 'John' }}
-        />
+        />,
       );
 
       fireEvent.click(screen.getAllByRole('button', { name: /Cancel/i })[0]);
@@ -596,7 +597,7 @@ describe('AddFeedbackModal', () => {
       });
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('common:unsavedChanges.discardChanges') })
+        screen.getByRole('button', { name: i18nT('common:unsavedChanges.discardChanges') }),
       );
 
       expect(onClose).toHaveBeenCalled();
@@ -607,7 +608,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, authorName: 'John' }}
-        />
+        />,
       );
 
       fireEvent.click(screen.getAllByRole('button', { name: /Cancel/i })[0]);
@@ -628,7 +629,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       fireEvent.click(screen.getAllByRole('button', { name: /Cancel/i })[0]);
@@ -641,7 +642,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, category: 'negative' }}
-        />
+        />,
       );
 
       // Click the close button
@@ -658,7 +659,7 @@ describe('AddFeedbackModal', () => {
       renderWithProviders(<AddFeedbackModal {...defaultProps} onSubmit={onSubmit} />);
 
       fireEvent.click(
-        screen.getByRole('button', { name: i18nT('sprint-review:addFeedbackModal.addFeedback') })
+        screen.getByRole('button', { name: i18nT('sprint-review:addFeedbackModal.addFeedback') }),
       );
 
       expect(onSubmit).toHaveBeenCalled();
@@ -668,7 +669,7 @@ describe('AddFeedbackModal', () => {
       renderWithProviders(<AddFeedbackModal {...defaultProps} isPending={true} />);
 
       expect(
-        screen.getByRole('button', { name: i18nT('sprint-review:addFeedbackModal.adding') })
+        screen.getByRole('button', { name: i18nT('sprint-review:addFeedbackModal.adding') }),
       ).toBeDisabled();
     });
 
@@ -711,7 +712,7 @@ describe('AddFeedbackModal', () => {
         <AddFeedbackModal
           {...defaultProps}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       expect(screen.getByRole('checkbox')).toHaveAttribute('aria-checked', 'true');
@@ -719,12 +720,12 @@ describe('AddFeedbackModal', () => {
 
     it('should have aria-describedby on inputs when errors exist', () => {
       renderWithProviders(
-        <AddFeedbackModal {...defaultProps} formErrors={{ authorName: 'Required' }} />
+        <AddFeedbackModal {...defaultProps} formErrors={{ authorName: 'Required' }} />,
       );
 
       expect(screen.getByLabelText(/Author Name/i)).toHaveAttribute(
         'aria-describedby',
-        'feedback-author-error'
+        'feedback-author-error',
       );
     });
   });
@@ -736,11 +737,11 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           teamMembers={[]}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       expect(
-        screen.getByText(i18nT('sprint-review:addFeedbackModal.ownerPlaceholder'))
+        screen.getByText(i18nT('sprint-review:addFeedbackModal.ownerPlaceholder')),
       ).toBeInTheDocument();
     });
 
@@ -750,17 +751,17 @@ describe('AddFeedbackModal', () => {
           {...defaultProps}
           teamMembers={undefined}
           feedbackForm={{ ...defaultFeedbackForm, actionRequired: true }}
-        />
+        />,
       );
 
       expect(
-        screen.getByText(i18nT('sprint-review:addFeedbackModal.ownerPlaceholder'))
+        screen.getByText(i18nT('sprint-review:addFeedbackModal.ownerPlaceholder')),
       ).toBeInTheDocument();
     });
 
     it('should handle empty sprintBacklogItems', () => {
       renderWithProviders(
-        <AddFeedbackModal {...defaultProps} sprintBacklogItems={{ success: true, data: [] }} />
+        <AddFeedbackModal {...defaultProps} sprintBacklogItems={{ success: true, data: [] }} />,
       );
 
       expect(screen.getByLabelText(/Related PBI/i)).toBeInTheDocument();

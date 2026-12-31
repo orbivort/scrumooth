@@ -18,7 +18,7 @@ class TimeboxService {
 
   async getTimebox(
     eventType: ScrumEvent,
-    query: TimeboxQuery = {}
+    query: TimeboxQuery = {},
   ): Promise<ApiResponse<TimeboxState>> {
     const { data } = await this.api.get(`/timeboxes/${eventType}`, {
       params: query,
@@ -28,7 +28,7 @@ class TimeboxService {
 
   async startTimebox(
     eventType: ScrumEvent,
-    body: TimeboxQuery = {}
+    body: TimeboxQuery = {},
   ): Promise<ApiResponse<TimeboxState>> {
     const { data } = await this.api.post(`/timeboxes/${eventType}/start`, body);
     return data;
@@ -36,7 +36,7 @@ class TimeboxService {
 
   async pauseTimebox(
     eventType: ScrumEvent,
-    body: TimeboxQuery = {}
+    body: TimeboxQuery = {},
   ): Promise<ApiResponse<TimeboxState>> {
     const { data } = await this.api.post(`/timeboxes/${eventType}/pause`, body);
     return data;
@@ -44,7 +44,7 @@ class TimeboxService {
 
   async resetTimebox(
     eventType: ScrumEvent,
-    body: TimeboxQuery = {}
+    body: TimeboxQuery = {},
   ): Promise<ApiResponse<TimeboxState>> {
     const { data } = await this.api.post(`/timeboxes/${eventType}/reset`, body);
     return data;
@@ -52,7 +52,7 @@ class TimeboxService {
 
   async concludeTimebox(
     eventType: ScrumEvent,
-    body: TimeboxQuery = {}
+    body: TimeboxQuery = {},
   ): Promise<ApiResponse<TimeboxState>> {
     const { data } = await this.api.post(`/timeboxes/${eventType}/conclude`, body);
     return data;

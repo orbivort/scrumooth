@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { dataExportService } from './dataExport.service';
+
 import { apiService } from '../index';
 import { coreApiService } from '../core/api.core';
+
+import { dataExportService } from './dataExport.service';
 
 vi.mock('../index', () => ({
   apiService: {
@@ -165,7 +167,7 @@ describe('DataExportService', () => {
 
       expect(coreApiService.axiosInstance.get).toHaveBeenCalledWith(
         '/user/export-data/download/export-123',
-        { responseType: 'blob' }
+        { responseType: 'blob' },
       );
       expect(result).toBe(mockBlob);
     });
@@ -174,7 +176,7 @@ describe('DataExportService', () => {
       vi.mocked(coreApiService.axiosInstance.get).mockRejectedValue(new Error('File not found'));
 
       await expect(dataExportService.downloadExport('invalid-id')).rejects.toThrow(
-        'File not found'
+        'File not found',
       );
     });
   });
@@ -186,17 +188,17 @@ describe('DataExportService', () => {
       await dataExportService.cancelExport('export-123');
 
       expect(coreApiService.axiosInstance.delete).toHaveBeenCalledWith(
-        '/user/export-data/export-123'
+        '/user/export-data/export-123',
       );
     });
 
     it('should handle cancel errors', async () => {
       vi.mocked(coreApiService.axiosInstance.delete).mockRejectedValue(
-        new Error('Export already completed')
+        new Error('Export already completed'),
       );
 
       await expect(dataExportService.cancelExport('export-123')).rejects.toThrow(
-        'Export already completed'
+        'Export already completed',
       );
     });
   });

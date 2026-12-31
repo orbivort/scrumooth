@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
+
 import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { PageLoader } from './PageLoader';

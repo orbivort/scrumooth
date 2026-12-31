@@ -66,7 +66,7 @@ const BACKLOG_ITEM_LIMIT = parseInt(import.meta.env.VITE_BACKLOG_ITEM_LIMIT ?? '
  * the server gate cannot visibly disagree.
  */
 const SPRINT_CAPACITY_TOLERANCE_PCT = parseFloat(
-  import.meta.env.VITE_SPRINT_CAPACITY_TOLERANCE_PCT ?? '10'
+  import.meta.env.VITE_SPRINT_CAPACITY_TOLERANCE_PCT ?? '10',
 );
 
 /** Map a team-member role to the attendee role vocabulary used by the attendee section. */
@@ -118,7 +118,7 @@ interface ReadyChecklistItem {
  * therefore included in the save payload so the Sprint Backlog is persisted as a whole.
  */
 const getPersistableTasks = (
-  items: SprintBacklogItem[]
+  items: SprintBacklogItem[],
 ): Array<{
   id: string;
   pbiId: string;
@@ -132,14 +132,14 @@ const getPersistableTasks = (
       id: task.id,
       pbiId: item.id,
       title: task.title,
-      assigneeId: task.assigneeId ?? undefined,
+      assigneeId: task.assigneeId,
       estimatedHours: task.estimatedHours,
       remainingHours: task.remainingHours,
-    }))
+    })),
   );
 
 const getMoscowPriorityConfig = (
-  t: (key: string) => string
+  t: (key: string) => string,
 ): Record<string, { label: string; shortLabel: string }> => ({
   MUST_HAVE: {
     label: t('sprintPlanning.moscow.mustHave'),
@@ -293,7 +293,7 @@ export const SprintPlanning: React.FC = () => {
   // refusal before submit; the service remains the gate.
   const selectedPbiIds = useMemo(
     () => sprintBacklogItems.map((item) => item.id),
-    [sprintBacklogItems]
+    [sprintBacklogItems],
   );
   const { hasDefinitionOfDone, unreadyPbiIds: unreadyReadinessPbiIds } =
     useSprintCommitmentReadiness(teamId, selectedPbiIds);
@@ -314,7 +314,7 @@ export const SprintPlanning: React.FC = () => {
   const [focusedItemIndex, setFocusedItemIndex] = useState<number>(-1);
   const [grabbedItemId, setGrabbedItemId] = useState<string | null>(null);
   const [draftStatus, setDraftStatus] = useState<'idle' | 'loading' | 'loaded' | 'none' | 'failed'>(
-    'idle'
+    'idle',
   );
   const [draftConflicts, setDraftConflicts] = useState<
     Array<{ pbiId: string; sprintName: string }>
@@ -334,12 +334,12 @@ export const SprintPlanning: React.FC = () => {
 
   const MOSCOW_PRIORITY_CONFIG = useMemo(
     () => getMoscowPriorityConfig(t as (key: string) => string),
-    [t]
+    [t],
   );
 
   const readyStatusLabel = useMemo(
     () => getStatusLabel('READY', tBacklog as (key: string) => string),
-    [tBacklog]
+    [tBacklog],
   );
 
   const { data: generatedSprintsData, isLoading: generatedSprintsLoading } = useQuery({
@@ -425,7 +425,7 @@ export const SprintPlanning: React.FC = () => {
       // carries text, so a gate refusal is explained by its rule rather than by its status code.
       setStartSprintErrorCode(
         (error as { response?: { data?: { error?: { code?: string } } } }).response?.data?.error
-          ?.code ?? null
+          ?.code ?? null,
       );
       showError(message);
       void queryClient.invalidateQueries({ queryKey: queryKeys.productBacklog.all });
@@ -485,7 +485,7 @@ export const SprintPlanning: React.FC = () => {
 
     // Use case-insensitive comparison for READY status
     const readyItems = availableItems.filter(
-      (item) => item.status.toUpperCase() === ItemStatus.READY
+      (item) => item.status.toUpperCase() === ItemStatus.READY,
     );
 
     return readyItems;
@@ -502,7 +502,7 @@ export const SprintPlanning: React.FC = () => {
   const filteredBacklogItems = getFilteredBacklogItems();
 
   const selectedSprint = generatedSprintsData?.data?.find(
-    (s: GeneratedSprint) => s.id === selectedSprintId
+    (s: GeneratedSprint) => s.id === selectedSprintId,
   );
 
   // ACTIVE and COMPLETED sprint backlogs are locked (read-only): the committed Sprint
@@ -570,12 +570,12 @@ export const SprintPlanning: React.FC = () => {
     totalTasks: sprintBacklogItems.reduce((sum, item) => sum + item.tasks.length, 0),
     estimatedHours: sprintBacklogItems.reduce(
       (sum, item) => sum + item.tasks.reduce((s, t) => s + (t.estimatedHours ?? 0), 0),
-      0
+      0,
     ),
     remainingHours: sprintBacklogItems.reduce(
       (sum, item) =>
         sum + item.tasks.reduce((s, t) => s + (t.remainingHours ?? t.estimatedHours ?? 0), 0),
-      0
+      0,
     ),
   };
 
@@ -618,7 +618,7 @@ export const SprintPlanning: React.FC = () => {
     }
 
     const average = Math.round(
-      observedPoints.reduce((sum, points) => sum + points, 0) / observedPoints.length
+      observedPoints.reduce((sum, points) => sum + points, 0) / observedPoints.length,
     );
     const min = Math.min(...observedPoints);
     const max = Math.max(...observedPoints);
@@ -656,7 +656,7 @@ export const SprintPlanning: React.FC = () => {
         role: attendee.role,
         attended: attendee.attended,
       })),
-    [planningAttendees]
+    [planningAttendees],
   );
 
   const invalidateParticipation = useCallback(() => {
@@ -697,14 +697,14 @@ export const SprintPlanning: React.FC = () => {
     // Only developers contribute to team capacity and appear as task assignees.
     // The role may be uppercase (backend enum) or lowercase (mock data), so compare case-insensitively.
     const developers = members.filter(
-      (member) => String(member.role).toLowerCase() === UserRole.DEVELOPERS
+      (member) => String(member.role).toLowerCase() === UserRole.DEVELOPERS,
     );
     if (developers.length > 0) {
       setTeamAvailability(
         developers.map((member) => {
           // Prefer the capacity the team recorded for this Sprint; fall back to a full week.
           const recorded = recordedCapacityRef.current.find(
-            (entry) => entry.userId === member.userId
+            (entry) => entry.userId === member.userId,
           );
           return {
             memberId: member.id,
@@ -714,7 +714,7 @@ export const SprintPlanning: React.FC = () => {
               : 'Unknown',
             availableHours: recorded?.availableHours ?? 40,
           };
-        })
+        }),
       );
     } else {
       setTeamAvailability([]); // Clear availability if no developers
@@ -858,7 +858,7 @@ export const SprintPlanning: React.FC = () => {
       const isReady = checklist.every((c) => c.checked);
       return { isReady, checklist };
     },
-    [t]
+    [t],
   );
 
   // Resume interrupted Sprint Planning: load any previously saved draft for the selected
@@ -891,7 +891,7 @@ export const SprintPlanning: React.FC = () => {
             prev.map((member) => {
               const recorded = recordedCapacity.find((entry) => entry.userId === member.userId);
               return recorded ? { ...member, availableHours: recorded.availableHours } : member;
-            })
+            }),
           );
         }
 
@@ -925,9 +925,7 @@ export const SprintPlanning: React.FC = () => {
               title: task.title,
               pbiId: task.pbiId,
               assigneeId: task.assigneeId ?? undefined,
-              assigneeName: task.assigneeId
-                ? (assigneeNames.get(task.assigneeId) ?? undefined)
-                : undefined,
+              assigneeName: task.assigneeId ? assigneeNames.get(task.assigneeId) : undefined,
               status: TaskStatus.TODO,
               estimatedHours: task.estimatedHours ?? undefined,
               remainingHours: task.remainingHours ?? undefined,
@@ -1034,7 +1032,7 @@ export const SprintPlanning: React.FC = () => {
       t,
       checkItemReadiness,
       isDeveloper,
-    ]
+    ],
   );
 
   const handleRemoveFromSprint = useCallback(
@@ -1069,7 +1067,7 @@ export const SprintPlanning: React.FC = () => {
         showError(t('sprintPlanning.toast.errorRemovingItem', { error: errorMessage }));
       }
     },
-    [sprintBacklogItems, showError, info, t, warning, isDeveloper]
+    [sprintBacklogItems, showError, info, t, warning, isDeveloper],
   );
 
   const handleAddTask = useCallback(
@@ -1095,7 +1093,7 @@ export const SprintPlanning: React.FC = () => {
             return { ...item, tasks: [...item.tasks, newTask] };
           }
           return item;
-        })
+        }),
       );
       dirtyRef.current = true;
 
@@ -1103,7 +1101,7 @@ export const SprintPlanning: React.FC = () => {
       setShowTaskModal(false);
       success(t('sprintPlanning.toast.taskAdded'));
     },
-    [selectedItemForTask, teamAvailability, success, t]
+    [selectedItemForTask, teamAvailability, success, t],
   );
 
   const handleUpdateTaskAssignee = useCallback(
@@ -1118,19 +1116,19 @@ export const SprintPlanning: React.FC = () => {
                 task.id === taskId
                   ? {
                       ...task,
-                      assigneeId: assigneeId ?? undefined,
+                      assigneeId,
                       assigneeName: assignee?.memberName,
                     }
-                  : task
+                  : task,
               ),
             };
           }
           return item;
-        })
+        }),
       );
       dirtyRef.current = true;
     },
-    [teamAvailability]
+    [teamAvailability],
   );
 
   const handleRemoveTask = useCallback(
@@ -1149,11 +1147,11 @@ export const SprintPlanning: React.FC = () => {
             };
           }
           return item;
-        })
+        }),
       );
       dirtyRef.current = true;
     },
-    [isDeveloper, warning, t]
+    [isDeveloper, warning, t],
   );
 
   const handleDragStart = useCallback(
@@ -1166,7 +1164,7 @@ export const SprintPlanning: React.FC = () => {
       const target = e.target as HTMLElement;
       target.style.opacity = '0.5';
     },
-    [lockedSprint, isDeveloper]
+    [lockedSprint, isDeveloper],
   );
 
   const handleDragEnd = useCallback((e: React.DragEvent) => {
@@ -1189,7 +1187,7 @@ export const SprintPlanning: React.FC = () => {
         handleAddToSprint(item);
       }
     },
-    [selectedSprintId, canModifyBacklog, backlogData, handleAddToSprint]
+    [selectedSprintId, canModifyBacklog, backlogData, handleAddToSprint],
   );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
@@ -1225,7 +1223,7 @@ export const SprintPlanning: React.FC = () => {
       setGrabbedItemId(item.id);
       announce(t('sprintPlanning.accessibility.grabbedItem', { title: item.title }), 'assertive');
     },
-    [selectedSprintId, warning, announce, t, isDeveloper]
+    [selectedSprintId, warning, announce, t, isDeveloper],
   );
 
   /**
@@ -1278,7 +1276,7 @@ export const SprintPlanning: React.FC = () => {
           break;
       }
     },
-    [filteredBacklogItems.length, grabbedItemId, handleGrabItem, handleCancelDrag]
+    [filteredBacklogItems.length, grabbedItemId, handleGrabItem, handleCancelDrag],
   );
 
   /**
@@ -1307,7 +1305,7 @@ export const SprintPlanning: React.FC = () => {
         announce(t('sprintPlanning.accessibility.itemRemoved', { title: item.title }), 'polite');
       }
     },
-    [sprintBacklogItems, handleRemoveFromSprint, announce, t]
+    [sprintBacklogItems, handleRemoveFromSprint, announce, t],
   );
 
   const handleSprintBacklogKeyDown = useCallback(
@@ -1366,7 +1364,7 @@ export const SprintPlanning: React.FC = () => {
       handleDropToSprint,
       handleRemoveFromSprintWithAnnounce,
       handleAddToSprint,
-    ]
+    ],
   );
 
   const handleStartSprint = useCallback(() => {
@@ -1445,7 +1443,7 @@ export const SprintPlanning: React.FC = () => {
 
     handleCancelStartSprint();
     void navigate(
-      `/team?tab=definition#${isReadinessRefusal ? 'definition-of-ready' : 'definition-of-done'}`
+      `/team?tab=definition#${isReadinessRefusal ? 'definition-of-ready' : 'definition-of-done'}`,
     );
   };
 
@@ -1465,7 +1463,7 @@ export const SprintPlanning: React.FC = () => {
         updates: { sprintGoal: goal.trim() },
       });
     },
-    [selectedSprintId, updateGeneratedSprintMutation, showError, warning, t]
+    [selectedSprintId, updateGeneratedSprintMutation, showError, warning, t],
   );
 
   const handleOpenCapacityModal = useCallback(() => {
@@ -2244,7 +2242,7 @@ export const SprintPlanning: React.FC = () => {
                                     handleUpdateTaskAssignee(
                                       item.id,
                                       task.id,
-                                      e.target.value || undefined
+                                      e.target.value || undefined,
                                     )
                                   }
                                   disabled={lockedSprint}

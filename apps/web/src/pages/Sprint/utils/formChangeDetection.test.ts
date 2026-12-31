@@ -1,4 +1,7 @@
 import { describe, it, expect } from 'vitest';
+
+import type { TaskFormData } from '../SprintBoard.types';
+
 import {
   hasSubstantiveString,
   hasSubstantiveNumber,
@@ -7,7 +10,6 @@ import {
   hasUnsavedChangesForEdit,
   DEFAULT_FORM_DATA,
 } from './formChangeDetection';
-import type { TaskFormData } from '../SprintBoard.types';
 
 describe('hasSubstantiveString', () => {
   it('should return false for empty string', () => {

@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE } from '@scrumooth/shared';
 
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher/LanguageSwitcher';
 import { useI18nStore } from '@/i18n/useI18nStore';
-import { SUPPORTED_LOCALES, LOCALE_LABELS, DEFAULT_LOCALE } from '@scrumooth/shared';
 
 // Mock CSS modules
 vi.mock('@/components/common/LanguageSwitcher/LanguageSwitcher.module.css', () => ({

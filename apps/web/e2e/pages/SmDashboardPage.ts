@@ -30,10 +30,10 @@ export class SmDashboardPage extends BasePage {
     this.facilitationTab = page.locator('#dashboard-facilitation-tab');
     this.facilitationPanel = page.locator('#dashboard-facilitation-panel');
     this.eventComplianceSection = page.locator(
-      '[data-testid="event-compliance"], [class*="event-compliance"]'
+      '[data-testid="event-compliance"], [class*="event-compliance"]',
     );
     this.impedimentMetricsSection = page.locator(
-      '[data-testid="impediment-metrics"], [class*="impediment-metrics"]'
+      '[data-testid="impediment-metrics"], [class*="impediment-metrics"]',
     );
     this.dodTrendSection = page.locator('[data-testid="dod-trend"], [class*="dod-trend"]');
     this.sprintGoalSection = page.locator('[data-testid="sprint-goal"], [class*="sprint-goal"]');
@@ -110,7 +110,7 @@ export class SmDashboardPage extends BasePage {
 
   async getOverallHealthScore(): Promise<string | null> {
     const scoreElement = this.page.locator(
-      '[data-testid="health-score"], [class*="overall-score"]'
+      '[data-testid="health-score"], [class*="overall-score"]',
     );
     return this.getElementText(scoreElement.first());
   }

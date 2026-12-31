@@ -577,7 +577,7 @@
    High Contrast Mode
    ============================================ */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .status-selector-trigger {
     border-width: var(--border-width-4);
   }

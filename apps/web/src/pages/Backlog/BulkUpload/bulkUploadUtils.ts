@@ -327,7 +327,7 @@ export function parseCSV(content: string): ParsedData {
 
 export function validateItem(
   item: BulkUploadItem,
-  existingItems: ProductBacklogItem[]
+  existingItems: ProductBacklogItem[],
 ): ValidationError[] {
   const errors: ValidationError[] = [];
 
@@ -395,7 +395,7 @@ export function validateItem(
   if (item.title?.trim()) {
     const itemTitle = item.title.toLowerCase().trim();
     const duplicate = existingItems.find(
-      (existing) => existing.title.toLowerCase().trim() === itemTitle
+      (existing) => existing.title.toLowerCase().trim() === itemTitle,
     );
     if (duplicate) {
       errors.push({
@@ -412,7 +412,7 @@ export function validateItem(
 
 export function validateItems(
   items: BulkUploadItem[],
-  existingItems: ProductBacklogItem[]
+  existingItems: ProductBacklogItem[],
 ): BulkUploadItem[] {
   const seenTitles = new Set<string>();
 

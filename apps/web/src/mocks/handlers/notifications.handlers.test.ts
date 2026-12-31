@@ -133,7 +133,7 @@ describe('GET /notifications', () => {
     });
 
     const expected = seededFor(person.userId).filter(
-      (notification) => notification.type === NotificationType.ORGANIZATIONAL_BARRIER
+      (notification) => notification.type === NotificationType.ORGANIZATIONAL_BARRIER,
     );
 
     expect(notifications).toHaveLength(expected.length);
@@ -227,7 +227,7 @@ describe('PATCH /notifications/:id/read', () => {
 
   it('answers 404 for a notification that is not the acting person’s', async () => {
     const someoneElse = SEEDED_NOTIFICATIONS.find(
-      (notification) => notification.userId !== person.userId
+      (notification) => notification.userId !== person.userId,
     );
     if (!someoneElse) {
       throw new Error('The seed has nobody else to own a notification');
@@ -276,7 +276,7 @@ describe('DELETE /notifications/:id', () => {
 
   it('answers 404 for a notification that is not the acting person’s', async () => {
     const someoneElse = SEEDED_NOTIFICATIONS.find(
-      (candidate) => candidate.userId !== person.userId
+      (candidate) => candidate.userId !== person.userId,
     );
     if (!someoneElse) {
       throw new Error('The seed has nobody else to own a notification');
@@ -289,7 +289,7 @@ describe('DELETE /notifications/:id', () => {
 describe('POST /notifications/send-message', () => {
   it('stores a direct message with the canonical keys and answers the notification', async () => {
     const recipient = SEEDED_NOTIFICATIONS.find(
-      (notification) => notification.userId !== person.userId
+      (notification) => notification.userId !== person.userId,
     );
     if (!recipient) {
       throw new Error('The seed has nobody else to receive a message');
@@ -312,7 +312,7 @@ describe('POST /notifications/send-message', () => {
 
   it('rejects a message with no recipient or no body', async () => {
     await expect(
-      notificationApi.sendDirectMessage({ recipientId: '', message: '' })
+      notificationApi.sendDirectMessage({ recipientId: '', message: '' }),
     ).rejects.toThrow();
   });
 
@@ -321,7 +321,7 @@ describe('POST /notifications/send-message', () => {
       notificationApi.sendDirectMessage({
         recipientId: '00000000-0000-4000-8000-000000000000',
         message: 'Anyone there?',
-      })
+      }),
     ).rejects.toThrow();
   });
 });

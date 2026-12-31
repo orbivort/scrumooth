@@ -45,7 +45,7 @@ function notificationConfig(): {
   return {
     pollingIntervalMs: Math.max(
       1000,
-      deploymentParameter('notification_polling_interval_seconds', 30) * 1000
+      deploymentParameter('notification_polling_interval_seconds', 30) * 1000,
     ),
     maxPageSize: Math.min(100, Math.max(10, deploymentParameter('notification_max_page_size', 50))),
     retentionDays: Math.max(0, deploymentParameter('notification_retention_days', 30)),
@@ -206,7 +206,7 @@ export const notificationHandlers: RequestHandler[] = [
     const page = paginate(
       mine,
       numberParam(query.get('page'), 1),
-      Math.min(numberParam(query.get('limit'), 50), maxPageSize)
+      Math.min(numberParam(query.get('limit'), 50), maxPageSize),
     );
 
     return ok({

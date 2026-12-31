@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
-import { useDragAndDrop } from './useDragAndDrop';
 import { TaskStatus, type Task } from '../types';
+
+import { useDragAndDrop } from './useDragAndDrop';
 
 const mockTasks: Task[] = [
   {
@@ -119,7 +120,7 @@ describe('useDragAndDrop', () => {
         useDragAndDrop({
           ...defaultProps,
           wipLimits: { todo: 10, in_progress: 1, review: 3, done: 100 },
-        })
+        }),
       );
       const task = mockTasks[0]; // TODO task
 
@@ -138,7 +139,7 @@ describe('useDragAndDrop', () => {
             ...mockTasks,
             { id: 'task-review', title: 'Review Task', status: TaskStatus.REVIEW },
           ],
-        })
+        }),
       );
       const task = mockTasks[1]; // IN_PROGRESS task
 
@@ -160,7 +161,7 @@ describe('useDragAndDrop', () => {
               pbiId: 'pbi-1', // REVIEW task with pbiId
             },
           ],
-        })
+        }),
       );
       const task = { ...mockTasks[2], status: TaskStatus.REVIEW, pbiId: 'pbi-1' };
 
@@ -431,7 +432,7 @@ describe('useDragAndDrop', () => {
         useDragAndDrop({
           ...defaultProps,
           wipLimits: { todo: 10, in_progress: 0, review: 3, done: 100 },
-        })
+        }),
       );
 
       const mockEvent = {
@@ -488,7 +489,7 @@ describe('useDragAndDrop', () => {
             preventDefault: vi.fn(),
             dataTransfer: { dropEffect: '' },
           } as unknown as React.DragEvent,
-          TaskStatus.REVIEW
+          TaskStatus.REVIEW,
         );
       });
       expect(result.current.dropTargetColumn).toBe(TaskStatus.REVIEW);
@@ -505,7 +506,7 @@ describe('useDragAndDrop', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          mockTasks[1]
+          mockTasks[1],
         );
       });
 
@@ -520,13 +521,13 @@ describe('useDragAndDrop', () => {
         pbiId: undefined,
       };
       const { result } = renderHook(() =>
-        useDragAndDrop({ ...defaultProps, tasks: [...mockTasks, reviewTask] })
+        useDragAndDrop({ ...defaultProps, tasks: [...mockTasks, reviewTask] }),
       );
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          reviewTask
+          reviewTask,
         );
       });
 
@@ -538,20 +539,20 @@ describe('useDragAndDrop', () => {
     it('should move backward with ArrowLeft from REVIEW to IN_PROGRESS', () => {
       const reviewTask = { ...mockTasks[0], id: 'task-review', status: TaskStatus.REVIEW };
       const { result } = renderHook(() =>
-        useDragAndDrop({ ...defaultProps, tasks: [...mockTasks, reviewTask] })
+        useDragAndDrop({ ...defaultProps, tasks: [...mockTasks, reviewTask] }),
       );
 
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          reviewTask
+          reviewTask,
         );
       });
 
       expect(mockOnStatusChange).toHaveBeenCalledWith(
         'task-review',
         TaskStatus.IN_PROGRESS,
-        undefined
+        undefined,
       );
     });
 
@@ -561,7 +562,7 @@ describe('useDragAndDrop', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          mockTasks[2]
+          mockTasks[2],
         );
       });
 
@@ -575,7 +576,7 @@ describe('useDragAndDrop', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          mockTasks[0]
+          mockTasks[0],
         );
       });
       expect(result.current.isDragging).toBe(true);
@@ -583,7 +584,7 @@ describe('useDragAndDrop', () => {
       act(() => {
         result.current.handleKeyDown(
           { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-          mockTasks[0]
+          mockTasks[0],
         );
       });
 

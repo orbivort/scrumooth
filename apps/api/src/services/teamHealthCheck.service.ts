@@ -5,11 +5,12 @@
 // Authorization is resource-scoped: it is the *health check's own team* that governs access, not
 // the caller's position anywhere else. A Scrum Master of team A has no business reading team B's
 // values survey, so the rule is resolved from the row being read.
+import { GATE_CODES } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import { ScrumValue, UserRole } from '../generated/prisma/client.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const SCRUM_VALUES = [
   ScrumValue.COMMITMENT,
@@ -50,7 +51,7 @@ const findHealthCheckOrThrow = async (healthCheckId: string) => {
  */
 const assertHealthCheckScrumMaster = async (
   teamId: string,
-  userId: string | undefined
+  userId: string | undefined,
 ): Promise<void> => {
   const membership = userId
     ? await prisma.teamMember.findFirst({
@@ -64,7 +65,7 @@ const assertHealthCheckScrumMaster = async (
       'errors:healthCheck.resultsSmOfTeamOnly',
       {},
       403,
-      GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY
+      GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY,
     );
   }
 };
@@ -86,7 +87,7 @@ const assertTeamMember = async (teamId: string, userId: string | undefined): Pro
       'errors:healthCheck.teamMembersOnly',
       {},
       403,
-      GATE_CODES.HEALTH_CHECK_TEAM_MEMBERS_ONLY
+      GATE_CODES.HEALTH_CHECK_TEAM_MEMBERS_ONLY,
     );
   }
 };
@@ -94,14 +95,14 @@ const assertTeamMember = async (teamId: string, userId: string | undefined): Pro
 /** Aggregate one health check's responses by Scrum Value. */
 const aggregateResults = (
   healthCheck: { id: string; status: string; createdAt: Date },
-  responses: Array<{ scrumValue: ScrumValue; score: number }>
+  responses: Array<{ scrumValue: ScrumValue; score: number }>,
 ) => {
   const results = SCRUM_VALUES.map((value) => {
     const valueResponses = responses.filter((r) => r.scrumValue === value);
     const averageScore =
       valueResponses.length > 0
         ? Math.round(
-            (valueResponses.reduce((sum, r) => sum + r.score, 0) / valueResponses.length) * 10
+            (valueResponses.reduce((sum, r) => sum + r.score, 0) / valueResponses.length) * 10,
           ) / 10
         : 0;
     return {

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { ProgressBar } from './ProgressBar';
 
@@ -287,7 +288,7 @@ describe('ProgressBar Component', () => {
 
     it('applies custom className', () => {
       const { container } = renderWithProviders(
-        <ProgressBar value={50} className="custom-progress" />
+        <ProgressBar value={50} className="custom-progress" />,
       );
 
       const progressBar = container.querySelector('.progress-container');
@@ -378,7 +379,7 @@ describe('ProgressBar Component', () => {
           size="large"
           variant="success"
           className="upload-progress"
-        />
+        />,
       );
 
       const progressBar = screen.getByRole('progressbar');

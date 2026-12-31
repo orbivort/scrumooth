@@ -40,7 +40,7 @@ export const HealthCheckTrendChart: React.FC<HealthCheckTrendChartProps> = ({ da
         y: { beginAtZero: true, max: 5, min: 0 },
       },
     }),
-    [t]
+    [t],
   );
 
   const chartData = useMemo(
@@ -57,7 +57,7 @@ export const HealthCheckTrendChart: React.FC<HealthCheckTrendChartProps> = ({ da
         },
       ],
     }),
-    [data, t, locale]
+    [data, t, locale],
   );
 
   if (data.length < 2) {

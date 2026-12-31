@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -13,6 +12,8 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
 
 describe('E2E: Consent Management (GDPR Article 7)', () => {
   const testEmails: string[] = [];

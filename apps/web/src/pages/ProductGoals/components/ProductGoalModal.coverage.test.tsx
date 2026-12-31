@@ -1,6 +1,7 @@
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import { vi, beforeAll, describe, it, expect } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { ProductGoalModal, type ProductGoalModalProps } from './ProductGoalModal';
 
@@ -112,13 +113,13 @@ describe('ProductGoalModal (handler coverage)', () => {
 
     fireEvent.blur(
       screen.getByPlaceholderText(
-        "Describe the problem you're solving, who benefits, and why it matters..."
-      )
+        "Describe the problem you're solving, who benefits, and why it matters...",
+      ),
     );
     fireEvent.blur(
       screen.getByPlaceholderText(
-        'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time'
-      )
+        'Define measurable success criteria... e.g., 25% increase in DAU, 4.5+ app rating, <5s sync time',
+      ),
     );
     fireEvent.blur(document.getElementById('target-date') as HTMLInputElement);
 

@@ -120,7 +120,7 @@ export const ResetPasswordPage: React.FC = () => {
         setIsLoading(false);
       }
     },
-    [token, newPassword, confirmPassword, t]
+    [token, newPassword, confirmPassword, t],
   );
 
   const clearError = () => {

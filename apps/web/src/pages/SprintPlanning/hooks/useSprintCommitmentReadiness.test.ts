@@ -4,6 +4,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { useSprintCommitmentReadiness } from './useSprintCommitmentReadiness';
+
 import { definitionService } from '@/services';
 
 /**
@@ -71,10 +72,10 @@ describe('useSprintCommitmentReadiness', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(definitionService.getDefinitionOfDone).mockResolvedValue(
-      definitionOfDoneWith(1) as never
+      definitionOfDoneWith(1) as never,
     );
     vi.mocked(definitionService.getDefinitionOfReady).mockResolvedValue(
-      definitionOfReadyWith(1) as never
+      definitionOfReadyWith(1) as never,
     );
     vi.mocked(definitionService.getDoRVerificationsForPBI).mockResolvedValue({
       success: true,
@@ -96,7 +97,7 @@ describe('useSprintCommitmentReadiness', () => {
 
   it('should report a missing Definition of Done', async () => {
     vi.mocked(definitionService.getDefinitionOfDone).mockResolvedValue(
-      definitionOfDoneWith(0) as never
+      definitionOfDoneWith(0) as never,
     );
 
     const { result } = renderHook(() => useSprintCommitmentReadiness('team-1', ['pbi-1']), {
@@ -110,7 +111,7 @@ describe('useSprintCommitmentReadiness', () => {
 
   it('should report the items that still have an unverified criterion', async () => {
     vi.mocked(definitionService.getDefinitionOfReady).mockResolvedValue(
-      definitionOfReadyWith(2) as never
+      definitionOfReadyWith(2) as never,
     );
     // Only the first of the two active criteria is verified for pbi-2.
     vi.mocked(definitionService.getDoRVerificationsForPBI).mockImplementation(
@@ -121,12 +122,12 @@ describe('useSprintCommitmentReadiness', () => {
             { dorItemId: 'dor-item-0', isVerified: true },
             ...(pbiId === 'pbi-2' ? [] : [{ dorItemId: 'dor-item-1', isVerified: true }]),
           ],
-        }) as never
+        }) as never,
     );
 
     const { result } = renderHook(
       () => useSprintCommitmentReadiness('team-1', ['pbi-1', 'pbi-2']),
-      { wrapper: createWrapper() }
+      { wrapper: createWrapper() },
     );
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
@@ -136,7 +137,7 @@ describe('useSprintCommitmentReadiness', () => {
 
   it('should not read verifications when the team has no readiness agreement', async () => {
     vi.mocked(definitionService.getDefinitionOfReady).mockResolvedValue(
-      definitionOfReadyWith(0) as never
+      definitionOfReadyWith(0) as never,
     );
 
     const { result } = renderHook(() => useSprintCommitmentReadiness('team-1', ['pbi-1']), {

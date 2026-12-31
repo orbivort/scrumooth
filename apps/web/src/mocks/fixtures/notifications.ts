@@ -50,7 +50,7 @@ for (const sprint of SPRINTS_FIXTURE) {
         message: `The Daily Scrum for "${sprint.name}" is starting. Developers, please gather to inspect progress toward the Sprint Goal and adapt the Sprint Backlog.`,
         data: { sprintId: sprint.id, sprintName: sprint.name, teamId: sprint.teamId },
         createdAt: isoInstant(0, 9, 5),
-      })
+      }),
     );
   }
 }
@@ -76,7 +76,7 @@ for (const task of TASKS_FIXTURE) {
       message: `In sprint "${sprintName}"`,
       data: { taskId: task.id, sprintId: task.sprintId, pbiId: task.pbiId },
       createdAt: task.createdAt,
-    })
+    }),
   );
 }
 
@@ -109,7 +109,7 @@ for (const impediment of IMPEDIMENTS) {
       message: `Reported by ${reporterName}`,
       data: { impedimentId: impediment.id, teamId: impediment.teamId },
       createdAt: impediment.createdAt,
-    })
+    }),
   );
 }
 
@@ -130,7 +130,7 @@ for (const impediment of IMPEDIMENTS) {
   }
   const ageDays = Math.max(
     Math.floor((Date.now() - new Date(impediment.createdAt).getTime()) / 86_400_000),
-    0
+    0,
   );
 
   NOTIFICATIONS.push(
@@ -146,7 +146,7 @@ for (const impediment of IMPEDIMENTS) {
       message: `This impediment has gone unresolved for ${ageDays} days. As Scrum Master you are accountable for causing its removal.`,
       data: { impedimentId: impediment.id, teamId: impediment.teamId, ageDays },
       createdAt: impediment.escalatedAt,
-    })
+    }),
   );
 }
 
@@ -181,11 +181,11 @@ for (const barrier of ORGANIZATIONAL_BARRIERS) {
       isRead: true,
       readAt: isoInstant(-1, 8, 30),
       createdAt: barrier.createdAt,
-    })
+    }),
   );
 }
 
 /** Newest first, which is the order the interface reads them in. */
 export const SEEDED_NOTIFICATIONS: readonly Notification[] = [...NOTIFICATIONS].sort((a, b) =>
-  b.createdAt.localeCompare(a.createdAt)
+  b.createdAt.localeCompare(a.createdAt),
 );

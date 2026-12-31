@@ -3,10 +3,12 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import {
@@ -14,7 +16,6 @@ import {
   getTranslatedMessage,
   expectAllLocalesHaveTranslation,
 } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
 
@@ -23,7 +24,7 @@ describe('Retrospectives Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -44,7 +45,7 @@ describe('Retrospectives Integration Tests', () => {
   // Helper to login and get cookies
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -77,7 +78,7 @@ describe('Retrospectives Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -93,7 +94,7 @@ describe('Retrospectives Integration Tests', () => {
   const createTestSprint = async (
     teamId: string,
     name: string,
-    status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'COMPLETED'
+    status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'COMPLETED',
   ) => {
     const sprintId = generateUUIDv7();
     const startDate = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
@@ -744,7 +745,7 @@ describe('Retrospectives Integration Tests', () => {
 
     const setupRetrospective = async (
       email: string,
-      role: 'SCRUM_MASTER' | 'DEVELOPERS'
+      role: 'SCRUM_MASTER' | 'DEVELOPERS',
     ): Promise<{ retrospectiveId: string; cookies: string[]; csrfToken: string }> => {
       testEmails.push(email);
       const user = await createTestUserInDb(email);
@@ -774,7 +775,7 @@ describe('Retrospectives Integration Tests', () => {
     it('should refuse the notes from anyone but the team’s Scrum Master', async () => {
       const setup = await setupRetrospective(
         `retro-notes-dev-${uniqueId()}@example.com`,
-        'DEVELOPERS'
+        'DEVELOPERS',
       );
 
       const response = await request(app)
@@ -790,7 +791,7 @@ describe('Retrospectives Integration Tests', () => {
     it('should let the team’s Scrum Master write the notes', async () => {
       const setup = await setupRetrospective(
         `retro-notes-sm-${uniqueId()}@example.com`,
-        'SCRUM_MASTER'
+        'SCRUM_MASTER',
       );
 
       const response = await request(app)
@@ -1090,7 +1091,7 @@ describe('Retrospectives Integration Tests', () => {
 
         // actionItemDeleted doesn't need interpolation
         const deleteTranslations = expectAllLocalesHaveTranslation(
-          'retrospectives:actionItemDeleted'
+          'retrospectives:actionItemDeleted',
         );
         expect(typeof deleteTranslations.en).toBe('string');
         expect(typeof deleteTranslations.de).toBe('string');

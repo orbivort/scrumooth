@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { screen, waitFor, act, fireEvent, renderWithProviders } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, waitFor, act, fireEvent, renderWithProviders } from '../../test-utils';
 import { mockStore } from '../../__mocks__/mockData';
 
 import { EditProfileModal } from './EditProfileModal';
@@ -34,7 +35,7 @@ vi.mock('./EditProfileModal.module.css', () => ({
     {},
     {
       get: (target, prop) => prop,
-    }
+    },
   ),
 }));
 
@@ -113,7 +114,7 @@ const setup = (options: SetupOptions = {}) => {
   });
 
   const utils = renderWithProviders(
-    <EditProfileModal isOpen={isOpen} onClose={onClose} onDirtyChange={onDirtyChange} />
+    <EditProfileModal isOpen={isOpen} onClose={onClose} onDirtyChange={onDirtyChange} />,
   );
 
   return {
@@ -550,7 +551,7 @@ describe('EditProfileModal', () => {
       const onClose = vi.fn();
 
       const { container } = renderWithProviders(
-        <EditProfileModal isOpen={true} onClose={onClose} onDirtyChange={onDirtyChange} />
+        <EditProfileModal isOpen={true} onClose={onClose} onDirtyChange={onDirtyChange} />,
       );
 
       // Make the form dirty

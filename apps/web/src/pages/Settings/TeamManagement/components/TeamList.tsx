@@ -96,7 +96,7 @@ export const TeamList: React.FC<TeamListProps> = ({
           // Move focus to next card
           {
             const nextCard = document.querySelector<HTMLElement>(
-              `[data-team-index="${index + 1}"]`
+              `[data-team-index="${index + 1}"]`,
             );
             nextCard?.focus();
           }
@@ -107,14 +107,14 @@ export const TeamList: React.FC<TeamListProps> = ({
           // Move focus to previous card
           {
             const prevCard = document.querySelector<HTMLElement>(
-              `[data-team-index="${index - 1}"]`
+              `[data-team-index="${index - 1}"]`,
             );
             prevCard?.focus();
           }
           break;
       }
     },
-    [canEdit, canDelete, canEditTeam, canDeleteTeam]
+    [canEdit, canDelete, canEditTeam, canDeleteTeam],
   );
 
   if (isLoading) {

@@ -115,7 +115,7 @@ async function loadIndex(
     emitListening?: boolean;
     autoInvokeListen?: boolean;
     prismaConnectRejects?: boolean;
-  } = {}
+  } = {},
 ): Promise<LoadedIndex> {
   vi.resetModules();
   mockState.netErrorCode = options.netErrorCode ?? null;
@@ -200,7 +200,8 @@ describe('Index (Server Entry Point)', () => {
       await loadIndex();
 
       // Assert
-      const { startImpedimentEscalationJob } = await import('../../jobs/impedimentEscalationJob.js');
+      const { startImpedimentEscalationJob } =
+        await import('../../jobs/impedimentEscalationJob.js');
       expect(startImpedimentEscalationJob).toHaveBeenCalledTimes(1);
     });
 
@@ -219,7 +220,7 @@ describe('Index (Server Entry Point)', () => {
       const middleware = mockApp.use.mock.calls[0]?.[0] as (
         req: { prisma?: unknown },
         res: unknown,
-        next: () => void
+        next: () => void,
       ) => void;
       expect(mockApp.use).toHaveBeenCalledWith(expect.any(Function));
 
@@ -357,7 +358,7 @@ describe('Index (Server Entry Point)', () => {
       expect(forceClose).toBeDefined();
       (forceClose?.[0] as (() => void) | undefined)?.();
       expect(logger.error).toHaveBeenCalledWith(
-        'Could not close connections in time, forcefully shutting down'
+        'Could not close connections in time, forcefully shutting down',
       );
       expect(processExit).toHaveBeenCalledWith(1);
     });
@@ -387,7 +388,7 @@ describe('Index (Server Entry Point)', () => {
       // Arrange
       const { handlers, processExit, disconnectPrisma } = await loadIndex({ emitListening: false });
       vi.spyOn(globalThis, 'setTimeout').mockReturnValue(
-        0 as unknown as ReturnType<typeof setTimeout>
+        0 as unknown as ReturnType<typeof setTimeout>,
       );
 
       // Act

@@ -53,7 +53,7 @@ export const validateLabels = (labelsString: string): string[] => {
   labels.forEach((label) => {
     if (label.length > MAX_LABEL_LENGTH) {
       errors.push(
-        `Label "${label.substring(0, 20)}..." exceeds ${MAX_LABEL_LENGTH} character limit.`
+        `Label "${label.substring(0, 20)}..." exceeds ${MAX_LABEL_LENGTH} character limit.`,
       );
     }
 
@@ -61,7 +61,7 @@ export const validateLabels = (labelsString: string): string[] => {
     if (invalidChars) {
       const uniqueInvalid = Array.from(new Set(invalidChars)).join(', ');
       errors.push(
-        `Label "${label}" contains invalid characters: ${uniqueInvalid}. Use only letters, numbers, hyphens, and underscores.`
+        `Label "${label}" contains invalid characters: ${uniqueInvalid}. Use only letters, numbers, hyphens, and underscores.`,
       );
     }
 

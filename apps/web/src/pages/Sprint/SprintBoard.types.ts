@@ -199,12 +199,12 @@ export interface UseTaskFormValidationReturn {
   validateForm: () => boolean;
   validateTaskStatusTransition: (
     currentStatus: TaskStatus,
-    newStatus: TaskStatus
+    newStatus: TaskStatus,
   ) => ValidationResult;
   validateAndPrepareTransition: (
     task: Task,
     newStatus: TaskStatus,
-    options?: TransitionOptions
+    options?: TransitionOptions,
   ) => TransitionValidationResult;
   getAvailableTransitions: (currentStatus: TaskStatus) => TaskStatus[];
 }

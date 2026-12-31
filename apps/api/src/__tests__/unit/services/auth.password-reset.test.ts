@@ -9,10 +9,11 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import bcrypt from 'bcrypt';
+
 import { authService } from '../../../services/auth.service.js';
 import { BadRequestError } from '../../../utils/errors.js';
 import prisma from '../../../utils/prisma.js';
-import bcrypt from 'bcrypt';
 
 // Mock prisma
 vi.mock('../../../utils/prisma', () => ({
@@ -209,7 +210,7 @@ describe('authService - Password Reset', () => {
       const result = await authService.requestPasswordReset('test@example.com');
 
       expect(result.message).toBe(
-        'If an account with that email exists, a password reset link has been sent.'
+        'If an account with that email exists, a password reset link has been sent.',
       );
       expect(prisma.passwordResetToken.create).toHaveBeenCalled();
       const createCall = (prisma.passwordResetToken.create as any).mock.calls[0][0];
@@ -259,7 +260,7 @@ describe('authService - Password Reset', () => {
       // Both should return the same message
       expect(resultExisting.message).toBe(resultNonExisting.message);
       expect(resultExisting.message).toBe(
-        'If an account with that email exists, a password reset link has been sent.'
+        'If an account with that email exists, a password reset link has been sent.',
       );
     });
 
@@ -346,7 +347,7 @@ describe('authService - Password Reset', () => {
       const result = await authService.requestPasswordReset('test@example.com');
 
       expect(result.message).toBe(
-        'If an account with that email exists, a password reset link has been sent.'
+        'If an account with that email exists, a password reset link has been sent.',
       );
     });
   });
@@ -596,11 +597,11 @@ describe('authService - Password Reset', () => {
       (prisma.passwordResetToken.findUnique as any).mockResolvedValue(null);
 
       await expect(authService.resetPassword('invalid-token', 'newPassword123')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
 
       await expect(authService.resetPassword('invalid-token', 'newPassword123')).rejects.toThrow(
-        'Invalid or expired reset token'
+        'Invalid or expired reset token',
       );
     });
 
@@ -619,11 +620,11 @@ describe('authService - Password Reset', () => {
       (prisma.passwordResetToken.findUnique as any).mockResolvedValue(mockResetToken);
 
       await expect(authService.resetPassword('expired-token', 'newPassword123')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
 
       await expect(authService.resetPassword('expired-token', 'newPassword123')).rejects.toThrow(
-        'Invalid or expired reset token'
+        'Invalid or expired reset token',
       );
     });
 
@@ -642,11 +643,11 @@ describe('authService - Password Reset', () => {
       (prisma.passwordResetToken.findUnique as any).mockResolvedValue(mockResetToken);
 
       await expect(authService.resetPassword('used-token', 'newPassword123')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
 
       await expect(authService.resetPassword('used-token', 'newPassword123')).rejects.toThrow(
-        'Invalid or expired reset token'
+        'Invalid or expired reset token',
       );
     });
 
@@ -759,7 +760,7 @@ describe('authService - Password Reset', () => {
       const result = await authService.requestPasswordReset('test@example.com');
 
       expect(result.message).toBe(
-        'If an account with that email exists, a password reset link has been sent.'
+        'If an account with that email exists, a password reset link has been sent.',
       );
     });
   });
@@ -780,7 +781,7 @@ describe('authService - Password Reset', () => {
         .mockResolvedValueOnce(null);
 
       await expect(authService.resetPassword('valid-token', 'newPassword123')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
   });
@@ -807,7 +808,7 @@ describe('authService - Password Reset', () => {
           user: { update: vi.fn().mockResolvedValue({}) },
           passwordResetToken: { update: vi.fn().mockResolvedValue({}) },
           refreshToken: { updateMany: vi.fn().mockResolvedValue({ count: 0 }) },
-        })
+        }),
       );
 
       const { emailService } = await import('../../../services/email/index.js');

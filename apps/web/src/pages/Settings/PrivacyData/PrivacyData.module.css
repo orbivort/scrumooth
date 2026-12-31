@@ -795,7 +795,7 @@
 /* ========================================
    ACCESSIBILITY: HIGH CONTRAST
    ======================================== */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .card,
   .header,
   .info-box,

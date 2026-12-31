@@ -68,12 +68,13 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 // Now import the service and other dependencies
 import { incrementService } from '../../../services/increment.service.js';
 import { incrementIntegrationService } from '../../../services/incrementIntegration.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const USER_ID = 'user-123';
 const TEAM_ID = 'team-1';
@@ -93,7 +94,7 @@ function mockEligibleDoD(verifiedPbiIds: string[] = ['pbi-1']): void {
     items: [{ id: 'dod-item-1' }],
   } as never);
   vi.mocked(prisma.doDChecklistVerification.findMany).mockResolvedValue(
-    verifiedPbiIds.map((pbiId) => ({ pbiId, dodItemId: 'dod-item-1' })) as never
+    verifiedPbiIds.map((pbiId) => ({ pbiId, dodItemId: 'dod-item-1' })) as never,
   );
 }
 
@@ -117,7 +118,7 @@ describe('IncrementService', () => {
       mockNoMembership();
 
       await expect(
-        incrementService.getIncrements(TEAM_ID, undefined, USER_ID)
+        incrementService.getIncrements(TEAM_ID, undefined, USER_ID),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,
@@ -134,7 +135,7 @@ describe('IncrementService', () => {
         {
           statusCode: 403,
           code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,
-        }
+        },
       );
     });
 
@@ -146,7 +147,7 @@ describe('IncrementService', () => {
           name: 'Outside Increment',
           sprintId: 'sprint-1',
           teamId: TEAM_ID,
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,
@@ -164,7 +165,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review')
+        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,
@@ -182,7 +183,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.attestUsability('increment-1', USER_ID, 'Works on staging')
+        incrementService.attestUsability('increment-1', USER_ID, 'Works on staging'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,
@@ -272,7 +273,7 @@ describe('IncrementService', () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValue(null as never);
 
       await expect(incrementService.getIncrementById('non-existent-id', USER_ID)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -374,7 +375,7 @@ describe('IncrementService', () => {
       // The basis (exemption vs. verified against priors) must be recorded, not just the flag.
       expect(incrementIntegrationService.verifyIntegration).toHaveBeenCalledWith(
         USER_ID,
-        'test-uuid'
+        'test-uuid',
       );
     });
 
@@ -387,7 +388,7 @@ describe('IncrementService', () => {
           sprintId: 'non-existent-sprint',
           teamId: TEAM_ID,
           includedPBIs: [],
-        })
+        }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -403,7 +404,7 @@ describe('IncrementService', () => {
           sprintId: 'sprint-1',
           teamId: TEAM_ID,
           includedPBIs: [],
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.increment.create).not.toHaveBeenCalled();
@@ -423,7 +424,7 @@ describe('IncrementService', () => {
           sprintId: 'sprint-1',
           teamId: TEAM_ID,
           includedPBIs: ['pbi-1', 'pbi-other-team'],
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.increment.create).not.toHaveBeenCalled();
@@ -465,7 +466,7 @@ describe('IncrementService', () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        incrementService.updateIncrement('non-existent-id', USER_ID, { name: 'New Name' })
+        incrementService.updateIncrement('non-existent-id', USER_ID, { name: 'New Name' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -477,7 +478,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.updateIncrement('increment-1', USER_ID, { name: 'New Name' })
+        incrementService.updateIncrement('increment-1', USER_ID, { name: 'New Name' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_LOCKED,
@@ -492,7 +493,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.updateIncrement('increment-1', USER_ID, { status: 'DRAFT' })
+        incrementService.updateIncrement('increment-1', USER_ID, { status: 'DRAFT' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_LOCKED,
@@ -509,7 +510,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.updateIncrement('increment-1', USER_ID, { status: 'DELIVERED' })
+        incrementService.updateIncrement('increment-1', USER_ID, { status: 'DELIVERED' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_DELIVERY_METHOD_REQUIRED,
@@ -528,7 +529,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.updateIncrement('increment-1', USER_ID, { status: 'VERIFIED' })
+        incrementService.updateIncrement('increment-1', USER_ID, { status: 'VERIFIED' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
@@ -547,7 +548,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.updateIncrement('increment-1', USER_ID, { status: 'VERIFIED' })
+        incrementService.updateIncrement('increment-1', USER_ID, { status: 'VERIFIED' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED,
@@ -659,7 +660,7 @@ describe('IncrementService', () => {
       vi.mocked(prisma.productBacklogItem.findMany).mockResolvedValue([] as never);
 
       await expect(
-        incrementService.updateIncrement('increment-1', USER_ID, { includedPBIs: ['pbi-other'] })
+        incrementService.updateIncrement('increment-1', USER_ID, { includedPBIs: ['pbi-other'] }),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.increment.update).not.toHaveBeenCalled();
@@ -713,7 +714,7 @@ describe('IncrementService', () => {
         incrementService.updateIncrement('increment-1', USER_ID, {
           includedPBIs: ['pbi-9'],
           status: 'VERIFIED',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
@@ -737,7 +738,7 @@ describe('IncrementService', () => {
       await incrementService.attestUsability(
         'increment-1',
         USER_ID,
-        'Deployed to staging and exercised by the Product Owner'
+        'Deployed to staging and exercised by the Product Owner',
       );
 
       expect(prisma.increment.update).toHaveBeenCalledWith({
@@ -762,7 +763,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.attestUsability('increment-1', USER_ID, 'Evidence')
+        incrementService.attestUsability('increment-1', USER_ID, 'Evidence'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_LOCKED,
@@ -775,7 +776,7 @@ describe('IncrementService', () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        incrementService.attestUsability('missing', USER_ID, 'Evidence')
+        incrementService.attestUsability('missing', USER_ID, 'Evidence'),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -805,7 +806,7 @@ describe('IncrementService', () => {
         'increment-1',
         USER_ID,
         'sprint_review',
-        'Delivery notes'
+        'Delivery notes',
       );
 
       expect(result.status).toBe('DELIVERED');
@@ -857,7 +858,7 @@ describe('IncrementService', () => {
       vi.mocked(prisma.increment.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        incrementService.deliverIncrement('non-existent-id', USER_ID, 'sprint_review')
+        incrementService.deliverIncrement('non-existent-id', USER_ID, 'sprint_review'),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -869,7 +870,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review')
+        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_LOCKED,
@@ -884,7 +885,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review')
+        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_LOCKED,
@@ -903,7 +904,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review')
+        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED,
@@ -922,7 +923,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review')
+        incrementService.deliverIncrement('increment-1', USER_ID, 'sprint_review'),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED,
@@ -954,7 +955,7 @@ describe('IncrementService', () => {
             sprintId: 'sprint-1',
             status: { in: ['DRAFT', 'VERIFIED'] },
           }),
-        })
+        }),
       );
       expect(prisma.increment.create).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -964,12 +965,12 @@ describe('IncrementService', () => {
             status: 'DRAFT',
             createdBy: USER_ID,
           }),
-        })
+        }),
       );
       expect(prisma.incrementPBI.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ incrementId: 'test-uuid', pbiId }),
-        })
+        }),
       );
     });
 
@@ -996,7 +997,7 @@ describe('IncrementService', () => {
       expect(prisma.incrementPBI.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ incrementId: 'increment-existing', pbiId }),
-        })
+        }),
       );
     });
 
@@ -1217,7 +1218,7 @@ describe('IncrementService', () => {
       expect(prisma.increment.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ sprintId: 'sprint-1', teamId: TEAM_ID, status: 'DRAFT' }),
-        })
+        }),
       );
       expect(result.incrementId).toBe('test-uuid');
     });
@@ -1226,7 +1227,7 @@ describe('IncrementService', () => {
       vi.mocked(prisma.sprint.findUnique).mockResolvedValue(null as never);
 
       await expect(
-        incrementService.reconcileSprintIncrement(TEAM_ID, 'missing-sprint', USER_ID)
+        incrementService.reconcileSprintIncrement(TEAM_ID, 'missing-sprint', USER_ID),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -1237,7 +1238,7 @@ describe('IncrementService', () => {
       } as never);
 
       await expect(
-        incrementService.reconcileSprintIncrement(TEAM_ID, 'sprint-1', USER_ID)
+        incrementService.reconcileSprintIncrement(TEAM_ID, 'sprint-1', USER_ID),
       ).rejects.toMatchObject({ statusCode: 400 });
 
       expect(prisma.increment.findFirst).not.toHaveBeenCalled();
@@ -1247,7 +1248,7 @@ describe('IncrementService', () => {
       mockNoMembership();
 
       await expect(
-        incrementService.reconcileSprintIncrement(TEAM_ID, 'sprint-1', USER_ID)
+        incrementService.reconcileSprintIncrement(TEAM_ID, 'sprint-1', USER_ID),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY,

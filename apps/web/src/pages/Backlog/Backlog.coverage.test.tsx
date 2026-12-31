@@ -6,15 +6,15 @@
  * so every branch is reachable deterministically. The real children have their own suites.
  */
 import React from 'react';
-import { screen, renderWithProviders, waitFor, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach, beforeAll, afterEach } from 'vitest';
 
+import { screen, renderWithProviders, waitFor, initTestI18n } from '../../test-utils';
 import { useTeamStore } from '../../store';
 import { apiService, definitionService } from '../../services';
+import * as teamContextModule from '../../contexts/TeamContext';
 
 import { ProductBacklog } from './Backlog';
-import * as teamContextModule from '../../contexts/TeamContext';
 
 /* ------------------------------------------------------------------ */
 /* Shared fixtures                                                    */
@@ -179,7 +179,7 @@ vi.mock('./PendingFeedback', async () => {
                 category: 'suggestion',
               }),
           },
-          'pf-long'
+          'pf-long',
         ),
         React.createElement(
           'button',
@@ -194,8 +194,8 @@ vi.mock('./PendingFeedback', async () => {
                 category: 'positive',
               }),
           },
-          'pf-short'
-        )
+          'pf-short',
+        ),
       ),
   };
 });
@@ -220,7 +220,7 @@ vi.mock('./components', async () => {
         mk('header-new', onNewItem),
         mk('header-bulk', onBulkImport),
         mk('header-view-list', () => onViewModeChange('list')),
-        mk('header-view-board', () => onViewModeChange('board'))
+        mk('header-view-board', () => onViewModeChange('board')),
       ),
     BacklogFilterBar: () => null,
     ActiveGoalBanner: () => React.createElement('div', { 'data-testid': 'active-goal' }),
@@ -242,7 +242,7 @@ vi.mock('./BulkUpload', async () => {
         ? React.createElement(
             'button',
             { type: 'button', 'data-testid': 'bulk-complete', onClick: onUploadComplete },
-            'bulk-complete'
+            'bulk-complete',
           )
         : null,
   };
@@ -272,16 +272,20 @@ vi.mock('./views/BoardView', async () => {
         mk('board-open-inprogress', () => onItemClick(inProgress)),
         mk('board-open-sparse', () => onItemClick(sparse)),
         mk('board-reorder-cross', () =>
-          onReorder('pbi-1', { priority: 'SHOULD_HAVE', targetPbiId: 'pbi-2', position: 'after' })
+          onReorder('pbi-1', { priority: 'SHOULD_HAVE', targetPbiId: 'pbi-2', position: 'after' }),
         ),
         mk('board-reorder-same', () => onReorder('pbi-1', { priority: 'MUST_HAVE' })),
         mk('board-reorder-partial', () =>
-          onReorder('pbi-1', { priority: 'SHOULD_HAVE', targetPbiId: 'pbi-2' })
+          onReorder('pbi-1', { priority: 'SHOULD_HAVE', targetPbiId: 'pbi-2' }),
         ),
         mk('board-reorder-unknown', () =>
-          onReorder('unknown', { priority: 'SHOULD_HAVE', targetPbiId: 'pbi-2', position: 'after' })
+          onReorder('unknown', {
+            priority: 'SHOULD_HAVE',
+            targetPbiId: 'pbi-2',
+            position: 'after',
+          }),
         ),
-        mk('board-priority', () => onPriorityChange('pbi-1', 'COULD_HAVE'))
+        mk('board-priority', () => onPriorityChange('pbi-1', 'COULD_HAVE')),
       ),
   };
 });
@@ -305,7 +309,7 @@ vi.mock('./views/ListView', async () => {
         mk('list-move-up-first', () => onMove?.('pbi-1', 'up')),
         mk('list-move-down-first', () => onMove?.('pbi-1', 'down')),
         mk('list-move-up-second', () => onMove?.('pbi-2', 'up')),
-        mk('list-move-unknown', () => onMove?.('unknown', 'up'))
+        mk('list-move-unknown', () => onMove?.('unknown', 'up')),
       ),
   };
 });
@@ -338,14 +342,14 @@ vi.mock('./modals', async () => {
         mk('detail-delete', onDelete),
         mk('detail-status-refined', () => onStatusChange('REFINED')),
         mk('detail-status-ready', () => onStatusChange('READY')),
-        mk('detail-status-done', () => onStatusChange('DONE'))
+        mk('detail-status-done', () => onStatusChange('DONE')),
       ),
     DeleteConfirmModal: ({ onConfirm, onClose }: { onConfirm: () => void; onClose: () => void }) =>
       React.createElement(
         'div',
         null,
         mk('delete-confirm', onConfirm),
-        mk('delete-close', onClose)
+        mk('delete-close', onClose),
       ),
     ValidationModal: ({
       onCheckChange,
@@ -362,7 +366,7 @@ vi.mock('./modals', async () => {
         mk('validation-check-dor1', () => onCheckChange('dor-1', true)),
         mk('validation-check-dod1', () => onCheckChange('dod-1', true)),
         mk('validation-confirm', onConfirm),
-        mk('validation-cancel', onCancel)
+        mk('validation-cancel', onCancel),
       ),
   };
 });
@@ -756,10 +760,10 @@ describe('ProductBacklog coverage', () => {
 
       await waitFor(() => expect(api.reorderProductBacklogItems).toHaveBeenCalled());
       expect(api.reorderProductBacklogItems).toHaveBeenCalledWith(
-        expect.objectContaining({ pbiId: 'pbi-1', targetPbiId: 'pbi-2', position: 'after' })
+        expect.objectContaining({ pbiId: 'pbi-1', targetPbiId: 'pbi-2', position: 'after' }),
       );
       expect(api.reorderProductBacklogItems).toHaveBeenCalledWith(
-        expect.objectContaining({ pbiId: 'pbi-2', targetPbiId: 'pbi-1', position: 'before' })
+        expect.objectContaining({ pbiId: 'pbi-2', targetPbiId: 'pbi-1', position: 'before' }),
       );
     });
 

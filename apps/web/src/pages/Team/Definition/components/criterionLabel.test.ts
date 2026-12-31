@@ -69,7 +69,7 @@ describe('criterionLabel', () => {
     const reworded = 'Titel und Beschreibung mit dem Product Owner abgestimmt';
 
     expect(
-      criterionLabel(tFor('de'), 'DOR', { description: reworded, defaultKey: 'clearTitle' })
+      criterionLabel(tFor('de'), 'DOR', { description: reworded, defaultKey: 'clearTitle' }),
     ).toBe(reworded);
   });
 
@@ -82,7 +82,7 @@ describe('criterionLabel', () => {
       criterionLabel(tFor('en'), 'DOR', {
         description: reworded,
         defaultKey: 'storyPointsEstimated',
-      })
+      }),
     ).toBe(reworded);
   });
 
@@ -91,7 +91,7 @@ describe('criterionLabel', () => {
       criterionLabel(tFor('en'), 'DOD', {
         description: 'Shipped behind a feature flag',
         defaultKey: null,
-      })
+      }),
     ).toBe('Shipped behind a feature flag');
   });
 
@@ -108,7 +108,7 @@ describe('criterionLabel', () => {
     const reworded = 'Unsere eigene Regel zur Akzeptanz';
 
     expect(criterionLabel(tFor('de'), 'DOR', { description: reworded, defaultKey: null })).toBe(
-      reworded
+      reworded,
     );
   });
 
@@ -118,7 +118,7 @@ describe('criterionLabel', () => {
     const description = 'Criterion descending from a key the product no longer seeds';
 
     expect(
-      criterionLabel(tFor('en'), 'DOR', { description, defaultKey: 'retiredReadinessCriterion' })
+      criterionLabel(tFor('en'), 'DOR', { description, defaultKey: 'retiredReadinessCriterion' }),
     ).toBe(description);
   });
 });

@@ -38,7 +38,7 @@ import { CoreApiService, setAuthCallbacks, coreApiService } from './api.core';
 
 describe('CoreApiService', () => {
   let requestInterceptor: (
-    config: InternalAxiosRequestConfig
+    config: InternalAxiosRequestConfig,
   ) => Promise<InternalAxiosRequestConfig>;
   let responseErrorInterceptor: (error: AxiosError) => Promise<never>;
 
@@ -74,7 +74,7 @@ describe('CoreApiService', () => {
           headers: {
             'Content-Type': 'application/json',
           },
-        })
+        }),
       );
     });
 
@@ -444,7 +444,7 @@ describe('CoreApiService', () => {
         vi.fn().mockImplementation(async () => {
           document.cookie = 'csrfToken=fetched-csrf-token';
           return { ok: true };
-        })
+        }),
       );
       new CoreApiService();
 
@@ -459,7 +459,7 @@ describe('CoreApiService', () => {
       expect(result.headers['x-csrf-token']).toBe('fetched-csrf-token');
       expect(fetch).toHaveBeenCalledWith(
         expect.stringContaining('/auth/csrf-token'),
-        expect.objectContaining({ credentials: 'include' })
+        expect.objectContaining({ credentials: 'include' }),
       );
     });
 
@@ -545,7 +545,7 @@ describe('CoreApiService', () => {
 
       expect(fetch).toHaveBeenCalledWith(
         expect.stringContaining('/auth/csrf-token'),
-        expect.objectContaining({ credentials: 'include' })
+        expect.objectContaining({ credentials: 'include' }),
       );
       expect(mockCallable).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -553,7 +553,7 @@ describe('CoreApiService', () => {
           headers: expect.objectContaining({
             'x-csrf-token': 'new-csrf-token',
           }),
-        })
+        }),
       );
     });
 
@@ -591,7 +591,7 @@ describe('CoreApiService', () => {
         expect.objectContaining({
           url: '/api/data',
           _csrfRetry: true,
-        })
+        }),
       );
     });
 
@@ -668,7 +668,7 @@ describe('CoreApiService', () => {
         expect.objectContaining({
           url: '/api/protected-resource',
           _retry: true,
-        })
+        }),
       );
     });
 
@@ -780,7 +780,7 @@ describe('CoreApiService', () => {
 
       expect(mockInstance.post).toHaveBeenCalledTimes(1);
       expect(mockCallable).toHaveBeenCalledWith(
-        expect.objectContaining({ url: '/api/test-again' })
+        expect.objectContaining({ url: '/api/test-again' }),
       );
     });
   });

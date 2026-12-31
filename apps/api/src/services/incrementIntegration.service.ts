@@ -1,14 +1,16 @@
 // Increment Integration Service
 // Ensures each Increment is additive and compatible with all prior Increments.
+import { GATE_CODES } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { generateUUIDv7 } from '../utils/uuid.js';
-import { assertIncrementTeamMember } from './incrementAccess.js';
 import type {
   IntegrationTestResult,
   IntegrationVerificationBasis,
 } from '../generated/prisma/client.js';
+
+import { assertIncrementTeamMember } from './incrementAccess.js';
 
 interface CreateIntegrationTestData {
   currentIncrementId: string;
@@ -46,7 +48,7 @@ export const incrementIntegrationService = {
         'errors:increment.deliveredLocked',
         {},
         400,
-        GATE_CODES.INCREMENT_LOCKED
+        GATE_CODES.INCREMENT_LOCKED,
       );
     }
 
@@ -81,7 +83,7 @@ export const incrementIntegrationService = {
           testResult: data.testResult,
           testedById: userId,
           testedAt: new Date(),
-          notes: data.notes ?? undefined,
+          notes: data.notes,
           updatedBy: userId,
           updatedAt: new Date(),
         },
@@ -157,7 +159,7 @@ export const incrementIntegrationService = {
         'errors:increment.deliveredLocked',
         {},
         400,
-        GATE_CODES.INCREMENT_LOCKED
+        GATE_CODES.INCREMENT_LOCKED,
       );
     }
 
@@ -206,7 +208,7 @@ export const incrementIntegrationService = {
       allPassed,
       userId,
       allPassed ? 'PRIOR_INCREMENTS' : null,
-      allPassed ? priorIncrements.length : 0
+      allPassed ? priorIncrements.length : 0,
     );
 
     return {
@@ -295,7 +297,7 @@ export const incrementIntegrationService = {
       allPassed,
       undefined,
       allPassed ? 'PRIOR_INCREMENTS' : null,
-      allPassed ? priorIncrements.length : 0
+      allPassed ? priorIncrements.length : 0,
     );
   },
 
@@ -314,7 +316,7 @@ export const incrementIntegrationService = {
     value: boolean,
     userId?: string,
     basis?: IntegrationVerificationBasis | null,
-    priorCount = 0
+    priorCount = 0,
   ) {
     await prisma.increment.update({
       where: { id: incrementId },

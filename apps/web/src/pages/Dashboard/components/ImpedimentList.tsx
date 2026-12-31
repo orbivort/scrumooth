@@ -51,7 +51,7 @@ const ImpedimentList: React.FC<ImpedimentListProps> = memo(
           }
         }
       },
-      [onImpedimentClick, impediments.length]
+      [onImpedimentClick, impediments.length],
     );
 
     useEffect(() => {
@@ -120,7 +120,7 @@ const ImpedimentList: React.FC<ImpedimentListProps> = memo(
         ))}
       </ul>
     );
-  }
+  },
 );
 
 ImpedimentList.displayName = 'ImpedimentList';

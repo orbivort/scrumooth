@@ -1,7 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { timeboxService } from './timebox.service';
-import { coreApiService } from '../core/api.core';
 import type { ScrumEvent, TimeboxState } from '@scrumooth/shared';
+
+import { coreApiService } from '../core/api.core';
+
+import { timeboxService } from './timebox.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -18,7 +20,7 @@ const EVENT_TYPES: ScrumEvent[] = ['sprintPlanning', 'dailyScrum', 'sprintReview
 
 function buildTimeboxState(
   eventType: ScrumEvent,
-  overrides: Partial<TimeboxState> = {}
+  overrides: Partial<TimeboxState> = {},
 ): TimeboxState {
   return {
     teamId: 'team-1',
@@ -132,7 +134,7 @@ describe('TimeboxService', () => {
       vi.mocked(mockApi.post).mockRejectedValue(new Error('Forbidden'));
 
       await expect(
-        timeboxService.startTimebox('retrospective', { teamId: 'team-1' })
+        timeboxService.startTimebox('retrospective', { teamId: 'team-1' }),
       ).rejects.toThrow('Forbidden');
     });
   });
@@ -231,7 +233,7 @@ describe('TimeboxService', () => {
       vi.mocked(mockApi.post).mockRejectedValue(new Error('Unauthorized'));
 
       await expect(
-        timeboxService.concludeTimebox('sprintReview', { teamId: 'team-1' })
+        timeboxService.concludeTimebox('sprintReview', { teamId: 'team-1' }),
       ).rejects.toThrow('Unauthorized');
     });
   });

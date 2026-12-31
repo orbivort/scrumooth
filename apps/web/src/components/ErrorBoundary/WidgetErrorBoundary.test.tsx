@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+
 import { screen, renderWithProviders, fireEvent, initTestI18n } from '../../test-utils';
 
 import { WidgetErrorBoundary } from './WidgetErrorBoundary';
@@ -41,7 +42,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <div>Widget content</div>
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText('Widget content')).toBeInTheDocument();
@@ -51,7 +52,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText('Chart Widget failed to load')).toBeInTheDocument();
@@ -61,7 +62,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Statistics Panel">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText('Statistics Panel failed to load')).toBeInTheDocument();
@@ -71,7 +72,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText('⚠️')).toBeInTheDocument();
@@ -81,7 +82,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       const alertElement = screen.getByRole('alert');
@@ -92,7 +93,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       const retryButton = screen.getByRole('button', { name: 'Retry loading Chart Widget' });
@@ -105,14 +106,14 @@ describe('WidgetErrorBoundary Component', () => {
       const { container, rerender } = renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       // First, rerender with non-throwing children while still in error state
       rerender(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <div>No error</div>
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       // Verify error UI is still shown (because hasError is true)
@@ -133,7 +134,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget" onRetry={onRetry}>
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       const retryButton = screen.getByText('Retry');
@@ -148,7 +149,7 @@ describe('WidgetErrorBoundary Component', () => {
       const { container, rerender } = renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText('Chart Widget failed to load')).toBeInTheDocument();
@@ -157,7 +158,7 @@ describe('WidgetErrorBoundary Component', () => {
       rerender(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <div>No error</div>
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       // Verify error UI is still shown (because hasError is true)
@@ -178,7 +179,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText('failed to load')).toBeInTheDocument();
@@ -188,7 +189,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="User's Stats & Metrics">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText("User's Stats & Metrics failed to load")).toBeInTheDocument();
@@ -199,7 +200,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName={longName}>
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       expect(screen.getByText(`${longName} failed to load`)).toBeInTheDocument();
@@ -211,7 +212,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       const icon = screen.getByText('⚠️');
@@ -222,7 +223,7 @@ describe('WidgetErrorBoundary Component', () => {
       renderWithProviders(
         <WidgetErrorBoundary widgetName="Chart Widget">
           <ThrowError error={new Error('Widget error')} />
-        </WidgetErrorBoundary>
+        </WidgetErrorBoundary>,
       );
 
       const retryButton = screen.getByText('Retry');

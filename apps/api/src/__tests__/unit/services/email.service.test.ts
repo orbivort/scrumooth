@@ -71,6 +71,8 @@ vi.mock('nodemailer', () => ({
   },
 }));
 
+import nodemailer from 'nodemailer';
+
 // Now import the services
 import { EmailService } from '../../../services/email/EmailService.js';
 import {
@@ -87,7 +89,6 @@ import type {
   EmailResult,
 } from '../../../services/email/types/email.types.js';
 import { config } from '../../../config/index.js';
-import nodemailer from 'nodemailer';
 import prisma from '../../../utils/prisma.js';
 import { logger } from '../../../utils/logger.js';
 
@@ -1212,7 +1213,7 @@ describe('EmailService branch coverage', () => {
     await expect(service.isHealthy()).resolves.toBe(false);
     expect(logger.error).toHaveBeenCalledWith(
       'Email provider health check failed',
-      expect.anything()
+      expect.anything(),
     );
   });
 
@@ -1302,7 +1303,7 @@ describe('EmailService branch coverage', () => {
       logEmailToDatabase: (
         input: SendEmailInput,
         result: EmailResult,
-        providerName: string
+        providerName: string,
       ) => Promise<void>;
     };
     internals.logEmailToDatabase = vi.fn().mockRejectedValue(new Error('logging down'));

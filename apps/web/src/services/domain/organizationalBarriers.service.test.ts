@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { BarrierStatus, StakeholderActionStatus } from '@scrumooth/shared';
 
-import { organizationalBarriersService } from './organizationalBarriers.service';
 import { coreApiService } from '../core/api.core';
+
+import { organizationalBarriersService } from './organizationalBarriers.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -76,7 +77,7 @@ describe('OrganizationalBarriersService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Team not found'));
 
       await expect(
-        organizationalBarriersService.getBarriers({ teamId: 'missing' })
+        organizationalBarriersService.getBarriers({ teamId: 'missing' }),
       ).rejects.toThrow('Team not found');
     });
   });
@@ -157,7 +158,7 @@ describe('OrganizationalBarriersService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Forbidden'));
 
       await expect(
-        organizationalBarriersService.getEscalatableImpediments('team-1')
+        organizationalBarriersService.getEscalatableImpediments('team-1'),
       ).rejects.toThrow('Forbidden');
     });
   });
@@ -210,7 +211,7 @@ describe('OrganizationalBarriersService', () => {
       vi.mocked(mockApi.get).mockRejectedValue(new Error('Barrier not found'));
 
       await expect(organizationalBarriersService.getBarrier('missing')).rejects.toThrow(
-        'Barrier not found'
+        'Barrier not found',
       );
     });
   });
@@ -333,7 +334,7 @@ describe('OrganizationalBarriersService', () => {
         organizationalBarriersService.escalateImpediment({
           teamId: 'team-1',
           impedimentId: 'impediment-2',
-        })
+        }),
       ).rejects.toThrow('Impediment already escalated');
     });
   });
@@ -406,7 +407,7 @@ describe('OrganizationalBarriersService', () => {
       vi.mocked(mockApi.put).mockRejectedValue(new Error('Resolution is required'));
 
       await expect(
-        organizationalBarriersService.updateBarrier('barrier-1', { status: BarrierStatus.CLOSED })
+        organizationalBarriersService.updateBarrier('barrier-1', { status: BarrierStatus.CLOSED }),
       ).rejects.toThrow('Resolution is required');
     });
   });
@@ -429,7 +430,7 @@ describe('OrganizationalBarriersService', () => {
       vi.mocked(mockApi.delete).mockRejectedValue(new Error('Forbidden'));
 
       await expect(organizationalBarriersService.deleteBarrier('barrier-1')).rejects.toThrow(
-        'Forbidden'
+        'Forbidden',
       );
     });
   });
@@ -461,7 +462,7 @@ describe('OrganizationalBarriersService', () => {
 
       expect(mockApi.post).toHaveBeenCalledWith(
         '/organizational-barriers/barrier-1/actions',
-        payload
+        payload,
       );
       expect(result.success).toBe(true);
       expect(result.data?.barrierId).toBe('barrier-1');
@@ -517,12 +518,12 @@ describe('OrganizationalBarriersService', () => {
 
       const result = await organizationalBarriersService.updateStakeholderAction(
         'action-2',
-        payload
+        payload,
       );
 
       expect(mockApi.put).toHaveBeenCalledWith(
         '/organizational-barriers/actions/action-2',
-        payload
+        payload,
       );
       expect(result.success).toBe(true);
       expect(result.data?.status).toBe(StakeholderActionStatus.DONE);
@@ -551,7 +552,7 @@ describe('OrganizationalBarriersService', () => {
 
       const result = await organizationalBarriersService.updateStakeholderAction(
         'action-2',
-        payload
+        payload,
       );
 
       expect(result.data?.description).toBe('Escalate again');
@@ -564,7 +565,7 @@ describe('OrganizationalBarriersService', () => {
       await expect(
         organizationalBarriersService.updateStakeholderAction('missing', {
           status: StakeholderActionStatus.CANCELLED,
-        })
+        }),
       ).rejects.toThrow('Action not found');
     });
   });
@@ -587,7 +588,7 @@ describe('OrganizationalBarriersService', () => {
       vi.mocked(mockApi.delete).mockRejectedValue(new Error('Forbidden'));
 
       await expect(
-        organizationalBarriersService.deleteStakeholderAction('action-2')
+        organizationalBarriersService.deleteStakeholderAction('action-2'),
       ).rejects.toThrow('Forbidden');
     });
   });

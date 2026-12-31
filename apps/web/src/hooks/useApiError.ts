@@ -131,7 +131,7 @@ export const useApiError = (): UseApiErrorResult => {
       // Return custom message or error message
       return customMessage ?? apiError.message;
     },
-    [extractError, logout]
+    [extractError, logout],
   );
 
   /**

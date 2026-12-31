@@ -11,11 +11,12 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
 import { I18nextProvider } from 'react-i18next';
 
-import { TaskCard, type TaskCardProps } from './TaskCard';
 import { AnnouncerProvider } from '../../../components/LiveAnnouncer';
 import { TaskStatus, type Task } from '../../../types';
 import { initTestI18n } from '../../../test-utils';
 import { getTestI18nInstance } from '../../../i18n/testConfig';
+
+import { TaskCard, type TaskCardProps } from './TaskCard';
 
 // Mock task data
 const createMockTask = (overrides?: Partial<Task>): Task => ({
@@ -81,7 +82,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       expect(screen.getByText('Test Task')).toBeInTheDocument();
@@ -94,7 +95,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       expect(screen.getByText('PBI:')).toBeInTheDocument();
@@ -106,7 +107,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       expect(screen.getByText('8h')).toBeInTheDocument();
@@ -117,7 +118,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       expect(screen.getByText('Unassigned')).toBeInTheDocument();
@@ -129,7 +130,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -140,7 +141,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -151,7 +152,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -162,7 +163,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -173,7 +174,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -187,7 +188,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -200,7 +201,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} isDragging />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -211,7 +212,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} isFocused />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -222,7 +223,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} isGrabbed />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -233,7 +234,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} isDropTarget />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -249,7 +250,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -267,7 +268,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -283,7 +284,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -300,7 +301,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -319,7 +320,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -345,7 +346,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -370,7 +371,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -397,7 +398,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -424,7 +425,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -445,7 +446,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -464,7 +465,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -505,7 +506,7 @@ describe('TaskCard', () => {
             wipLimits={wipLimits}
             tasksByStatus={tasksByStatus}
           />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -536,7 +537,7 @@ describe('TaskCard', () => {
             wipLimits={wipLimits}
             tasksByStatus={availableTasksByStatus}
           />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -561,7 +562,7 @@ describe('TaskCard', () => {
             wipLimits={wipLimits}
             tasksByStatus={tasksByStatus}
           />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -586,7 +587,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -607,7 +608,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -632,7 +633,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -676,7 +677,7 @@ describe('TaskCard', () => {
             wipLimits={wipLimits}
             tasksByStatus={tasksByStatus}
           />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -698,7 +699,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -711,7 +712,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -726,7 +727,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -739,7 +740,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -752,7 +753,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -772,7 +773,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -793,7 +794,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -814,7 +815,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -835,7 +836,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -856,7 +857,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -877,7 +878,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');
@@ -898,7 +899,7 @@ describe('TaskCard', () => {
       render(
         <TestWrapper>
           <TaskCard {...defaultProps} task={task} onMoveStatus={onMoveStatus} />
-        </TestWrapper>
+        </TestWrapper>,
       );
 
       const card = screen.getByRole('listitem');

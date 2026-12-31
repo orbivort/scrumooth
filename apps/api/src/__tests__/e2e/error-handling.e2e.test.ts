@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
 import {
   uniqueTestId,
   getCookiesAsArray,
@@ -12,6 +11,8 @@ import {
   getCsrfToken,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
 
 describe('E2E: Error Handling', () => {
   const testEmails: string[] = [];
@@ -197,7 +198,7 @@ describe('E2E: Error Handling', () => {
       const response = await request(app).get('/api/v1/teams/invalid-uuid').set('Cookie', cookies);
 
       expect([HTTP_STATUS.BAD_REQUEST, HTTP_STATUS.UNPROCESSABLE_ENTITY]).toContain(
-        response.status
+        response.status,
       );
       expect(response.body.success).toBe(false);
     });
@@ -235,7 +236,7 @@ describe('E2E: Error Handling', () => {
       const response = await request(app).get('/api/v1/sprints').set('Cookie', cookies);
 
       expect([HTTP_STATUS.BAD_REQUEST, HTTP_STATUS.UNPROCESSABLE_ENTITY]).toContain(
-        response.status
+        response.status,
       );
       expect(response.body.success).toBe(false);
     });
@@ -413,7 +414,7 @@ describe('E2E: Error Handling', () => {
         .timeout(5000);
 
       expect([HTTP_STATUS.BAD_REQUEST, 413, HTTP_STATUS.INTERNAL_SERVER_ERROR]).toContain(
-        response.status
+        response.status,
       );
       expect(response.body.success).toBe(false);
     });
@@ -432,7 +433,7 @@ describe('E2E: Error Handling', () => {
             .send({
               email: `rate-limit-${uniqueTestId()}@example.com`,
               password: 'WrongPassword123!',
-            })
+            }),
         );
       }
 
@@ -491,7 +492,7 @@ describe('E2E: Error Handling', () => {
       const response = await request(app).get('/api/v1/teams/').set('Cookie', cookies);
 
       expect([HTTP_STATUS.OK, HTTP_STATUS.BAD_REQUEST, HTTP_STATUS.NOT_FOUND]).toContain(
-        response.status
+        response.status,
       );
     });
 

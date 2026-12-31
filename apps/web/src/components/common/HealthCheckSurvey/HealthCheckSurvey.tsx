@@ -35,7 +35,7 @@ export const HealthCheckSurvey: React.FC<HealthCheckSurveyProps> = ({ teamId, he
           scrumValue: value,
           score: scores[value] ?? 3,
           anonymous,
-        }))
+        })),
       ),
     onSuccess: () => {
       setSubmitted(true);

@@ -1,6 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -28,6 +27,8 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
 
 describe('E2E: Workflow Operations', () => {
   const testEmails: string[] = [];
@@ -59,7 +60,7 @@ describe('E2E: Workflow Operations', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Workflow Team ${uniqueTestId()}`;
@@ -127,7 +128,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Review Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -157,13 +158,13 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Review Dateonly ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
         const increment = await createTestIncrementInDb(
           sprint.id,
           team.id,
           'Delivered Increment',
-          'DELIVERED'
+          'DELIVERED',
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -219,7 +220,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Retro Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -241,7 +242,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `No Retro Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.PLANNED
+          SPRINT_STATUSES.PLANNED,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -274,7 +275,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Create Retro Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -305,7 +306,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Anonymous Retro Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -356,7 +357,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Duplicate Retro Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.COMPLETED
+          SPRINT_STATUSES.COMPLETED,
         );
 
         await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -392,7 +393,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Backlog PBIs Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -415,7 +416,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Empty Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.PLANNED
+          SPRINT_STATUSES.PLANNED,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -448,12 +449,12 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Add PBI Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
         const pbi = await createTestPBIInDb(
           team.id,
           `PBI to Add ${uniqueTestId()}`,
-          PBI_STATUSES.READY
+          PBI_STATUSES.READY,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -482,7 +483,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Missing PBI Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -510,12 +511,12 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Remove PBI Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
         const pbi = await createTestPBIInDb(
           team.id,
           `PBI to Remove ${uniqueTestId()}`,
-          PBI_STATUSES.READY
+          PBI_STATUSES.READY,
         );
 
         await addPBIToSprintBacklog(sprint.id, pbi.id);
@@ -542,7 +543,7 @@ describe('E2E: Workflow Operations', () => {
 
         const response = await request(app)
           .delete(
-            '/api/v1/sprints/00000000-0000-0000-0000-000000000000/backlog-items/00000000-0000-0000-0000-000000000000'
+            '/api/v1/sprints/00000000-0000-0000-0000-000000000000/backlog-items/00000000-0000-0000-0000-000000000000',
           )
           .set('Cookie', csrfCookie)
           .set(CSRF_CONSTANTS.HEADER_NAME, csrfToken)
@@ -567,14 +568,14 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Start Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.PLANNED
+          SPRINT_STATUSES.PLANNED,
         );
 
         // The Sprint Backlog must be saved before the sprint can start.
         const pbi = await createTestPBIInDb(
           team.id,
           `Start PBI ${uniqueTestId()}`,
-          PBI_STATUSES.READY
+          PBI_STATUSES.READY,
         );
         await addPBIToSprintBacklog(sprint.id, pbi.id);
         // Planning participation is a start gate: the PO and a Developer must be recorded present.
@@ -617,7 +618,7 @@ describe('E2E: Workflow Operations', () => {
       const completePrerequisiteEvents = async (
         sprintId: string,
         teamId: string,
-        userId: string
+        userId: string,
       ): Promise<void> => {
         const increment = await createTestIncrementInDb(sprintId, teamId);
         await createTestSprintReviewInDb(
@@ -626,7 +627,7 @@ describe('E2E: Workflow Operations', () => {
           increment.id,
           userId,
           undefined,
-          'completed'
+          'completed',
         );
         await createTestRetrospectiveInDb(sprintId, teamId, userId, 'COMPLETED');
       };
@@ -640,7 +641,7 @@ describe('E2E: Workflow Operations', () => {
         const sprint = await createTestSprintInDb(
           team.id,
           `Complete Sprint ${uniqueTestId()}`,
-          SPRINT_STATUSES.ACTIVE
+          SPRINT_STATUSES.ACTIVE,
         );
         await completePrerequisiteEvents(sprint.id, team.id, user.id);
 
@@ -686,7 +687,7 @@ describe('E2E: Workflow Operations', () => {
         const pbi = await createTestPBIInDb(
           team.id,
           `PBI Status ${uniqueTestId()}`,
-          PBI_STATUSES.NEW
+          PBI_STATUSES.NEW,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -714,7 +715,7 @@ describe('E2E: Workflow Operations', () => {
         const pbi = await createTestPBIInDb(
           team.id,
           `PBI Invalid ${uniqueTestId()}`,
-          PBI_STATUSES.NEW
+          PBI_STATUSES.NEW,
         );
 
         const cookies = await loginAndGetCookies(email);
@@ -748,14 +749,14 @@ describe('E2E: Workflow Operations', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Concurrent Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.PLANNED
+        SPRINT_STATUSES.PLANNED,
       );
 
       // The Sprint Backlog must be saved before the sprint can start.
       const pbi = await createTestPBIInDb(
         team.id,
         `Concurrent PBI ${uniqueTestId()}`,
-        PBI_STATUSES.READY
+        PBI_STATUSES.READY,
       );
       await addPBIToSprintBacklog(sprint.id, pbi.id);
       await seedPlanningParticipation(sprint.id);
@@ -791,18 +792,18 @@ describe('E2E: Workflow Operations', () => {
       const sprint1 = await createTestSprintInDb(
         team.id,
         `Sprint 1 ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
       const sprint2 = await createTestSprintInDb(
         team.id,
         `Sprint 2 ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const pbi = await createTestPBIInDb(
         team.id,
         `Multi Sprint PBI ${uniqueTestId()}`,
-        PBI_STATUSES.READY
+        PBI_STATUSES.READY,
       );
 
       const cookies = await loginAndGetCookies(email);
@@ -842,7 +843,7 @@ describe('E2E: Workflow Operations', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Multi Items Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.COMPLETED
+        SPRINT_STATUSES.COMPLETED,
       );
 
       const retro = await createTestRetrospectiveInDb(sprint.id, team.id, user.id);
@@ -872,14 +873,14 @@ describe('E2E: Workflow Operations', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Max PBIs Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       for (let i = 0; i < 10; i++) {
         const pbi = await createTestPBIInDb(
           team.id,
           `PBI ${i} ${uniqueTestId()}`,
-          PBI_STATUSES.READY
+          PBI_STATUSES.READY,
         );
         await addPBIToSprintBacklog(sprint.id, pbi.id);
       }
@@ -906,7 +907,7 @@ describe('E2E: Workflow Operations', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `SM Backlog Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
       const pbi = await createTestPBIInDb(team.id, `SM PBI ${uniqueTestId()}`, PBI_STATUSES.READY);
 
@@ -937,7 +938,7 @@ describe('E2E: Workflow Operations', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `PO Backlog Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
       const pbi = await createTestPBIInDb(team.id, `PO PBI ${uniqueTestId()}`, PBI_STATUSES.READY);
 
@@ -968,7 +969,7 @@ describe('E2E: Workflow Operations', () => {
       const sprint = await createTestSprintInDb(
         team.id,
         `Dev View Sprint ${uniqueTestId()}`,
-        SPRINT_STATUSES.ACTIVE
+        SPRINT_STATUSES.ACTIVE,
       );
 
       const cookies = await loginAndGetCookies(email);

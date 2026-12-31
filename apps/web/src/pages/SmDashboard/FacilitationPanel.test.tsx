@@ -20,6 +20,8 @@
  */
 
 import React from 'react';
+import { vi, beforeAll, beforeEach } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -29,8 +31,6 @@ import {
   i18nT,
   act,
 } from '../../test-utils';
-import { vi, beforeAll, beforeEach } from 'vitest';
-import { FacilitationPanel } from './FacilitationPanel';
 import {
   smDashboardService,
   healthCheckService,
@@ -38,6 +38,8 @@ import {
 } from '../../services';
 import { useTeamContext } from '../../contexts/TeamContext';
 import { mockSmDashboardData } from '../../__mocks__/smDashboardData';
+
+import { FacilitationPanel } from './FacilitationPanel';
 
 // Mocks
 vi.mock('../../services');
@@ -141,7 +143,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.subtitle'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.subtitle')),
         ).toBeInTheDocument();
       });
     });
@@ -175,7 +177,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.eventCompliance'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.eventCompliance')),
         ).toBeInTheDocument();
       });
 
@@ -215,13 +217,13 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.impedimentMetrics'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.impedimentMetrics')),
         ).toBeInTheDocument();
       });
 
       // Impediment titles from aging list should be visible
       expect(
-        screen.getByText(/API documentation incomplete for new endpoints/)
+        screen.getByText(/API documentation incomplete for new endpoints/),
       ).toBeInTheDocument();
     });
   });
@@ -238,7 +240,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.sprintGoalAchievement'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.sprintGoalAchievement')),
         ).toBeInTheDocument();
       });
 
@@ -261,7 +263,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.actionItemCompletion'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.actionItemCompletion')),
         ).toBeInTheDocument();
       });
 
@@ -280,12 +282,12 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.actionItemCompletion'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.actionItemCompletion')),
         ).toBeInTheDocument();
       });
 
       expect(
-        screen.getByText(new RegExp(`1.*${i18nT('scrum-master-dashboard:smDashboard.atRisk')}`))
+        screen.getByText(new RegExp(`1.*${i18nT('scrum-master-dashboard:smDashboard.atRisk')}`)),
       ).toBeInTheDocument();
     });
   });
@@ -302,7 +304,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.healthCheck'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.healthCheck')),
         ).toBeInTheDocument();
       });
 
@@ -327,7 +329,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:healthCheck.noHealthCheck'))
+          screen.getByText(i18nT('scrum-master-dashboard:healthCheck.noHealthCheck')),
         ).toBeInTheDocument();
       });
     });
@@ -360,7 +362,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:healthCheck.createNew'))
+          screen.getByText(i18nT('scrum-master-dashboard:healthCheck.createNew')),
         ).toBeInTheDocument();
       });
 
@@ -382,7 +384,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.healthCheck'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.healthCheck')),
         ).toBeInTheDocument();
       });
 
@@ -393,7 +395,7 @@ describe('FacilitationPanel', () => {
   describe('Error Handling', () => {
     it('should display an error message when the dashboard fails to load', async () => {
       (smDashboardService.getDashboard as vi.Mock).mockRejectedValue(
-        new Error('Failed to load dashboard')
+        new Error('Failed to load dashboard'),
       );
       (healthCheckService.getTrend as vi.Mock).mockResolvedValue({
         success: true as const,
@@ -407,10 +409,10 @@ describe('FacilitationPanel', () => {
       await waitFor(
         () => {
           expect(
-            screen.getByText(new RegExp(i18nT('scrum-master-dashboard:smDashboard.loadError')))
+            screen.getByText(new RegExp(i18nT('scrum-master-dashboard:smDashboard.loadError'))),
           ).toBeInTheDocument();
         },
-        { timeout: 5000 }
+        { timeout: 5000 },
       );
     });
 
@@ -428,7 +430,7 @@ describe('FacilitationPanel', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.noData'))
+          screen.getByText(i18nT('scrum-master-dashboard:smDashboard.noData')),
         ).toBeInTheDocument();
       });
     });
@@ -538,7 +540,7 @@ describe('FacilitationPanel', () => {
 
       fireEvent.click(dialogButtons[1]);
       await waitFor(() =>
-        expect(screen.queryByTestId('mock-escalate-dialog')).not.toBeInTheDocument()
+        expect(screen.queryByTestId('mock-escalate-dialog')).not.toBeInTheDocument(),
       );
     });
   });

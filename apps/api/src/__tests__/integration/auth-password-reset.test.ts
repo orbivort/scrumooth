@@ -1,17 +1,19 @@
 // Integration Tests for Password Reset Endpoints
 // Tests the complete flow of forgot-password, validate token, and reset-password
 
+import crypto from 'node:crypto';
+
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
-import crypto from 'node:crypto';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken } from '../helpers/test-helpers.js';
 import { setLocaleHeader, createI18nTestUser, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 // Helper to generate unique test identifier
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
@@ -22,7 +24,7 @@ describe('Password Reset Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -43,7 +45,7 @@ describe('Password Reset Integration Tests', () => {
   // Helper to create a password reset token directly in the database
   const createPasswordResetToken = async (
     userId: string,
-    expiresInSeconds: number = 3600
+    expiresInSeconds: number = 3600,
   ): Promise<{ token: string; tokenHash: string }> => {
     const token = crypto.randomBytes(32).toString('hex');
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
@@ -86,7 +88,7 @@ describe('Password Reset Integration Tests', () => {
   // Helper to login and get cookies
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -150,7 +152,7 @@ describe('Password Reset Integration Tests', () => {
 
       expect(response.body.success).toBe(true);
       expect(response.body.data.message).toBe(
-        'If an account with that email exists, a password reset link has been sent.'
+        'If an account with that email exists, a password reset link has been sent.',
       );
 
       // Verify a reset token was created in the database
@@ -177,7 +179,7 @@ describe('Password Reset Integration Tests', () => {
 
       expect(response.body.success).toBe(true);
       expect(response.body.data.message).toBe(
-        'If an account with that email exists, a password reset link has been sent.'
+        'If an account with that email exists, a password reset link has been sent.',
       );
 
       // Verify no reset token was created for non-existing user
@@ -517,8 +519,8 @@ describe('Password Reset Integration Tests', () => {
       expect(response.body.error.details).toBeDefined();
       expect(
         response.body.error.details.some((d: { message: string }) =>
-          d.message.includes('Passwords do not match')
-        )
+          d.message.includes('Passwords do not match'),
+        ),
       ).toBe(true);
     });
 
@@ -1276,7 +1278,9 @@ describe('Password Reset Integration Tests', () => {
         // Check for the Spanish translation of "Passwords do not match"
         const spanishMessage = 'Las contraseñas no coinciden';
         expect(
-          response.body.error.details.some((d: { message: string }) => d.message === spanishMessage)
+          response.body.error.details.some(
+            (d: { message: string }) => d.message === spanishMessage,
+          ),
         ).toBe(true);
       });
     });

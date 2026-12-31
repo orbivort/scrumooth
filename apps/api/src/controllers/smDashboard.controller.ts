@@ -1,9 +1,10 @@
 import { type Request, type Response } from 'express';
+import { SmNotesEntityType } from '@scrumooth/shared';
+
 import { smDashboardService } from '../services/smDashboard.service.js';
 import { smNotesService } from '../services/smNotes.service.js';
 import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
-import { SmNotesEntityType } from '@scrumooth/shared';
 
 /**
  * Read a pagination bound from the query string, falling back when it is absent or unusable.
@@ -84,8 +85,8 @@ const revisionsHandler = (entityType: SmNotesEntityType) => async (req: Request,
 
 export const getSprintSmNotesRevisions = asyncHandler(revisionsHandler(SmNotesEntityType.SPRINT));
 export const getSprintReviewSmNotesRevisions = asyncHandler(
-  revisionsHandler(SmNotesEntityType.SPRINT_REVIEW)
+  revisionsHandler(SmNotesEntityType.SPRINT_REVIEW),
 );
 export const getRetrospectiveSmNotesRevisions = asyncHandler(
-  revisionsHandler(SmNotesEntityType.SPRINT_RETROSPECTIVE)
+  revisionsHandler(SmNotesEntityType.SPRINT_RETROSPECTIVE),
 );

@@ -1,6 +1,3 @@
-import prisma from '../utils/prisma.js';
-import { BadRequestError, NotFoundError, localizedError } from '../utils/errors.js';
-import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   DEFAULT_WORKING_DAYS,
   START_MINUTE_MAX,
@@ -15,6 +12,10 @@ import {
   type TeamNonWorkingDay as TeamNonWorkingDayDto,
   type WorkingDayCalendar,
 } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { BadRequestError, NotFoundError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   type DailyScrumSchedule as DailyScrumScheduleRow,
   type TeamNonWorkingDay as TeamNonWorkingDayRow,
@@ -127,11 +128,11 @@ export const toNonWorkingDayDto = (exception: TeamNonWorkingDayRow): TeamNonWork
  */
 export const buildWorkingDayCalendar = (
   schedule: Pick<DailyScrumScheduleRow, 'workingDays'> | null,
-  exceptions: Array<Pick<TeamNonWorkingDayRow, 'date'>>
+  exceptions: Array<Pick<TeamNonWorkingDayRow, 'date'>>,
 ): WorkingDayCalendar => ({
   workingDays: normalizeWorkingDays(schedule?.workingDays ?? DEFAULT_WORKING_DAYS),
   nonWorkingDays: normalizeNonWorkingDays(
-    exceptions.map((exception) => fromDateOnly(exception.date))
+    exceptions.map((exception) => fromDateOnly(exception.date)),
   ),
 });
 
@@ -144,7 +145,7 @@ export const buildWorkingDayCalendar = (
  * still needs the second answer.
  */
 export const resolveCadenceWindow = (
-  dates: Array<Date | string | null | undefined>
+  dates: Array<Date | string | null | undefined>,
 ): NonWorkingDayRange => {
   const isoDates: string[] = [];
   for (const value of dates) {
@@ -199,7 +200,7 @@ class DailyScrumScheduleService {
   async saveSchedule(
     userId: string,
     teamId: string,
-    data: DailyScrumScheduleData
+    data: DailyScrumScheduleData,
   ): Promise<DailyScrumScheduleDto> {
     const timezone = trimmedOrNull(data.timezone) ?? 'UTC';
     if (!isKnownTimeZone(timezone)) {
@@ -316,7 +317,7 @@ class DailyScrumScheduleService {
 
   private async findExceptions(
     teamId: string,
-    window: { from: string; to: string }
+    window: { from: string; to: string },
   ): Promise<TeamNonWorkingDayRow[]> {
     return prisma.teamNonWorkingDay.findMany({
       where: {
@@ -330,7 +331,7 @@ class DailyScrumScheduleService {
   /** Dated exceptions to the weekly pattern, within a bounded window. */
   async listNonWorkingDays(
     teamId: string,
-    range?: NonWorkingDayRange
+    range?: NonWorkingDayRange,
   ): Promise<TeamNonWorkingDayDto[]> {
     const exceptions = await this.findExceptions(teamId, this.resolveWindow(range));
     return exceptions.map(toNonWorkingDayDto);
@@ -340,7 +341,7 @@ class DailyScrumScheduleService {
   async addNonWorkingDay(
     userId: string,
     teamId: string,
-    data: { date: string; name?: string | null }
+    data: { date: string; name?: string | null },
   ): Promise<TeamNonWorkingDayDto> {
     const isoDate = toIsoDate(data.date);
     if (!isoDate || isoDateToDayIndex(isoDate) === null) {
@@ -404,7 +405,7 @@ class DailyScrumScheduleService {
    */
   async resolveCalendar(
     teamId: string,
-    range?: NonWorkingDayRange
+    range?: NonWorkingDayRange,
   ): Promise<ResolvedDailyScrumCalendar> {
     const window = this.resolveWindow(range);
     const [schedule, exceptions] = await Promise.all([

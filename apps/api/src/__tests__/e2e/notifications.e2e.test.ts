@@ -1,9 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
-import prisma from '../../utils/prisma.js';
-import { generateUUIDv7 } from '../../utils/uuid.js';
-import { NotificationType } from '../../generated/prisma/client.js';
 import {
   uniqueTestId,
   HTTP_STATUS,
@@ -19,6 +15,11 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
+import { generateUUIDv7 } from '../../utils/uuid.js';
+import { NotificationType } from '../../generated/prisma/client.js';
 
 describe('E2E: Notifications', () => {
   const testEmails: string[] = [];
@@ -50,7 +51,7 @@ describe('E2E: Notifications', () => {
 
   const setupTeamWithUser = async (
     email: string,
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.DEVELOPERS,
   ) => {
     const user = await createTestUser(email);
     const teamName = `Notification Team ${uniqueTestId()}`;
@@ -63,7 +64,7 @@ describe('E2E: Notifications', () => {
   const createTestNotification = async (
     userId: string,
     title: string,
-    type: NotificationType = NotificationType.TEAM_INVITATION
+    type: NotificationType = NotificationType.TEAM_INVITATION,
   ) => {
     return prisma.notification.create({
       data: {

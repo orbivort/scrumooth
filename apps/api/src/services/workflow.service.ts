@@ -4,9 +4,10 @@ import prisma from '../utils/prisma.js';
 import { type Prisma } from '../generated/prisma/client.js';
 import { NotFoundError, BadRequestError, ForbiddenError, ConflictError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
-import { WorkflowLockService } from './workflow-lock.service.js';
 import logger from '../utils/logger.js';
 import { t as requestT } from '../i18n/requestT.js';
+
+import { WorkflowLockService } from './workflow-lock.service.js';
 
 // Workflow Types
 export interface Workflow {
@@ -399,7 +400,7 @@ class WorkflowService {
    */
   async getWorkflowByEntityType(
     entityType: string,
-    userId?: string
+    userId?: string,
   ): Promise<WorkflowWithStates | null> {
     const normalizedType = this.normalizeEntityType(entityType);
     const canonicalType = this.findCanonicalEntityType(normalizedType);
@@ -442,7 +443,7 @@ class WorkflowService {
   private async initializeWorkflow(
     normalizedType: string,
     canonicalType: string,
-    userId?: string
+    userId?: string,
   ): Promise<WorkflowWithStates | null> {
     // 1. Try to fetch existing workflow first (fast path)
     const existingWorkflow = await this.fetchExistingWorkflow(canonicalType);
@@ -495,7 +496,7 @@ class WorkflowService {
           logger.info('Creating default workflow', { entityType: canonicalType });
           return this.createDefaultWorkflow(canonicalType, userId);
         },
-        INITIALIZATION_TIMEOUT_MS
+        INITIALIZATION_TIMEOUT_MS,
       );
 
       // Cache the result
@@ -552,7 +553,7 @@ class WorkflowService {
       return null;
     }
 
-    return workflow as unknown as WorkflowWithStates;
+    return workflow;
   }
 
   /**
@@ -573,7 +574,7 @@ class WorkflowService {
    * reconciliation is required).
    */
   private async reconcileDefaultWorkflow(
-    workflow: WorkflowWithStates
+    workflow: WorkflowWithStates,
   ): Promise<WorkflowWithStates> {
     if (workflow.entityType !== 'Task') {
       return workflow;
@@ -704,7 +705,7 @@ class WorkflowService {
         },
       });
 
-      return (reconciled ?? workflow) as unknown as WorkflowWithStates;
+      return reconciled ?? workflow;
     });
 
     logger.info('Task workflow reconciled with REVIEW state', {
@@ -722,7 +723,7 @@ class WorkflowService {
    */
   private async createDefaultWorkflow(
     entityType: string,
-    userId?: string
+    userId?: string,
   ): Promise<WorkflowWithStates> {
     const config = WorkflowService.DEFAULT_WORKFLOW_CONFIGS[entityType];
     if (!config) {
@@ -910,7 +911,7 @@ class WorkflowService {
     fromStatus: string | null,
     toStatus: string,
     userId: string | undefined,
-    userRoles: string[]
+    userRoles: string[],
   ): Promise<TransitionValidationResult> {
     const workflow = await this.getWorkflowByEntityType(entityType, userId);
     if (!workflow) {
@@ -951,7 +952,7 @@ class WorkflowService {
 
     // Find the transition
     const transition = workflow.transitions.find(
-      (t) => t.fromStateId === fromState?.id && t.toStateId === toState.id
+      (t) => t.fromStateId === fromState?.id && t.toStateId === toState.id,
     );
 
     if (!transition) {
@@ -1036,7 +1037,7 @@ class WorkflowService {
       fromStatus,
       toStatus,
       userId,
-      userRoles
+      userRoles,
     );
 
     if (!validationResult.isValid) {
@@ -1088,7 +1089,7 @@ class WorkflowService {
     entityType: string,
     entityId: string,
     limit: number = 50,
-    offset: number = 0
+    offset: number = 0,
   ): Promise<StatusChangeHistory[]> {
     const history = await prisma.statusChangeHistory.findMany({
       where: {
@@ -1130,8 +1131,8 @@ class WorkflowService {
           firstName: string;
           lastName: string;
           avatarUrl: string | null;
-        }) => [user.id, user]
-      )
+        }) => [user.id, user],
+      ),
     );
 
     const historyWithChanger = history.map((item: { changedBy: string }) => ({
@@ -1149,7 +1150,7 @@ class WorkflowService {
     entityType: string,
     fromStatus: string,
     userId: string | undefined,
-    userRoles: string[]
+    userRoles: string[],
   ): Promise<WorkflowTransition[]> {
     const workflow = await this.getWorkflowByEntityType(entityType);
     if (!workflow) {
@@ -1192,7 +1193,7 @@ class WorkflowService {
         toState: stateById.get(transition.toStateId) ?? null,
       }));
 
-    return allowedTransitions as unknown as WorkflowTransition[];
+    return allowedTransitions;
   }
 
   /**
@@ -1203,7 +1204,7 @@ class WorkflowService {
     name: string,
     description: string | null,
     defaultStatus: string,
-    createdBy: string
+    createdBy: string,
   ): Promise<Workflow> {
     const existingWorkflow = await prisma.workflow.findUnique({
       where: { entityType },
@@ -1227,7 +1228,7 @@ class WorkflowService {
       },
     });
 
-    return workflow as unknown as Workflow;
+    return workflow;
   }
 
   /**
@@ -1241,7 +1242,7 @@ class WorkflowService {
     color: string | null,
     icon: string | null,
     isFinal: boolean,
-    orderIndex: number
+    orderIndex: number,
   ): Promise<WorkflowState> {
     const workflow = await prisma.workflow.findUnique({
       where: { id: workflowId },
@@ -1270,7 +1271,7 @@ class WorkflowService {
     // Invalidate cache for this entity type
     this.workflowCache.delete(workflow.entityType);
 
-    return state as unknown as WorkflowState;
+    return state;
   }
 
   /**
@@ -1282,10 +1283,10 @@ class WorkflowService {
     toStateName: string,
     requiresApproval: boolean,
     allowedRoles: string[],
-    allowedUserIds: string[]
+    allowedUserIds: string[],
   ): Promise<WorkflowTransition> {
     const workflow = await this.getWorkflowByEntityType(
-      (await prisma.workflow.findUnique({ where: { id: workflowId } }))?.entityType ?? ''
+      (await prisma.workflow.findUnique({ where: { id: workflowId } }))?.entityType ?? '',
     );
 
     if (!workflow) {
@@ -1317,7 +1318,7 @@ class WorkflowService {
     // Invalidate cache for this entity type
     this.workflowCache.delete(workflow.entityType);
 
-    return transition as unknown as WorkflowTransition;
+    return transition;
   }
 
   /**

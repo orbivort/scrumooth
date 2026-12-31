@@ -709,7 +709,7 @@ describe('SMDashboardService', () => {
 
     const reviewed = (
       outcome: string,
-      overrides: Record<string, unknown> = {}
+      overrides: Record<string, unknown> = {},
     ): Record<string, unknown> => ({
       sprintReview: {
         sprintGoal: 'Deliver feature X',

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getDefinitionOfDone,
   updateDefinitionOfDone,
@@ -74,7 +75,7 @@ describe('DoD Controller', () => {
 
       expect(definitionOfDoneService.createDefaultDefinitionOfDone).toHaveBeenCalledWith(
         'team-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -133,7 +134,7 @@ describe('DoD Controller', () => {
       expect(definitionOfDoneService.updateDefinitionOfDone).toHaveBeenCalledWith(
         'team-123',
         mockReq.body.items,
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -293,7 +294,7 @@ describe('DoD Controller', () => {
       expect(definitionOfDoneService.verifyDoDForPBI).toHaveBeenCalledWith(
         'pbi-123',
         'user-123',
-        mockReq.body.verifications
+        mockReq.body.verifications,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -386,7 +387,7 @@ describe('DoD Controller', () => {
       ];
 
       (definitionOfDoneService.getDoDVerificationsForPBI as any).mockResolvedValue(
-        mockVerifications
+        mockVerifications,
       );
 
       getDoDVerificationsForPBI(mockReq as any, mockRes as any, mockNext);
@@ -395,7 +396,7 @@ describe('DoD Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(definitionOfDoneService.getDoDVerificationsForPBI).toHaveBeenCalledWith(
         'pbi-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,

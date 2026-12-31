@@ -1,5 +1,6 @@
 // Daily Scrum Schedule Controller
 import { type Request, type Response } from 'express';
+
 import {
   dailyScrumScheduleService,
   type DailyScrumScheduleData,
@@ -38,7 +39,7 @@ export const saveSchedule = asyncHandler(async (req: Request, res: Response) => 
   const schedule = await dailyScrumScheduleService.saveSchedule(
     requireUserId(req),
     requireTeamId(req),
-    (req.validatedBody ?? {}) as DailyScrumScheduleData
+    (req.validatedBody ?? {}) as DailyScrumScheduleData,
   );
   res.json(createSuccessResponse(schedule));
 });
@@ -57,7 +58,7 @@ export const addNonWorkingDay = asyncHandler(async (req: Request, res: Response)
   const exception = await dailyScrumScheduleService.addNonWorkingDay(
     requireUserId(req),
     requireTeamId(req),
-    { date: body.date, name: body.name }
+    { date: body.date, name: body.name },
   );
   res.status(201).json(createSuccessResponse(exception));
 });

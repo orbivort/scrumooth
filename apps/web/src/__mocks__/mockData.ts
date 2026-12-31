@@ -96,7 +96,7 @@ export const createMockTask = (overrides?: Partial<Task>): Task => ({
  * const pbi = createMockBacklogItem({ storyPoints: 13, priority: 'MUST_HAVE' });
  */
 export const createMockBacklogItem = (
-  overrides?: Partial<ProductBacklogItem>
+  overrides?: Partial<ProductBacklogItem>,
 ): ProductBacklogItem => ({
   id: generateId('pbi'),
   teamId: 'team-1',
@@ -364,7 +364,7 @@ export const createMockProductGoal = (overrides?: Partial<ProductGoal>): Product
  * const sprint = createMockGeneratedSprint({ status: 'planned', name: 'Sprint 1' });
  */
 export const createMockGeneratedSprint = (
-  overrides?: Partial<GeneratedSprint>
+  overrides?: Partial<GeneratedSprint>,
 ): GeneratedSprint => {
   const now = new Date();
   const startDate = new Date(now);
@@ -498,7 +498,7 @@ export const createMockUIStoreState = (overrides?: {
  */
 export const mockStore = <T extends (...args: unknown[]) => unknown>(
   storeHook: T,
-  state: ReturnType<T>
+  state: ReturnType<T>,
 ): void => {
   (storeHook as unknown as Mock).mockReturnValue(state);
 };

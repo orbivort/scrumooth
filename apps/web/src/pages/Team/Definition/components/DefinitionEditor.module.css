@@ -527,7 +527,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .definition-editor {
     border-width: var(--border-width-2);
   }

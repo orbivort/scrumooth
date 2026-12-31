@@ -6,6 +6,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+
 import { color, semanticColor } from './tokens';
 
 /**
@@ -53,7 +54,7 @@ describe('WCAG 2.2 AA Accessibility Compliance', () => {
     it('should have sufficient contrast for secondary text on page background', () => {
       const contrast = getContrastRatio(
         semanticColor.text.secondary,
-        semanticColor.background.page
+        semanticColor.background.page,
       );
       expect(contrast).toBeGreaterThanOrEqual(4.5);
       // Actual: ~5.9:1 ✅
@@ -68,7 +69,7 @@ describe('WCAG 2.2 AA Accessibility Compliance', () => {
     it('should have sufficient contrast for secondary text on card background', () => {
       const contrast = getContrastRatio(
         semanticColor.text.secondary,
-        semanticColor.background.card
+        semanticColor.background.card,
       );
       expect(contrast).toBeGreaterThanOrEqual(4.5);
       // Actual: ~5.9:1 ✅
@@ -79,7 +80,7 @@ describe('WCAG 2.2 AA Accessibility Compliance', () => {
     it('should have sufficient contrast for primary button text', () => {
       const contrast = getContrastRatio(
         '#ffffff', // Button text is white
-        semanticColor.interactive.primary
+        semanticColor.interactive.primary,
       );
       expect(contrast).toBeGreaterThanOrEqual(4.5);
       // Actual: ~4.6:1 ✅
@@ -94,7 +95,7 @@ describe('WCAG 2.2 AA Accessibility Compliance', () => {
     it('should have sufficient contrast for danger button text', () => {
       const contrast = getContrastRatio(
         '#ffffff', // Button text is white
-        semanticColor.interactive.danger
+        semanticColor.interactive.danger,
       );
       expect(contrast).toBeGreaterThanOrEqual(4.5);
       // Actual: ~5.6:1 ✅
@@ -154,7 +155,7 @@ describe('WCAG 2.2 AA Accessibility Compliance', () => {
     it('should have sufficient contrast for secondary headings on page background', () => {
       const contrast = getContrastRatio(
         semanticColor.text.secondary,
-        semanticColor.background.page
+        semanticColor.background.page,
       );
       expect(contrast).toBeGreaterThanOrEqual(3);
       // Actual: ~5.9:1 ✅

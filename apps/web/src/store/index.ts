@@ -316,8 +316,8 @@ export const useAuthStore = create<AuthState>()(
         user: state.user,
         isAuthenticated: state.isAuthenticated,
       }),
-    }
-  )
+    },
+  ),
 );
 
 interface UIState {
@@ -339,8 +339,8 @@ export const useUIStore = create<UIState>()(
       name: 'ui-storage',
       version: 0,
       migrate: (persistedState) => persistedState as UIState,
-    }
-  )
+    },
+  ),
 );
 
 /**
@@ -413,8 +413,8 @@ export const useTeamStore = create<TeamState>()(
         userRoleInCurrentTeam: state.userRoleInCurrentTeam,
         userTeamsWithRoles: state.userTeamsWithRoles,
       }),
-    }
-  )
+    },
+  ),
 );
 
 export type ToastType = 'success' | 'error' | 'info' | 'warning';

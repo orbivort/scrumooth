@@ -158,7 +158,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
   const availableStatuses = isReadOnly
     ? []
     : getAvailableTransitions(task.status).filter(
-        (s) => !(isAssigneeSelfReview && s === TaskStatusEnum.DONE)
+        (s) => !(isAssigneeSelfReview && s === TaskStatusEnum.DONE),
       );
 
   return (

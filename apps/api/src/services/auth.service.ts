@@ -1,7 +1,11 @@
 // Authentication Service
+import crypto from 'node:crypto';
+
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import crypto from 'node:crypto';
+import type { Locale } from '@scrumooth/shared';
+
+import type { User, RefreshToken } from '../generated/prisma/client.js';
 import prisma from '../utils/prisma.js';
 import config from '../config/index.js';
 import {
@@ -21,18 +25,17 @@ import { generateUUIDv7 } from '../utils/uuid.js';
 import { logger } from '../utils/logger.js';
 import { getRequestLocale } from '../utils/requestContext.js';
 import { t as requestT } from '../i18n/requestT.js';
-import { NotificationService } from './notification.service.js';
+import type { DeletionEligibilityResult, ScheduledDeletion } from '../types/user.types.js';
 
-const notificationService = new NotificationService();
+import { NotificationService } from './notification.service.js';
 import { emailService } from './email/index.js';
 import {
   PasswordResetTemplate,
   PasswordChangeTemplate,
   WelcomeEmailTemplate,
 } from './email/templates/index.js';
-import type { User, RefreshToken } from '../generated/prisma/client.js';
-import type { DeletionEligibilityResult, ScheduledDeletion } from '../types/user.types.js';
-import type { Locale } from '@scrumooth/shared';
+
+const notificationService = new NotificationService();
 
 interface TokenPayload {
   sub: string;
@@ -241,7 +244,7 @@ class AuthService {
 
   async refreshAccessToken(
     refreshToken: string,
-    sessionInfo?: SessionInfo
+    sessionInfo?: SessionInfo,
   ): Promise<{
     accessToken: string;
     refreshToken: string;
@@ -501,7 +504,7 @@ class AuthService {
     if (!eligibility.canDelete) {
       throw new AccountDeletionBlockedError(
         eligibility.blockedTeams,
-        'Please schedule deletion with a grace period, or use force-delete after the grace period.'
+        'Please schedule deletion with a grace period, or use force-delete after the grace period.',
       );
     }
 
@@ -575,7 +578,7 @@ class AuthService {
   async scheduleDeletion(userId: string, confirmation: string): Promise<ScheduledDeletion> {
     if (confirmation !== config.deletion.scheduleConfirmationPhrase) {
       throw new BadRequestError(
-        `Confirmation must be exactly "${config.deletion.scheduleConfirmationPhrase}"`
+        `Confirmation must be exactly "${config.deletion.scheduleConfirmationPhrase}"`,
       );
     }
 
@@ -648,13 +651,13 @@ class AuthService {
         return this.deleteAccount(userId, confirmation);
       }
       throw new BadRequestError(
-        'You must first schedule deletion and wait for the grace period to expire'
+        'You must first schedule deletion and wait for the grace period to expire',
       );
     }
 
     if (new Date() < scheduled.scheduledDeletionAt) {
       const daysRemaining = Math.ceil(
-        (scheduled.scheduledDeletionAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24)
+        (scheduled.scheduledDeletionAt.getTime() - Date.now()) / (1000 * 60 * 60 * 24),
       );
       throw new BadRequestError(`Grace period has not elapsed. ${daysRemaining} day(s) remaining.`);
     }
@@ -672,7 +675,7 @@ class AuthService {
   private async notifyTeamMembersOfDeletion(
     userId: string,
     blockedTeamIds: string[],
-    scheduledDeletionAt: Date
+    scheduledDeletionAt: Date,
   ): Promise<void> {
     for (const teamId of blockedTeamIds) {
       const members = await prisma.teamMember.findMany({
@@ -688,7 +691,7 @@ class AuthService {
           messageKey: 'accountDeletionScheduledMessage',
           messageParams: {
             deletionDate: new Intl.DateTimeFormat('en', { dateStyle: 'long' }).format(
-              scheduledDeletionAt
+              scheduledDeletionAt,
             ),
           },
           createdBy: userId,
@@ -699,7 +702,7 @@ class AuthService {
 
   private async notifyTeamMembersOfCancellation(
     userId: string,
-    blockedTeamIds: string[]
+    blockedTeamIds: string[],
   ): Promise<void> {
     for (const teamId of blockedTeamIds) {
       const members = await prisma.teamMember.findMany({
@@ -741,7 +744,7 @@ class AuthService {
     const canForceDelete = now >= scheduled.scheduledDeletionAt;
     const daysRemaining = Math.max(
       0,
-      Math.ceil((scheduled.scheduledDeletionAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
+      Math.ceil((scheduled.scheduledDeletionAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)),
     );
 
     return {
@@ -758,7 +761,7 @@ class AuthService {
 
   async updateProfile(
     userId: string,
-    data: { firstName: string; lastName: string; locale?: string }
+    data: { firstName: string; lastName: string; locale?: string },
   ): Promise<Omit<User, 'password'>> {
     const updateData: Record<string, unknown> = {
       firstName: data.firstName,
@@ -784,7 +787,7 @@ class AuthService {
     userId: string,
     currentPassword: string,
     newPassword: string,
-    sessionInfo?: SessionInfo
+    sessionInfo?: SessionInfo,
   ): Promise<void> {
     const user = await prisma.user.findUnique({
       where: { id: userId },
@@ -826,7 +829,7 @@ class AuthService {
         firstName: user.firstName,
         email: user.email,
         changedAt: new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' }).format(
-          new Date()
+          new Date(),
         ),
         ipAddress: sessionInfo?.ipAddress,
         userAgent: sessionInfo?.userAgent,
@@ -871,7 +874,7 @@ class AuthService {
    */
   async requestPasswordReset(
     email: string,
-    sessionInfo?: SessionInfo
+    sessionInfo?: SessionInfo,
   ): Promise<{ message: string }> {
     const normalizedEmail = email.toLowerCase();
 
@@ -1018,7 +1021,7 @@ class AuthService {
   async resetPassword(
     token: string,
     newPassword: string,
-    sessionInfo?: SessionInfo
+    sessionInfo?: SessionInfo,
   ): Promise<{ message: string }> {
     // Validate the token
     const validation = await this.validateResetToken(token);
@@ -1092,7 +1095,7 @@ class AuthService {
         firstName: user.firstName,
         email: user.email,
         changedAt: new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' }).format(
-          new Date()
+          new Date(),
         ),
         ipAddress: sessionInfo?.ipAddress,
         userAgent: sessionInfo?.userAgent,
@@ -1242,7 +1245,7 @@ class AuthService {
   private async generateTokens(
     userId: string,
     email: string,
-    sessionInfo?: SessionInfo
+    sessionInfo?: SessionInfo,
   ): Promise<{ accessToken: string; refreshToken: string }> {
     const accessToken = jwt.sign({ sub: userId, email }, config.jwt.secret, {
       expiresIn: config.jwt.expiresIn,
@@ -1369,7 +1372,7 @@ class AuthService {
     try {
       return crypto.timingSafeEqual(
         Buffer.from(computedHash, 'hex'),
-        Buffer.from(hashedToken, 'hex')
+        Buffer.from(hashedToken, 'hex'),
       );
     } catch {
       return false;
@@ -1382,12 +1385,12 @@ class AuthService {
 
   private sanitizeUser<T extends { password?: string | null }>(user: T): Omit<T, 'password'> {
     const { password: _password, ...userWithoutPassword } = user;
-    return userWithoutPassword as Omit<T, 'password'>;
+    return userWithoutPassword;
   }
 
   private async sendWelcomeEmail(
     user: { id: string; email: string; firstName: string; locale: string },
-    _sessionInfo?: SessionInfo
+    _sessionInfo?: SessionInfo,
   ): Promise<void> {
     try {
       const template = new WelcomeEmailTemplate();

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { defineConfig } from 'eslint/config';
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -17,9 +19,18 @@ import noLiteralJsxString from './scripts/utility/eslint-plugin-no-literal-jsx-s
 // with an internal resolver error instead of reporting anything useful.
 const importResolverSettings = {
   'import-x/resolver-next': [createNodeResolver()],
+  'import-x/parsers': {
+    '@typescript-eslint/parser': ['.ts', '.tsx'],
+  },
 };
 
-export default tseslint.config(
+// Explicit React version for eslint-plugin-react instead of runtime detection.
+const webPackageJson = JSON.parse(
+  readFileSync(new URL('./apps/web/package.json', import.meta.url), 'utf8'),
+);
+const reactVersion = webPackageJson.dependencies.react.replace(/^[^\d]*/, '');
+
+export default defineConfig(
   {
     linterOptions: {
       reportUnusedDisableDirectives: 'warn',
@@ -45,12 +56,17 @@ export default tseslint.config(
   // Base TypeScript rules for all TS files (without type checking)
   {
     files: ['**/*.ts', '**/*.tsx'],
+    plugins: {
+      'import-x': importX,
+      unicorn,
+    },
     languageOptions: {
       ecmaVersion: 'latest',
       globals: {
         ...globals.es2024,
       },
     },
+    settings: importResolverSettings,
     rules: {
       '@typescript-eslint/no-unused-vars': [
         'error',
@@ -75,7 +91,6 @@ export default tseslint.config(
       'prefer-const': 'error',
       'prefer-arrow-callback': ['warn', { allowNamedFunctions: false }],
       eqeqeq: ['error', 'always', { null: 'ignore' }],
-      curly: ['error', 'all'],
       'no-throw-literal': 'error',
       'prefer-promise-reject-errors': 'error',
       'no-duplicate-imports': 'off', // Handled by import-x/no-duplicates
@@ -84,6 +99,13 @@ export default tseslint.config(
       'no-unassigned-vars': 'off',
       'no-useless-assignment': 'warn',
       'preserve-caught-error': 'error',
+      'import-x/no-duplicates': 'warn',
+      'import-x/no-self-import': 'error',
+      'import-x/order': ['warn', { 'newlines-between': 'always' }],
+      'unicorn/prefer-node-protocol': 'error',
+      'unicorn/consistent-template-literal-escape': 'error',
+      'unicorn/no-useless-iterator-to-array': 'error',
+      'unicorn/switch-case-break-position': 'error',
     },
   },
   // Type-aware rules for source files only (excludes tests and config files)
@@ -95,22 +117,24 @@ export default tseslint.config(
       'packages/*/src/**/*.tsx',
     ],
     ignores: ['**/*.test.ts', '**/*.test.tsx', '**/__tests__/**', '**/setupTests.ts'],
-    plugins: {
-      'import-x': importX,
-    },
     languageOptions: {
       parserOptions: {
-        project: true,
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
-    settings: {
-      ...importResolverSettings,
-      'import-x/parsers': {
-        '@typescript-eslint/parser': ['.ts', '.tsx'],
-      },
-    },
     rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_',
+        },
+      ],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-non-null-assertion': 'warn',
       '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: true }],
       '@typescript-eslint/await-thenable': 'error',
       '@typescript-eslint/no-misused-promises': [
@@ -126,7 +150,6 @@ export default tseslint.config(
       '@typescript-eslint/prefer-nullish-coalescing': 'warn',
       '@typescript-eslint/prefer-optional-chain': 'warn',
       'import-x/no-cycle': 'error',
-      'import-x/no-self-import': 'error',
       'import-x/no-duplicates': 'error',
       'import-x/no-relative-packages': [
         'error',
@@ -150,27 +173,36 @@ export default tseslint.config(
     },
     rules: {
       '@typescript-eslint/no-require-imports': 'off',
-      '@typescript-eslint/no-unused-vars': 'off',
+    },
+  },
+  // CLI/build scripts, early-bootstrap logging and the test email provider
+  // intentionally write directly to the console.
+  {
+    files: [
+      'scripts/**/*.{js,mjs,ts}',
+      'apps/*/scripts/**/*.{js,mjs,ts}',
+      'apps/api/src/services/email/providers/TestProvider.ts',
+      'apps/api/src/config/index.ts',
+    ],
+    rules: {
+      'no-console': 'off',
+    },
+  },
+  {
+    files: ['**/*.config.{ts,js,mjs,cjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
     },
   },
   {
     files: ['apps/api/**/*.ts'],
-    plugins: {
-      unicorn,
-    },
     languageOptions: {
       globals: {
         ...globals.node,
         NodeJS: 'readonly',
       },
-    },
-    rules: {
-      'no-console': 'off',
-      'unicorn/prefer-node-protocol': 'error',
-      // New rules from v64.0.0
-      'unicorn/consistent-template-literal-escape': 'error',
-      'unicorn/no-useless-iterator-to-array': 'error',
-      'unicorn/switch-case-break-position': 'error',
     },
   },
   {
@@ -192,7 +224,6 @@ export default tseslint.config(
       react,
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
-      'import-x': importX,
       'icon-rules': iconRules,
       'i18n-security': i18nSecurity,
       'no-literal-jsx-string': noLiteralJsxString,
@@ -201,33 +232,24 @@ export default tseslint.config(
       globals: {
         ...globals.browser,
       },
-      parserOptions: {
-        project: true,
-        tsconfigRootDir: import.meta.dirname,
-      },
     },
     settings: {
       ...importResolverSettings,
       react: {
-        version: 'detect',
-      },
-      'import-x/parsers': {
-        '@typescript-eslint/parser': ['.ts', '.tsx'],
+        version: reactVersion,
       },
     },
     rules: {
-      'react/react-in-jsx-scope': 'off',
+      ...react.configs.flat.recommended.rules,
+      ...react.configs.flat['jsx-runtime'].rules,
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'react/prop-types': 'off',
-      'react/jsx-uses-react': 'off',
-      'react/jsx-uses-vars': 'error',
       'react/jsx-no-target-blank': 'error',
       'react/jsx-curly-brace-presence': ['warn', { props: 'never', children: 'never' }],
       'react/self-closing-comp': 'warn',
       'react/jsx-boolean-value': ['warn', 'never'],
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      'import-x/order': ['warn', { 'newlines-between': 'always' }],
       // Relax no-floating-promises for frontend store files (intentional fire-and-forget)
       '@typescript-eslint/no-floating-promises': ['warn', { ignoreVoid: true }],
       // Icon system rules - enforce shared icon usage
@@ -300,7 +322,8 @@ export default tseslint.config(
     files: ['**/*.test.ts', '**/*.test.tsx', '**/__tests__/**/*'],
     languageOptions: {
       globals: {
-        ...globals.jest,
+        ...globals.vitest,
+        ...globals.browser,
         ...globals.node,
       },
     },
@@ -309,8 +332,11 @@ export default tseslint.config(
       '@typescript-eslint/no-non-null-assertion': 'off',
       '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/await-thenable': 'off',
+      // Tests scatter imports around hoisted vi.mock calls, which the import
+      // order rule cannot fix or model reliably.
+      'import-x/order': 'off',
       'no-console': 'off',
     },
   },
-  eslintConfigPrettier
+  eslintConfigPrettier,
 );

@@ -40,7 +40,7 @@ const REFUSAL_FOR_ENTITY: Record<SmNotesEntityType, string> = {
 export function notesFor(entityType: SmNotesEntityType, entityId: string): SmNotesRevision[] {
   return database()
     .smNotesRevisions.filter(
-      (revision) => revision.entityType === entityType && revision.entityId === entityId
+      (revision) => revision.entityType === entityType && revision.entityId === entityId,
     )
     .sort((left, right) => left.revision - right.revision);
 }
@@ -48,7 +48,7 @@ export function notesFor(entityType: SmNotesEntityType, entityId: string): SmNot
 /** Where an event's notes live on the event itself, and how to write them back. */
 function currentNotesOf(
   entityType: SmNotesEntityType,
-  entityId: string
+  entityId: string,
 ): { read: () => string | null | undefined; write: (notes: string) => void } | null {
   const db = database();
 
@@ -104,7 +104,7 @@ export function saveNotes(
   entityId: string,
   teamId: string,
   userId: string,
-  smNotes: string
+  smNotes: string,
 ): Promise<Response> {
   if (roleOf(userId, teamId) !== 'SCRUM_MASTER') {
     return gate(GATE_FOR_ENTITY[entityType], REFUSAL_FOR_ENTITY[entityType]);

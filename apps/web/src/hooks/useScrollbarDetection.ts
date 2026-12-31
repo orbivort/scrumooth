@@ -7,7 +7,7 @@ import { useState, useEffect, type RefObject } from 'react';
  */
 export function useScrollbarDetection(
   ref: RefObject<HTMLElement | null>,
-  enabled: boolean
+  enabled: boolean,
 ): boolean {
   const [hasScrollbar, setHasScrollbar] = useState(false);
 

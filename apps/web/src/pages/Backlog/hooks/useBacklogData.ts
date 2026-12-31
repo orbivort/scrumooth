@@ -24,7 +24,7 @@ export interface UseBacklogDataReturn {
 
 export const useBacklogData = (
   teamId: string | undefined,
-  filters: FilterState
+  filters: FilterState,
 ): UseBacklogDataReturn => {
   const {
     data: infiniteData,
@@ -93,7 +93,7 @@ export const useBacklogData = (
         (item) =>
           item.title.toLowerCase().includes(searchLower) ||
           (item.description?.toLowerCase().includes(searchLower) ?? false) ||
-          item.labels.some((l) => l.toLowerCase().includes(searchLower))
+          item.labels.some((l) => l.toLowerCase().includes(searchLower)),
       );
     }
 

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { screen, act, fireEvent, renderWithProviders } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, act, fireEvent, renderWithProviders } from '../../test-utils';
 import { mockStore } from '../../__mocks__/mockData';
 
 import { ChangePasswordModal } from './ChangePasswordModal';
@@ -44,7 +45,7 @@ vi.mock('./ChangePasswordModal.module.css', () => ({
     {},
     {
       get: (target, prop) => prop,
-    }
+    },
   ),
 }));
 
@@ -160,7 +161,7 @@ const setup = (options: SetupOptions = {}) => {
   });
 
   const utils = renderWithProviders(
-    <ChangePasswordModal isOpen={isOpen} onClose={onClose} onDirtyChange={onDirtyChange} />
+    <ChangePasswordModal isOpen={isOpen} onClose={onClose} onDirtyChange={onDirtyChange} />,
   );
 
   return {
@@ -385,8 +386,8 @@ describe('ChangePasswordModal', () => {
 
       expect(
         screen.getByText(
-          (content) => content === 'Weak' || content === 'Medium' || content === 'Strong'
-        )
+          (content) => content === 'Weak' || content === 'Medium' || content === 'Strong',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -805,7 +806,7 @@ describe('ChangePasswordModal', () => {
 
       expect(getCurrentPasswordInput()).toHaveAttribute(
         'placeholder',
-        'Enter your current password'
+        'Enter your current password',
       );
     });
 

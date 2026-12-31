@@ -1,5 +1,7 @@
-import { renderHook, waitFor, act, initTestI18n, AllProviders } from '../test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+
+import { renderHook, waitFor, act, initTestI18n, AllProviders } from '../test-utils';
+import { notificationApi } from '../services/notificationApi';
 
 import {
   useNotifications,
@@ -9,7 +11,6 @@ import {
   useMarkAllAsRead,
   useDeleteNotification,
 } from './useNotifications';
-import { notificationApi } from '../services/notificationApi';
 
 vi.mock('../services/notificationApi', () => ({
   notificationApi: {

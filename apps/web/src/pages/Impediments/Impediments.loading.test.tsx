@@ -10,6 +10,8 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+import React from 'react';
+
 import {
   screen,
   waitFor,
@@ -19,12 +21,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import React from 'react';
-
-import { Impediments } from './Impediments';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
 import { SprintStatus, ImpedimentStatus } from '../../types';
+
+import { Impediments } from './Impediments';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -202,7 +203,7 @@ describe('Impediments - Loading State Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.queryByRole('status', { name: i18nT('impediments:title') })
+          screen.queryByRole('status', { name: i18nT('impediments:title') }),
         ).not.toBeInTheDocument();
       });
 
@@ -216,7 +217,7 @@ describe('Impediments - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getImpediments.mockResolvedValue({ success: true, data: [] });
 
@@ -230,7 +231,7 @@ describe('Impediments - Loading State Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.queryByRole('status', { name: i18nT('impediments:title') })
+          screen.queryByRole('status', { name: i18nT('impediments:title') }),
         ).not.toBeInTheDocument();
       });
     });
@@ -252,7 +253,7 @@ describe('Impediments - Loading State Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.queryByRole('status', { name: i18nT('impediments:title') })
+          screen.queryByRole('status', { name: i18nT('impediments:title') }),
         ).not.toBeInTheDocument();
       });
 
@@ -269,7 +270,7 @@ describe('Impediments - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             _resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getImpediments.mockImplementation(() => new Promise(() => {}));
 
@@ -302,13 +303,13 @@ describe('Impediments - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getImpediments.mockImplementation(
         () =>
           new Promise((resolve) => {
             resolveImpediments = resolve;
-          })
+          }),
       );
 
       renderWithProviders(<Impediments />);
@@ -329,7 +330,7 @@ describe('Impediments - Loading State Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.queryByRole('status', { name: i18nT('impediments:title') })
+          screen.queryByRole('status', { name: i18nT('impediments:title') }),
         ).not.toBeInTheDocument();
       });
 
@@ -385,7 +386,7 @@ describe('Impediments - Loading State Tests', () => {
       unmount();
 
       expect(
-        screen.queryByRole('status', { name: i18nT('impediments:title') })
+        screen.queryByRole('status', { name: i18nT('impediments:title') }),
       ).not.toBeInTheDocument();
     });
 
@@ -397,7 +398,7 @@ describe('Impediments - Loading State Tests', () => {
         () =>
           new Promise((resolve) => {
             resolveSprint = resolve;
-          })
+          }),
       );
       mockApiService.getImpediments.mockImplementation(() => new Promise(() => {}));
 
@@ -411,7 +412,7 @@ describe('Impediments - Loading State Tests', () => {
       });
 
       expect(
-        screen.queryByRole('status', { name: i18nT('impediments:title') })
+        screen.queryByRole('status', { name: i18nT('impediments:title') }),
       ).not.toBeInTheDocument();
 
       vi.useRealTimers();
@@ -433,7 +434,7 @@ describe('Impediments - Loading State Tests', () => {
           () =>
             new Promise((resolve) => {
               _resolveCreate = resolve;
-            })
+            }),
         );
 
         renderWithProviders(<Impediments />);
@@ -479,7 +480,7 @@ describe('Impediments - Loading State Tests', () => {
           () =>
             new Promise((resolve) => {
               _resolveCreate = resolve;
-            })
+            }),
         );
 
         renderWithProviders(<Impediments />);
@@ -694,7 +695,7 @@ describe('Impediments - Loading State Tests', () => {
           () =>
             new Promise((resolve) => {
               _resolveDelete = resolve;
-            })
+            }),
         );
 
         renderWithProviders(<Impediments />);
@@ -737,7 +738,7 @@ describe('Impediments - Loading State Tests', () => {
           () =>
             new Promise((resolve) => {
               _resolveDelete = resolve;
-            })
+            }),
         );
 
         renderWithProviders(<Impediments />);
@@ -824,7 +825,7 @@ describe('Impediments - Loading State Tests', () => {
           () =>
             new Promise((resolve) => {
               _resolveDelete = resolve;
-            })
+            }),
         );
 
         renderWithProviders(<Impediments />);
@@ -869,7 +870,7 @@ describe('Impediments - Loading State Tests', () => {
           () =>
             new Promise((resolve) => {
               _resolveUpdate = resolve;
-            })
+            }),
         );
 
         renderWithProviders(<Impediments />);
@@ -893,7 +894,7 @@ describe('Impediments - Loading State Tests', () => {
 
         await waitFor(() => {
           const resolutionInput = screen.queryByPlaceholderText(
-            /Describe how this impediment was resolved/i
+            /Describe how this impediment was resolved/i,
           );
           if (resolutionInput) {
             fireEvent.change(resolutionInput, {
@@ -921,7 +922,7 @@ describe('Impediments - Loading State Tests', () => {
           () =>
             new Promise((resolve) => {
               _resolveUpdate = resolve;
-            })
+            }),
         );
 
         renderWithProviders(<Impediments />);
@@ -945,7 +946,7 @@ describe('Impediments - Loading State Tests', () => {
 
         await waitFor(() => {
           const resolutionInput = screen.queryByPlaceholderText(
-            /Describe how this impediment was resolved/i
+            /Describe how this impediment was resolved/i,
           );
           if (resolutionInput) {
             fireEvent.change(resolutionInput, {
@@ -980,7 +981,7 @@ describe('Impediments - Loading State Tests', () => {
 
       expect(screen.getByText('No Team Selected')).toBeInTheDocument();
       expect(
-        screen.queryByRole('status', { name: i18nT('impediments:title') })
+        screen.queryByRole('status', { name: i18nT('impediments:title') }),
       ).not.toBeInTheDocument();
     });
 
@@ -995,7 +996,7 @@ describe('Impediments - Loading State Tests', () => {
       renderWithProviders(<Impediments />);
 
       expect(
-        screen.queryByRole('status', { name: i18nT('impediments:title') })
+        screen.queryByRole('status', { name: i18nT('impediments:title') }),
       ).not.toBeInTheDocument();
     });
   });
@@ -1012,7 +1013,7 @@ describe('Impediments - Loading State Tests', () => {
       });
 
       expect(
-        screen.queryByRole('status', { name: i18nT('impediments:title') })
+        screen.queryByRole('status', { name: i18nT('impediments:title') }),
       ).not.toBeInTheDocument();
     });
 
@@ -1024,7 +1025,7 @@ describe('Impediments - Loading State Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.queryByRole('status', { name: i18nT('impediments:title') })
+          screen.queryByRole('status', { name: i18nT('impediments:title') }),
         ).not.toBeInTheDocument();
       });
     });

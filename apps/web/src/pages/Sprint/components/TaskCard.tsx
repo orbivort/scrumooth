@@ -151,7 +151,7 @@ export const TaskCard = React.memo<TaskCardProps>(
 
         return { valid: true };
       },
-      [wipLimits, tasksByStatus, task.status, t]
+      [wipLimits, tasksByStatus, task.status, t],
     );
 
     // Get next/previous status
@@ -201,7 +201,7 @@ export const TaskCard = React.memo<TaskCardProps>(
         });
         announce(message, 'polite');
       },
-      [tasksByStatus, wipLimits, announce, t]
+      [tasksByStatus, wipLimits, announce, t],
     );
 
     // Announce drop
@@ -213,7 +213,7 @@ export const TaskCard = React.memo<TaskCardProps>(
         });
         announce(message, 'assertive');
       },
-      [task.title, announce, t]
+      [task.title, announce, t],
     );
 
     // Announce cancel
@@ -229,7 +229,7 @@ export const TaskCard = React.memo<TaskCardProps>(
       (message: string) => {
         announce(message, 'assertive');
       },
-      [announce]
+      [announce],
     );
 
     // Handle grab mode (only when onMoveStatus is provided)
@@ -274,7 +274,7 @@ export const TaskCard = React.memo<TaskCardProps>(
         announceTargetStatus,
         announceWIPError,
         t,
-      ]
+      ],
     );
 
     // Handle drop
@@ -421,7 +421,7 @@ export const TaskCard = React.memo<TaskCardProps>(
         announceWIPError,
         canMutate,
         t,
-      ]
+      ],
     );
 
     // Focus management for grab mode
@@ -580,7 +580,7 @@ export const TaskCard = React.memo<TaskCardProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 TaskCard.displayName = 'TaskCard';

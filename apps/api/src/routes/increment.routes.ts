@@ -1,11 +1,16 @@
 import { Router, type Router as RouterType } from 'express';
+import { GATE_CODES } from '@scrumooth/shared';
+import { z } from 'zod';
+
 import * as incrementController from '../controllers/increment.controller.js';
 import * as incrementIntegrationController from '../controllers/incrementIntegration.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';
 import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { GATE_CODES } from '@scrumooth/shared';
-import { z } from 'zod';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -76,14 +81,14 @@ router.get(
   '/',
   validateQuery(teamQuerySchema),
   requireIncrementTeamContext,
-  incrementController.getIncrements
+  incrementController.getIncrements,
 );
 
 router.get(
   '/metrics',
   validateQuery(z.object({ teamId: z.string().uuid('Invalid team ID') })),
   requireIncrementTeamContext,
-  incrementController.getIncrementMetrics
+  incrementController.getIncrementMetrics,
 );
 
 /**
@@ -94,7 +99,7 @@ router.post(
   '/reconcile',
   validateBody(reconcileIncrementSchema),
   requireIncrementTeamContext,
-  incrementController.reconcileSprintIncrement
+  incrementController.reconcileSprintIncrement,
 );
 
 router.get('/:id', validateParams(incrementIdSchema), incrementController.getIncrementById);
@@ -103,21 +108,21 @@ router.post(
   '/',
   validateBody(createIncrementSchema),
   requireIncrementTeamContext,
-  incrementController.createIncrement
+  incrementController.createIncrement,
 );
 
 router.put(
   '/:id',
   validateParams(incrementIdSchema),
   validateBody(updateIncrementSchema),
-  incrementController.updateIncrement
+  incrementController.updateIncrement,
 );
 
 router.post(
   '/:id/deliver',
   validateParams(incrementIdSchema),
   validateBody(deliverIncrementSchema),
-  incrementController.deliverIncrement
+  incrementController.deliverIncrement,
 );
 
 /**
@@ -128,7 +133,7 @@ router.post(
   '/:id/verify-usability',
   validateParams(incrementIdSchema),
   validateBody(attestUsabilitySchema),
-  incrementController.attestUsability
+  incrementController.attestUsability,
 );
 
 // --- Increment integration verification ---
@@ -142,25 +147,25 @@ router.post(
   '/:id/integration-tests',
   validateParams(incrementIdSchema),
   validateBody(createIntegrationTestSchema),
-  incrementIntegrationController.createIntegrationTest
+  incrementIntegrationController.createIntegrationTest,
 );
 
 router.get(
   '/:id/integration-tests',
   validateParams(incrementIdSchema),
-  incrementIntegrationController.getIntegrationTests
+  incrementIntegrationController.getIntegrationTests,
 );
 
 router.post(
   '/:id/verify-integration',
   validateParams(incrementIdSchema),
-  incrementIntegrationController.verifyIntegration
+  incrementIntegrationController.verifyIntegration,
 );
 
 router.get(
   '/:id/chain',
   validateParams(incrementIdSchema),
-  incrementIntegrationController.getIncrementChain
+  incrementIntegrationController.getIncrementChain,
 );
 
 export default router;

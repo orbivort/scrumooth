@@ -77,7 +77,7 @@ export const VelocityChart: React.FC<VelocityChartProps> = ({ data }) => {
         },
       ],
     }),
-    [points, t]
+    [points, t],
   );
 
   const chartOptions = useMemo<ChartOptions<'bar'>>(
@@ -127,7 +127,7 @@ export const VelocityChart: React.FC<VelocityChartProps> = ({ data }) => {
         },
       },
     }),
-    [t, points]
+    [t, points],
   );
 
   const pointsLabel = (value: number | null): string =>
@@ -153,7 +153,7 @@ export const VelocityChart: React.FC<VelocityChartProps> = ({ data }) => {
               <span className={styles['legend-swatch']} aria-hidden="true" />
               {t(`provenance.${provenance}`)}
             </li>
-          )
+          ),
         )}
       </ul>
 

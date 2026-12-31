@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
+
 import { screen, waitFor, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useTeamStore, useAuthStore } from '../../store';
+
 import DailyScrum from './DailyScrum';
 
 // ---------------------------------------------------------------------------
@@ -124,7 +126,7 @@ const savedRecord = {
 function renderPage(
   authRole: string,
   currentUserId: string,
-  opts?: { participationStatus?: string; nonParticipants?: string[]; record?: unknown }
+  opts?: { participationStatus?: string; nonParticipants?: string[]; record?: unknown },
 ) {
   const participationStatus = opts?.participationStatus ?? 'joined';
   const nonParticipants = opts?.nonParticipants ?? [];
@@ -199,7 +201,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       expect(screen.getByText('Daily Scrum focus')).toBeInTheDocument();
       // focusModes.descriptions.goal renders as the description body.
       expect(
-        screen.getByText('The team inspected and adapted progress toward the Sprint Goal.')
+        screen.getByText('The team inspected and adapted progress toward the Sprint Goal.'),
       ).toBeInTheDocument();
     });
 
@@ -217,7 +219,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       });
       // The selected focus mode still shows its description while editing.
       expect(
-        screen.getByText('The team inspected and adapted progress toward the Sprint Goal.')
+        screen.getByText('The team inspected and adapted progress toward the Sprint Goal.'),
       ).toBeInTheDocument();
     });
   });
@@ -250,7 +252,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       fireEvent.click(screen.getByText('Edit Daily Scrum'));
 
       const planField = (await waitFor(() =>
-        screen.getByDisplayValue('Finish the email integration')
+        screen.getByDisplayValue('Finish the email integration'),
       )) as HTMLTextAreaElement;
       const newPlan = 'Finish the email integration and deploy to staging';
       fireEvent.change(planField, { target: { value: newPlan } });
@@ -267,7 +269,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       // updateDailyScrum(id, scrum) — id is the record id, payload carries the plan.
       expect(mockUpdateDailyScrum).toHaveBeenCalledWith(
         savedRecord.id,
-        expect.objectContaining({ planForNextDay: newPlan })
+        expect.objectContaining({ planForNextDay: newPlan }),
       );
       expect(await screen.findByText('Daily Scrum saved successfully!')).toBeInTheDocument();
     });
@@ -279,7 +281,7 @@ describe('DailyScrum (new implementation coverage)', () => {
 
       // Form auto-opens for a developer today (no saved record yet).
       const planField = (await waitFor(() =>
-        screen.getByPlaceholderText(/what will the team work on next/i)
+        screen.getByPlaceholderText(/what will the team work on next/i),
       )) as HTMLTextAreaElement;
       fireEvent.change(planField, { target: { value: 'Implement feature toggle' } });
       fireEvent.click(screen.getByLabelText('No adaptation needed today'));
@@ -295,7 +297,7 @@ describe('DailyScrum (new implementation coverage)', () => {
         expect.objectContaining({
           planForNextDay: 'Implement feature toggle',
           scrumDate: today,
-        })
+        }),
       );
       expect(await screen.findByText('Daily Scrum saved successfully!')).toBeInTheDocument();
     });
@@ -312,7 +314,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       // No API call because canSubmitScrum requires a non-empty plan.
       expect(mockCreateDailyScrum).not.toHaveBeenCalled();
       expect(
-        screen.getByText('Add an actionable plan for the next day to save the Daily Scrum.')
+        screen.getByText('Add an actionable plan for the next day to save the Daily Scrum.'),
       ).toBeInTheDocument();
     });
   });
@@ -329,7 +331,7 @@ describe('DailyScrum (new implementation coverage)', () => {
         expect(screen.getByText(/Not Yet Joined/i)).toBeInTheDocument();
       });
       expect(
-        screen.getByRole('button', { name: /send team-wide daily scrum signal/i })
+        screen.getByRole('button', { name: /send team-wide daily scrum signal/i }),
       ).toBeInTheDocument();
     });
 
@@ -341,7 +343,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       });
 
       const signalButton = await waitFor(() =>
-        screen.getByRole('button', { name: /send team-wide daily scrum signal/i })
+        screen.getByRole('button', { name: /send team-wide daily scrum signal/i }),
       );
 
       fireEvent.click(signalButton);
@@ -391,7 +393,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       fireEvent.click(screen.getByText('Create impediment'));
 
       const submitButton = await waitFor(() =>
-        screen.getByRole('button', { name: 'Create Impediment' })
+        screen.getByRole('button', { name: 'Create Impediment' }),
       );
       expect(submitButton).toBeDisabled();
     });
@@ -406,10 +408,10 @@ describe('DailyScrum (new implementation coverage)', () => {
       fireEvent.click(screen.getByText('Create impediment'));
 
       const titleInput = (await waitFor(() =>
-        screen.getByPlaceholderText(/brief title for the impediment/i)
+        screen.getByPlaceholderText(/brief title for the impediment/i),
       )) as HTMLInputElement;
       const descInput = screen.getByPlaceholderText(
-        /detailed description of the impediment/i
+        /detailed description of the impediment/i,
       ) as HTMLTextAreaElement;
       fireEvent.change(titleInput, { target: { value: 'ab' } });
       fireEvent.change(descInput, { target: { value: 'The pipeline keeps failing' } });
@@ -432,10 +434,10 @@ describe('DailyScrum (new implementation coverage)', () => {
       fireEvent.click(screen.getByText('Create impediment'));
 
       const titleInput = (await waitFor(() =>
-        screen.getByPlaceholderText(/brief title for the impediment/i)
+        screen.getByPlaceholderText(/brief title for the impediment/i),
       )) as HTMLInputElement;
       const descInput = screen.getByPlaceholderText(
-        /detailed description of the impediment/i
+        /detailed description of the impediment/i,
       ) as HTMLTextAreaElement;
       fireEvent.change(titleInput, { target: { value: 'Blocked by CI' } });
       fireEvent.change(descInput, { target: { value: 'short' } });
@@ -458,10 +460,10 @@ describe('DailyScrum (new implementation coverage)', () => {
       fireEvent.click(screen.getByText('Create impediment'));
 
       const titleInput = (await waitFor(() =>
-        screen.getByPlaceholderText(/brief title for the impediment/i)
+        screen.getByPlaceholderText(/brief title for the impediment/i),
       )) as HTMLInputElement;
       const descInput = screen.getByPlaceholderText(
-        /detailed description of the impediment/i
+        /detailed description of the impediment/i,
       ) as HTMLTextAreaElement;
       fireEvent.change(titleInput, { target: { value: 'Blocked by flaky CI' } });
       fireEvent.change(descInput, {
@@ -479,7 +481,7 @@ describe('DailyScrum (new implementation coverage)', () => {
         expect.objectContaining({
           title: 'Blocked by flaky CI',
           description: 'The integration pipeline fails intermittently',
-        })
+        }),
       );
       expect(await screen.findByText('Impediment created successfully!')).toBeInTheDocument();
     });
@@ -491,7 +493,7 @@ describe('DailyScrum (new implementation coverage)', () => {
       mockCreateDailyScrum.mockRejectedValue(new Error('Network error'));
 
       const planField = (await waitFor(() =>
-        screen.getByPlaceholderText(/what will the team work on next/i)
+        screen.getByPlaceholderText(/what will the team work on next/i),
       )) as HTMLTextAreaElement;
       fireEvent.change(planField, { target: { value: 'Implement feature toggle' } });
       fireEvent.click(screen.getByLabelText('No adaptation needed today'));
@@ -511,7 +513,7 @@ describe('DailyScrum (new implementation coverage)', () => {
         .mockResolvedValueOnce({ data: savedRecord });
 
       const planField = (await waitFor(() =>
-        screen.getByPlaceholderText(/what will the team work on next/i)
+        screen.getByPlaceholderText(/what will the team work on next/i),
       )) as HTMLTextAreaElement;
       fireEvent.change(planField, { target: { value: 'Implement feature toggle' } });
       fireEvent.click(screen.getByLabelText('No adaptation needed today'));

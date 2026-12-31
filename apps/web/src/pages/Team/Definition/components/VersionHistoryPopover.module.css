@@ -187,7 +187,7 @@
 }
 
 .entry-date {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--color-text-tertiary);
   font-size: var(--font-size-xs);
 }

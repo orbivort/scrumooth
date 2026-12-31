@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, waitFor, act } from '@testing-library/react';
 
-import { useDefinitionOfReadyDone } from './useDefinitionOfReadyDone';
 import { definitionService } from '../../../services';
+
+import { useDefinitionOfReadyDone } from './useDefinitionOfReadyDone';
 
 vi.mock('../../../services', () => ({
   definitionService: {
@@ -363,7 +364,7 @@ describe('useDefinitionOfReadyDone', () => {
         () =>
           new Promise((resolve) => {
             resolveDoR = resolve;
-          })
+          }),
       );
       vi.mocked(definitionService.getDefinitionOfDone).mockResolvedValue({
         success: true,
@@ -414,7 +415,7 @@ describe('useDefinitionOfReadyDone', () => {
         () =>
           new Promise((resolve) => {
             resolveDoD = resolve;
-          })
+          }),
       );
 
       const { result } = renderHook(() => useDefinitionOfReadyDone('team-1'));
@@ -443,7 +444,7 @@ describe('useDefinitionOfReadyDone', () => {
   describe('Error Handling', () => {
     it('should handle DoR API error gracefully', async () => {
       vi.mocked(definitionService.getDefinitionOfReady).mockRejectedValue(
-        new Error('Network error')
+        new Error('Network error'),
       );
       vi.mocked(definitionService.getDefinitionOfDone).mockResolvedValue({
         success: true,
@@ -477,7 +478,7 @@ describe('useDefinitionOfReadyDone', () => {
         },
       });
       vi.mocked(definitionService.getDefinitionOfDone).mockRejectedValue(
-        new Error('Network error')
+        new Error('Network error'),
       );
 
       const { result } = renderHook(() => useDefinitionOfReadyDone('team-1'));

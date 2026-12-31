@@ -29,7 +29,7 @@ const team = teamId('cindra');
 
 function memberWithRole(role: 'SCRUM_MASTER' | 'PRODUCT_OWNER' | 'DEVELOPERS'): string {
   const membership = MEMBERSHIP_SEEDS.find(
-    (candidate) => candidate.teamId === team && candidate.role === role
+    (candidate) => candidate.teamId === team && candidate.role === role,
   );
 
   if (!membership) {
@@ -44,10 +44,10 @@ const developer = memberWithRole('DEVELOPERS');
 
 /** The team's queued Sprint, and the one it is running, as the seed wrote them. */
 const queued = SPRINTS_FIXTURE.find(
-  (sprint) => sprint.teamId === team && sprint.status === SprintStatus.PLANNED
+  (sprint) => sprint.teamId === team && sprint.status === SprintStatus.PLANNED,
 );
 const running = SPRINTS_FIXTURE.find(
-  (sprint) => sprint.teamId === team && sprint.status === SprintStatus.ACTIVE
+  (sprint) => sprint.teamId === team && sprint.status === SprintStatus.ACTIVE,
 );
 
 /** The Sprints of the team's year, oldest first, as the service answers them. */
@@ -73,7 +73,7 @@ describe('GET /sprint-configuration', () => {
 
   it('refuses a team that does not exist', async () => {
     await expect(
-      coreApiService.axiosInstance.get('/sprint-configuration', { params: { teamId: 'no-team' } })
+      coreApiService.axiosInstance.get('/sprint-configuration', { params: { teamId: 'no-team' } }),
     ).rejects.toThrow();
   });
 });
@@ -107,17 +107,17 @@ describe('POST /sprint-configuration/generate', () => {
     const { data } = await sprintConfigService.generateSprintsForYear(
       team,
       SprintDuration.THREE_WEEKS,
-      2026
+      2026,
     );
     const expected = sprintWindowsFor(2026, 'THREE_WEEKS');
 
     expect(data?.success).toBe(true);
     expect(data?.generatedCount).toBe(expected.length);
     expect(data?.sprints.map((sprint) => sprint.name)).toEqual(
-      expected.map((window) => window.name)
+      expected.map((window) => window.name),
     );
     expect(data?.sprints.map((sprint) => sprint.sprintNumber)).toEqual(
-      expected.map((window) => window.number)
+      expected.map((window) => window.number),
     );
   });
 
@@ -125,7 +125,7 @@ describe('POST /sprint-configuration/generate', () => {
     const { data } = await sprintConfigService.generateSprintsForYear(
       team,
       SprintDuration.THREE_WEEKS,
-      2026
+      2026,
     );
     const kept = data?.sprints.find((sprint) => sprint.name.includes('2613'));
 
@@ -139,7 +139,7 @@ describe('POST /sprint-configuration/generate', () => {
     const { data } = await sprintConfigService.generateSprintsForYear(
       team,
       SprintDuration.THREE_WEEKS,
-      2026
+      2026,
     );
     const planned = data?.sprints.filter((sprint) => sprint.status === SprintStatus.PLANNED) ?? [];
 
@@ -175,7 +175,7 @@ describe('POST /sprint-configuration/generate', () => {
         teamId: team,
         duration: 'FIVE_WEEKS',
         year: 2026,
-      })
+      }),
     ).rejects.toThrow();
   });
 
@@ -185,7 +185,7 @@ describe('POST /sprint-configuration/generate', () => {
         teamId: team,
         duration: 'THREE_WEEKS',
         year: 1999,
-      })
+      }),
     ).rejects.toThrow();
   });
 
@@ -193,7 +193,7 @@ describe('POST /sprint-configuration/generate', () => {
     startSession(developer, team);
 
     await expect(
-      sprintConfigService.generateSprintsForYear(team, SprintDuration.THREE_WEEKS, 2026)
+      sprintConfigService.generateSprintsForYear(team, SprintDuration.THREE_WEEKS, 2026),
     ).rejects.toThrow();
   });
 
@@ -201,7 +201,7 @@ describe('POST /sprint-configuration/generate', () => {
     endSession();
 
     await expect(
-      sprintConfigService.generateSprintsForYear(team, SprintDuration.THREE_WEEKS, 2026)
+      sprintConfigService.generateSprintsForYear(team, SprintDuration.THREE_WEEKS, 2026),
     ).rejects.toThrow();
   });
 });

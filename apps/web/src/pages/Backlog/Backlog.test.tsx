@@ -1,19 +1,22 @@
-import { screen, renderWithProviders, waitFor, i18nT } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { vi, describe, it, expect, beforeEach, beforeAll, afterEach } from 'vitest';
 
-import { useTeamStore } from '../../store';
-import { apiService } from '../../services';
 import {
+  screen,
+  renderWithProviders,
+  waitFor,
+  i18nT,
   createMockBacklogItem,
   createMockTeam,
   createMockProductGoal,
   initTestI18n,
 } from '../../test-utils';
+import { useTeamStore } from '../../store';
+import { apiService } from '../../services';
 import { ItemStatus, MoSCoWPriority } from '../../types';
+import * as teamContextModule from '../../contexts/TeamContext';
 
 import { ProductBacklog } from './Backlog';
-import * as teamContextModule from '../../contexts/TeamContext';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -254,7 +257,7 @@ describe('ProductBacklog Component', () => {
             success: true,
             data: [],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -273,7 +276,7 @@ describe('ProductBacklog Component', () => {
             data: [],
             pagination: { page: 1, totalPages: 0, total: 0 },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -716,7 +719,7 @@ describe('ProductBacklog Component', () => {
         apiService,
         setupApiMocks({
           getProductBacklog: vi.fn().mockRejectedValue(new Error('API Error')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -736,7 +739,7 @@ describe('ProductBacklog Component', () => {
           createProductBacklogItem: vi.fn().mockRejectedValue({
             response: { data: { error: { message: 'Create failed' } } },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -907,7 +910,7 @@ describe('ProductBacklog Component', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -934,7 +937,7 @@ describe('ProductBacklog Component', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -961,7 +964,7 @@ describe('ProductBacklog Component', () => {
               },
             ],
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -998,7 +1001,7 @@ describe('ProductBacklog Component', () => {
             pagination: { page: 1, totalPages: 1, total: 1 },
           }),
           getTasksByPbiId: vi.fn().mockRejectedValue(new Error('Network error')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1080,7 +1083,7 @@ describe('ProductBacklog Component', () => {
           updateProductBacklogItem: vi.fn().mockRejectedValue({
             response: { status: 403, data: { error: { message: 'Permission denied' } } },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1103,7 +1106,7 @@ describe('ProductBacklog Component', () => {
           updateProductBacklogItem: vi.fn().mockRejectedValue({
             response: { status: 400, data: { error: { message: 'Invalid transition' } } },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1154,7 +1157,7 @@ describe('ProductBacklog Component', () => {
               items: [{ id: 'dod-1', description: 'Code reviewed' }],
             },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1182,7 +1185,7 @@ describe('ProductBacklog Component', () => {
               items: [{ id: 'dor-1', description: 'Has acceptance criteria' }],
             },
           }),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1255,9 +1258,9 @@ describe('ProductBacklog Component', () => {
                 setTimeout(() => {
                   resolve({ success: true, data: [] });
                 }, 100);
-              })
+              }),
           ),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1499,7 +1502,7 @@ describe('ProductBacklog Component', () => {
         apiService,
         setupApiMocks({
           verifyDoDForPBI: vi.fn().mockRejectedValue(new Error('DoD verification failed')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);
@@ -1522,7 +1525,7 @@ describe('ProductBacklog Component', () => {
         apiService,
         setupApiMocks({
           verifyDoRForPBI: vi.fn().mockRejectedValue(new Error('DoR verification failed')),
-        })
+        }),
       );
 
       renderWithProviders(<ProductBacklog />);

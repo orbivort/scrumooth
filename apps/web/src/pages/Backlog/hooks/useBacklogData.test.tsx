@@ -3,11 +3,12 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
-import { useBacklogData } from './useBacklogData';
 import { apiService } from '../../../services';
 import { ItemStatus, MoSCoWPriority } from '../../../types';
 import type { ProductBacklogItem, PaginatedResponse } from '../../../types';
 import type { FilterState } from '../types/backlog.types';
+
+import { useBacklogData } from './useBacklogData';
 
 vi.mock('../../../services', () => ({
   apiService: {
@@ -608,7 +609,7 @@ describe('useBacklogData', () => {
       await waitFor(() => {
         expect(apiService.getProductBacklog).toHaveBeenCalledWith(
           'team-1',
-          expect.objectContaining({ page: 2 })
+          expect.objectContaining({ page: 2 }),
         );
       });
     });
@@ -634,7 +635,7 @@ describe('useBacklogData', () => {
       expect(apiService.getProductBacklog).toHaveBeenCalledTimes(1);
       expect(apiService.getProductBacklog).not.toHaveBeenCalledWith(
         'team-1',
-        expect.objectContaining({ page: 2 })
+        expect.objectContaining({ page: 2 }),
       );
     });
 
@@ -658,7 +659,7 @@ describe('useBacklogData', () => {
       await waitFor(() => {
         expect(apiService.getProductBacklog).toHaveBeenCalledWith(
           'team-1',
-          expect.objectContaining({ page: 2 })
+          expect.objectContaining({ page: 2 }),
         );
       });
 
@@ -692,7 +693,7 @@ describe('useBacklogData', () => {
       expect(apiService.getProductBacklog).toHaveBeenCalledTimes(1);
       expect(apiService.getProductBacklog).not.toHaveBeenCalledWith(
         'team-1',
-        expect.objectContaining({ page: 2 })
+        expect.objectContaining({ page: 2 }),
       );
     });
 

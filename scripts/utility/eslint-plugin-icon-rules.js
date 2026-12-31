@@ -56,7 +56,7 @@ const plugin = {
 
         // Check if the current file is in an allowed path
         const isAllowedFile = allowedPaths.some((allowedPath) =>
-          normalizedFilename.includes(allowedPath)
+          normalizedFilename.includes(allowedPath),
         );
 
         // Skip checking in allowed files (like the Icons folder itself)

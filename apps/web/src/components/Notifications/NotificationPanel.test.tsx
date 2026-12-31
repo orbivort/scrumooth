@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 
-import { NotificationPanel } from './NotificationPanel';
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import * as useNotificationsModule from '../../hooks/useNotifications';
 import { NotificationType, type Notification } from '../../types/notification.types';
+
+import { NotificationPanel } from './NotificationPanel';
 
 vi.mock('./NotificationPanel.module.css', () => ({
   default: {
@@ -167,7 +168,7 @@ describe('NotificationPanel Component', () => {
 
       // Verify that the notification title and message are displayed
       expect(
-        screen.getByText('You\'ve been invited to join team "Development Team"')
+        screen.getByText('You\'ve been invited to join team "Development Team"'),
       ).toBeInTheDocument();
       expect(screen.getByText('Invited by John Doe')).toBeInTheDocument();
     });
@@ -488,7 +489,7 @@ describe('NotificationPanel Component', () => {
 
     it('should handle large number of notifications', () => {
       const notifications = Array.from({ length: 10 }, (_, i) =>
-        createMockNotification({ id: `notif-${i}`, title: `Notification ${i}` })
+        createMockNotification({ id: `notif-${i}`, title: `Notification ${i}` }),
       );
       vi.spyOn(useNotificationsModule, 'useNotifications').mockReturnValue({
         data: {

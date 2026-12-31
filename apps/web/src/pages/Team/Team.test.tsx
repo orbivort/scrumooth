@@ -1,3 +1,7 @@
+import userEvent from '@testing-library/user-event';
+import { AxiosError, type AxiosResponse } from 'axios';
+import { vi, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -9,10 +13,6 @@ import {
   i18nT,
   createTestQueryClient,
 } from '../../test-utils';
-import userEvent from '@testing-library/user-event';
-import { AxiosError, type AxiosResponse } from 'axios';
-import { vi, beforeAll } from 'vitest';
-
 import { useTeamStore, useAuthStore } from '../../store';
 import {
   apiService,
@@ -341,7 +341,7 @@ describe('TeamManagement - Multiple Teams', () => {
           expect.objectContaining({
             id: '123e4567-e89b-12d3-a456-426614174002',
             name: 'Beta Team',
-          })
+          }),
         );
       });
     });
@@ -350,7 +350,7 @@ describe('TeamManagement - Multiple Teams', () => {
   describe('Error handling', () => {
     it('should show welcome page when teams fail to load', async () => {
       (apiService.getMyTeams as unknown as vi.Mock).mockRejectedValue(
-        new Error('Failed to fetch teams')
+        new Error('Failed to fetch teams'),
       );
 
       (useTeamStore as unknown as vi.Mock).mockReturnValue({
@@ -464,7 +464,7 @@ describe('TeamManagement - Multiple Teams', () => {
           expect.objectContaining({
             id: '123e4567-e89b-12d3-a456-426614174002',
             name: 'Beta Team',
-          })
+          }),
         );
       });
     });
@@ -643,7 +643,7 @@ describe('TeamManagement - Multiple Teams', () => {
           expect.objectContaining({
             id: '123e4567-e89b-12d3-a456-426614174002',
             name: 'Beta Team',
-          })
+          }),
         );
       });
     });
@@ -1651,7 +1651,7 @@ describe('TeamManagement - Multiple Teams', () => {
       });
 
       (apiService.getTeam as unknown as vi.Mock).mockRejectedValue(
-        new Error('Failed to fetch team')
+        new Error('Failed to fetch team'),
       );
 
       (useTeamStore as unknown as vi.Mock).mockReturnValue({
@@ -1690,7 +1690,7 @@ describe('TeamManagement - Multiple Teams', () => {
       });
 
       (apiService.getTeam as unknown as vi.Mock).mockRejectedValue(
-        new Error('Failed to fetch team')
+        new Error('Failed to fetch team'),
       );
 
       (useTeamStore as unknown as vi.Mock).mockReturnValue({
@@ -2171,7 +2171,7 @@ describe('TeamManagement - Multiple Teams', () => {
       email: string,
       firstName: string,
       lastName: string,
-      joinedAt = '2024-01-01T00:00:00Z'
+      joinedAt = '2024-01-01T00:00:00Z',
     ) => ({
       id,
       teamId: '123e4567-e89b-12d3-a456-426614174001',
@@ -2346,7 +2346,7 @@ describe('TeamManagement - Multiple Teams', () => {
           'jane@example.com',
           'Jane',
           'Smith',
-          '2024-03-01T00:00:00Z'
+          '2024-03-01T00:00:00Z',
         ),
         createMember(
           'member-2',
@@ -2355,7 +2355,7 @@ describe('TeamManagement - Multiple Teams', () => {
           'bob@example.com',
           'Bob',
           'Johnson',
-          '2024-01-15T00:00:00Z'
+          '2024-01-15T00:00:00Z',
         ),
       ];
       setupDefaultMocks(members);
@@ -2454,7 +2454,7 @@ describe('TeamManagement - Multiple Teams', () => {
           'developers',
           'existing@example.com',
           'Existing',
-          'User'
+          'User',
         ),
       ];
       setupDefaultMocks(members, 'product_owner');
@@ -2504,7 +2504,7 @@ describe('TeamManagement - Multiple Teams', () => {
       });
 
       (apiService.removeTeamMember as unknown as vi.Mock).mockRejectedValue(
-        new Error('403 Forbidden')
+        new Error('403 Forbidden'),
       );
 
       const confirmButton = screen.getByRole('button', { name: /remove member/i });
@@ -2512,7 +2512,7 @@ describe('TeamManagement - Multiple Teams', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('team:errors.noPermissionToRemoveMembers'))
+          screen.getByText(i18nT('team:errors.noPermissionToRemoveMembers')),
         ).toBeInTheDocument();
       });
 
@@ -2581,7 +2581,7 @@ describe('TeamManagement - Multiple Teams', () => {
         data: defaultTeamsList,
       });
       (apiService.getTeam as unknown as vi.Mock).mockRejectedValue(
-        new Error('422 Validation error')
+        new Error('422 Validation error'),
       );
 
       (useTeamStore as unknown as vi.Mock).mockReturnValue({
@@ -2665,7 +2665,7 @@ describe('TeamManagement - Multiple Teams', () => {
       const members: Array<Record<string, unknown>> = [];
       setupDefaultMocks(members, 'product_owner');
       (apiService.addTeamMember as unknown as vi.Mock).mockRejectedValue(
-        new Error('404 User not found')
+        new Error('404 User not found'),
       );
 
       renderModule('members');
@@ -2702,12 +2702,12 @@ describe('TeamManagement - Multiple Teams', () => {
           'developers',
           'existing@example.com',
           'Existing',
-          'User'
+          'User',
         ),
       ];
       setupDefaultMocks(members, 'product_owner');
       (apiService.addTeamMember as unknown as vi.Mock).mockRejectedValue(
-        new Error('409 Conflict - User already in team')
+        new Error('409 Conflict - User already in team'),
       );
 
       renderModule('members');
@@ -2739,7 +2739,7 @@ describe('TeamManagement - Multiple Teams', () => {
       const members: Array<Record<string, unknown>> = [];
       setupDefaultMocks(members, 'product_owner');
       (apiService.addTeamMember as unknown as vi.Mock).mockRejectedValue(
-        new Error('403 Forbidden')
+        new Error('403 Forbidden'),
       );
 
       renderModule('members');
@@ -2774,7 +2774,7 @@ describe('TeamManagement - Multiple Teams', () => {
       ];
       setupDefaultMocks(members, 'product_owner');
       (apiService.removeTeamMember as unknown as vi.Mock).mockRejectedValue(
-        new Error('404 Member not found')
+        new Error('404 Member not found'),
       );
 
       renderModule('members');
@@ -2805,7 +2805,7 @@ describe('TeamManagement - Multiple Teams', () => {
       ];
       setupDefaultMocks(members, 'product_owner');
       (apiService.removeTeamMember as unknown as vi.Mock).mockRejectedValue(
-        new Error('Network error occurred')
+        new Error('Network error occurred'),
       );
 
       renderModule('members');
@@ -3057,7 +3057,7 @@ describe('TeamManagement - Multiple Teams', () => {
 
       const roleTakenError = new AxiosError<ApiResponse<never>>(
         'Request failed with status code 409',
-        'ERR_BAD_REQUEST'
+        'ERR_BAD_REQUEST',
       );
       roleTakenError.response = {
         data: { error: { code: 'GATE_LEADERSHIP_ROLE_TAKEN' } },
@@ -3092,8 +3092,8 @@ describe('TeamManagement - Multiple Teams', () => {
           screen.getByText(
             i18nT('team:inviteErrors.roleAlreadyTaken', {
               role: i18nT('team:memberCard.roleNames.developers'),
-            })
-          )
+            }),
+          ),
         ).toBeInTheDocument();
       });
     });
@@ -3189,7 +3189,7 @@ describe('TeamManagement - Scrum Values Health Check Survey', () => {
       expect(screen.getByText(/rate each scrum value/i)).toBeInTheDocument();
     });
     expect(
-      screen.getByRole('button', { name: i18nT('team:healthCheck.collapse') })
+      screen.getByRole('button', { name: i18nT('team:healthCheck.collapse') }),
     ).toBeInTheDocument();
   });
 
@@ -3204,7 +3204,7 @@ describe('TeamManagement - Scrum Values Health Check Survey', () => {
     // Waiting for the panel that only the health tab mounts, rather than for the identity card the
     // overview carries, proves the health check has been read before its absence is asserted.
     expect(
-      await screen.findByText(i18nT('agreements:crossFunctionality.title'))
+      await screen.findByText(i18nT('agreements:crossFunctionality.title')),
     ).toBeInTheDocument();
     await waitFor(() => {
       expect(healthCheckService.getLatest).toHaveBeenCalled();
@@ -3322,7 +3322,7 @@ describe('TeamManagement - module tabs', () => {
     ]);
     expect(screen.getByRole('tab', { name: i18nT('team:tabs.overview') })).toHaveAttribute(
       'aria-selected',
-      'true'
+      'true',
     );
     expect(screen.getByRole('tabpanel')).toHaveAccessibleName(i18nT('team:tabs.overview'));
   });
@@ -3334,7 +3334,7 @@ describe('TeamManagement - module tabs', () => {
 
     expect(await screen.findByRole('tab', { name: i18nT('team:tabs.definition') })).toHaveAttribute(
       'aria-selected',
-      'true'
+      'true',
     );
     expect(screen.getByTestId('team-definition-tab')).toBeInTheDocument();
   });
@@ -3362,7 +3362,7 @@ describe('TeamManagement - module tabs', () => {
 
     expect(await screen.findByRole('tab', { name: i18nT('team:tabs.definition') })).toHaveAttribute(
       'aria-selected',
-      'true'
+      'true',
     );
     expect(screen.getByTestId('team-definition-tab')).toBeInTheDocument();
   });
@@ -3378,7 +3378,7 @@ describe('TeamManagement - module tabs', () => {
     expect(overviewTab).toHaveAttribute('tabindex', '0');
     expect(screen.getByRole('tab', { name: i18nT('team:tabs.members') })).toHaveAttribute(
       'tabindex',
-      '-1'
+      '-1',
     );
 
     overviewTab.focus();
@@ -3387,8 +3387,8 @@ describe('TeamManagement - module tabs', () => {
     await waitFor(() =>
       expect(screen.getByRole('tab', { name: i18nT('team:tabs.members') })).toHaveAttribute(
         'aria-selected',
-        'true'
-      )
+        'true',
+      ),
     );
     expect(screen.getByRole('tab', { name: i18nT('team:tabs.members') })).toHaveFocus();
   });

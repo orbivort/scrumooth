@@ -9,6 +9,8 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+import type { QueryClient } from '@tanstack/react-query';
+
 import {
   renderWithProviders,
   screen,
@@ -17,11 +19,10 @@ import {
   i18nT,
   createTestQueryClient,
 } from '../../test-utils';
-import type { QueryClient } from '@tanstack/react-query';
-
-import { Dashboard } from './Dashboard';
 import { useTeamStore, useAuthStore } from '../../store';
 import { apiService } from '../../services';
+
+import { Dashboard } from './Dashboard';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),

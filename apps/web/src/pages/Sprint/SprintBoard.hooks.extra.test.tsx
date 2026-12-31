@@ -11,10 +11,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
 import { initTestI18n } from '../../test-utils';
-
-import { useSprintBoardData, useFocusTrap, useKeyboardNavigation } from './SprintBoard.hooks';
 import { TaskStatus, type Task } from '../../types';
 import { apiService, sprintReviewService, retrospectiveService } from '../../services';
+
+import { useSprintBoardData, useFocusTrap, useKeyboardNavigation } from './SprintBoard.hooks';
 
 beforeAll(async () => {
   await initTestI18n();
@@ -115,7 +115,7 @@ describe('useSprintBoardData completion prerequisites', () => {
     (retrospectiveService.getRetrospectiveBySprintId as ReturnType<typeof vi.fn>).mockResolvedValue(
       {
         data: { id: 'retro-1', sprintId: 'sprint-1', status: 'COMPLETED' },
-      }
+      },
     );
   });
 
@@ -130,7 +130,7 @@ describe('useSprintBoardData completion prerequisites', () => {
           debouncedSearchQuery: '',
           swimlaneGroup: 'none',
         }),
-      { wrapper: createWrapper() }
+      { wrapper: createWrapper() },
     );
 
     await waitFor(() => expect(result.current.sprintReview).not.toBeNull());
@@ -138,7 +138,7 @@ describe('useSprintBoardData completion prerequisites', () => {
     expect(result.current.isReviewCompleted).toBe(true);
     await waitFor(() => expect(result.current.isRetrospectiveCompleted).toBe(true));
     await waitFor(() =>
-      expect(result.current.wipWarnings.some((w) => w.column === TaskStatus.REVIEW)).toBe(true)
+      expect(result.current.wipWarnings.some((w) => w.column === TaskStatus.REVIEW)).toBe(true),
     );
   });
 });
@@ -151,7 +151,7 @@ describe('useFocusTrap Tab cycling', () => {
   it('cycles focus between the first and last focusable element on Tab', () => {
     const offsetParentDescriptor = Object.getOwnPropertyDescriptor(
       HTMLElement.prototype,
-      'offsetParent'
+      'offsetParent',
     );
     Object.defineProperty(HTMLElement.prototype, 'offsetParent', {
       configurable: true,
@@ -234,7 +234,7 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        todo
+        todo,
       );
     });
 
@@ -250,13 +250,13 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        inProgress
+        inProgress,
       );
     });
     act(() => {
       result.current.handleKeyDown(
         { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        inProgress
+        inProgress,
       );
     });
     expect(result.current.keyboardDropTargetStatus).toBe(TaskStatus.TODO);
@@ -270,13 +270,13 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: ' ', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        review
+        review,
       );
     });
     act(() => {
       result.current.handleKeyDown(
         { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        review
+        review,
       );
     });
 
@@ -293,7 +293,7 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        inProgress
+        inProgress,
       );
     });
 
@@ -313,7 +313,7 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: 'ArrowRight', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        review
+        review,
       );
     });
 
@@ -330,7 +330,7 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        done
+        done,
       );
     });
 
@@ -350,7 +350,7 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        review
+        review,
       );
     });
 
@@ -367,7 +367,7 @@ describe('useKeyboardNavigation branches', () => {
     act(() => {
       result.current.handleKeyDown(
         { key: 'ArrowLeft', preventDefault: vi.fn() } as unknown as React.KeyboardEvent,
-        inProgress
+        inProgress,
       );
     });
 

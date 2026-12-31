@@ -168,7 +168,7 @@ export const IconGallery: React.FC = () => {
     const query = searchQuery.toLowerCase();
     return allIcons.filter(
       ({ name, category }) =>
-        name.toLowerCase().includes(query) || category.toLowerCase().includes(query)
+        name.toLowerCase().includes(query) || category.toLowerCase().includes(query),
     );
   }, [allIcons, searchQuery]);
 

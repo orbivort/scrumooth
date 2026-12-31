@@ -1,9 +1,10 @@
-import { renderHook, waitFor, act, initTestI18n, AllProviders } from '../test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-import { useTaskMutations, type CreateTaskInput, type UpdateTaskInput } from './useTaskMutations';
+import { renderHook, waitFor, act, initTestI18n, AllProviders } from '../test-utils';
 import { apiService } from '../services';
 import type { Task } from '../types';
+
+import { useTaskMutations, type CreateTaskInput, type UpdateTaskInput } from './useTaskMutations';
 
 vi.mock('../services', () => ({
   apiService: {
@@ -130,7 +131,7 @@ describe('useTaskMutations', () => {
           'create',
           expect.objectContaining({
             message: 'Creation failed',
-          })
+          }),
         );
       });
     });
@@ -191,7 +192,7 @@ describe('useTaskMutations', () => {
         expect(apiService.updateTask).toHaveBeenCalledWith(
           mockSprintId,
           'task-1',
-          expect.objectContaining({ title: 'Updated Task', status: 'IN_PROGRESS' })
+          expect.objectContaining({ title: 'Updated Task', status: 'IN_PROGRESS' }),
         );
       });
     });
@@ -341,7 +342,7 @@ describe('useTaskMutations', () => {
         expect(apiService.updateTask).toHaveBeenCalledWith(
           mockSprintId,
           'task-1',
-          expect.objectContaining({ status: 'IN_PROGRESS' })
+          expect.objectContaining({ status: 'IN_PROGRESS' }),
         );
       });
     });
@@ -368,7 +369,7 @@ describe('useTaskMutations', () => {
         expect(apiService.updateTask).toHaveBeenCalledWith(
           mockSprintId,
           'task-1',
-          expect.objectContaining({ status: 'DONE', remainingHours: 0 })
+          expect.objectContaining({ status: 'DONE', remainingHours: 0 }),
         );
       });
     });

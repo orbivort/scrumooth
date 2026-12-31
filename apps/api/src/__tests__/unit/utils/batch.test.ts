@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
+
 import { processBatch } from '../../../utils/batch.js';
 
 describe('Batch Utility', () => {
@@ -75,7 +76,7 @@ describe('Batch Utility', () => {
       });
 
       await expect(processBatch(items, processor, 1)).rejects.toThrow(
-        'Processing error for item 2'
+        'Processing error for item 2',
       );
     });
 

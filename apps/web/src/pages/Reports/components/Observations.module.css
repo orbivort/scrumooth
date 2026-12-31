@@ -216,7 +216,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .item,
   .observations {
     border-width: var(--border-width-2);

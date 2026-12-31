@@ -147,7 +147,7 @@ export const IncrementCreate: React.FC = () => {
           // Handle validation errors (422) with field details
           if (apiError.details && apiError.details.length > 0) {
             const fieldErrors = apiError.details.map(
-              (detail) => `${detail.field}: ${detail.message}`
+              (detail) => `${detail.field}: ${detail.message}`,
             );
             errorMessage = `${t('create.toast.validationFailed')}: ${fieldErrors.join('; ')}`;
 
@@ -236,7 +236,7 @@ export const IncrementCreate: React.FC = () => {
    */
   const handlePBIToggle = (pbiId: string) => {
     setSelectedPBIs((prev) =>
-      prev.includes(pbiId) ? prev.filter((id) => id !== pbiId) : [...prev, pbiId]
+      prev.includes(pbiId) ? prev.filter((id) => id !== pbiId) : [...prev, pbiId],
     );
 
     if (errors.pbis) {

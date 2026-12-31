@@ -58,7 +58,7 @@ export function useDebounce<T>(value: T, delay: number = 300): T {
  */
 export function useDebounceCallback<T extends (...args: Parameters<T>) => ReturnType<T>>(
   callback: T,
-  delay: number = 300
+  delay: number = 300,
 ): (...args: Parameters<T>) => void {
   const [timeoutId, setTimeoutId] = useState<ReturnType<typeof setTimeout> | null>(null);
 

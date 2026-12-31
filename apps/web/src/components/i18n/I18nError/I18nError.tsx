@@ -37,7 +37,7 @@ const I18nError: FC<I18nErrorProps> = ({ onRetry, timeoutMs, devDetails }) => {
             {JSON.stringify(
               { ...devDetails, language: i18n.language, isInitialized: i18n.isInitialized },
               null,
-              2
+              2,
             )}
           </pre>
         </details>

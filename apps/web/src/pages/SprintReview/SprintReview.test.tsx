@@ -1,15 +1,16 @@
 import React from 'react';
-import { screen, fireEvent, waitFor, initTestI18n, AllProviders, i18nT } from '../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import { Route, Routes } from 'react-router';
 import { QueryClient } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 
-import { SprintReview } from './SprintReview';
+import { screen, fireEvent, waitFor, initTestI18n, AllProviders, i18nT } from '../../test-utils';
 import { SprintStatus, IncrementStatus } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as teamStoreModule from '../../store';
 import * as useMutationErrorHandlerModule from '../../hooks/useMutationErrorHandler';
+
+import { SprintReview } from './SprintReview';
 
 // Initialize i18n before all tests
 beforeAll(async () => {
@@ -108,7 +109,7 @@ function renderComponent(sprintId = 'sprint-1') {
       <Routes>
         <Route path="/sprint-review/:sprintId" element={<SprintReview />} />
       </Routes>
-    </AllProviders>
+    </AllProviders>,
   );
 }
 
@@ -144,7 +145,7 @@ describe('SprintReview Component', () => {
     it('should render loading state initially', () => {
       vi.spyOn(apiServiceModule.apiService, 'getSprint').mockReturnValue(new Promise(() => {}));
       vi.spyOn(apiServiceModule.apiService, 'getSprintReviews').mockReturnValue(
-        new Promise(() => {})
+        new Promise(() => {}),
       );
 
       renderComponent();
@@ -154,7 +155,7 @@ describe('SprintReview Component', () => {
 
     it('should render error state when sprint reviews fetch fails', async () => {
       vi.spyOn(apiServiceModule.apiService, 'getSprintReviews').mockRejectedValue(
-        new Error('Failed to fetch reviews')
+        new Error('Failed to fetch reviews'),
       );
 
       renderComponent();
@@ -420,7 +421,7 @@ describe('SprintReview Component', () => {
 
       // Completed story points: the PBIs included in the increment (done item = 3)
       const completedLabel = screen.getByText(
-        i18nT('sprint-review:increment.completedStoryPoints')
+        i18nT('sprint-review:increment.completedStoryPoints'),
       );
       const completedStat = completedLabel.closest('div');
       expect(completedStat?.textContent).toContain('3');
@@ -441,7 +442,7 @@ describe('SprintReview Component', () => {
 
       // Done item is included in exactly one increment
       expect(
-        screen.getByText(i18nT('sprint-review:increment.inIncrementCount', { count: 1 }))
+        screen.getByText(i18nT('sprint-review:increment.inIncrementCount', { count: 1 })),
       ).toBeInTheDocument();
     });
 
@@ -478,15 +479,15 @@ describe('SprintReview Component', () => {
 
       // Selector with both increments is rendered
       expect(
-        screen.getByText(i18nT('sprint-review:increment.incrementNumber', { number: 1 }))
+        screen.getByText(i18nT('sprint-review:increment.incrementNumber', { number: 1 })),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint-review:increment.incrementNumber', { number: 2 }))
+        screen.getByText(i18nT('sprint-review:increment.incrementNumber', { number: 2 })),
       ).toBeInTheDocument();
 
       // Switch to the second increment
       fireEvent.click(
-        screen.getByText(i18nT('sprint-review:increment.incrementNumber', { number: 2 }))
+        screen.getByText(i18nT('sprint-review:increment.incrementNumber', { number: 2 })),
       );
       // "Done item 2" appears both in the increment's included PBIs and the full sprint list
       expect(screen.getAllByText('Done item 2').length).toBeGreaterThan(0);
@@ -508,7 +509,7 @@ describe('SprintReview Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.statusLabels.active'))
+          screen.getByText(i18nT('sprint-review:list.statusLabels.active')),
         ).toBeInTheDocument();
       });
     });
@@ -518,7 +519,7 @@ describe('SprintReview Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.statusLabels.completed'))
+          screen.getByText(i18nT('sprint-review:list.statusLabels.completed')),
         ).toBeInTheDocument();
       });
     });
@@ -533,7 +534,7 @@ describe('SprintReview Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.statusLabels.planned'))
+          screen.getByText(i18nT('sprint-review:list.statusLabels.planned')),
         ).toBeInTheDocument();
       });
     });
@@ -548,7 +549,7 @@ describe('SprintReview Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.statusLabels.cancelled'))
+          screen.getByText(i18nT('sprint-review:list.statusLabels.cancelled')),
         ).toBeInTheDocument();
       });
     });
@@ -576,7 +577,7 @@ describe('SprintReview Component', () => {
     it('should show loading when sprint is loading', async () => {
       vi.spyOn(apiServiceModule.apiService, 'getSprint').mockReturnValue(new Promise(() => {}));
       vi.spyOn(apiServiceModule.apiService, 'getSprintReviews').mockReturnValue(
-        new Promise(() => {})
+        new Promise(() => {}),
       );
 
       renderComponent();
@@ -588,7 +589,7 @@ describe('SprintReview Component', () => {
   describe('Error Handling', () => {
     it('should handle reviews fetch error gracefully', async () => {
       vi.spyOn(apiServiceModule.apiService, 'getSprintReviews').mockRejectedValue(
-        new Error('Failed to fetch reviews')
+        new Error('Failed to fetch reviews'),
       );
 
       renderComponent();
@@ -600,7 +601,7 @@ describe('SprintReview Component', () => {
 
     it('should handle increment fetch error gracefully', async () => {
       vi.spyOn(apiServiceModule.apiService, 'getIncrements').mockRejectedValue(
-        new Error('Failed to fetch increments')
+        new Error('Failed to fetch increments'),
       );
 
       renderComponent();

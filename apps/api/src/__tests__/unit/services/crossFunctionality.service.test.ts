@@ -28,11 +28,12 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { crossFunctionalityService } from '../../../services/crossFunctionality.service.js';
 import prisma from '../../../utils/prisma.js';
 import { auditResourceEvent } from '../../../utils/auditLogger.js';
 import { NotFoundError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;
 
@@ -77,7 +78,7 @@ describe('CrossFunctionalityService', () => {
       callerIsNotAMember();
 
       await expect(
-        crossFunctionalityService.getCrossFunctionality('team-1', 'outsider')
+        crossFunctionalityService.getCrossFunctionality('team-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.FACILITATION_TEAM_MEMBERS_ONLY });
       expect(prisma.crossFunctionalityAssessment.findMany).not.toHaveBeenCalled();
     });
@@ -122,7 +123,7 @@ describe('CrossFunctionalityService', () => {
       asMock(prisma.crossFunctionalityAssessment.findUnique).mockResolvedValue(null);
 
       await expect(crossFunctionalityService.getAssessmentById('missing', 'dev-1')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -134,7 +135,7 @@ describe('CrossFunctionalityService', () => {
       callerIsNotAMember();
 
       await expect(
-        crossFunctionalityService.getAssessmentById('assessment-1', 'outsider')
+        crossFunctionalityService.getAssessmentById('assessment-1', 'outsider'),
       ).rejects.toMatchObject({ code: GATE_CODES.FACILITATION_TEAM_MEMBERS_ONLY });
     });
 
@@ -163,7 +164,7 @@ describe('CrossFunctionalityService', () => {
       callerIsDeveloper();
 
       await expect(
-        crossFunctionalityService.createAssessment('dev-1', input)
+        crossFunctionalityService.createAssessment('dev-1', input),
       ).rejects.toMatchObject({ code: GATE_CODES.CROSS_FUNCTIONALITY_SM_ONLY });
       expect(prisma.crossFunctionalityAssessment.create).not.toHaveBeenCalled();
     });
@@ -172,7 +173,7 @@ describe('CrossFunctionalityService', () => {
       callerIsNotAMember();
 
       await expect(
-        crossFunctionalityService.createAssessment('outsider', input)
+        crossFunctionalityService.createAssessment('outsider', input),
       ).rejects.toMatchObject({ code: GATE_CODES.CROSS_FUNCTIONALITY_SM_ONLY });
     });
 
@@ -198,7 +199,7 @@ describe('CrossFunctionalityService', () => {
               ],
             },
           }),
-        })
+        }),
       );
       expect(result.id).toBe('assessment-1');
     });
@@ -213,7 +214,7 @@ describe('CrossFunctionalityService', () => {
         'CREATE',
         'SUCCESS',
         expect.objectContaining({ type: 'CROSS_FUNCTIONALITY_ASSESSMENT' }),
-        expect.objectContaining({ teamId: 'team-1', skillCount: 3, gapCount: 1 })
+        expect.objectContaining({ teamId: 'team-1', skillCount: 3, gapCount: 1 }),
       );
     });
   });

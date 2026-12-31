@@ -82,7 +82,7 @@ describe('GroupFormModal', () => {
           initialName={'a'.repeat(101)}
           onSubmit={onSubmit}
           onClose={vi.fn()}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: 'Create Group' }));
@@ -102,7 +102,7 @@ describe('GroupFormModal', () => {
           initialDescription={'d'.repeat(501)}
           onSubmit={onSubmit}
           onClose={vi.fn()}
-        />
+        />,
       );
 
       await user.click(screen.getByRole('button', { name: 'Create Group' }));
@@ -122,7 +122,7 @@ describe('GroupFormModal', () => {
           initialName={'a'.repeat(85)}
           onSubmit={vi.fn()}
           onClose={vi.fn()}
-        />
+        />,
       );
       expect(screen.getByText('85 / 100')).toBeInTheDocument();
       unmount();
@@ -133,7 +133,7 @@ describe('GroupFormModal', () => {
           initialName={'a'.repeat(100)}
           onSubmit={vi.fn()}
           onClose={vi.fn()}
-        />
+        />,
       );
       expect(screen.getByText('100 / 100')).toBeInTheDocument();
     });
@@ -169,7 +169,7 @@ describe('GroupFormModal', () => {
       await user.click(screen.getByRole('button', { name: /go back/i }));
 
       await waitFor(() =>
-        expect(screen.queryByRole('heading', { name: /unsaved changes/i })).not.toBeInTheDocument()
+        expect(screen.queryByRole('heading', { name: /unsaved changes/i })).not.toBeInTheDocument(),
       );
       expect(onClose).not.toHaveBeenCalled();
     });
@@ -187,7 +187,7 @@ describe('GroupFormModal', () => {
           initialName="Payments"
           onSubmit={onSubmit}
           onClose={vi.fn()}
-        />
+        />,
       );
 
       expect(screen.getByRole('heading', { name: /edit payments/i })).toBeInTheDocument();
@@ -207,7 +207,7 @@ describe('GroupFormModal', () => {
           errorMessage="Refused."
           onSubmit={vi.fn()}
           onClose={vi.fn()}
-        />
+        />,
       );
 
       expect(screen.getByText('Refused.')).toBeInTheDocument();

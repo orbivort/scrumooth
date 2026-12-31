@@ -1,4 +1,5 @@
 import { type Request, type Response, type NextFunction } from 'express';
+
 import { NotificationService } from '../services/notification.service.js';
 import { type NotificationType } from '../generated/prisma/client.js';
 import prisma from '../utils/prisma.js';

@@ -307,7 +307,7 @@ describe('queryKeys', () => {
 
     it('should generate correct list key with filters', () => {
       expect(
-        queryKeys.productBacklog.list({ teamId: 'team-1', status: 'TODO', limit: 10 })
+        queryKeys.productBacklog.list({ teamId: 'team-1', status: 'TODO', limit: 10 }),
       ).toEqual(['productBacklog', 'list', { teamId: 'team-1', status: 'TODO', limit: 10 }]);
     });
 
@@ -639,7 +639,7 @@ describe('queryKeys', () => {
           Object.isSealed(key) ||
           (Object.getPrototypeOf(key) === Array.prototype &&
             Object.getOwnPropertyDescriptor(key, '0')?.writable === false) ||
-          true
+          true,
       ).toBe(true);
     });
   });

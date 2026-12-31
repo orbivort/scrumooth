@@ -96,12 +96,12 @@ function participantFor(userId: string): DailyScrumParticipant {
 
 /** The adjustments a payload declares, as stored records. */
 function adjustmentsFrom(
-  inputs: readonly DailyScrumBacklogAdjustmentInput[]
+  inputs: readonly DailyScrumBacklogAdjustmentInput[],
 ): DailyScrumBacklogAdjustment[] {
   const now = new Date().toISOString();
   return inputs.map((input) => {
     const item = database().sprintBacklogItems.find(
-      (candidate) => candidate.id === input.sprintBacklogItemId
+      (candidate) => candidate.id === input.sprintBacklogItemId,
     );
     const pbi = item
       ? database().backlogItems.find((candidate) => candidate.id === item.pbiId)
@@ -122,18 +122,18 @@ function adjustmentsFrom(
 /** The post-condition the Guide puts on the event's purpose, checked on write. */
 function adaptationProblem(
   adjustmentCount: number,
-  noAdaptationNeeded: boolean
+  noAdaptationNeeded: boolean,
 ): Promise<Response> | null {
   if (adjustmentCount > 0 && noAdaptationNeeded) {
     return gate(
       GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED,
-      'A Daily Scrum cannot declare that no adaptation was needed while listing adjustments'
+      'A Daily Scrum cannot declare that no adaptation was needed while listing adjustments',
     );
   }
   if (adjustmentCount === 0 && !noAdaptationNeeded) {
     return gate(
       GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED,
-      'A Daily Scrum has to record the Sprint Backlog adjustments it made, or state that none were needed'
+      'A Daily Scrum has to record the Sprint Backlog adjustments it made, or state that none were needed',
     );
   }
   return null;
@@ -328,7 +328,7 @@ export const dailyScrumHandlers: RequestHandler[] = [
     const schedule =
       database().dailyScrumSchedules.find((entry) => entry.teamId === sprint.teamId) ?? null;
     const exception = database().nonWorkingDays.find(
-      (entry) => entry.teamId === sprint.teamId && entry.date === date
+      (entry) => entry.teamId === sprint.teamId && entry.date === date,
     );
 
     const expectedDates = listWorkingDays(sprint.startDate, sprint.endDate, calendar);
@@ -371,7 +371,7 @@ export const dailyScrumHandlers: RequestHandler[] = [
 
     const date = queryOf(request).get('date');
     const records = scrumsOf(sprint.id).filter(
-      (record) => date === null || record.scrumDate === date
+      (record) => date === null || record.scrumDate === date,
     );
     return ok(records.map(withReflections));
   }),
@@ -410,7 +410,7 @@ export const dailyScrumHandlers: RequestHandler[] = [
     if (!listWorkingDays(sprint.startDate, sprint.endDate, calendar).includes(scrumDate)) {
       return problems.validation(
         'The Daily Scrum is held on the Sprint’s working days, at the same time and place',
-        'scrumDate'
+        'scrumDate',
       );
     }
     if (scrumsOf(sprint.id).some((record) => record.scrumDate === scrumDate)) {

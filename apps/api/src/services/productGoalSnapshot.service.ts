@@ -78,7 +78,7 @@ export const productGoalSnapshotService = {
     data: {
       assessment?: string;
       successMetricValues?: Prisma.InputJsonValue;
-    }
+    },
   ) {
     const review = await prisma.sprintReview.findUnique({
       where: { id: reviewId },

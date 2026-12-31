@@ -1,15 +1,16 @@
-import { config } from 'dotenv';
 import { resolve } from 'node:path';
+
+import { faker } from '@faker-js/faker';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { hash } from 'bcrypt';
+import { config } from 'dotenv';
+
+import { PrismaClient } from '../src/generated/prisma/client';
+import { generateUUIDv7 } from '../src/utils/uuid';
 
 // Load test environment variables
 config({ path: resolve(process.cwd(), '.env.test') });
 process.env.NODE_ENV = 'test';
-
-import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '../src/generated/prisma/client';
-import { hash } from 'bcrypt';
-import { faker } from '@faker-js/faker';
-import { generateUUIDv7 } from '../src/utils/uuid';
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL environment variable is required');
@@ -82,7 +83,7 @@ async function generateTestData(options: DataGenerationOptions) {
   console.log('Starting test data generation...');
   console.log(`Configuration: ${options.teams} teams, ${options.usersPerTeam} users per team`);
   console.log(
-    `Sprints per team: ${options.sprintsPerTeam}, PBIs per sprint: ${options.pbisPerSprint}, Tasks per PBI: ${options.tasksPerPbi}`
+    `Sprints per team: ${options.sprintsPerTeam}, PBIs per sprint: ${options.pbisPerSprint}, Tasks per PBI: ${options.tasksPerPbi}`,
   );
 
   const hashedPassword = await hash(DEFAULT_PASSWORD, SALT_ROUNDS);
@@ -181,7 +182,7 @@ async function generateTestData(options: DataGenerationOptions) {
       }
 
       console.log(
-        `  Created sprint ${s + 1}/${options.sprintsPerTeam} with ${options.pbisPerSprint} PBIs`
+        `  Created sprint ${s + 1}/${options.sprintsPerTeam} with ${options.pbisPerSprint} PBIs`,
       );
     }
   }
@@ -192,10 +193,10 @@ async function generateTestData(options: DataGenerationOptions) {
   console.log(`  - Users: ${options.teams * options.usersPerTeam}`);
   console.log(`  - Sprints: ${options.teams * options.sprintsPerTeam}`);
   console.log(
-    `  - Product Backlog Items: ${options.teams * options.sprintsPerTeam * options.pbisPerSprint}`
+    `  - Product Backlog Items: ${options.teams * options.sprintsPerTeam * options.pbisPerSprint}`,
   );
   console.log(
-    `  - Tasks: ${options.teams * options.sprintsPerTeam * options.pbisPerSprint * options.tasksPerPbi}`
+    `  - Tasks: ${options.teams * options.sprintsPerTeam * options.pbisPerSprint * options.tasksPerPbi}`,
   );
 }
 

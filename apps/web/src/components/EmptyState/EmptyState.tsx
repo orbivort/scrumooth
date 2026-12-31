@@ -41,7 +41,7 @@ import styles from './EmptyState.module.css';
  * Helper function to get default configurations for empty state types with translations
  */
 const getDefaultConfigs = (
-  t: TFunction
+  t: TFunction,
 ): Record<
   EmptyStateType,
   {
@@ -179,7 +179,7 @@ export const EmptyState = memo<EmptyStateProps>(
         </div>
       </div>
     );
-  }
+  },
 );
 
 EmptyState.displayName = 'EmptyState';

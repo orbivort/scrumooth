@@ -3,9 +3,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { type ReactNode } from 'react';
 
-import { useTeamState, type TeamWithRole } from './useTeamState';
 import * as storeModule from '../store';
 import { apiService } from '../services';
+
+import { useTeamState, type TeamWithRole } from './useTeamState';
 
 vi.mock('../store', () => ({
   useTeamStore: vi.fn(),

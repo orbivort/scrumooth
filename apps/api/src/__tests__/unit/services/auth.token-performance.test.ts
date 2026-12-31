@@ -1,5 +1,6 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import crypto from 'node:crypto';
+
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type * as Bcrypt from 'bcrypt';
 
 vi.mock('../../../utils/prisma', () => ({
@@ -20,7 +21,7 @@ vi.mock('bcrypt', async (importOriginal) => {
   return {
     default: {
       hash: vi.fn((password: string, rounds: number) =>
-        Promise.resolve(`$2b$${rounds}$${password}`)
+        Promise.resolve(`$2b$${rounds}$${password}`),
       ),
       compare: vi.fn((password: string, hash: string) => {
         if (hash.startsWith('$2b$') || hash.startsWith('$2a$')) {
@@ -43,11 +44,12 @@ vi.mock('../../../utils/logger', () => ({
   },
 }));
 
+import { hash as realBcryptHash, compare as realBcryptCompare } from 'bcrypt';
+
 import { authService } from '../../../services/auth.service.js';
 import prisma from '../../../utils/prisma.js';
 import { fixtures } from '../../fixtures/index.js';
 import { SessionExpiredError } from '../../../utils/errors.js';
-import { hash as realBcryptHash, compare as realBcryptCompare } from 'bcrypt';
 
 function generateTestToken(): string {
   return crypto.randomUUID();
@@ -337,7 +339,7 @@ describe('Token Hashing Edge Cases', () => {
       const shortHash = hash.slice(0, 32);
 
       expect(() =>
-        crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(shortHash, 'hex'))
+        crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(shortHash, 'hex')),
       ).toThrow();
     });
 
@@ -346,7 +348,7 @@ describe('Token Hashing Edge Cases', () => {
       const invalidHash = 'not-a-valid-hex-string-xxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
 
       expect(() =>
-        crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(invalidHash, 'hex'))
+        crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(invalidHash, 'hex')),
       ).toThrow();
     });
   });

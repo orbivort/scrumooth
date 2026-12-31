@@ -144,7 +144,7 @@ export const MoscowCard = memo<MoscowCardProps>(
       (message: string) => {
         announce(message, 'assertive');
       },
-      [announce]
+      [announce],
     );
 
     /**
@@ -169,7 +169,7 @@ export const MoscowCard = memo<MoscowCardProps>(
       const itemCount = itemsCountByPriority?.[item.priority] ?? 0;
 
       announceMessage(
-        `Backlog item ${item.title} grabbed. Current priority: ${currentPriorityLabel}. ${itemCount} items currently in this column. Use ArrowLeft or ArrowRight to change priority. Escape to cancel, Enter to drop.`
+        `Backlog item ${item.title} grabbed. Current priority: ${currentPriorityLabel}. ${itemCount} items currently in this column. Use ArrowLeft or ArrowRight to change priority. Escape to cancel, Enter to drop.`,
       );
     }, [
       canOrder,
@@ -204,7 +204,7 @@ export const MoscowCard = memo<MoscowCardProps>(
         const itemCount = itemsCountByPriority?.[newPriority] ?? 0;
 
         announceMessage(
-          `Target priority: ${newPriorityLabel}. ${itemCount} items currently in this column.`
+          `Target priority: ${newPriorityLabel}. ${itemCount} items currently in this column.`,
         );
       },
       [
@@ -215,7 +215,7 @@ export const MoscowCard = memo<MoscowCardProps>(
         itemsCountByPriority,
         announceMessage,
         t,
-      ]
+      ],
     );
 
     /**
@@ -229,7 +229,7 @@ export const MoscowCard = memo<MoscowCardProps>(
         setIsGrabbed(false);
         setTargetPriority(null);
         announceMessage(
-          `Drag cancelled. Item remains in ${getPriorityLabel(item.priority, t as (key: string) => string)} priority.`
+          `Drag cancelled. Item remains in ${getPriorityLabel(item.priority, t as (key: string) => string)} priority.`,
         );
         return;
       }
@@ -262,7 +262,7 @@ export const MoscowCard = memo<MoscowCardProps>(
 
       const originalPriorityLabel = getPriorityLabel(
         originalPriorityRef.current,
-        t as (key: string) => string
+        t as (key: string) => string,
       );
       announceMessage(`Drag cancelled. Item remains in ${originalPriorityLabel} priority.`);
 
@@ -315,7 +315,7 @@ export const MoscowCard = memo<MoscowCardProps>(
             break;
         }
       },
-      [isGrabbed, handleDrop, handleGrabStart, handlePriorityChange, handleCancel]
+      [isGrabbed, handleDrop, handleGrabStart, handlePriorityChange, handleCancel],
     );
 
     /**
@@ -458,7 +458,7 @@ export const MoscowCard = memo<MoscowCardProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 MoscowCard.displayName = 'MoscowCard';

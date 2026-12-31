@@ -3,14 +3,15 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import { setLocaleHeader, expectLocaleCookie, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 // Helper to generate unique test identifier
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
@@ -61,7 +62,7 @@ const seedPlanningParticipation = async (sprintId: string, createdBy?: string): 
 const seedTeamDefinitions = async (
   sprintId: string,
   createdBy?: string,
-  pbiIds?: string[]
+  pbiIds?: string[],
 ): Promise<void> => {
   const sprint = await prisma.sprint.findUnique({
     where: { id: sprintId },
@@ -172,7 +173,7 @@ describe('Sprint Management Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -193,7 +194,7 @@ describe('Sprint Management Integration Tests', () => {
   // Helper to login and get cookies
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -228,7 +229,7 @@ describe('Sprint Management Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
     await prisma.teamMember.create({
@@ -246,7 +247,7 @@ describe('Sprint Management Integration Tests', () => {
     teamId: string,
     name: string,
     status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' | 'DRAFT' = 'PLANNED',
-    options: { sprintGoal?: string } = {}
+    options: { sprintGoal?: string } = {},
   ) => {
     const sprintId = generateUUIDv7();
     const startDate = new Date();
@@ -272,7 +273,7 @@ describe('Sprint Management Integration Tests', () => {
   const createTestProductGoal = async (
     teamId: string,
     title: string,
-    status: 'NEW' | 'ACTIVE' = 'ACTIVE'
+    status: 'NEW' | 'ACTIVE' = 'ACTIVE',
   ) => {
     const goalId = generateUUIDv7();
     const goal = await prisma.productGoal.create({
@@ -292,7 +293,7 @@ describe('Sprint Management Integration Tests', () => {
   const createTestPBI = async (
     teamId: string,
     title: string,
-    status: 'READY' | 'NEW' = 'READY'
+    status: 'READY' | 'NEW' = 'READY',
   ) => {
     const pbiId = generateUUIDv7();
     const pbi = await prisma.productBacklogItem.create({
@@ -369,7 +370,7 @@ describe('Sprint Management Integration Tests', () => {
   const completePrerequisiteEvents = async (
     sprintId: string,
     teamId: string,
-    userId: string
+    userId: string,
   ): Promise<void> => {
     const increment = await prisma.increment.create({
       data: {
@@ -1226,7 +1227,7 @@ describe('Sprint Management Integration Tests', () => {
           'Plan: 8-Point PBI - Task 1',
           'Plan: 8-Point PBI - Task 2',
           'Plan: 8-Point PBI - Task 3',
-        ])
+        ]),
       );
     });
 
@@ -1294,7 +1295,7 @@ describe('Sprint Management Integration Tests', () => {
           'Plan: 8-Point PBI - Task 1',
           'Plan: 8-Point PBI - Task 2',
           'Plan: 8-Point PBI - Task 3',
-        ])
+        ]),
       );
     });
 

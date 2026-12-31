@@ -126,7 +126,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isMemberOf(user.id, teamId)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
-        'You are not a member of that team'
+        'You are not a member of that team',
       );
     }
 
@@ -150,7 +150,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isMemberOf(user.id, teamId)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
-        'You are not a member of that team'
+        'You are not a member of that team',
       );
     }
 
@@ -160,7 +160,7 @@ export const facilitationHandlers: RequestHandler[] = [
         (impediment) =>
           impediment.teamId === teamId &&
           impediment.status !== ImpedimentStatus.RESOLVED &&
-          impediment.status !== ImpedimentStatus.CLOSED
+          impediment.status !== ImpedimentStatus.CLOSED,
       )
       .sort((left, right) => left.createdAt.localeCompare(right.createdAt));
 
@@ -176,7 +176,7 @@ export const facilitationHandlers: RequestHandler[] = [
           escalatedBarrierId: escalation?.id ?? null,
           escalatedBarrierTitle: escalation?.title ?? null,
         };
-      })
+      }),
     );
   }),
 
@@ -207,7 +207,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isMemberOf(user.id, teamId)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
-        'You are not a member of that team'
+        'You are not a member of that team',
       );
     }
     // "Removing barriers between stakeholders and Scrum Teams" is the Scrum
@@ -215,7 +215,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(teamId, user.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY,
-        'Only the team’s Scrum Master keeps the barrier register'
+        'Only the team’s Scrum Master keeps the barrier register',
       );
     }
 
@@ -228,7 +228,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (impediment.teamId !== teamId) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SOURCE_NOT_OF_TEAM,
-        'That impediment belongs to another team'
+        'That impediment belongs to another team',
       );
     }
     // One barrier per impediment: escalating twice would let the register report
@@ -236,7 +236,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (barrierFromImpediment(impediment.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED,
-        'That impediment has already been escalated'
+        'That impediment has already been escalated',
       );
     }
 
@@ -281,7 +281,7 @@ export const facilitationHandlers: RequestHandler[] = [
 
     const actionId = String(params.actionId ?? '');
     const barrier = database().barriers.find((candidate) =>
-      (candidate.actions ?? []).some((action) => action.id === actionId)
+      (candidate.actions ?? []).some((action) => action.id === actionId),
     );
     if (!barrier) {
       return problems.notFound('Stakeholder action');
@@ -289,7 +289,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(barrier.teamId, user.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY,
-        'Only the team’s Scrum Master records what was agreed with a stakeholder'
+        'Only the team’s Scrum Master records what was agreed with a stakeholder',
       );
     }
 
@@ -346,7 +346,7 @@ export const facilitationHandlers: RequestHandler[] = [
 
     const actionId = String(params.actionId ?? '');
     const barrier = database().barriers.find((candidate) =>
-      (candidate.actions ?? []).some((action) => action.id === actionId)
+      (candidate.actions ?? []).some((action) => action.id === actionId),
     );
     if (!barrier) {
       return problems.notFound('Stakeholder action');
@@ -354,7 +354,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(barrier.teamId, user.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY,
-        'Only the team’s Scrum Master keeps the barrier register'
+        'Only the team’s Scrum Master keeps the barrier register',
       );
     }
 
@@ -382,7 +382,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isMemberOf(user.id, teamId)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
-        'You are not a member of that team'
+        'You are not a member of that team',
       );
     }
 
@@ -425,7 +425,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(teamId, user.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY,
-        'Only the team’s Scrum Master keeps the barrier register'
+        'Only the team’s Scrum Master keeps the barrier register',
       );
     }
 
@@ -481,7 +481,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isMemberOf(user.id, barrier.teamId)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY,
-        'You are not a member of that team'
+        'You are not a member of that team',
       );
     }
 
@@ -505,7 +505,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(barrier.teamId, user.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY,
-        'Only the team’s Scrum Master keeps the barrier register'
+        'Only the team’s Scrum Master keeps the barrier register',
       );
     }
 
@@ -529,7 +529,7 @@ export const facilitationHandlers: RequestHandler[] = [
       if (CLOSED_STATUSES.includes(body.status) && resolution === '') {
         return gate(
           GATE_CODES.ORGANIZATIONAL_BARRIER_RESOLUTION_REQUIRED,
-          'Reaching a terminal state requires saying how the barrier was removed'
+          'Reaching a terminal state requires saying how the barrier was removed',
         );
       }
       barrier.status = body.status;
@@ -576,7 +576,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(barrier.teamId, user.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY,
-        'Only the team’s Scrum Master keeps the barrier register'
+        'Only the team’s Scrum Master keeps the barrier register',
       );
     }
 
@@ -602,7 +602,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(barrier.teamId, user.id)) {
       return gate(
         GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY,
-        'Only the team’s Scrum Master records what was agreed with a stakeholder'
+        'Only the team’s Scrum Master records what was agreed with a stakeholder',
       );
     }
 
@@ -659,7 +659,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(teamId, user.id)) {
       return gate(
         GATE_CODES.COACHING_SM_ONLY,
-        'The coaching log is the team’s Scrum Master’s working record'
+        'The coaching log is the team’s Scrum Master’s working record',
       );
     }
 
@@ -700,7 +700,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(teamId, user.id)) {
       return gate(
         GATE_CODES.COACHING_SM_ONLY,
-        'The coaching log is the team’s Scrum Master’s working record'
+        'The coaching log is the team’s Scrum Master’s working record',
       );
     }
 
@@ -745,7 +745,7 @@ export const facilitationHandlers: RequestHandler[] = [
     }
 
     const entry = database().coachingEntries.find(
-      (candidate) => candidate.id === String(params.id ?? '')
+      (candidate) => candidate.id === String(params.id ?? ''),
     );
     if (!entry) {
       return problems.notFound('Coaching entry');
@@ -753,7 +753,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(entry.teamId, user.id)) {
       return gate(
         GATE_CODES.COACHING_SM_ONLY,
-        'The coaching log is the team’s Scrum Master’s working record'
+        'The coaching log is the team’s Scrum Master’s working record',
       );
     }
 
@@ -802,7 +802,7 @@ export const facilitationHandlers: RequestHandler[] = [
     }
 
     const entry = database().coachingEntries.find(
-      (candidate) => candidate.id === String(params.id ?? '')
+      (candidate) => candidate.id === String(params.id ?? ''),
     );
     if (!entry) {
       return problems.notFound('Coaching entry');
@@ -810,7 +810,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(entry.teamId, user.id)) {
       return gate(
         GATE_CODES.COACHING_SM_ONLY,
-        'The coaching log is the team’s Scrum Master’s working record'
+        'The coaching log is the team’s Scrum Master’s working record',
       );
     }
 
@@ -904,7 +904,7 @@ export const facilitationHandlers: RequestHandler[] = [
     }
 
     const agreement = database().workingAgreements.find(
-      (candidate) => candidate.id === String(params.id ?? '')
+      (candidate) => candidate.id === String(params.id ?? ''),
     );
     if (!agreement) {
       return problems.notFound('Working agreement');
@@ -991,7 +991,7 @@ export const facilitationHandlers: RequestHandler[] = [
     }
 
     const assessment = database().crossFunctionalityAssessments.find(
-      (candidate) => candidate.id === String(params.id ?? '')
+      (candidate) => candidate.id === String(params.id ?? ''),
     );
     if (!assessment) {
       return problems.notFound('Cross-functionality assessment');
@@ -1028,7 +1028,7 @@ export const facilitationHandlers: RequestHandler[] = [
     if (!isScrumMasterOf(teamId, user.id)) {
       return gate(
         GATE_CODES.CROSS_FUNCTIONALITY_SM_ONLY,
-        'Only the team’s Scrum Master records the cross-functionality assessment'
+        'Only the team’s Scrum Master records the cross-functionality assessment',
       );
     }
 
@@ -1073,7 +1073,7 @@ export const facilitationHandlers: RequestHandler[] = [
 function isScrumMasterOf(teamId: string, userId: string): boolean {
   return (
     teamOf(teamId)?.members?.some(
-      (member) => member.userId === userId && member.role.toUpperCase() === 'SCRUM_MASTER'
+      (member) => member.userId === userId && member.role.toUpperCase() === 'SCRUM_MASTER',
     ) === true
   );
 }
@@ -1091,7 +1091,7 @@ function withAgreementNames(agreement: WorkingAgreement): WorkingAgreement {
 }
 
 function withAssessmentNames(
-  assessment: CrossFunctionalityAssessment
+  assessment: CrossFunctionalityAssessment,
 ): CrossFunctionalityAssessment {
   return {
     ...assessment,

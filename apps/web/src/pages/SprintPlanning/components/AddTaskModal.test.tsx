@@ -103,7 +103,7 @@ describe('AddTaskModal', () => {
       expect(
         screen.getByRole('heading', {
           name: i18nT('sprint:sprintPlanning.addTaskModal.addNewTask'),
-        })
+        }),
       ).toBeInTheDocument();
     });
 
@@ -125,10 +125,10 @@ describe('AddTaskModal', () => {
       expect(
         screen.getByRole('heading', {
           name: i18nT('sprint:sprintPlanning.addTaskModal.addNewTask'),
-        })
+        }),
       ).toBeInTheDocument();
       expect(
-        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.addingTaskTo'))
+        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.addingTaskTo')),
       ).not.toBeInTheDocument();
     });
 
@@ -137,18 +137,18 @@ describe('AddTaskModal', () => {
 
       expect(
         screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
-        )
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
-        )
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
-        )
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -156,13 +156,13 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const assigneeSelect = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
       );
       expect(assigneeSelect).toBeInTheDocument();
 
       // Check for "Unassigned" option
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.unassigned'))
+        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.unassigned')),
       ).toBeInTheDocument();
 
       // Check for team members
@@ -176,10 +176,10 @@ describe('AddTaskModal', () => {
       expect(
         screen.getAllByRole('button', {
           name: i18nT('sprint:sprintPlanning.addTaskModal.cancel'),
-        })[1]
+        })[1],
       ).toBeInTheDocument();
       expect(
-        screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.addTaskModal.addTask') })
+        screen.getByRole('button', { name: i18nT('sprint:sprintPlanning.addTaskModal.addTask') }),
       ).toBeInTheDocument();
     });
   });
@@ -198,7 +198,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Test Task' } });
 
@@ -212,12 +212,12 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Test Task' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '4' } });
 
@@ -237,7 +237,7 @@ describe('AddTaskModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired'))
+          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired')),
         ).toBeInTheDocument();
       });
     });
@@ -246,12 +246,12 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Test Task' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '-1' } });
 
@@ -260,7 +260,7 @@ describe('AddTaskModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero'))
+          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero')),
         ).toBeInTheDocument();
       });
     });
@@ -273,17 +273,17 @@ describe('AddTaskModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired'))
+          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired')),
         ).toBeInTheDocument();
       });
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'T' } });
 
       expect(
-        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired'))
+        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired')),
       ).not.toBeInTheDocument();
     });
   });
@@ -293,17 +293,17 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Implement Feature' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '8' } });
 
       const assigneeSelect = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
       );
       fireEvent.change(assigneeSelect, { target: { value: 'user-1' } });
 
@@ -325,12 +325,12 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Unassigned Task' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '4' } });
 
@@ -353,12 +353,12 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: '  Task with spaces  ' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '4' } });
 
@@ -371,7 +371,7 @@ describe('AddTaskModal', () => {
         expect(defaultProps.onSubmit).toHaveBeenCalledWith(
           expect.objectContaining({
             title: 'Task with spaces',
-          })
+          }),
         );
       });
     });
@@ -412,7 +412,7 @@ describe('AddTaskModal', () => {
 
       // Make a change
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Some Task' } });
 
@@ -432,7 +432,7 @@ describe('AddTaskModal', () => {
 
       // Make a change
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Some Task' } });
 
@@ -454,7 +454,7 @@ describe('AddTaskModal', () => {
 
       // Make a change
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Some Task' } });
 
@@ -499,12 +499,12 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       expect(titleInput).toHaveAttribute('aria-required', 'true');
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       expect(hoursInput).toHaveAttribute('aria-required', 'true');
     });
@@ -513,7 +513,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       expect(titleInput).toHaveAttribute('aria-invalid', 'false');
 
@@ -533,7 +533,7 @@ describe('AddTaskModal', () => {
 
       await waitFor(() => {
         const titleInput = screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
         );
         expect(titleInput).toHaveAttribute('aria-describedby', 'title-error');
       });
@@ -547,7 +547,7 @@ describe('AddTaskModal', () => {
       // The input should be focused after a short delay (setTimeout in component)
       await waitFor(() => {
         const titleInput = screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
         );
         expect(titleInput).toHaveFocus();
       });
@@ -557,13 +557,13 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       const assigneeSelect = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
       );
       const cancelButton = screen.getAllByRole('button', {
         name: i18nT('sprint:sprintPlanning.addTaskModal.cancel'),
@@ -592,7 +592,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Some Task' } });
 
@@ -607,11 +607,11 @@ describe('AddTaskModal', () => {
 
       // Fill in title and hours so Add Task button is enabled as last focusable
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Test Task' } });
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '4' } });
 
@@ -651,12 +651,12 @@ describe('AddTaskModal', () => {
       rerender(<AddTaskModal {...defaultProps} isOpen={true} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Test Task' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '5' } });
 
@@ -665,11 +665,11 @@ describe('AddTaskModal', () => {
 
       expect(
         screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
-        )
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
+        ),
       ).toHaveValue('');
       const resetHoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       expect(resetHoursInput.value === '' || resetHoursInput.value === null).toBe(true);
     });
@@ -678,17 +678,17 @@ describe('AddTaskModal', () => {
       const { rerender } = renderWithProviders(<AddTaskModal {...defaultProps} isOpen={true} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'My Task' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '8' } });
 
       const assigneeSelect = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
       );
       fireEvent.change(assigneeSelect, { target: { value: 'user-1' } });
 
@@ -697,13 +697,13 @@ describe('AddTaskModal', () => {
 
       expect(
         screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
-        )
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
+        ),
       ).toHaveValue('');
       expect(
         screen.getByLabelText(
-          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
-        )
+          new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
+        ),
       ).toHaveValue('');
     });
   });
@@ -713,7 +713,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'New task title' } });
 
@@ -724,7 +724,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '4.5' } });
 
@@ -735,7 +735,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const assigneeSelect = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
       );
       fireEvent.change(assigneeSelect, { target: { value: 'user-1' } });
 
@@ -746,7 +746,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const assigneeSelect = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
       );
       fireEvent.change(assigneeSelect, { target: { value: 'user-1' } });
       expect(assigneeSelect).toHaveValue('user-1');
@@ -761,11 +761,11 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       expect(titleInput).toHaveAttribute(
         'placeholder',
-        i18nT('sprint:sprintPlanning.addTaskModal.titlePlaceholder')
+        i18nT('sprint:sprintPlanning.addTaskModal.titlePlaceholder'),
       );
     });
 
@@ -773,7 +773,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       expect(hoursInput).toHaveAttribute('placeholder', '4');
     });
@@ -782,7 +782,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.describeTaskHint'))
+        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.describeTaskHint')),
       ).toBeInTheDocument();
     });
 
@@ -790,7 +790,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursNeededHint'))
+        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursNeededHint')),
       ).toBeInTheDocument();
     });
 
@@ -798,7 +798,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.whoWillWorkHint'))
+        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.whoWillWorkHint')),
       ).toBeInTheDocument();
     });
   });
@@ -815,11 +815,11 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} teamMembers={[]} />);
 
       const assigneeSelect = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')}`),
       );
       expect(assigneeSelect).toHaveValue('');
       expect(
-        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.unassigned'))
+        screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.unassigned')),
       ).toBeInTheDocument();
     });
 
@@ -828,7 +828,7 @@ describe('AddTaskModal', () => {
         <AddTaskModal
           {...defaultProps}
           teamMembers={[{ memberId: 'member-1', userId: 'user-1', memberName: 'Solo Developer' }]}
-        />
+        />,
       );
 
       expect(screen.getByText('Solo Developer')).toBeInTheDocument();
@@ -882,8 +882,8 @@ describe('AddTaskModal', () => {
 
       expect(
         screen.getByText(
-          new RegExp(i18nT('sprint:sprintPlanning.addTaskModal.addingTaskTo').trim())
-        )
+          new RegExp(i18nT('sprint:sprintPlanning.addTaskModal.addingTaskTo').trim()),
+        ),
       ).toBeInTheDocument();
       expect(screen.getByText(/Backlog Item #123/i)).toBeInTheDocument();
     });
@@ -892,7 +892,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} itemTitle={undefined} />);
 
       expect(
-        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.addingTaskTo'))
+        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.addingTaskTo')),
       ).not.toBeInTheDocument();
     });
   });
@@ -909,7 +909,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       const progressFill = document.querySelector('.progress-fill');
 
@@ -928,7 +928,7 @@ describe('AddTaskModal', () => {
 
       await waitFor(() => {
         const errorMessage = screen.getByText(
-          i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired')
+          i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired'),
         );
         expect(errorMessage).toHaveAttribute('role', 'alert');
       });
@@ -942,10 +942,10 @@ describe('AddTaskModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired'))
+          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.taskTitleRequired')),
         ).toBeInTheDocument();
         expect(
-          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero'))
+          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero')),
         ).toBeInTheDocument();
       });
     });
@@ -958,17 +958,17 @@ describe('AddTaskModal', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero'))
+          screen.getByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero')),
         ).toBeInTheDocument();
       });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '4' } });
 
       expect(
-        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero'))
+        screen.queryByText(i18nT('sprint:sprintPlanning.addTaskModal.hoursGreaterThanZero')),
       ).not.toBeInTheDocument();
     });
   });
@@ -978,12 +978,12 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const titleInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.titleLabel')}`),
       );
       fireEvent.change(titleInput, { target: { value: 'Complete task' } });
 
       const hoursInput = screen.getByLabelText(
-        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`)
+        new RegExp(`^${i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')}`),
       );
       fireEvent.change(hoursInput, { target: { value: '8' } });
 
@@ -1023,7 +1023,7 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const hoursLabel = screen.getByText(
-        i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel')
+        i18nT('sprint:sprintPlanning.addTaskModal.estimatedHoursLabel'),
       );
       expect(hoursLabel.parentElement?.textContent).toContain('*');
     });
@@ -1032,10 +1032,10 @@ describe('AddTaskModal', () => {
       renderWithProviders(<AddTaskModal {...defaultProps} />);
 
       const assigneeLabel = screen.getByText(
-        i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel')
+        i18nT('sprint:sprintPlanning.addTaskModal.assigneeLabel'),
       );
       expect(assigneeLabel.parentElement?.textContent).toContain(
-        i18nT('sprint:sprintPlanning.addTaskModal.optional')
+        i18nT('sprint:sprintPlanning.addTaskModal.optional'),
       );
     });
   });

@@ -127,7 +127,7 @@ export default function breakingPointTest() {
         JSON.stringify({
           status: ['TODO', 'IN_PROGRESS', 'DONE'][Math.floor(Math.random() * 3)],
         }),
-        { headers, jar, tags: { operation: 'updateTask' } }
+        { headers, jar, tags: { operation: 'updateTask' } },
       );
 
       check(taskUpdateRes, {

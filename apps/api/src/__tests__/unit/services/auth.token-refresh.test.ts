@@ -80,10 +80,10 @@ vi.mock('jsonwebtoken', () => ({
   default: {
     sign: vi.fn((payload: object, secret: string) => {
       const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString(
-        'base64url'
+        'base64url',
       );
       const body = Buffer.from(
-        JSON.stringify({ ...payload, iat: Date.now(), exp: Date.now() + 900000 })
+        JSON.stringify({ ...payload, iat: Date.now(), exp: Date.now() + 900000 }),
       ).toString('base64url');
       const signature = Buffer.from(`${header}.${body}.${secret}`).toString('base64url');
       return `${header}.${body}.${signature}`;
@@ -125,6 +125,7 @@ import { authService } from '../../../services/auth.service.js';
 import prisma from '../../../utils/prisma.js';
 import { fixtures } from '../../fixtures/index.js';
 import { SessionAbsoluteTimeoutError } from '../../../utils/errors.js';
+
 import crypto from 'node:crypto';
 
 describe('AuthService - Token Refresh', () => {
@@ -188,7 +189,7 @@ describe('AuthService - Token Refresh', () => {
       vi.mocked(prisma.refreshToken.updateMany).mockResolvedValue({ count: 1 });
 
       await expect(authService.refreshAccessToken('absolute-timeout-token')).rejects.toThrow(
-        SessionAbsoluteTimeoutError
+        SessionAbsoluteTimeoutError,
       );
 
       vi.useRealTimers();

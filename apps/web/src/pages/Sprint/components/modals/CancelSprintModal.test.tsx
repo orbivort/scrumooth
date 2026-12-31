@@ -1,7 +1,8 @@
 import React from 'react';
-import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
+
+import { renderWithProviders, screen, initTestI18n, i18nT } from '../../../../test-utils';
 
 import { CancelSprintModal, type CancelSprintModalProps } from './CancelSprintModal';
 
@@ -33,7 +34,7 @@ describe('CancelSprintModal', () => {
 
       expect(screen.getByRole('heading', { name: 'Cancel Sprint' })).toBeInTheDocument();
       expect(
-        screen.getByText(i18nT('sprint:cancelSprint.warning', { sprintName: 'Sprint 1' }))
+        screen.getByText(i18nT('sprint:cancelSprint.warning', { sprintName: 'Sprint 1' })),
       ).toBeInTheDocument();
     });
 
@@ -41,7 +42,7 @@ describe('CancelSprintModal', () => {
       renderWithProviders(<CancelSprintModal {...defaultProps} sprintName="Sprint Alpha" />);
 
       expect(
-        screen.getByText(i18nT('sprint:cancelSprint.warning', { sprintName: 'Sprint Alpha' }))
+        screen.getByText(i18nT('sprint:cancelSprint.warning', { sprintName: 'Sprint Alpha' })),
       ).toBeInTheDocument();
     });
 
@@ -50,12 +51,12 @@ describe('CancelSprintModal', () => {
 
       expect(screen.getByText('Reason for cancellation')).toBeInTheDocument();
       expect(
-        screen.getByPlaceholderText('Explain why the Sprint Goal has become obsolete...')
+        screen.getByPlaceholderText('Explain why the Sprint Goal has become obsolete...'),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          'This reason is recorded with the cancellation and shown in the Sprint history.'
-        )
+          'This reason is recorded with the cancellation and shown in the Sprint history.',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -87,7 +88,7 @@ describe('CancelSprintModal', () => {
       renderWithProviders(<CancelSprintModal {...defaultProps} />);
 
       const textarea = screen.getByPlaceholderText(
-        'Explain why the Sprint Goal has become obsolete...'
+        'Explain why the Sprint Goal has become obsolete...',
       );
       await user.type(textarea, 'Sprint goal obsolete');
 
@@ -100,7 +101,7 @@ describe('CancelSprintModal', () => {
       renderWithProviders(<CancelSprintModal {...defaultProps} />);
 
       const textarea = screen.getByPlaceholderText(
-        'Explain why the Sprint Goal has become obsolete...'
+        'Explain why the Sprint Goal has become obsolete...',
       );
       await user.type(textarea, '    ');
 
@@ -115,7 +116,7 @@ describe('CancelSprintModal', () => {
       renderWithProviders(<CancelSprintModal {...defaultProps} />);
 
       const textarea = screen.getByPlaceholderText(
-        'Explain why the Sprint Goal has become obsolete...'
+        'Explain why the Sprint Goal has become obsolete...',
       ) as HTMLTextAreaElement;
       await user.type(textarea, 'Goal no longer relevant');
 
@@ -126,7 +127,7 @@ describe('CancelSprintModal', () => {
       renderWithProviders(<CancelSprintModal {...defaultProps} />);
 
       const textarea = screen.getByPlaceholderText(
-        'Explain why the Sprint Goal has become obsolete...'
+        'Explain why the Sprint Goal has become obsolete...',
       ) as HTMLTextAreaElement;
       expect(textarea).toHaveAttribute('maxlength', '500');
     });
@@ -162,7 +163,7 @@ describe('CancelSprintModal', () => {
       renderWithProviders(<CancelSprintModal {...defaultProps} onConfirm={onConfirm} />);
 
       const textarea = screen.getByPlaceholderText(
-        'Explain why the Sprint Goal has become obsolete...'
+        'Explain why the Sprint Goal has become obsolete...',
       );
       await user.type(textarea, '  Sprint goal obsolete  ');
       await user.click(getConfirmButton());
@@ -198,7 +199,7 @@ describe('CancelSprintModal', () => {
   describe('Error State', () => {
     it('should display error message when cancelSprintError present', () => {
       renderWithProviders(
-        <CancelSprintModal {...defaultProps} cancelSprintError="Failed to cancel sprint" />
+        <CancelSprintModal {...defaultProps} cancelSprintError="Failed to cancel sprint" />,
       );
 
       expect(screen.getByText('Failed to cancel sprint')).toBeInTheDocument();
@@ -267,7 +268,7 @@ describe('CancelSprintModal', () => {
       const label = screen.getByText('Reason for cancellation');
       expect(label).toHaveAttribute('for', 'cancel-sprint-reason');
       const textarea = screen.getByPlaceholderText(
-        'Explain why the Sprint Goal has become obsolete...'
+        'Explain why the Sprint Goal has become obsolete...',
       );
       expect(textarea).toHaveAttribute('id', 'cancel-sprint-reason');
     });
@@ -281,7 +282,7 @@ describe('CancelSprintModal', () => {
 
     it('should expose error message with role alert', () => {
       const { container } = renderWithProviders(
-        <CancelSprintModal {...defaultProps} cancelSprintError="Failed to cancel sprint" />
+        <CancelSprintModal {...defaultProps} cancelSprintError="Failed to cancel sprint" />,
       );
 
       const alerts = container.querySelectorAll('[role="alert"]');

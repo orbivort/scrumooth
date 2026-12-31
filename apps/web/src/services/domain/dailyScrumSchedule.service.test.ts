@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-import { dailyScrumScheduleService } from './dailyScrumSchedule.service';
 import { coreApiService } from '../core/api.core';
 import type { DailyScrumSchedule, TeamNonWorkingDay } from '../../types';
+
+import { dailyScrumScheduleService } from './dailyScrumSchedule.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {

@@ -38,7 +38,7 @@ class IncrementService {
   async deliverIncrement(
     id: string,
     deliveryMethod: 'sprint_review' | 'early_release',
-    notes?: string
+    notes?: string,
   ): Promise<ApiResponse<Increment>> {
     const { data } = await this.api.post(`/increments/${id}/deliver`, {
       deliveryMethod,
@@ -67,7 +67,7 @@ class IncrementService {
       priorIncrementId: string;
       testResult: 'PASSED' | 'FAILED';
       notes?: string;
-    }
+    },
   ): Promise<ApiResponse<IntegrationTestRecord>> {
     const { data } = await this.api.post(`/increments/${incrementId}/integration-tests`, payload);
     return data;
@@ -110,7 +110,7 @@ class IncrementService {
    */
   async reconcileIncrement(
     teamId: string,
-    sprintId: string
+    sprintId: string,
   ): Promise<
     ApiResponse<{
       incrementId: string;

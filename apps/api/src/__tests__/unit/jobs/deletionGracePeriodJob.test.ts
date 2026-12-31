@@ -38,7 +38,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -78,7 +79,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
 
       startDeletionGracePeriodJob();
 
@@ -87,7 +89,7 @@ describe('deletionGracePeriodJob', () => {
         expect.objectContaining({
           cronSchedule: '0 3 * * *',
           expiryThresholdDays: 7,
-        })
+        }),
       );
     });
   });
@@ -127,7 +129,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
       const prisma = await import('../../../utils/prisma.js');
 
@@ -171,7 +174,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
       const prisma = await import('../../../utils/prisma.js');
 
@@ -216,7 +220,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -232,7 +237,7 @@ describe('deletionGracePeriodJob', () => {
               lt: expect.any(Date),
             }),
           }),
-        })
+        }),
       );
     });
 
@@ -269,7 +274,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -316,7 +322,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -329,7 +336,7 @@ describe('deletionGracePeriodJob', () => {
         expect.objectContaining({
           userId: 'user-1',
           deletionId: 'deletion-1',
-        })
+        }),
       );
     });
   });
@@ -366,7 +373,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
       const prisma = await import('../../../utils/prisma.js');
 
@@ -411,7 +419,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -429,7 +438,7 @@ describe('deletionGracePeriodJob', () => {
             blockedTeamIds: true,
             gracePeriodDays: true,
           }),
-        })
+        }),
       );
     });
 
@@ -474,7 +483,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -529,7 +539,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -589,7 +600,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -649,7 +661,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -663,7 +676,7 @@ describe('deletionGracePeriodJob', () => {
         expect.objectContaining({
           deletionId: 'deletion-1',
           notificationsSent: expect.any(Number),
-        })
+        }),
       );
     });
   });
@@ -702,7 +715,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -712,7 +726,7 @@ describe('deletionGracePeriodJob', () => {
 
       expect(mockLogger.error).toHaveBeenCalledWith(
         'Deletion grace period job failed:',
-        expect.any(Error)
+        expect.any(Error),
       );
     });
 
@@ -749,7 +763,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -793,7 +808,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -837,7 +853,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -847,7 +864,7 @@ describe('deletionGracePeriodJob', () => {
 
       expect(mockLogger.error).toHaveBeenCalledWith(
         'Deletion grace period job failed:',
-        expect.any(Error)
+        expect.any(Error),
       );
     });
 
@@ -895,7 +912,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -910,7 +928,7 @@ describe('deletionGracePeriodJob', () => {
         expect.objectContaining({
           error: 'Create failed',
           deletionId: 'deletion-1',
-        })
+        }),
       );
     });
   });
@@ -960,7 +978,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1017,7 +1036,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1030,7 +1050,7 @@ describe('deletionGracePeriodJob', () => {
         expect.stringContaining('createNotification failed'),
         expect.objectContaining({
           error: 'Permission denied',
-        })
+        }),
       );
     });
   });
@@ -1077,7 +1097,8 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1088,7 +1109,7 @@ describe('deletionGracePeriodJob', () => {
       expect(mockFindMany).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { status: 'PENDING' },
-        })
+        }),
       );
     });
 
@@ -1136,7 +1157,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1150,7 +1172,7 @@ describe('deletionGracePeriodJob', () => {
         expect.objectContaining({
           deletionId: 'deletion-1',
           userId: 'user-1',
-        })
+        }),
       );
     });
 
@@ -1195,7 +1217,8 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
+      const { startDeletionGracePeriodJob } =
+        await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1209,7 +1232,7 @@ describe('deletionGracePeriodJob', () => {
         expect.stringContaining('fetchTeamMembers failed'),
         expect.objectContaining({
           error: 'Team member query failed',
-        })
+        }),
       );
     });
   });

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   initiateExport,
   getExportStatus,
@@ -273,12 +274,12 @@ describe('DataExport Controller', () => {
       expect(mockRes.setHeader).toHaveBeenCalledWith('Content-Type', 'application/json');
       expect(mockRes.setHeader).toHaveBeenCalledWith(
         'Content-Disposition',
-        'attachment; filename="export-user-123.json"'
+        'attachment; filename="export-user-123.json"',
       );
       expect(mockRes.setHeader).toHaveBeenCalledWith('Content-Length', '9');
       expect(mockRes.setHeader).toHaveBeenCalledWith(
         'Cache-Control',
-        'private, no-cache, no-store'
+        'private, no-cache, no-store',
       );
       expect(mockRes.send).toHaveBeenCalledWith(mockFile.content);
     });

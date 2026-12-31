@@ -115,7 +115,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       editProfileFormDirtyRef.current = value;
       setEditProfileFormDirtyState(value);
     },
-    [setEditProfileFormDirtyState]
+    [setEditProfileFormDirtyState],
   );
 
   const setChangePasswordFormDirty = useCallback(
@@ -123,7 +123,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       changePasswordFormDirtyRef.current = value;
       setChangePasswordFormDirtyState(value);
     },
-    [setChangePasswordFormDirtyState]
+    [setChangePasswordFormDirtyState],
   );
 
   const unsavedChanges = useUnsavedChanges();
@@ -191,7 +191,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       const { top, left, width, height } = event.currentTarget.getBoundingClientRect();
       setNavTooltip({ label, sectionLabel, top, left, width, height });
     },
-    [sidebarCollapsed]
+    [sidebarCollapsed],
   );
 
   const hideNavTooltip = useCallback(() => setNavTooltip(null), []);
@@ -201,20 +201,20 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
       await switchTeam(teamId);
       setTeamDropdownOpen(false);
     },
-    [switchTeam]
+    [switchTeam],
   );
 
   // Modal close handlers with unsaved changes check
   // Use refs to avoid stale closure issues when dirty state changes
   const handleEditProfileClose = useCallback(() => {
     unsavedChanges.checkBeforeClose('editProfile', editProfileFormDirtyRef.current, () =>
-      setEditProfileModalOpen(false)
+      setEditProfileModalOpen(false),
     );
   }, [unsavedChanges]);
 
   const handleChangePasswordClose = useCallback(() => {
     unsavedChanges.checkBeforeClose('changePassword', changePasswordFormDirtyRef.current, () =>
-      setChangePasswordModalOpen(false)
+      setChangePasswordModalOpen(false),
     );
   }, [unsavedChanges]);
 
@@ -272,7 +272,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
         </Link>
       );
     },
-    [handleNavItemClick, hideNavTooltip, location.pathname, showNavTooltip, sidebarCollapsed, t]
+    [handleNavItemClick, hideNavTooltip, location.pathname, showNavTooltip, sidebarCollapsed, t],
   );
 
   /**
@@ -284,7 +284,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
    * have to be able to ask whether a heading exists -- an unannotated result reads as always absent.
    */
   const resolveNavLabel = (labelKey?: string): string | undefined =>
-    labelKey ? (t(labelKey as never) as string) : undefined;
+    labelKey ? t(labelKey as never) : undefined;
 
   return (
     <div

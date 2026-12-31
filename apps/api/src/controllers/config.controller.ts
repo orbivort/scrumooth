@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import config from '../config/index.js';
 
 export class ConfigController {

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import prisma from '../../../utils/prisma.js';
 import {
   createMockRequest,
@@ -334,7 +335,7 @@ describe('MessageController', () => {
       expect(mockCreate).toHaveBeenCalledWith(
         expect.objectContaining({
           messageParams: { message: messageContent },
-        })
+        }),
       );
       expect(mockRes.json).toHaveBeenCalledWith({
         success: true,
@@ -388,7 +389,7 @@ describe('MessageController', () => {
       expect(mockCreate).toHaveBeenCalledWith(
         expect.objectContaining({
           messageParams: { message: messageContent },
-        })
+        }),
       );
       expect(mockRes.json).toHaveBeenCalledWith({
         success: true,
@@ -442,7 +443,7 @@ describe('MessageController', () => {
       expect(mockCreate).toHaveBeenCalledWith(
         expect.objectContaining({
           messageParams: { message: messageContent },
-        })
+        }),
       );
       expect(mockRes.json).toHaveBeenCalledWith({
         success: true,

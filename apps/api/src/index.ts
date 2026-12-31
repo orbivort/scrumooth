@@ -61,7 +61,7 @@ const startServer = async () => {
     logger.error(
       `Port ${config.port} is already in use. ` +
         `Please check if another instance of the server is running or if another service (like Docker/WSL) is using this port. ` +
-        `You can change the port by setting the PORT environment variable in your .env file.`
+        `You can change the port by setting the PORT environment variable in your .env file.`,
     );
     process.exit(1);
   }

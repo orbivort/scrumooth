@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
+import userEvent from '@testing-library/user-event';
+
 import {
   screen,
   fireEvent,
@@ -7,10 +9,9 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../test-utils';
-import userEvent from '@testing-library/user-event';
+import { useTeamContext } from '../../contexts/TeamContext';
 
 import { TeamSelectionModal } from './TeamSelectionModal';
-import { useTeamContext } from '../../contexts/TeamContext';
 
 vi.mock('../../contexts/TeamContext', () => ({
   useTeamContext: vi.fn(),
@@ -126,7 +127,7 @@ describe('TeamSelectionModal Component', () => {
 
     it('renders modal overlay', () => {
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       expect(container.querySelector('.team-selection-overlay')).toBeInTheDocument();
@@ -134,7 +135,7 @@ describe('TeamSelectionModal Component', () => {
 
     it('renders modal container', () => {
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       expect(container.querySelector('.team-selection-modal')).toBeInTheDocument();
@@ -142,7 +143,7 @@ describe('TeamSelectionModal Component', () => {
 
     it('renders header section', () => {
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       expect(container.querySelector('.team-selection-header')).toBeInTheDocument();
@@ -150,7 +151,7 @@ describe('TeamSelectionModal Component', () => {
 
     it('renders content section', () => {
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       expect(container.querySelector('.team-selection-content')).toBeInTheDocument();
@@ -176,7 +177,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       expect(container.querySelector('.spinner')).toBeInTheDocument();
@@ -189,7 +190,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       expect(container.querySelector('.team-list')).not.toBeInTheDocument();
@@ -247,7 +248,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       expect(container.querySelector('.team-list')).toBeInTheDocument();
@@ -312,7 +313,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const teamCards = container.querySelectorAll('.team-card');
@@ -378,7 +379,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const badge = container.querySelector('.badge-dev');
@@ -393,7 +394,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const badge = container.querySelector('.badge-po');
@@ -408,7 +409,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const badge = container.querySelector('.badge-sm');
@@ -462,7 +463,7 @@ describe('TeamSelectionModal Component', () => {
         () =>
           new Promise<void>((resolve) => {
             resolveSwitch = resolve;
-          })
+          }),
       );
       vi.mocked(useTeamContext).mockReturnValue({
         ...mockTeamContext,
@@ -501,7 +502,7 @@ describe('TeamSelectionModal Component', () => {
         () =>
           new Promise<void>((resolve) => {
             resolveSwitch = resolve;
-          })
+          }),
       );
       vi.mocked(useTeamContext).mockReturnValue({
         ...mockTeamContext,
@@ -511,7 +512,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const teamCard = screen.getByText('Test Team').closest('button');
@@ -538,7 +539,7 @@ describe('TeamSelectionModal Component', () => {
         () =>
           new Promise<void>((resolve) => {
             resolveSwitch = resolve;
-          })
+          }),
       );
       vi.mocked(useTeamContext).mockReturnValue({
         ...mockTeamContext,
@@ -548,7 +549,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const teamCard = screen.getByText('Test Team').closest('button');
@@ -629,7 +630,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const teamCard = screen.getByText('Test Team').closest('button');
@@ -653,7 +654,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const teamCard = screen.getByText('Test Team').closest('button');
@@ -791,7 +792,7 @@ describe('TeamSelectionModal Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       const teamCards = container.querySelectorAll('.team-card');
@@ -826,7 +827,7 @@ describe('TeamSelectionModal Component', () => {
         () =>
           new Promise<void>((resolve) => {
             resolveSwitch = resolve;
-          })
+          }),
       );
       vi.mocked(useTeamContext).mockReturnValue({
         ...mockTeamContext,
@@ -879,7 +880,7 @@ describe('TeamSelectionModal Component', () => {
 
     it('updates when team context changes', () => {
       const { rerender } = renderWithProviders(
-        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />
+        <TeamSelectionModal isOpen={true} onClose={vi.fn()} />,
       );
 
       vi.mocked(useTeamContext).mockReturnValue({

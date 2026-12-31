@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+
 import {
   getSmDashboard,
   getEventSchedule,
@@ -12,7 +13,12 @@ import {
 import { smDashboardService } from '../../../services/smDashboard.service.js';
 import { smNotesService } from '../../../services/smNotes.service.js';
 import { BadRequestError } from '../../../utils/errors.js';
-import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup.js';
+import {
+  createMockRequest,
+  createMockResponse,
+  createMockNext,
+  wait,
+} from '../../setup/testSetup.js';
 
 // Mock the module-level service singletons so the controller logic can be tested in isolation.
 vi.mock('../../../services/smDashboard.service', () => ({
@@ -185,7 +191,7 @@ describe('SM Dashboard Controller', () => {
       expect(smNotesService.updateSprintNotes).toHaveBeenCalledWith(
         SPRINT_ID,
         'Facilitation notes',
-        'user-1'
+        'user-1',
       );
       expect(mockRes._json).toEqual({ success: true, data: updated });
     });
@@ -247,7 +253,7 @@ describe('SM Dashboard Controller', () => {
       expect(smNotesService.updateSprintReviewNotes).toHaveBeenCalledWith(
         SPRINT_ID,
         'Review notes',
-        'user-2'
+        'user-2',
       );
       expect(mockRes._json).toEqual({ success: true, data: updated });
     });
@@ -294,7 +300,7 @@ describe('SM Dashboard Controller', () => {
       expect(smNotesService.updateRetrospectiveNotes).toHaveBeenCalledWith(
         SPRINT_ID,
         'Retro notes',
-        'user-3'
+        'user-3',
       );
       expect(mockRes._json).toEqual({ success: true, data: updated });
     });
@@ -353,7 +359,7 @@ describe('SM Dashboard Controller', () => {
         'SPRINT_REVIEW',
         SPRINT_ID,
         USER_ID,
-        { limit: 20, offset: 0 }
+        { limit: 20, offset: 0 },
       );
     });
 
@@ -365,7 +371,7 @@ describe('SM Dashboard Controller', () => {
         'SPRINT_RETROSPECTIVE',
         SPRINT_ID,
         USER_ID,
-        { limit: 20, offset: 0 }
+        { limit: 20, offset: 0 },
       );
     });
 

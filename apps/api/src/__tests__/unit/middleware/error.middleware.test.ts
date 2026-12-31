@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import { errorHandler, notFoundHandler } from '../../../middleware/error.middleware.js';
 import {
   BadRequestError,
@@ -61,7 +62,7 @@ describe('Error Middleware', () => {
           params: { id: '123' },
           userId: 'user-123',
           fingerprint: expect.any(String),
-        })
+        }),
       );
     });
 
@@ -376,7 +377,7 @@ describe('Error Middleware', () => {
           code: 'P9999',
           meta: undefined,
           fingerprint: expect.any(String),
-        })
+        }),
       );
     });
 
@@ -548,7 +549,7 @@ describe('Error Middleware', () => {
         error,
         expect.objectContaining({
           userId: undefined,
-        })
+        }),
       );
     });
   });

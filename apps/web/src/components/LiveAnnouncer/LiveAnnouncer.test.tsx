@@ -5,9 +5,10 @@
  */
 
 import React from 'react';
-import { screen, cleanup, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+
+import { screen, cleanup, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import {
   LiveAnnouncer,
@@ -93,7 +94,7 @@ describe('LiveAnnouncer', () => {
       renderWithProviders(
         <AnnouncerProvider>
           <div data-testid="child">Child</div>
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       expect(screen.getByTestId('child')).toBeInTheDocument();
@@ -103,7 +104,7 @@ describe('LiveAnnouncer', () => {
       renderWithProviders(
         <AnnouncerProvider>
           <div>Child</div>
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       // The ScreenReaderAnnouncer creates a live region with id 'sr-announcer'
@@ -118,7 +119,7 @@ describe('LiveAnnouncer', () => {
       const { unmount } = renderWithProviders(
         <AnnouncerProvider>
           <div>Child</div>
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       expect(document.getElementById('sr-announcer')).toBeInTheDocument();
@@ -134,7 +135,7 @@ describe('LiveAnnouncer', () => {
       renderWithProviders(
         <AnnouncerProvider config={config}>
           <div>Child</div>
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       // Live region should still be created
@@ -149,7 +150,7 @@ describe('LiveAnnouncer', () => {
       renderWithProviders(
         <AnnouncerProvider>
           <TestComponent onAnnounce={onAnnounce} />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       const announceMock = vi.fn();
@@ -168,7 +169,7 @@ describe('LiveAnnouncer', () => {
       const consoleErrorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
 
       expect(() => renderWithProviders(<TestComponentOutsideProvider />)).toThrow(
-        'useAnnouncement must be used within an AnnouncerProvider'
+        'useAnnouncement must be used within an AnnouncerProvider',
       );
 
       consoleErrorSpy.mockRestore();
@@ -185,7 +186,7 @@ describe('LiveAnnouncer', () => {
               capturedAnnounce = announce;
             }}
           />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       await user.click(screen.getByRole('button'));
@@ -212,7 +213,7 @@ describe('LiveAnnouncer', () => {
               capturedAnnounce = announce;
             }}
           />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       screen.getByRole('button').click();
@@ -240,7 +241,7 @@ describe('LiveAnnouncer', () => {
               capturedAnnounce = announce;
             }}
           />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       screen.getByRole('button').click();
@@ -263,7 +264,7 @@ describe('LiveAnnouncer', () => {
       renderWithProviders(
         <AnnouncerProvider>
           <TestComponentWithUseAnnounce onAnnounce={onAnnounce} />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       screen.getByRole('button').click();
@@ -359,7 +360,7 @@ describe('LiveAnnouncer', () => {
               return <div>Consumer</div>;
             }}
           </AnnouncerContext.Consumer>
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       expect(contextValue).not.toBeNull();
@@ -384,7 +385,7 @@ describe('LiveAnnouncer', () => {
       renderWithProviders(
         <AnnouncerProvider>
           <EarlyAnnounceComponent />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       // The provider effect still creates the live region afterwards
@@ -403,7 +404,7 @@ describe('LiveAnnouncer', () => {
               capturedAnnounce = announce;
             }}
           />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       screen.getByRole('button').click();
@@ -420,7 +421,7 @@ describe('LiveAnnouncer', () => {
           // The last message should eventually be announced
           expect(liveRegion?.textContent).toBe('Third message');
         },
-        { timeout: 1000 }
+        { timeout: 1000 },
       );
     });
 
@@ -434,7 +435,7 @@ describe('LiveAnnouncer', () => {
               capturedAnnounce = announce;
             }}
           />
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       screen.getByRole('button').click();
@@ -454,7 +455,7 @@ describe('LiveAnnouncer', () => {
           <AnnouncerProvider>
             <TestComponent onAnnounce={onAnnounce} />
           </AnnouncerProvider>
-        </AnnouncerProvider>
+        </AnnouncerProvider>,
       );
 
       screen.getByRole('button').click();

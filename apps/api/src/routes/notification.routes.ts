@@ -1,4 +1,5 @@
 import { Router, type Router as RouterType } from 'express';
+
 import { NotificationController } from '../controllers/notification.controller.js';
 import { MessageController } from '../controllers/message.controller.js';
 import { authenticate } from '../middleware/auth.middleware.js';

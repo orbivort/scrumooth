@@ -1,5 +1,3 @@
-import prisma from '../utils/prisma.js';
-import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors.js';
 import {
   DEFAULT_IMPEDIMENT_PRIORITY,
   GATE_CODES,
@@ -17,6 +15,9 @@ import {
   type DailyScrumCadence,
   type ImpedimentPriority,
 } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   NotificationType,
@@ -29,6 +30,7 @@ import {
   type Prisma,
 } from '../generated/prisma/client.js';
 import { t } from '../i18n/requestT.js';
+
 import { notificationService } from './notification.service.js';
 import {
   dailyScrumScheduleService,
@@ -172,11 +174,11 @@ const isoOrNull = (value: Date | null | undefined): string | null =>
  * the first time someone acted on the adaptation.
  */
 const toAdjustmentDto = (
-  adjustment: DailyScrumRow['backlogAdjustments'][number]
+  adjustment: DailyScrumRow['backlogAdjustments'][number],
 ): DailyScrumAdjustmentDto => {
   // The item's own view of its PBI is authoritative while the item exists; the denormalised
   // `pbi` relation is what remains once it does not.
-  const pbi = adjustment.sprintBacklogItem?.pbi ?? adjustment.pbi ?? null;
+  const pbi = adjustment.sprintBacklogItem?.pbi ?? adjustment.pbi;
   const actionType = isDailyScrumAdjustmentAction(adjustment.actionType)
     ? adjustment.actionType
     : null;
@@ -193,7 +195,7 @@ const toAdjustmentDto = (
       pbiStatus: pbi?.status ?? null,
       itemUpdatedAt: isoOrNull(adjustment.sprintBacklogItem?.updatedAt),
       pbiUpdatedAt: isoOrNull(pbi?.updatedAt),
-    }
+    },
   );
 
   return {
@@ -260,7 +262,7 @@ class DailyScrumService {
         'validation:dailyScrum.adaptationRequired',
         {},
         400,
-        GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED
+        GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED,
       );
     }
   }
@@ -275,7 +277,7 @@ class DailyScrumService {
    */
   private async resolveAdjustmentSnapshots(
     sprintId: string,
-    adjustments: DailyScrumAdjustmentInput[]
+    adjustments: DailyScrumAdjustmentInput[],
   ): Promise<
     Array<{
       sprintBacklogItemId: string;
@@ -364,7 +366,7 @@ class DailyScrumService {
         'validation:dailyScrum.developersOnly',
         {},
         403,
-        GATE_CODES.DEVELOPER_ONLY_DAILY_SCRUM
+        GATE_CODES.DEVELOPER_ONLY_DAILY_SCRUM,
       );
     }
   }
@@ -428,7 +430,7 @@ class DailyScrumService {
 
     const { schedule, exceptions, calendar } = await dailyScrumScheduleService.resolveCalendar(
       sprint.teamId,
-      resolveCadenceWindow([sprint.startDate, sprint.endDate, referenceIso])
+      resolveCadenceWindow([sprint.startDate, sprint.endDate, referenceIso]),
     );
 
     const expectedDates = listWorkingDays(sprint.startDate, sprint.endDate, calendar);
@@ -441,18 +443,18 @@ class DailyScrumService {
     const recordedDates = new Set(
       recorded
         .map((record) => toIsoDate(record.scrumDate))
-        .filter((iso): iso is string => iso !== null)
+        .filter((iso): iso is string => iso !== null),
     );
 
     // A Sprint still running has not missed tomorrow: only expected days that have already
     // passed without a record are reported as missed.
     const todayIso = toLocalIsoDate(new Date());
     const missedDates = expectedDates.filter(
-      (expectedDate) => !recordedDates.has(expectedDate) && expectedDate <= todayIso
+      (expectedDate) => !recordedDates.has(expectedDate) && expectedDate <= todayIso,
     );
 
     const exceptionForDate = exceptions.find(
-      (exception) => fromDateOnly(exception.date) === referenceIso
+      (exception) => fromDateOnly(exception.date) === referenceIso,
     );
 
     return {
@@ -468,7 +470,7 @@ class DailyScrumService {
         sprint.startDate,
         sprint.endDate,
         referenceIso,
-        calendar
+        calendar,
       ),
       held: recordedDates.size,
       expected: expectedDates.length,
@@ -478,7 +480,7 @@ class DailyScrumService {
 
   async createDailyScrum(
     userId: string,
-    data: CreateDailyScrumData
+    data: CreateDailyScrumData,
   ): Promise<DailyScrumWithRelations> {
     // Only Developers author the shared Daily Scrum record (Scrum Guide).
     await this.assertDeveloperRole(data.sprintId, userId);
@@ -509,7 +511,7 @@ class DailyScrumService {
 
     if (existing) {
       throw new ConflictError(
-        'A Daily Scrum already exists for this date. Please edit the existing record.'
+        'A Daily Scrum already exists for this date. Please edit the existing record.',
       );
     }
 
@@ -531,7 +533,7 @@ class DailyScrumService {
         // The inspected baseline, captured once and never rewritten. The Sprint row is already
         // in hand, and the goal is read from it rather than from the request, so a caller cannot
         // record having inspected a goal the Sprint never had.
-        sprintGoal: sprint.sprintGoal ?? null,
+        sprintGoal: sprint.sprintGoal,
         noAdaptationNeeded,
         createdBy: userId,
         updatedBy: userId,
@@ -560,7 +562,7 @@ class DailyScrumService {
   async updateDailyScrum(
     id: string,
     userId: string,
-    data: UpdateDailyScrumData
+    data: UpdateDailyScrumData,
   ): Promise<DailyScrumWithRelations> {
     const existing = await prisma.dailyScrum.findUnique({
       where: { id },
@@ -597,9 +599,9 @@ class DailyScrumService {
       await tx.dailyScrum.update({
         where: { id },
         data: {
-          progressNotes: data.progressNotes ?? undefined,
-          adaptationsNotes: data.adaptationsNotes ?? undefined,
-          planForNextDay: data.planForNextDay ?? undefined,
+          progressNotes: data.progressNotes,
+          adaptationsNotes: data.adaptationsNotes,
+          planForNextDay: data.planForNextDay,
           focusMode: data.focusMode === undefined ? undefined : data.focusMode,
           // `undefined` leaves the column unchanged, which is what an absent field means here.
           noAdaptationNeeded: data.noAdaptationNeeded,
@@ -660,7 +662,7 @@ class DailyScrumService {
    */
   async recordParticipation(
     dailyScrumId: string,
-    userId: string
+    userId: string,
   ): Promise<DailyScrumWithRelations> {
     const dailyScrum = await prisma.dailyScrum.findUnique({
       where: { id: dailyScrumId },
@@ -707,7 +709,7 @@ class DailyScrumService {
    */
   async getParticipation(
     sprintId: string,
-    date: string
+    date: string,
   ): Promise<{
     dailyScrum: DailyScrumWithRelations | null;
     participants: Array<{
@@ -752,7 +754,7 @@ class DailyScrumService {
     // Developers are listed as not yet joined. Product Owner and Scrum Master
     // attend/observe but are not expected to author or "join" the record.
     const developerMembers = sprint.team.members.filter(
-      (member) => member.role === UserRole.DEVELOPERS
+      (member) => member.role === UserRole.DEVELOPERS,
     );
     const nonParticipants = developerMembers
       .filter((member) => !participantUserIds.has(member.userId))
@@ -780,7 +782,7 @@ class DailyScrumService {
    */
   async sendTeamSignal(
     sprintId: string,
-    userId: string
+    userId: string,
   ): Promise<{
     sentCount: number;
     message: string;
@@ -813,7 +815,7 @@ class DailyScrumService {
     // Only Developers are signalled to join; Product Owner and Scrum Master
     // attend to observe but are not expected to "join" the record.
     const developerMembers = sprint.team.members.filter(
-      (member) => member.role === UserRole.DEVELOPERS
+      (member) => member.role === UserRole.DEVELOPERS,
     );
     const memberUserIds = developerMembers
       .map((m) => m.user.id)
@@ -845,8 +847,8 @@ class DailyScrumService {
             teamId: sprint.teamId,
           },
           createdBy: userId,
-        })
-      )
+        }),
+      ),
     );
 
     return {
@@ -865,7 +867,7 @@ class DailyScrumService {
       sprintId?: string;
       priority?: ImpedimentPriority;
       targetDate?: string | Date | null;
-    }
+    },
   ): Promise<{
     dailyScrum: DailyScrumWithRelations;
     impediment: Impediment & {

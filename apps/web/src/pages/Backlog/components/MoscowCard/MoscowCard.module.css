@@ -241,7 +241,7 @@
 .moscow-card-ve {
   display: flex;
   gap: var(--space-1);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .ve-mini {

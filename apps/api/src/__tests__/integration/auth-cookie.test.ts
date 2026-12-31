@@ -2,13 +2,14 @@
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import request from 'supertest';
+import type { Locale } from '@scrumooth/shared';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { COOKIE_NAMES } from '../../utils/cookieConfig.js';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken } from '../helpers/test-helpers.js';
 import { setLocaleHeader, expectLocaleCookie, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
-import type { Locale } from '@scrumooth/shared';
 
 function getCookiesAsArray(response: request.Response): string[] {
   const setCookie = response.headers['set-cookie'];
@@ -402,7 +403,7 @@ describe('Cookie-Based Authentication', () => {
         // Some implementations only set locale cookie on explicit locale change
         const secondCookies = getCookiesAsArray(secondResponse);
         const secondLocaleCookie = secondCookies.find((cookie) =>
-          cookie.startsWith('scrumooth_locale=')
+          cookie.startsWith('scrumooth_locale='),
         );
 
         // If a locale cookie is returned, verify it has a valid value

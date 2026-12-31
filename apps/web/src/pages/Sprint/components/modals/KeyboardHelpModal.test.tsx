@@ -1,7 +1,8 @@
 import React from 'react';
-import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
+
+import { screen, renderWithProviders, initTestI18n } from '../../../../test-utils';
 
 import { KeyboardHelpModal, type KeyboardHelpModalProps } from './KeyboardHelpModal';
 
@@ -103,7 +104,7 @@ describe('KeyboardHelpModal', () => {
       const user = userEvent.setup();
 
       const { container } = renderWithProviders(
-        <KeyboardHelpModal {...defaultProps} onClose={onClose} />
+        <KeyboardHelpModal {...defaultProps} onClose={onClose} />,
       );
 
       const overlay = container.querySelector('[role="dialog"]');

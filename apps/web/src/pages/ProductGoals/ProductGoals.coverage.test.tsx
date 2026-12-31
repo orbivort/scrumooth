@@ -4,6 +4,8 @@
  * its gates and error translation), the delete/draft flows and the table-view actions.
  */
 import React from 'react';
+import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
+
 import {
   screen,
   within,
@@ -12,8 +14,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../test-utils';
-import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
-
 import { ItemStatus, type ProductGoal } from '../../types';
 
 import { ProductGoalsPage } from './ProductGoals';
@@ -126,7 +126,7 @@ const backlog = [
 
 const setStore = (
   role: string | null,
-  currentTeam: unknown = { id: 'team-1', name: 'Test Team' }
+  currentTeam: unknown = { id: 'team-1', name: 'Test Team' },
 ) =>
   (useTeamStore as unknown as ReturnType<typeof vi.fn>).mockReturnValue({
     currentTeam,
@@ -146,7 +146,7 @@ const openCreate = () => fireEvent.click(screen.getByText('New Goal'));
 const fillCreateForm = () => {
   fireEvent.change(
     screen.getByPlaceholderText(/Launch mobile app v2.0 with offline sync capability/i),
-    { target: { value: 'A valid goal title' } }
+    { target: { value: 'A valid goal title' } },
   );
   fireEvent.change(screen.getByPlaceholderText(/Describe the problem/i), {
     target: { value: 'A description that is definitely long enough' },
@@ -224,7 +224,7 @@ describe('ProductGoals coverage', () => {
     await screen.findByText('Create New Goal');
 
     const title = screen.getByPlaceholderText(
-      /Launch mobile app v2.0 with offline sync capability/i
+      /Launch mobile app v2.0 with offline sync capability/i,
     );
     fireEvent.change(title, { target: { value: 'ab' } });
     fireEvent.blur(title);
@@ -239,7 +239,7 @@ describe('ProductGoals coverage', () => {
     expect(await screen.findByText(/Description is too short/i)).toBeInTheDocument();
     fireEvent.change(description, { target: { value: 'y'.repeat(1001) } });
     expect(
-      await screen.findByText(/Description must not exceed 1000 characters/i)
+      await screen.findByText(/Description must not exceed 1000 characters/i),
     ).toBeInTheDocument();
 
     const metrics = screen.getByPlaceholderText(/Define measurable success criteria/i);
@@ -248,7 +248,7 @@ describe('ProductGoals coverage', () => {
     expect(await screen.findByText(/Success metrics are too short/i)).toBeInTheDocument();
     fireEvent.change(metrics, { target: { value: 'z'.repeat(501) } });
     expect(
-      await screen.findByText(/Success metrics must not exceed 500 characters/i)
+      await screen.findByText(/Success metrics must not exceed 500 characters/i),
     ).toBeInTheDocument();
 
     // Touch the date field with an empty value, then set an unreasonably far date.
@@ -269,7 +269,7 @@ describe('ProductGoals coverage', () => {
     fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
     expect(
-      await screen.findByText(/Please fill in all required fields correctly before submitting/i)
+      await screen.findByText(/Please fill in all required fields correctly before submitting/i),
     ).toBeInTheDocument();
   });
 
@@ -400,7 +400,7 @@ describe('ProductGoals coverage', () => {
     await waitFor(() => {
       expect(apiService.updateProductGoal).toHaveBeenCalledWith(
         'goal-new',
-        expect.objectContaining({ status: 'COMPLETED' })
+        expect.objectContaining({ status: 'COMPLETED' }),
       );
     });
   });
@@ -430,7 +430,7 @@ describe('ProductGoals coverage', () => {
     fireEvent.click(screen.getByRole('radio', { name: /Completed/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Confirm Change' }));
     expect(
-      (await screen.findAllByText(/Record a Sprint Review assessment/i)).length
+      (await screen.findAllByText(/Record a Sprint Review assessment/i)).length,
     ).toBeGreaterThan(0);
 
     // A transition-pattern message is translated by the helper (the mutation is attempted again).
@@ -519,12 +519,12 @@ describe('ProductGoals coverage', () => {
     fireEvent.click(screen.getByLabelText('Delete goal: Fresh Goal'));
     await screen.findByText(/You are about to permanently delete/i);
     fireEvent.click(
-      within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete Goal' })
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete Goal' }),
     );
 
     expect(
       (await screen.findAllByText(/Define an active Product Goal before adding backlog items/i))
-        .length
+        .length,
     ).toBeGreaterThan(0);
   });
 

@@ -31,22 +31,22 @@ export class SprintPlanningPage extends BasePage {
     this.endDateInput = page.locator('#endDate, [name="endDate"]');
     this.capacityInput = page.locator('#capacity, [name="capacity"]');
     this.availableBacklogItems = page.locator(
-      '[class*="available-items"], [class*="backlog-pool"]'
+      '[class*="available-items"], [class*="backlog-pool"]',
     );
     this.selectedBacklogItems = page.locator(
-      '[class*="selected-items"], [class*="sprint-backlog"]'
+      '[class*="selected-items"], [class*="sprint-backlog"]',
     );
     this.addItemButton = page.locator('button:has-text("Add"), [aria-label*="add" i]');
     this.removeItemButton = page.locator('button:has-text("Remove"), [aria-label*="remove" i]');
     this.startPlanningButton = page.locator(
-      'button:has-text("Start Planning"), button:has-text("New Sprint")'
+      'button:has-text("Start Planning"), button:has-text("New Sprint")',
     );
     this.saveButton = page.locator(
-      'button[type="submit"]:has-text("Save"), button:has-text("Create")'
+      'button[type="submit"]:has-text("Save"), button:has-text("Create")',
     );
     this.cancelButton = page.locator('button:has-text("Cancel")');
     this.teamCapacitySection = page.locator(
-      '[class*="team-capacity"], [class*="capacity-section"]'
+      '[class*="team-capacity"], [class*="capacity-section"]',
     );
     this.velocityChart = page.locator('[class*="velocity"], [class*="chart"]').first();
     this.storyPointsTotal = page.locator('[class*="story-points"], [class*="total-points"]');
@@ -133,7 +133,7 @@ export class SprintPlanningPage extends BasePage {
 
   async setTeamMemberCapacity(memberId: string, capacity: number): Promise<void> {
     const memberRow = this.page.locator(
-      `[data-member-id="${memberId}"], [class*="member"]:has-text("${memberId}")`
+      `[data-member-id="${memberId}"], [class*="member"]:has-text("${memberId}")`,
     );
     const capacityInput = memberRow.locator('[name*="capacity"], input[type="number"]');
     await capacityInput.fill(capacity.toString());

@@ -13,6 +13,7 @@ import { renderWithProviders, initTestI18n, i18nT } from '../../../test-utils';
 import { apiService } from '../../../services';
 import { definitionService } from '../../../services/domain/definition.service';
 import { RetrospectiveStatus, type SprintRetrospective } from '../../../types';
+
 import { DodInspection } from './DodInspection';
 
 vi.mock('../../../services', () => ({
@@ -93,7 +94,7 @@ describe('DodInspection coverage', () => {
 
   it('reports a failed save', async () => {
     (apiService.updateRetrospective as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('save failed')
+      new Error('save failed'),
     );
 
     render();
@@ -103,7 +104,7 @@ describe('DodInspection coverage', () => {
     await userEvent.click(screen.getByText(i18nT('retrospective:dodInspection.saveReflection')));
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('retrospective:dodInspection.saveFailed'))).toBeInTheDocument()
+      expect(screen.getByText(i18nT('retrospective:dodInspection.saveFailed'))).toBeInTheDocument(),
     );
   });
 
@@ -131,8 +132,8 @@ describe('DodInspection coverage', () => {
               note: 'To raise the bar',
             }),
           ]),
-        })
-      )
+        }),
+      ),
     );
   });
 
@@ -142,7 +143,7 @@ describe('DodInspection coverage', () => {
 
     await userEvent.type(
       screen.getByLabelText('A criterion the team should add'),
-      'Deployed to staging'
+      'Deployed to staging',
     );
     await userEvent.click(screen.getByText(i18nT('retrospective:dodInspection.addCriterion')));
     expect(screen.getByText('Deployed to staging')).toBeInTheDocument();
@@ -174,13 +175,13 @@ describe('DodInspection coverage', () => {
     fireEvent.keyDown(group, { key: 'ArrowRight' });
     expect(screen.getAllByRole('radio', { name: 'Change' })[0]).toHaveAttribute(
       'aria-checked',
-      'true'
+      'true',
     );
 
     fireEvent.keyDown(group, { key: 'ArrowLeft' });
     expect(screen.getAllByRole('radio', { name: 'Keep' })[0]).toHaveAttribute(
       'aria-checked',
-      'true'
+      'true',
     );
   });
 
@@ -208,17 +209,17 @@ describe('DodInspection coverage', () => {
 
     const dialog = await screen.findByRole('dialog');
     expect(
-      within(dialog).getByText(i18nT('retrospective:dodInspection.rewording'))
+      within(dialog).getByText(i18nT('retrospective:dodInspection.rewording')),
     ).toBeInTheDocument();
     // A rewording has neither retirements nor arrivals, so those columns are omitted entirely.
     expect(
-      within(dialog).queryByText(i18nT('retrospective:dodInspection.retiring'))
+      within(dialog).queryByText(i18nT('retrospective:dodInspection.retiring')),
     ).not.toBeInTheDocument();
   });
 
   it('applies the accepted changes and reports a failure', async () => {
     (apiService.applyDodChanges as ReturnType<typeof vi.fn>).mockRejectedValue(
-      new Error('apply failed')
+      new Error('apply failed'),
     );
 
     render();
@@ -231,7 +232,9 @@ describe('DodInspection coverage', () => {
     await userEvent.click(screen.getByText(i18nT('retrospective:dodInspection.confirmApply')));
 
     await waitFor(() =>
-      expect(screen.getByText(i18nT('retrospective:dodInspection.applyFailed'))).toBeInTheDocument()
+      expect(
+        screen.getByText(i18nT('retrospective:dodInspection.applyFailed')),
+      ).toBeInTheDocument(),
     );
   });
 });

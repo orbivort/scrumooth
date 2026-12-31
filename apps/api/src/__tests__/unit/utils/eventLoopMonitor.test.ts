@@ -1,5 +1,7 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
+
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
 import { eventLoopMonitor } from '../../../utils/eventLoopMonitor.js';
 
 vi.mock('node:perf_hooks', () => ({
@@ -40,7 +42,7 @@ describe('Event Loop Monitor', () => {
       }),
     };
     vi.mocked(monitorEventLoopDelay).mockReturnValue(
-      mockHistogram as unknown as ReturnType<typeof monitorEventLoopDelay>
+      mockHistogram as unknown as ReturnType<typeof monitorEventLoopDelay>,
     );
     // Reset state (stop if running)
     eventLoopMonitor.stop();

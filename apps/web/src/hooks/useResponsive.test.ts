@@ -14,7 +14,7 @@ describe('useResponsive', () => {
         if (event === 'resize') {
           resizeListeners.push(handler as (event: Event) => void);
         }
-      }
+      },
     );
 
     vi.spyOn(window, 'removeEventListener').mockImplementation(
@@ -22,7 +22,7 @@ describe('useResponsive', () => {
         if (event === 'resize') {
           resizeListeners = resizeListeners.filter((l) => l !== handler);
         }
-      }
+      },
     );
   });
 

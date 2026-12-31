@@ -43,7 +43,7 @@ export const USER_BY_ID: ReadonlyMap<string, User> = new Map(USERS.map((user) =>
 
 /** Every user, keyed by email, which is how sign-in resolves an account. */
 export const USER_BY_EMAIL: ReadonlyMap<string, User> = new Map(
-  USERS.map((user) => [user.email.toLowerCase(), user])
+  USERS.map((user) => [user.email.toLowerCase(), user]),
 );
 
 export function findUser(userId: string): User | undefined {

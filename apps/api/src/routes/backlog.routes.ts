@@ -1,13 +1,18 @@
 // Product Backlog Routes
 import { Router, type Router as RouterType } from 'express';
+import { z } from 'zod';
+
 import * as backlogController from '../controllers/backlog.controller.js';
 import * as dodController from '../controllers/dod.controller.js';
 import * as dorController from '../controllers/dor.controller.js';
 import * as sprintController from '../controllers/sprint.controller.js';
 import { MAX_REORDER_ITEMS } from '../services/backlog.service.js';
 import { authenticate } from '../middleware/auth.middleware.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
-import { z } from 'zod';
+import {
+  validateBody,
+  validateParams,
+  validateQuery,
+} from '../middleware/validation.middleware.js';
 
 const router: RouterType = Router();
 
@@ -63,7 +68,7 @@ const reorderSchema = z.union(
   {
     error:
       'Provide either a complete ordered "pbiIds" list, or a positional move ("pbiId", "targetPbiId", "position")',
-  }
+  },
 );
 
 const pbiIdSchema = z.object({
@@ -76,7 +81,7 @@ const verifyDoDSchema = z.object({
       dodItemId: z.string().uuid('Invalid DoD item ID'),
       isVerified: z.boolean(),
       notes: z.string().optional(),
-    })
+    }),
   ),
 });
 
@@ -86,7 +91,7 @@ const verifyDoRSchema = z.object({
       dorItemId: z.string().uuid('Invalid DoR item ID'),
       isVerified: z.boolean(),
       notes: z.string().optional(),
-    })
+    }),
   ),
 });
 
@@ -102,7 +107,7 @@ const bulkCreateSchema = z
   .array(
     createPBISchema.extend({
       _rowNumber: z.number().int().positive(),
-    })
+    }),
   )
   .min(1, 'At least one item is required')
   .max(200, 'Maximum 200 items per bulk request');
@@ -155,7 +160,7 @@ router.put(
   '/:id',
   validateParams(pbiIdSchema),
   validateBody(updatePBISchema),
-  backlogController.updatePBI
+  backlogController.updatePBI,
 );
 
 /**
@@ -167,7 +172,7 @@ router.put(
   '/:id/priority',
   validateParams(pbiIdSchema),
   validateBody(prioritySchema),
-  backlogController.updatePriority
+  backlogController.updatePriority,
 );
 
 /**
@@ -193,7 +198,7 @@ router.post(
   '/:id/verify-dod',
   validateParams(pbiIdSchema),
   validateBody(verifyDoDSchema),
-  dodController.verifyDoDForPBI
+  dodController.verifyDoDForPBI,
 );
 
 /**
@@ -204,7 +209,7 @@ router.post(
 router.get(
   '/:id/dod-verifications',
   validateParams(pbiIdSchema),
-  dodController.getDoDVerificationsForPBI
+  dodController.getDoDVerificationsForPBI,
 );
 
 /**
@@ -216,7 +221,7 @@ router.post(
   '/:id/verify-dor',
   validateParams(pbiIdSchema),
   validateBody(verifyDoRSchema),
-  dorController.verifyDoRForPBI
+  dorController.verifyDoRForPBI,
 );
 
 /**
@@ -227,7 +232,7 @@ router.post(
 router.get(
   '/:id/dor-verifications',
   validateParams(pbiIdSchema),
-  dorController.getDoRVerificationsForPBI
+  dorController.getDoRVerificationsForPBI,
 );
 
 /**

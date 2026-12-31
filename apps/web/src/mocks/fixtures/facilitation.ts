@@ -181,7 +181,7 @@ const BARRIER_SEEDS: readonly BarrierSeed[] = [
 function actionOf(
   seed: BarrierSeed['actions'][number],
   barrierId: string,
-  teamKey: TeamKey
+  teamKey: TeamKey,
 ): BarrierStakeholderAction {
   const createdAt = isoInstant(-seed.createdDaysAgo, 10, 0);
   const completedAt =
@@ -234,7 +234,7 @@ export const ORGANIZATIONAL_BARRIERS: readonly OrganizationalBarrier[] = BARRIER
       createdAt,
       updatedAt: isoInstant(-Math.max(seed.raisedDaysAgo - 3, 1), 14, 0),
     } satisfies OrganizationalBarrier;
-  }
+  },
 );
 
 // --- Coaching log ------------------------------------------------------------

@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 
-import { initTestI18n } from '@/test-utils';
-
 import { ProductGoalProgress, type ProductGoalProgressData } from './ProductGoalProgress';
+
+import { initTestI18n } from '@/test-utils';
 
 // Mock CSS module for this component.
 vi.mock('./ProductGoalProgress.module.css', () => ({
@@ -83,7 +83,7 @@ describe('ProductGoalProgress Component', () => {
 
     it('does not render description when it is null', () => {
       const { container } = render(
-        <ProductGoalProgress goal={createGoal({ description: null })} />
+        <ProductGoalProgress goal={createGoal({ description: null })} />,
       );
 
       expect(container.querySelector('.description')).not.toBeInTheDocument();
@@ -91,7 +91,7 @@ describe('ProductGoalProgress Component', () => {
 
     it('renders the success metrics section when provided', () => {
       render(
-        <ProductGoalProgress goal={createGoal({ successMetrics: 'Adopted by 500 users.' })} />
+        <ProductGoalProgress goal={createGoal({ successMetrics: 'Adopted by 500 users.' })} />,
       );
 
       expect(screen.getByText('Adopted by 500 users.')).toBeInTheDocument();
@@ -100,7 +100,7 @@ describe('ProductGoalProgress Component', () => {
 
     it('does not render success metrics when null', () => {
       const { container } = render(
-        <ProductGoalProgress goal={createGoal({ successMetrics: null })} />
+        <ProductGoalProgress goal={createGoal({ successMetrics: null })} />,
       );
 
       expect(container.querySelector('.metrics')).not.toBeInTheDocument();
@@ -168,7 +168,7 @@ describe('ProductGoalProgress Component', () => {
       render(
         <ProductGoalProgress
           goal={createGoal({ completedStoryPoints: 21, totalStoryPoints: 34 })}
-        />
+        />,
       );
 
       expect(progressBarProps[1].value).toBe(62);
@@ -176,7 +176,7 @@ describe('ProductGoalProgress Component', () => {
 
     it('rounds the story points percentage', () => {
       render(
-        <ProductGoalProgress goal={createGoal({ completedStoryPoints: 1, totalStoryPoints: 3 })} />
+        <ProductGoalProgress goal={createGoal({ completedStoryPoints: 1, totalStoryPoints: 3 })} />,
       );
 
       expect(progressBarProps[1].value).toBe(33);
@@ -190,7 +190,7 @@ describe('ProductGoalProgress Component', () => {
 
     it('defaults to 0 percent when total story points is zero', () => {
       render(
-        <ProductGoalProgress goal={createGoal({ completedStoryPoints: 0, totalStoryPoints: 0 })} />
+        <ProductGoalProgress goal={createGoal({ completedStoryPoints: 0, totalStoryPoints: 0 })} />,
       );
 
       expect(progressBarProps[1].value).toBe(0);
@@ -206,7 +206,7 @@ describe('ProductGoalProgress Component', () => {
       render(
         <ProductGoalProgress
           goal={createGoal({ completedStoryPoints: 34, totalStoryPoints: 34 })}
-        />
+        />,
       );
 
       expect(progressBarProps[1].value).toBe(100);
@@ -230,7 +230,7 @@ describe('ProductGoalProgress Component', () => {
       render(
         <ProductGoalProgress
           goal={createGoal({ completedStoryPoints: 13, totalStoryPoints: 21 })}
-        />
+        />,
       );
 
       expect(screen.getByText('13/21')).toBeInTheDocument();

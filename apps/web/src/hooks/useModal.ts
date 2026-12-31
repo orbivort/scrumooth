@@ -12,7 +12,7 @@ export const useModal = ({ isOpen, onClose }: UseModalProps) => {
     if (isOpen) {
       previousActiveElement.current = document.activeElement as HTMLElement;
       const focusableElements = document.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
       const firstFocusable = focusableElements[0] as HTMLElement | undefined;
       firstFocusable?.focus();
@@ -33,8 +33,8 @@ export const useModal = ({ isOpen, onClose }: UseModalProps) => {
 
       const focusableElements = Array.from(
         document.querySelectorAll(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        )
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
       ) as HTMLElement[];
 
       const firstFocusable = focusableElements[0];

@@ -166,7 +166,7 @@ describe('useMutationErrorHandler', () => {
       });
 
       expect(mockSetWorkflowError).toHaveBeenCalledWith(
-        'You do not have permission to perform this transition.'
+        'You do not have permission to perform this transition.',
       );
     });
 
@@ -187,7 +187,7 @@ describe('useMutationErrorHandler', () => {
       });
 
       expect(mockSetWorkflowError).toHaveBeenCalledWith(
-        'You do not have permission to perform this action.'
+        'You do not have permission to perform this action.',
       );
     });
 

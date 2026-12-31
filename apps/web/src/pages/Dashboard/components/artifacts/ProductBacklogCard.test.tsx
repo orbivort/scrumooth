@@ -18,7 +18,7 @@ vi.mock('../../../../hooks', async (importOriginal) => {
 
 const makeGroup = (
   data: ProductBacklogSummary | null,
-  overrides: Partial<ArtifactGroup<ProductBacklogSummary>> = {}
+  overrides: Partial<ArtifactGroup<ProductBacklogSummary>> = {},
 ): ArtifactGroup<ProductBacklogSummary> => ({
   data,
   isLoading: false,
@@ -59,7 +59,7 @@ describe('ProductBacklogCard', () => {
       <ProductBacklogCard
         group={makeGroup({ ...summary, unlinkedToGoal: null })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.queryByText('Not linked to the Goal')).not.toBeInTheDocument();
@@ -71,7 +71,7 @@ describe('ProductBacklogCard', () => {
       <ProductBacklogCard
         group={makeGroup({ ...summary, total: 0, ready: 0, done: 0 })}
         onRetry={vi.fn()}
-      />
+      />,
     );
 
     expect(screen.getByText('No backlog items')).toBeInTheDocument();
@@ -79,12 +79,12 @@ describe('ProductBacklogCard', () => {
 
   it('shows a loading state while the backlog is fetched', () => {
     renderWithProviders(
-      <ProductBacklogCard group={makeGroup(null, { isLoading: true })} onRetry={vi.fn()} />
+      <ProductBacklogCard group={makeGroup(null, { isLoading: true })} onRetry={vi.fn()} />,
     );
 
     // LoadingState renders nested status regions (outer wrapper + skeleton list).
     expect(
-      screen.getAllByRole('status', { name: /Loading the Product Backlog/i }).length
+      screen.getAllByRole('status', { name: /Loading the Product Backlog/i }).length,
     ).toBeGreaterThan(0);
   });
 
@@ -94,7 +94,7 @@ describe('ProductBacklogCard', () => {
       <ProductBacklogCard
         group={makeGroup(null, { isError: true, error: new Error('boom') })}
         onRetry={onRetry}
-      />
+      />,
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('Unable to load Product Backlog.');

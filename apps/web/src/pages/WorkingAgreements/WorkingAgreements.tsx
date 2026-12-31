@@ -114,7 +114,7 @@ export const WorkingAgreements: React.FC<WorkingAgreementsProps> = ({ teamId, is
   // agreement nobody loaded.
   usePublishSectionCount(
     'working-agreements',
-    agreementsQuery.isSuccess ? active.length : undefined
+    agreementsQuery.isSuccess ? active.length : undefined,
   );
 
   if (!teamId) {

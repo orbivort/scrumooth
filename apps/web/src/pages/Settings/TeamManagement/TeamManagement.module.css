@@ -631,7 +631,7 @@
    HIGH CONTRAST MODE
    ======================================== */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .header,
   .permission-banner,
   .pagination {

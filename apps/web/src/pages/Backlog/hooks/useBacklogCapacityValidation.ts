@@ -58,7 +58,7 @@ export const useBacklogCapacityValidation = () => {
         return { isValid: true };
       }
     },
-    []
+    [],
   );
 
   const validateBulkImport = useCallback(
@@ -85,7 +85,7 @@ export const useBacklogCapacityValidation = () => {
 
       return { isValid: true };
     },
-    [validateCapacity]
+    [validateCapacity],
   );
 
   return {

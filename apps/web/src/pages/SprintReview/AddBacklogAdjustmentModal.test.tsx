@@ -1,4 +1,6 @@
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -7,10 +9,9 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+import type { ApiResponse, ProductBacklogItem, TeamMember, User } from '../../types';
 
 import { AddBacklogAdjustmentModal } from './AddBacklogAdjustmentModal';
-import type { ApiResponse, ProductBacklogItem, TeamMember, User } from '../../types';
 
 // Initialize i18n before all tests
 beforeAll(async () => {
@@ -143,7 +144,7 @@ describe('AddBacklogAdjustmentModal', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
       expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
       expect(
-        screen.getByRole('heading', { name: i18nT('sprint-review:addAdjustmentModal.title') })
+        screen.getByRole('heading', { name: i18nT('sprint-review:addAdjustmentModal.title') }),
       ).toBeInTheDocument();
     });
 
@@ -157,37 +158,37 @@ describe('AddBacklogAdjustmentModal', () => {
       renderWithProviders(<AddBacklogAdjustmentModal {...defaultProps} />);
 
       expect(
-        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.actionType'))
+        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.actionType')),
       ).toBeInTheDocument();
       expect(
         screen.getByLabelText(
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.description')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toBeInTheDocument();
       expect(
         screen.getByLabelText(
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.reason')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toBeInTheDocument();
       expect(
-        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi'))
+        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi')),
       ).toBeInTheDocument();
       expect(
         screen.getByLabelText(
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.owner')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -215,7 +216,7 @@ describe('AddBacklogAdjustmentModal', () => {
       expect(
         screen.getByRole('button', {
           name: i18nT('sprint-review:addAdjustmentModal.addAdjustment'),
-        })
+        }),
       ).toBeInTheDocument();
     });
 
@@ -223,7 +224,7 @@ describe('AddBacklogAdjustmentModal', () => {
       renderWithProviders(<AddBacklogAdjustmentModal {...defaultProps} />);
 
       expect(
-        screen.getByText(i18nT('sprint-review:addAdjustmentModal.subtitle'))
+        screen.getByText(i18nT('sprint-review:addAdjustmentModal.subtitle')),
       ).toBeInTheDocument();
     });
   });
@@ -232,11 +233,11 @@ describe('AddBacklogAdjustmentModal', () => {
     it('should call setAdjustmentForm when action type changes', () => {
       const setAdjustmentForm = vi.fn();
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />
+        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />,
       );
 
       const actionSelect = screen.getByLabelText(
-        i18nT('sprint-review:addAdjustmentModal.actionType')
+        i18nT('sprint-review:addAdjustmentModal.actionType'),
       );
       fireEvent.change(actionSelect, { target: { value: 'modify' } });
 
@@ -246,47 +247,47 @@ describe('AddBacklogAdjustmentModal', () => {
     it('should call setAdjustmentForm when description changes', () => {
       const setAdjustmentForm = vi.fn();
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />
+        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />,
       );
 
       const descriptionTextarea = screen.getByLabelText(
         new RegExp(
           i18nT('sprint-review:addAdjustmentModal.description')
             .replace(/\s*\*\s*/g, '')
-            .trim()
-        )
+            .trim(),
+        ),
       );
       fireEvent.change(descriptionTextarea, { target: { value: 'New description' } });
 
       expect(setAdjustmentForm).toHaveBeenCalledWith(
-        expect.objectContaining({ description: 'New description' })
+        expect.objectContaining({ description: 'New description' }),
       );
     });
 
     it('should call setAdjustmentForm when reason changes', () => {
       const setAdjustmentForm = vi.fn();
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />
+        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />,
       );
 
       const reasonTextarea = screen.getByLabelText(
         new RegExp(
           i18nT('sprint-review:addAdjustmentModal.reason')
             .replace(/\s*\*\s*/g, '')
-            .trim()
-        )
+            .trim(),
+        ),
       );
       fireEvent.change(reasonTextarea, { target: { value: 'New reason' } });
 
       expect(setAdjustmentForm).toHaveBeenCalledWith(
-        expect.objectContaining({ reason: 'New reason' })
+        expect.objectContaining({ reason: 'New reason' }),
       );
     });
 
     it('should call setAdjustmentForm when related PBI changes', () => {
       const setAdjustmentForm = vi.fn();
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />
+        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />,
       );
 
       const pbiSelect = screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi'));
@@ -298,20 +299,20 @@ describe('AddBacklogAdjustmentModal', () => {
     it('should call setAdjustmentForm when owner changes', () => {
       const setAdjustmentForm = vi.fn();
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />
+        <AddBacklogAdjustmentModal {...defaultProps} setAdjustmentForm={setAdjustmentForm} />,
       );
 
       const ownerSelect = screen.getByLabelText(
         new RegExp(
           i18nT('sprint-review:addAdjustmentModal.owner')
             .replace(/\s*\*\s*/g, '')
-            .trim()
-        )
+            .trim(),
+        ),
       );
       fireEvent.change(ownerSelect, { target: { value: 'user-1' } });
 
       expect(setAdjustmentForm).toHaveBeenCalledWith(
-        expect.objectContaining({ ownerId: 'user-1' })
+        expect.objectContaining({ ownerId: 'user-1' }),
       );
     });
 
@@ -322,7 +323,7 @@ describe('AddBacklogAdjustmentModal', () => {
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, pbiId: 'pbi-1' }}
           setAdjustmentForm={setAdjustmentForm}
-        />
+        />,
       );
 
       const pbiSelect = screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi'));
@@ -340,7 +341,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, action: 'add' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Action Type/i)).toHaveValue('add');
@@ -351,7 +352,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, action: 'modify' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Action Type/i)).toHaveValue('modify');
@@ -362,7 +363,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, action: 'remove' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Action Type/i)).toHaveValue('remove');
@@ -373,7 +374,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, action: 'reorder' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Action Type/i)).toHaveValue('reorder');
@@ -384,7 +385,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, action: 'split' }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Action Type/i)).toHaveValue('split');
@@ -398,7 +399,7 @@ describe('AddBacklogAdjustmentModal', () => {
             ...defaultAdjustmentForm,
             action: 'unknown' as 'add' | 'modify' | 'remove' | 'reorder' | 'split',
           }}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/Action Type/i)).toBeInTheDocument();
@@ -411,7 +412,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, description: 'Test' }}
-        />
+        />,
       );
 
       expect(screen.getByText('4/500')).toBeInTheDocument();
@@ -422,7 +423,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, reason: 'Because' }}
-        />
+        />,
       );
 
       expect(screen.getByText('7/300')).toBeInTheDocument();
@@ -434,7 +435,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, description: longDesc }}
-        />
+        />,
       );
 
       expect(screen.getByText('450/500')).toHaveClass('char-counter-warning');
@@ -446,7 +447,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, reason: longReason }}
-        />
+        />,
       );
 
       expect(screen.getByText('250/300')).toHaveClass('char-counter-warning');
@@ -459,7 +460,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           formErrors={{ description: 'Description is required' }}
-        />
+        />,
       );
 
       const alerts = screen.getAllByRole('alert');
@@ -471,7 +472,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           formErrors={{ reason: 'Reason is required' }}
-        />
+        />,
       );
 
       const alerts = screen.getAllByRole('alert');
@@ -483,7 +484,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           formErrors={{ ownerId: 'Owner is required' }}
-        />
+        />,
       );
 
       const alerts = screen.getAllByRole('alert');
@@ -492,7 +493,7 @@ describe('AddBacklogAdjustmentModal', () => {
 
     it('should mark description textarea as invalid when error exists', () => {
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ description: 'Required' }} />
+        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ description: 'Required' }} />,
       );
 
       expect(screen.getByLabelText(/Description/i)).toHaveAttribute('aria-invalid', 'true');
@@ -500,7 +501,7 @@ describe('AddBacklogAdjustmentModal', () => {
 
     it('should mark reason textarea as invalid when error exists', () => {
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ reason: 'Required' }} />
+        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ reason: 'Required' }} />,
       );
 
       expect(screen.getByLabelText(/Reason/i)).toHaveAttribute('aria-invalid', 'true');
@@ -508,7 +509,7 @@ describe('AddBacklogAdjustmentModal', () => {
 
     it('should mark owner select as invalid when error exists', () => {
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ ownerId: 'Required' }} />
+        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ ownerId: 'Required' }} />,
       );
 
       expect(screen.getByLabelText(/Owner/i)).toHaveAttribute('aria-invalid', 'true');
@@ -521,7 +522,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, description: 'Some change' }}
-        />
+        />,
       );
 
       const closeButton = screen
@@ -536,7 +537,7 @@ describe('AddBacklogAdjustmentModal', () => {
 
     it('should not show unsaved changes modal when closing with empty form', () => {
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} adjustmentForm={defaultAdjustmentForm} />
+        <AddBacklogAdjustmentModal {...defaultProps} adjustmentForm={defaultAdjustmentForm} />,
       );
 
       const closeButton = screen
@@ -554,7 +555,7 @@ describe('AddBacklogAdjustmentModal', () => {
           {...defaultProps}
           onClose={onClose}
           adjustmentForm={{ ...defaultAdjustmentForm, description: 'Test' }}
-        />
+        />,
       );
 
       const closeButton = screen
@@ -576,7 +577,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, description: 'Test' }}
-        />
+        />,
       );
 
       const closeButton = screen
@@ -600,7 +601,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, reason: 'Some reason' }}
-        />
+        />,
       );
 
       const closeButton = screen
@@ -616,7 +617,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, pbiId: 'pbi-1' }}
-        />
+        />,
       );
 
       const closeButton = screen
@@ -632,7 +633,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, ownerId: 'user-1' }}
-        />
+        />,
       );
 
       const closeButton = screen
@@ -648,7 +649,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, action: 'modify' }}
-        />
+        />,
       );
 
       const closeButton = screen
@@ -668,7 +669,7 @@ describe('AddBacklogAdjustmentModal', () => {
       fireEvent.click(
         screen.getByRole('button', {
           name: i18nT('sprint-review:addAdjustmentModal.addAdjustment'),
-        })
+        }),
       );
 
       expect(onSubmit).toHaveBeenCalled();
@@ -678,7 +679,7 @@ describe('AddBacklogAdjustmentModal', () => {
       renderWithProviders(<AddBacklogAdjustmentModal {...defaultProps} isPending={true} />);
 
       expect(
-        screen.getByRole('button', { name: i18nT('sprint-review:addAdjustmentModal.adding') })
+        screen.getByRole('button', { name: i18nT('sprint-review:addAdjustmentModal.adding') }),
       ).toBeDisabled();
     });
 
@@ -686,14 +687,14 @@ describe('AddBacklogAdjustmentModal', () => {
       renderWithProviders(<AddBacklogAdjustmentModal {...defaultProps} isPending={true} />);
 
       expect(
-        screen.getByText(i18nT('sprint-review:addAdjustmentModal.adding'))
+        screen.getByText(i18nT('sprint-review:addAdjustmentModal.adding')),
       ).toBeInTheDocument();
     });
 
     it('should clear form errors when Cancel button is clicked', () => {
       const setFormErrors = vi.fn();
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} setFormErrors={setFormErrors} />
+        <AddBacklogAdjustmentModal {...defaultProps} setFormErrors={setFormErrors} />,
       );
 
       // Click the footer Cancel button (not the close X button)
@@ -723,33 +724,33 @@ describe('AddBacklogAdjustmentModal', () => {
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.description')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toHaveAttribute('aria-required', 'true');
       expect(
         screen.getByLabelText(
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.reason')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toHaveAttribute('aria-required', 'true');
       expect(
         screen.getByLabelText(
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.owner')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toHaveAttribute('aria-required', 'true');
     });
 
     it('should have aria-describedby on inputs when errors exist', () => {
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ description: 'Required' }} />
+        <AddBacklogAdjustmentModal {...defaultProps} formErrors={{ description: 'Required' }} />,
       );
 
       expect(
@@ -757,9 +758,9 @@ describe('AddBacklogAdjustmentModal', () => {
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.description')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toHaveAttribute('aria-describedby', 'adjustment-description-error');
     });
 
@@ -768,7 +769,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           formErrors={{ description: 'D', reason: 'R', ownerId: 'O' }}
-        />
+        />,
       );
 
       expect(screen.getByText('D')).toHaveAttribute('id', 'adjustment-description-error');
@@ -786,9 +787,9 @@ describe('AddBacklogAdjustmentModal', () => {
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.owner')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -800,9 +801,9 @@ describe('AddBacklogAdjustmentModal', () => {
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.owner')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toBeInTheDocument();
     });
 
@@ -811,21 +812,21 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           sprintBacklogItems={{ success: true, data: [] }}
-        />
+        />,
       );
 
       expect(
-        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi'))
+        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi')),
       ).toBeInTheDocument();
     });
 
     it('should handle undefined sprintBacklogItems', () => {
       renderWithProviders(
-        <AddBacklogAdjustmentModal {...defaultProps} sprintBacklogItems={undefined} />
+        <AddBacklogAdjustmentModal {...defaultProps} sprintBacklogItems={undefined} />,
       );
 
       expect(
-        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi'))
+        screen.getByLabelText(i18nT('sprint-review:addAdjustmentModal.relatedPbi')),
       ).toBeInTheDocument();
     });
 
@@ -835,7 +836,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, description: longDesc }}
-        />
+        />,
       );
 
       expect(
@@ -843,9 +844,9 @@ describe('AddBacklogAdjustmentModal', () => {
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.description')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toHaveValue(longDesc);
     });
 
@@ -855,7 +856,7 @@ describe('AddBacklogAdjustmentModal', () => {
         <AddBacklogAdjustmentModal
           {...defaultProps}
           adjustmentForm={{ ...defaultAdjustmentForm, reason: longReason }}
-        />
+        />,
       );
 
       expect(
@@ -863,9 +864,9 @@ describe('AddBacklogAdjustmentModal', () => {
           new RegExp(
             i18nT('sprint-review:addAdjustmentModal.reason')
               .replace(/\s*\*\s*/g, '')
-              .trim()
-          )
-        )
+              .trim(),
+          ),
+        ),
       ).toHaveValue(longReason);
     });
 
@@ -878,7 +879,7 @@ describe('AddBacklogAdjustmentModal', () => {
             reason: 'Reason required',
             ownerId: 'Owner required',
           }}
-        />
+        />,
       );
 
       const alerts = screen.getAllByRole('alert');

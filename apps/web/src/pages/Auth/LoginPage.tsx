@@ -92,7 +92,7 @@ export const LoginPage: React.FC = () => {
 
   const passwordStrength = useMemo(
     () => (isRegisterMode ? getPasswordStrength(password) : null),
-    [isRegisterMode, password]
+    [isRegisterMode, password],
   );
 
   // Redirect if already authenticated
@@ -130,7 +130,7 @@ export const LoginPage: React.FC = () => {
         warningThresholdMs: sessionInfo.warningThresholdMs,
       });
     },
-    [setUser, initializeSession]
+    [setUser, initializeSession],
   );
 
   /** Loads the visitor's teams and selects the first one, then moves on. */
@@ -156,7 +156,7 @@ export const LoginPage: React.FC = () => {
         void navigate(emptyPath);
       }
     },
-    [navigate, setCurrentTeam, setUserRoleInCurrentTeam, setUserTeamsWithRoles]
+    [navigate, setCurrentTeam, setUserRoleInCurrentTeam, setUserTeamsWithRoles],
   );
 
   /**
@@ -192,7 +192,7 @@ export const LoginPage: React.FC = () => {
         setPendingPersona(null);
       }
     },
-    [applyAuthenticatedSession, selectTeamsAfterSignIn, handleError, t]
+    [applyAuthenticatedSession, selectTeamsAfterSignIn, handleError, t],
   );
 
   // Fetch the registration policy when entering register mode so the form can
@@ -267,7 +267,7 @@ export const LoginPage: React.FC = () => {
           const userFriendlyMessage = getUserFriendlyErrorMessage(
             backendMessage,
             'login',
-            errorDetails
+            errorDetails,
           );
           setError(userFriendlyMessage);
         } else {
@@ -279,7 +279,7 @@ export const LoginPage: React.FC = () => {
         setIsLoading(false);
       }
     },
-    [email, password, applyAuthenticatedSession, selectTeamsAfterSignIn, handleError, t]
+    [email, password, applyAuthenticatedSession, selectTeamsAfterSignIn, handleError, t],
   );
 
   const handleRegister = useCallback(
@@ -313,7 +313,7 @@ export const LoginPage: React.FC = () => {
             setEmailFieldError(
               t('login.emailDomainNotAllowed', {
                 domain: registrationPolicy.allowedDomains.join(', '),
-              }) as string
+              }) as string,
             );
             setError(null);
           } else {
@@ -352,14 +352,14 @@ export const LoginPage: React.FC = () => {
           setEmailFieldError(
             t('login.emailDomainNotAllowed', {
               domain: registrationPolicy.allowedDomains.join(', '),
-            }) as string
+            }) as string,
           );
           setError(null);
         } else if (backendMessage || errorDetails?.details) {
           const userFriendlyMessage = getUserFriendlyErrorMessage(
             backendMessage,
             'register',
-            errorDetails
+            errorDetails,
           );
           setError(userFriendlyMessage);
         } else {
@@ -382,7 +382,7 @@ export const LoginPage: React.FC = () => {
       handleError,
       t,
       registrationPolicy,
-    ]
+    ],
   );
 
   const clearError = () => {

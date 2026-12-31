@@ -3,9 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, beforeAll, vi } from 'vitest';
 
 import { renderWithProviders, initTestI18n } from '../../test-utils';
-import { PendingFeedback } from './PendingFeedback';
 import { useTeamStore } from '../../store';
 import { apiService } from '../../services';
+
+import { PendingFeedback } from './PendingFeedback';
 
 vi.mock('../../store', () => ({
   useTeamStore: vi.fn(),
@@ -199,7 +200,7 @@ describe('PendingFeedback', () => {
 
     it('should show progress while marking as addressed', async () => {
       (apiService.markFeedbackAddressed as ReturnType<typeof vi.fn>).mockReturnValue(
-        new Promise(() => {})
+        new Promise(() => {}),
       );
 
       renderWithProviders(<PendingFeedback />);
@@ -224,7 +225,7 @@ describe('PendingFeedback', () => {
       await userEvent.click(screen.getByText('Create Item'));
 
       expect(onCreateWorkItem).toHaveBeenCalledWith(
-        expect.objectContaining({ id: 'fb-1', content: 'Great feature!' })
+        expect.objectContaining({ id: 'fb-1', content: 'Great feature!' }),
       );
     });
   });

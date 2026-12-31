@@ -30,7 +30,7 @@ import { useI18nStore } from '@/i18n/useI18nStore';
 const VelocityChart = lazy(() =>
   import('./components/VelocityChart').then((module) => ({
     default: module.VelocityChart,
-  }))
+  })),
 );
 
 /** The label each recorded Sprint Goal verdict reads as. */
@@ -217,7 +217,7 @@ export const Reports: React.FC = () => {
   const velocityPoints = velocityData?.data?.points ?? [];
   const recordedCount = velocityPoints.filter((point) => point.provenance === 'recorded').length;
   const reconstructedCount = velocityPoints.filter(
-    (point) => point.provenance === 'reconstructed'
+    (point) => point.provenance === 'reconstructed',
   ).length;
 
   return (

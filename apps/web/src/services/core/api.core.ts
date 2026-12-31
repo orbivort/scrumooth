@@ -185,7 +185,7 @@ export class CoreApiService {
         }
 
         return Promise.reject(error);
-      }
+      },
     );
   }
 

@@ -1,4 +1,6 @@
 import React from 'react';
+import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -7,12 +9,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
-
-import { SprintReviewList } from './SprintReviewList';
 import { SprintStatus, IncrementStatus } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as teamStoreModule from '../../store';
+
+import { SprintReviewList } from './SprintReviewList';
 
 vi.mock('react-router', async (importOriginal) => {
   const actual = await importOriginal();
@@ -175,7 +176,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         const reviewableSprintsText = screen.getAllByText(
-          i18nT('sprint-review:list.reviewableSprints')
+          i18nT('sprint-review:list.reviewableSprints'),
         );
         expect(reviewableSprintsText.length).toBeGreaterThan(0);
       });
@@ -210,7 +211,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.statusLabels.completed'))
+          screen.getByText(i18nT('sprint-review:list.statusLabels.completed')),
         ).toBeInTheDocument();
       });
     });
@@ -235,7 +236,7 @@ describe('SprintReviewList', () => {
       await waitFor(() => {
         expect(screen.getByText(i18nT('sprint-review:list.emptyState.title'))).toBeInTheDocument();
         expect(
-          screen.getByText(i18nT('sprint-review:list.emptyState.description'))
+          screen.getByText(i18nT('sprint-review:list.emptyState.description')),
         ).toBeInTheDocument();
       });
     });
@@ -278,7 +279,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.completed'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.completed')),
         ).toBeInTheDocument();
       });
     });
@@ -301,7 +302,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(screen.getAllByText(i18nT('sprint-review:list.viewDetails')).length).toBeGreaterThan(
-          0
+          0,
         );
       });
     });
@@ -320,7 +321,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(
-          screen.getAllByText(i18nT('sprint-review:list.reviewStatus.incrementRequired')).length
+          screen.getAllByText(i18nT('sprint-review:list.reviewStatus.incrementRequired')).length,
         ).toBeGreaterThan(0);
       });
     });
@@ -339,7 +340,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(
-          screen.getAllByText(i18nT('sprint-review:list.createIncrement')).length
+          screen.getAllByText(i18nT('sprint-review:list.createIncrement')).length,
         ).toBeGreaterThan(0);
       });
     });
@@ -354,7 +355,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview')),
         ).toBeInTheDocument();
       });
     });
@@ -402,7 +403,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(
-          screen.getAllByText(i18nT('sprint-review:list.createReview')).length
+          screen.getAllByText(i18nT('sprint-review:list.createReview')).length,
         ).toBeGreaterThan(0);
       });
     });
@@ -434,7 +435,7 @@ describe('SprintReviewList', () => {
             sprintId: 'sprint-1',
             teamId: 'team-1',
             incrementId: 'inc-1',
-          })
+          }),
         );
       });
       expect(mockNavigate).toHaveBeenCalledWith('/sprint-review/sprint-1');
@@ -541,7 +542,7 @@ describe('SprintReviewList', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.inProgress'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.inProgress')),
         ).toBeInTheDocument();
       });
     });

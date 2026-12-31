@@ -54,11 +54,11 @@ function isSecureBrowserContext(): boolean {
 export function getLocaleCookieOptions(runtime: 'node', isProduction: boolean): LocaleCookieOptions;
 export function getLocaleCookieOptions(
   runtime: 'browser',
-  isProduction?: undefined
+  isProduction?: undefined,
 ): LocaleCookieOptions;
 export function getLocaleCookieOptions(
   runtime: 'node' | 'browser',
-  isProduction?: boolean
+  isProduction?: boolean,
 ): LocaleCookieOptions {
   const secure = runtime === 'node' ? (isProduction ?? false) : isSecureBrowserContext();
 

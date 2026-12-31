@@ -105,7 +105,7 @@ describe('ProductGoalSnapshotService', () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(null as any);
 
       await expect(productGoalSnapshotService.getProductGoalForReview('missing')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -151,7 +151,7 @@ describe('ProductGoalSnapshotService', () => {
       } as any);
 
       await expect(
-        productGoalSnapshotService.createSnapshot('user-1', 'rev-1', {})
+        productGoalSnapshotService.createSnapshot('user-1', 'rev-1', {}),
       ).rejects.toThrow(BadRequestError);
     });
 
@@ -162,7 +162,7 @@ describe('ProductGoalSnapshotService', () => {
       } as any);
 
       await expect(
-        productGoalSnapshotService.createSnapshot('user-1', 'rev-1', {})
+        productGoalSnapshotService.createSnapshot('user-1', 'rev-1', {}),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.productGoalSnapshot.create).not.toHaveBeenCalled();
@@ -175,7 +175,7 @@ describe('ProductGoalSnapshotService', () => {
       } as any);
 
       await expect(
-        productGoalSnapshotService.createSnapshot('user-1', 'rev-1', { assessment: '   ' })
+        productGoalSnapshotService.createSnapshot('user-1', 'rev-1', { assessment: '   ' }),
       ).rejects.toThrow(BadRequestError);
 
       expect(prisma.productGoalSnapshot.create).not.toHaveBeenCalled();
@@ -210,7 +210,7 @@ describe('ProductGoalSnapshotService', () => {
       vi.mocked(prisma.sprintReview.findUnique).mockResolvedValue(null as any);
 
       await expect(
-        productGoalSnapshotService.createSnapshot('user-1', 'missing', { assessment: 'x' })
+        productGoalSnapshotService.createSnapshot('user-1', 'missing', { assessment: 'x' }),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -305,7 +305,7 @@ describe('ProductGoalSnapshotService', () => {
       vi.mocked(prisma.productGoal.findUnique).mockResolvedValue(null as any);
 
       await expect(productGoalSnapshotService.getSnapshotsForGoal('missing')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(prisma.productGoalSnapshot.findMany).not.toHaveBeenCalled();
     });
@@ -331,7 +331,7 @@ describe('ProductGoalSnapshotService', () => {
       vi.mocked(prisma.productGoal.findUnique).mockResolvedValue(null as any);
 
       await expect(productGoalSnapshotService.getLatestSnapshot('missing')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
       expect(prisma.productGoalSnapshot.findFirst).not.toHaveBeenCalled();
     });

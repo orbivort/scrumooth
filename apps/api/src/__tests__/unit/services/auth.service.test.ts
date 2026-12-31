@@ -1,4 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import jwt from 'jsonwebtoken';
+import bcrypt from 'bcrypt';
+
 import { authService } from '../../../services/auth.service.js';
 import {
   UnauthorizedError,
@@ -11,8 +14,6 @@ import {
 } from '../../../utils/errors.js';
 import prisma from '../../../utils/prisma.js';
 import config from '../../../config/index.js';
-import jwt from 'jsonwebtoken';
-import bcrypt from 'bcrypt';
 
 // Mock the notification service so the deletion-notification fan-out can be asserted without
 // pulling in i18n plumbing.
@@ -251,7 +252,7 @@ describe('authService', () => {
           lastName: 'User',
           termsAccepted: true,
           marketingOptIn: false,
-        })
+        }),
       ).rejects.toThrow(ConflictError);
     });
 
@@ -266,7 +267,7 @@ describe('authService', () => {
           lastName: 'User',
           termsAccepted: true,
           marketingOptIn: false,
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
       // The uniqueness query must not be reached.
       expect(prisma.user.findUnique).not.toHaveBeenCalled();
@@ -348,7 +349,7 @@ describe('authService', () => {
           lastName: 'User',
           termsAccepted: true,
           marketingOptIn: false,
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -443,7 +444,7 @@ describe('authService', () => {
       (prisma.user.findUnique as any).mockResolvedValue(null);
 
       await expect(authService.login('nonexistent@example.com', 'password123')).rejects.toThrow(
-        UnauthorizedError
+        UnauthorizedError,
       );
     });
 
@@ -461,7 +462,7 @@ describe('authService', () => {
       (bcrypt.compare as any).mockResolvedValue(false);
 
       await expect(authService.login('test@example.com', 'wrongpassword')).rejects.toThrow(
-        UnauthorizedError
+        UnauthorizedError,
       );
     });
 
@@ -551,7 +552,7 @@ describe('authService', () => {
       (prisma.user.findUnique as any).mockResolvedValue(null);
 
       await expect(authService.getCurrentUser('nonexistent-user')).rejects.toThrow(
-        UnauthorizedError
+        UnauthorizedError,
       );
     });
   });
@@ -577,7 +578,7 @@ describe('authService', () => {
       (prisma.user.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        authService.changePassword('nonexistent-user', 'currentpassword', 'newpassword123')
+        authService.changePassword('nonexistent-user', 'currentpassword', 'newpassword123'),
       ).rejects.toThrow(UnauthorizedError);
     });
 
@@ -591,7 +592,7 @@ describe('authService', () => {
       (bcrypt.compare as any).mockResolvedValue(false);
 
       await expect(
-        authService.changePassword('user-1', 'wrongpassword', 'newpassword123')
+        authService.changePassword('user-1', 'wrongpassword', 'newpassword123'),
       ).rejects.toThrow(UnauthorizedError);
     });
 
@@ -605,7 +606,7 @@ describe('authService', () => {
       (bcrypt.compare as any).mockResolvedValue(true);
 
       await expect(
-        authService.changePassword('user-1', 'samepassword', 'samepassword')
+        authService.changePassword('user-1', 'samepassword', 'samepassword'),
       ).rejects.toThrow(UnauthorizedError);
     });
   });
@@ -775,7 +776,7 @@ describe('authService', () => {
       });
 
       await expect(authService.scheduleDeletion('user-1', 'SCHEDULE DELETION')).rejects.toThrow(
-        ConflictError
+        ConflictError,
       );
     });
   });
@@ -858,7 +859,7 @@ describe('authService', () => {
           lastName: 'User',
           termsAccepted: true,
           marketingOptIn: false,
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -879,7 +880,7 @@ describe('authService', () => {
           marketingOptIn: true,
           locale: 'de',
         },
-        { ipAddress: '10.0.0.1', userAgent: 'vitest-agent' }
+        { ipAddress: '10.0.0.1', userAgent: 'vitest-agent' },
       );
 
       expect(result.user).toBeDefined();
@@ -998,7 +999,7 @@ describe('authService', () => {
       (emailService.send as any).mockRejectedValueOnce(new Error('smtp boom'));
 
       await expect(
-        authService.changePassword('user-1', 'currentpassword', 'newpassword123')
+        authService.changePassword('user-1', 'currentpassword', 'newpassword123'),
       ).resolves.not.toThrow();
     });
 
@@ -1008,7 +1009,7 @@ describe('authService', () => {
       (emailService.send as any).mockRejectedValueOnce('smtp boom');
 
       await expect(
-        authService.changePassword('user-1', 'currentpassword', 'newpassword123')
+        authService.changePassword('user-1', 'currentpassword', 'newpassword123'),
       ).resolves.not.toThrow();
     });
   });
@@ -1058,7 +1059,7 @@ describe('authService', () => {
   describe('deleteAccount branches', () => {
     it('rejects a wrong confirmation phrase', async () => {
       await expect(authService.deleteAccount('user-1', 'nope')).rejects.toThrow(
-        InvalidConfirmationError
+        InvalidConfirmationError,
       );
     });
 
@@ -1070,7 +1071,7 @@ describe('authService', () => {
       (prisma.scheduledDeletion.findFirst as any).mockResolvedValue(null);
 
       await expect(authService.deleteAccount('user-1', 'DELETE MY ACCOUNT')).rejects.toThrow(
-        AccountDeletionBlockedError
+        AccountDeletionBlockedError,
       );
     });
   });
@@ -1092,12 +1093,12 @@ describe('authService', () => {
           retroItemVote: { deleteMany: vi.fn().mockResolvedValue({}) },
           scheduledDeletion: { deleteMany: vi.fn().mockResolvedValue({}) },
           user: { delete: vi.fn().mockResolvedValue({}) },
-        })
+        }),
       );
 
     it('rejects a wrong confirmation phrase', async () => {
       await expect(authService.forceDeleteAccount('user-1', 'nope')).rejects.toThrow(
-        InvalidConfirmationError
+        InvalidConfirmationError,
       );
     });
 
@@ -1119,7 +1120,7 @@ describe('authService', () => {
       (prisma.teamMember.count as any).mockResolvedValue(1);
 
       await expect(authService.forceDeleteAccount('user-1', 'DELETE MY ACCOUNT')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 
@@ -1133,7 +1134,7 @@ describe('authService', () => {
       });
 
       await expect(authService.forceDeleteAccount('user-1', 'DELETE MY ACCOUNT')).rejects.toThrow(
-        BadRequestError
+        BadRequestError,
       );
     });
 

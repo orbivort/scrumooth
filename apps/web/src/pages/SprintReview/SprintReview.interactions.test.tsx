@@ -1,15 +1,16 @@
 import React from 'react';
-import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import type * as ReactRouter from 'react-router';
 import { Route, Routes } from 'react-router';
 import { QueryClient } from '@tanstack/react-query';
 
-import { SprintReview } from './SprintReview';
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import { SprintStatus, IncrementStatus, DeliveryMethod } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as teamStoreModule from '../../store';
 import * as useMutationErrorHandlerModule from '../../hooks/useMutationErrorHandler';
+
+import { SprintReview } from './SprintReview';
 
 const mockNavigate = vi.fn();
 
@@ -205,7 +206,7 @@ function renderComponent(sprintId = 'sprint-1', userRoleInCurrentTeam?: string) 
     {
       queryClient,
       initialRoute: `/sprint-review/${sprintId}`,
-    }
+    },
   );
 }
 
@@ -215,7 +216,7 @@ function setupBasicMocks(
     review?: Partial<typeof mockReview>;
     increment?: Partial<typeof mockIncrement>;
     sprintBacklogItems?: typeof mockSprintBacklogItems;
-  } = {}
+  } = {},
 ) {
   vi.spyOn(apiServiceModule.apiService, 'getSprint').mockResolvedValue({
     success: true,
@@ -276,7 +277,7 @@ describe('SprintReview - Keyboard Navigation Tests', () => {
       await waitFor(() => {
         expect(screen.getByRole('tab', { name: 'Increment' })).toHaveAttribute(
           'aria-selected',
-          'true'
+          'true',
         );
       });
     });
@@ -294,7 +295,7 @@ describe('SprintReview - Keyboard Navigation Tests', () => {
       await waitFor(() => {
         expect(screen.getByRole('tab', { name: 'Backlog Adjustments' })).toHaveAttribute(
           'aria-selected',
-          'true'
+          'true',
         );
       });
     });
@@ -318,7 +319,7 @@ describe('SprintReview - Keyboard Navigation Tests', () => {
       await waitFor(() => {
         expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute(
           'aria-selected',
-          'true'
+          'true',
         );
       });
     });
@@ -336,7 +337,7 @@ describe('SprintReview - Keyboard Navigation Tests', () => {
       await waitFor(() => {
         expect(screen.getByRole('tab', { name: 'Backlog Adjustments' })).toHaveAttribute(
           'aria-selected',
-          'true'
+          'true',
         );
       });
     });
@@ -360,7 +361,7 @@ describe('SprintReview - Keyboard Navigation Tests', () => {
       await waitFor(() => {
         expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute(
           'aria-selected',
-          'true'
+          'true',
         );
       });
     });
@@ -378,7 +379,7 @@ describe('SprintReview - Keyboard Navigation Tests', () => {
       await waitFor(() => {
         expect(screen.getByRole('tab', { name: 'Backlog Adjustments' })).toHaveAttribute(
           'aria-selected',
-          'true'
+          'true',
         );
       });
     });
@@ -490,7 +491,7 @@ describe('SprintReview - Sprint End Date Gate', () => {
 
     expect(completeButton()).toBeDisabled();
     expect(
-      screen.getByText(/This Review can be completed from the Sprint's end date/)
+      screen.getByText(/This Review can be completed from the Sprint's end date/),
     ).toBeInTheDocument();
   });
 
@@ -509,7 +510,7 @@ describe('SprintReview - Sprint End Date Gate', () => {
 
     expect(completeButton()).toBeEnabled();
     expect(
-      screen.queryByText(/This Review can be completed from the Sprint's end date/)
+      screen.queryByText(/This Review can be completed from the Sprint's end date/),
     ).not.toBeInTheDocument();
   });
 
@@ -554,7 +555,7 @@ describe('SprintReview - Complete Review Validation Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/Please add at least one attendee before completing/i)
+          screen.getByText(/Please add at least one attendee before completing/i),
         ).toBeInTheDocument();
       });
     });
@@ -581,7 +582,7 @@ describe('SprintReview - Complete Review Validation Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/At least one attendee must be marked as attended/i)
+          screen.getByText(/At least one attendee must be marked as attended/i),
         ).toBeInTheDocument();
       });
     });
@@ -614,7 +615,7 @@ describe('SprintReview - Complete Review Validation Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/All team members must be marked as attended or absent/i)
+          screen.getByText(/All team members must be marked as attended or absent/i),
         ).toBeInTheDocument();
       });
     });
@@ -656,7 +657,7 @@ describe('SprintReview - Complete Review Validation Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/Are you sure you want to mark this sprint review as completed/i)
+          screen.getByText(/Are you sure you want to mark this sprint review as completed/i),
         ).toBeInTheDocument();
       });
     });
@@ -676,7 +677,7 @@ describe('SprintReview - Complete Review Validation Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(/Record the team.s verdict on the Sprint Goal/i)
+          screen.getByText(/Record the team.s verdict on the Sprint Goal/i),
         ).toBeInTheDocument();
       });
     });
@@ -738,7 +739,7 @@ describe('SprintReview - Complete Review Validation Tests', () => {
       await waitFor(() => {
         expect(updateSpy).toHaveBeenCalledWith(
           'review-1',
-          expect.objectContaining({ status: 'completed' })
+          expect.objectContaining({ status: 'completed' }),
         );
       });
     });
@@ -944,7 +945,7 @@ describe('SprintReview - Feedback Display Tests', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/Use Backlog Adjustments tab to make changes based on this feedback/i)
+        screen.getByText(/Use Backlog Adjustments tab to make changes based on this feedback/i),
       ).toBeInTheDocument();
     });
   });
@@ -1435,7 +1436,7 @@ describe('SprintReview - Active Sprint Selector Tests', () => {
       {
         queryClient,
         initialRoute: '/sprint-review',
-      }
+      },
     );
 
     await waitFor(() => {
@@ -1470,7 +1471,7 @@ describe('SprintReview - Active Sprint Selector Tests', () => {
       {
         queryClient,
         initialRoute: '/sprint-review',
-      }
+      },
     );
 
     await waitFor(() => {
@@ -1505,7 +1506,7 @@ describe('SprintReview - Active Sprint Selector Tests', () => {
       {
         queryClient,
         initialRoute: '/sprint-review',
-      }
+      },
     );
 
     await waitFor(() => {
@@ -1541,7 +1542,7 @@ describe('SprintReview - Active Sprint Selector Tests', () => {
       {
         queryClient,
         initialRoute: '/sprint-review',
-      }
+      },
     );
 
     await waitFor(() => {

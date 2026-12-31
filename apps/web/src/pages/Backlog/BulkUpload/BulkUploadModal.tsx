@@ -118,7 +118,7 @@ export const BulkUploadModal: React.FC<BulkUploadModalProps> = ({
         setParseError('Failed to parse the CSV file. Please check the file format.');
       }
     },
-    [existingItems]
+    [existingItems],
   );
 
   const handleFileRemove = useCallback(() => {
@@ -182,7 +182,7 @@ export const BulkUploadModal: React.FC<BulkUploadModalProps> = ({
         validItems,
         teamId,
         goalId,
-        controller.signal
+        controller.signal,
       );
 
       if (response.success && response.data) {

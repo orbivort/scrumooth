@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   register,
   getRegistrationPolicy,
@@ -579,7 +580,7 @@ describe('Auth Controller', () => {
         'user-id',
         'old',
         'new-Password1',
-        expect.any(Object)
+        expect.any(Object),
       );
       expect(mockRes._json.success).toBe(true);
       expect(mockRes._json.data.message).toBe('Password changed successfully');
@@ -598,7 +599,7 @@ describe('Auth Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(authService.requestPasswordReset).toHaveBeenCalledWith(
         'test@example.com',
-        expect.any(Object)
+        expect.any(Object),
       );
       expect(mockRes._json.success).toBe(true);
     });
@@ -641,7 +642,7 @@ describe('Auth Controller', () => {
       expect(authService.resetPassword).toHaveBeenCalledWith(
         'reset-token',
         'new-Password1',
-        expect.any(Object)
+        expect.any(Object),
       );
       expect(mockRes._json.success).toBe(true);
     });
@@ -670,7 +671,7 @@ describe('Auth Controller', () => {
 
       expect(authService.register).toHaveBeenCalledWith(
         expect.objectContaining({ email: 'x@example.com' }),
-        { userAgent: 'agent-one, agent-two', ipAddress: '203.0.113.7' }
+        { userAgent: 'agent-one, agent-two', ipAddress: '203.0.113.7' },
       );
     });
 

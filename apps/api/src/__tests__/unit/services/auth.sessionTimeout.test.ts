@@ -1,8 +1,10 @@
+import crypto from 'node:crypto';
+
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+
 import prisma from '../../../utils/prisma.js';
 import { authService } from '../../../services/auth.service.js';
 import config from '../../../config/index.js';
-import crypto from 'node:crypto';
 import {
   SessionIdleTimeoutError,
   SessionRevokedError,
@@ -114,7 +116,7 @@ describe('AuthService - Session Timeout', () => {
       vi.mocked(prisma.refreshToken.findUnique).mockResolvedValue(expiredToken as any);
 
       await expect(authService.refreshAccessToken('refresh-token-value')).rejects.toThrow(
-        'expired'
+        'expired',
       );
     });
 
@@ -255,7 +257,7 @@ describe('AuthService - Refresh token error mapping', () => {
     vi.mocked(prisma.refreshToken.updateMany).mockResolvedValue({ count: 1 });
 
     await expect(authService.refreshAccessToken('idle-token')).rejects.toThrow(
-      SessionIdleTimeoutError
+      SessionIdleTimeoutError,
     );
   });
 
@@ -269,7 +271,7 @@ describe('AuthService - Refresh token error mapping', () => {
     vi.mocked(prisma.refreshToken.updateMany).mockResolvedValue({ count: 0 });
 
     await expect(authService.refreshAccessToken('idle-token-2')).rejects.toThrow(
-      SessionIdleTimeoutError
+      SessionIdleTimeoutError,
     );
   });
 
@@ -278,7 +280,7 @@ describe('AuthService - Refresh token error mapping', () => {
     vi.mocked(prisma.refreshToken.findUnique).mockResolvedValue(token as any);
 
     await expect(authService.refreshAccessToken('revoked-token')).rejects.toThrow(
-      SessionRevokedError
+      SessionRevokedError,
     );
   });
 
@@ -288,7 +290,7 @@ describe('AuthService - Refresh token error mapping', () => {
     vi.mocked(prisma.refreshToken.findUnique).mockResolvedValue(token as any);
 
     await expect(authService.refreshAccessToken('mismatch-token')).rejects.toThrow(
-      SessionExpiredError
+      SessionExpiredError,
     );
   });
 

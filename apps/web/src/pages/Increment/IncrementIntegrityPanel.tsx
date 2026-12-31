@@ -45,7 +45,7 @@ export const IncrementIntegrityPanel: React.FC<IncrementIntegrityPanelProps> = (
   const describeVerification = (
     verified: boolean,
     basis: IntegrationVerificationBasis | null | undefined,
-    priorCount: number | undefined
+    priorCount: number | undefined,
   ): string => {
     if (!verified) {
       return t('incrementIntegrity.notVerified');
@@ -80,7 +80,7 @@ export const IncrementIntegrityPanel: React.FC<IncrementIntegrityPanelProps> = (
 
   const priorOptions = useMemo(
     () => chain.filter((c) => c.id !== incrementId && c.status !== 'DRAFT'),
-    [chain, incrementId]
+    [chain, incrementId],
   );
 
   const invalidate = () => {
@@ -118,7 +118,7 @@ export const IncrementIntegrityPanel: React.FC<IncrementIntegrityPanelProps> = (
           {describeVerification(
             integrationVerified,
             integrationVerificationBasis,
-            integrationVerifiedPriorCount
+            integrationVerifiedPriorCount,
           )}
         </span>
       </header>
@@ -242,7 +242,7 @@ export const IncrementIntegrityPanel: React.FC<IncrementIntegrityPanelProps> = (
                   {describeVerification(
                     node.integrationVerified,
                     node.integrationVerificationBasis,
-                    node.integrationVerifiedPriorCount
+                    node.integrationVerifiedPriorCount,
                   )}
                 </span>
               </li>

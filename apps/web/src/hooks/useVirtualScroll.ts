@@ -76,7 +76,7 @@ export const useVirtualScroll = <T>(
   items: T[],
   estimateSize: number = 50,
   overscanCount: number = 5,
-  options: UseVirtualScrollOptions = {}
+  options: UseVirtualScrollOptions = {},
 ): VirtualScrollConfig<T> => {
   const { enabled = true } = options;
   const parentRef = useRef<HTMLDivElement>(null);
@@ -93,14 +93,14 @@ export const useVirtualScroll = <T>(
     (index: number, scrollOptions?: { align?: 'start' | 'center' | 'end' | 'auto' }) => {
       virtualizer.scrollToIndex(index, scrollOptions);
     },
-    [virtualizer]
+    [virtualizer],
   );
 
   const measureElement = useCallback(
     (element: HTMLElement | null) => {
       virtualizer.measureElement(element);
     },
-    [virtualizer]
+    [virtualizer],
   );
 
   const totalSize = virtualizer.getTotalSize();
@@ -109,7 +109,7 @@ export const useVirtualScroll = <T>(
   const virtualItems = useMemo(() => {
     if (!enabled) {
       return items.map((item, index) => ({
-        item: item as T,
+        item,
         index,
         size: estimateSize,
         start: index * estimateSize,
@@ -156,7 +156,7 @@ export const useVirtualScroll = <T>(
       measureElement,
       containerRef: parentRef,
     }),
-    [virtualItems, totalSize, scrollToIndex, measureElement]
+    [virtualItems, totalSize, scrollToIndex, measureElement],
   );
 };
 

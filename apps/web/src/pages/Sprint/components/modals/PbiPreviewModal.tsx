@@ -118,7 +118,7 @@ export const PbiPreviewModal: React.FC<PbiPreviewModalProps> = ({
         if (cancelled) return;
         const tasks: Task[] = response.data ?? [];
         setAllTasksDone(
-          tasks.length > 0 && tasks.every((task) => task.status === TaskStatusEnum.DONE)
+          tasks.length > 0 && tasks.every((task) => task.status === TaskStatusEnum.DONE),
         );
       })
       .catch(() => {
@@ -170,7 +170,7 @@ export const PbiPreviewModal: React.FC<PbiPreviewModalProps> = ({
             taskNames,
             moreCount,
             incompleteCount: incompleteTasks.length,
-          })
+          }),
         );
         return;
       }

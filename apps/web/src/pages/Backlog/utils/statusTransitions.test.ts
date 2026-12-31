@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
 
+import { ItemStatus, MoSCoWPriority } from '../../../types';
+import type { ProductBacklogItem } from '../../../types';
+
 import {
   VALID_TRANSITIONS,
   getAutoValidationChecks,
@@ -7,11 +10,9 @@ import {
   getAllowedTransitions,
   getStatusLabel,
 } from './statusTransitions';
-import { ItemStatus, MoSCoWPriority } from '../../../types';
-import type { ProductBacklogItem } from '../../../types';
 
 const createMockBacklogItem = (
-  overrides: Partial<ProductBacklogItem> = {}
+  overrides: Partial<ProductBacklogItem> = {},
 ): ProductBacklogItem => ({
   id: 'pbi-1',
   teamId: 'team-1',

@@ -84,7 +84,7 @@ const isInvalidTeamId = (teamId: string | undefined): boolean => {
 const parseTeamError = (
   error: Error | null,
   teamId: string | undefined,
-  t: (key: string) => string
+  t: (key: string) => string,
 ): TeamErrorState => {
   if (isInvalidTeamId(teamId)) {
     return {
@@ -158,7 +158,7 @@ export const TeamManagement: React.FC = () => {
       { id: 'definition' as const, label: t('tabs.definition'), Icon: ClipboardListIcon },
       { id: 'health' as const, label: t('tabs.health'), Icon: SparklesIcon },
     ],
-    [t]
+    [t],
   );
 
   const selectTab = useCallback(
@@ -175,7 +175,7 @@ export const TeamManagement: React.FC = () => {
 
       setSearchParams(nextParams);
     },
-    [searchParams, setSearchParams]
+    [searchParams, setSearchParams],
   );
 
   // A selection the module made itself moves focus into the panel it revealed, so a keyboard user is
@@ -223,7 +223,7 @@ export const TeamManagement: React.FC = () => {
       // The strip is a single tab stop, so moving the selection has to carry focus with it.
       document.getElementById(`team-tab-${nextTab}`)?.focus();
     },
-    [activeTab, selectTab]
+    [activeTab, selectTab],
   );
 
   useEffect(() => {

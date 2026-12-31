@@ -31,7 +31,7 @@ export function fixtureId(kind: string, key: string): string {
     .map((salt) =>
       hash32(seed, salt * 0x9e3779b9)
         .toString(16)
-        .padStart(8, '0')
+        .padStart(8, '0'),
     )
     .join('');
 

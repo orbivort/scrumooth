@@ -37,7 +37,7 @@ export function getNotificationTitle(notification: NotificationType, t: AnyTFunc
  */
 export function getNotificationMessage(
   notification: NotificationType,
-  t: AnyTFunction
+  t: AnyTFunction,
 ): string | undefined {
   if (notification.params && typeof notification.params === 'object') {
     const params = notification.params as {

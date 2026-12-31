@@ -4,6 +4,7 @@
 // One controller rather than three, because the three services are small and share a single shape:
 // a team-scoped read plus a write whose role rule lives in the service.
 import { type Request, type Response } from 'express';
+
 import { coachingEntryService } from '../services/coachingEntry.service.js';
 import { workingAgreementService } from '../services/workingAgreement.service.js';
 import { crossFunctionalityService } from '../services/crossFunctionality.service.js';
@@ -12,7 +13,7 @@ import { getParamValue } from '../utils/validation.js';
 
 /** The team the request is acting in: the route guard's context, or the body/query. */
 const resolveTeamId = (req: Request): string | undefined =>
-  (req.currentTeamId as string | undefined) ??
+  req.currentTeamId ??
   (typeof req.query.teamId === 'string' ? req.query.teamId : undefined) ??
   (typeof req.body?.teamId === 'string' ? req.body.teamId : undefined);
 
@@ -90,7 +91,7 @@ export const deleteCoachingEntry = asyncHandler(async (req: Request, res: Respon
 export const getWorkingAgreements = asyncHandler(async (req: Request, res: Response) => {
   const agreements = await workingAgreementService.getWorkingAgreements(
     requireTeamId(req),
-    req.userId
+    req.userId,
   );
 
   return res.json(createSuccessResponse(agreements));
@@ -119,7 +120,7 @@ export const updateWorkingAgreement = asyncHandler(async (req: Request, res: Res
 export const getCrossFunctionality = asyncHandler(async (req: Request, res: Response) => {
   const record = await crossFunctionalityService.getCrossFunctionality(
     requireTeamId(req),
-    req.userId
+    req.userId,
   );
 
   return res.json(createSuccessResponse(record));
@@ -142,5 +143,5 @@ export const createCrossFunctionalityAssessment = asyncHandler(
     const assessment = await crossFunctionalityService.createAssessment(userId, req.body);
 
     return res.status(201).json(createSuccessResponse(assessment));
-  }
+  },
 );

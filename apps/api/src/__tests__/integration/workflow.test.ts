@@ -1,9 +1,10 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
@@ -15,7 +16,7 @@ describe('Workflow Integration Tests', () => {
     email: string,
     password: string = 'TestPassword123!',
     firstName: string = 'Test',
-    lastName: string = 'User'
+    lastName: string = 'User',
   ) => {
     const hashedPassword = await bcrypt.hash(password, 12);
     const userId = generateUUIDv7();
@@ -35,7 +36,7 @@ describe('Workflow Integration Tests', () => {
 
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123!'
+    password: string = 'TestPassword123!',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -400,7 +401,7 @@ describe('Workflow Integration Tests', () => {
 
       expect(response.body.success).toBe(true);
       const toNames = response.body.data.map(
-        (t: { toState?: { name?: string } }) => t.toState?.name
+        (t: { toState?: { name?: string } }) => t.toState?.name,
       );
       expect(toNames).toContain('REVIEW');
       expect(toNames).not.toContain('DONE');
@@ -421,7 +422,7 @@ describe('Workflow Integration Tests', () => {
 
       expect(response.body.success).toBe(true);
       const toNames = response.body.data.map(
-        (t: { toState?: { name?: string } }) => t.toState?.name
+        (t: { toState?: { name?: string } }) => t.toState?.name,
       );
       expect(toNames).toContain('DONE');
       expect(toNames).toContain('IN_PROGRESS');
@@ -711,7 +712,7 @@ describe('Workflow Integration Tests', () => {
             email,
             'TestPassword123!',
             'TestFirstName',
-            'TestLastName'
+            'TestLastName',
           );
           const team = await prisma.team.create({
             data: {

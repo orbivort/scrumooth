@@ -1,13 +1,15 @@
 // Product Goal Service
+import { GATE_CODES } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import { logger } from '../utils/logger.js';
 import type { Prisma, ProductGoal } from '../generated/prisma/client.js';
-import { workflowService } from './workflow.service.js';
 import { withTransaction, TRANSACTION_CONFIG } from '../utils/dbTransaction.js';
 import { hasMeasuredValues } from '../utils/validation.js';
+
+import { workflowService } from './workflow.service.js';
 
 // Product Goal with relations
 export type ProductGoalWithRelations = ProductGoal & {
@@ -135,7 +137,7 @@ class ProductGoalService {
       null, // No from status for new goals
       targetStatus,
       userId,
-      userRoles
+      userRoles,
     );
 
     if (!validationResult.isValid) {
@@ -195,7 +197,7 @@ class ProductGoalService {
   async updateProductGoal(
     id: string,
     userId: string,
-    data: UpdateProductGoalData
+    data: UpdateProductGoalData,
   ): Promise<ProductGoal> {
     // Check if goal exists
     const existing = await prisma.productGoal.findUnique({
@@ -247,7 +249,7 @@ class ProductGoalService {
         existing.status,
         data.status,
         userId,
-        userRoles
+        userRoles,
       );
 
       if (!validationResult.isValid) {
@@ -286,7 +288,7 @@ class ProductGoalService {
               'errors:productGoal.alreadyActive',
               {},
               409,
-              GATE_CODES.PRODUCT_GOAL_ALREADY_ACTIVE
+              GATE_CODES.PRODUCT_GOAL_ALREADY_ACTIVE,
             );
           }
         }
@@ -309,7 +311,7 @@ class ProductGoalService {
           },
         });
       },
-      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'updateProductGoal' }
+      { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'updateProductGoal' },
     );
 
     // Record status change in workflow history if status changed
@@ -418,7 +420,7 @@ class ProductGoalService {
    */
   private async assertGoalEvidence(
     client: Prisma.TransactionClient,
-    goalId: string
+    goalId: string,
   ): Promise<void> {
     const snapshots = await client.productGoalSnapshot.findMany({
       where: { goalId },
@@ -428,7 +430,7 @@ class ProductGoalService {
     const hasEvidence = snapshots.some(
       (snapshot) =>
         (snapshot.assessment ?? '').trim().length > 0 ||
-        hasMeasuredValues(snapshot.successMetricValues)
+        hasMeasuredValues(snapshot.successMetricValues),
     );
 
     if (!hasEvidence) {
@@ -436,7 +438,7 @@ class ProductGoalService {
         'errors:productGoal.evidenceRequired',
         {},
         409,
-        GATE_CODES.PRODUCT_GOAL_EVIDENCE_REQUIRED
+        GATE_CODES.PRODUCT_GOAL_EVIDENCE_REQUIRED,
       );
     }
   }
@@ -453,7 +455,7 @@ class ProductGoalService {
         'errors:productGoal.productOwnerOnly',
         {},
         403,
-        GATE_CODES.PRODUCT_OWNER_ONLY_PRODUCT_GOAL
+        GATE_CODES.PRODUCT_OWNER_ONLY_PRODUCT_GOAL,
       );
     }
   }

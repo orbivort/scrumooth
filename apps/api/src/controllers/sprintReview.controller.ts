@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+
 import { sprintReviewService } from '../services/sprintReview.service.js';
 import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
 import { getParamValue } from '../utils/validation.js';
@@ -9,7 +10,7 @@ export const getSprintReviews = asyncHandler(async (req: Request, res: Response)
   const reviews = await sprintReviewService.getSprintReviews(
     teamId as string,
     sprintId as string | undefined,
-    req.user?.id
+    req.user?.id,
   );
   res.json(createSuccessResponse(reviews));
 });
@@ -33,7 +34,7 @@ export const createSprintReview = asyncHandler(async (req: Request, res: Respons
   // Prisma, which rejects it with a PrismaClientValidationError (HTTP 400).
   const review = await sprintReviewService.createSprintReview(
     userId,
-    req.validatedBody as Parameters<typeof sprintReviewService.createSprintReview>[1]
+    req.validatedBody as Parameters<typeof sprintReviewService.createSprintReview>[1],
   );
   res.status(201).json(createSuccessResponse(review));
 });
@@ -54,7 +55,7 @@ export const updateSprintReview = asyncHandler(async (req: Request, res: Respons
   const review = await sprintReviewService.updateSprintReview(
     id,
     userId,
-    req.validatedBody as Parameters<typeof sprintReviewService.updateSprintReview>[2]
+    req.validatedBody as Parameters<typeof sprintReviewService.updateSprintReview>[2],
   );
   logger.debug('updateSprintReview success', { reviewId: review.id });
   res.json(createSuccessResponse(review));
@@ -108,7 +109,7 @@ export const materializeAdjustment = asyncHandler(async (req: Request, res: Resp
   const result = await sprintReviewService.materializeAdjustment(
     id,
     userId,
-    req.validatedBody as Parameters<typeof sprintReviewService.materializeAdjustment>[2]
+    req.validatedBody as Parameters<typeof sprintReviewService.materializeAdjustment>[2],
   );
   res.status(201).json(createSuccessResponse(result));
 });

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getProductGoals,
   getProductGoalById,
@@ -194,7 +195,7 @@ describe('Goals Controller', () => {
       expect(productGoalService.updateProductGoal).toHaveBeenCalledWith(
         'goal-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -360,7 +361,7 @@ describe('Goals Controller', () => {
         'ProductGoal',
         'goal-123',
         50,
-        0
+        0,
       );
       expect(mockRes._json).toEqual({
         success: true,

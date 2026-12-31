@@ -1,5 +1,6 @@
 // Retrospective Validation Tests - Comprehensive Test Suite
 import { describe, it, expect } from 'vitest';
+
 import {
   createRetrospectiveSchema,
   updateRetrospectiveSchema,
@@ -561,7 +562,7 @@ describe('Retrospective Validation', () => {
         expect(result.success).toBe(false);
         if (!result.success) {
           expect(result.error.issues[0]?.message).toContain(
-            'WENT_WELL, DIDNT_GO_WELL, IMPROVEMENT'
+            'WENT_WELL, DIDNT_GO_WELL, IMPROVEMENT',
           );
         }
       });
@@ -940,7 +941,7 @@ describe('Retrospective Validation', () => {
         expect(result.success).toBe(false);
         if (!result.success) {
           expect(result.error.issues[0]?.message).toContain(
-            'PENDING, IN_PROGRESS, COMPLETED, CANCELLED'
+            'PENDING, IN_PROGRESS, COMPLETED, CANCELLED',
           );
         }
       });
@@ -1308,7 +1309,7 @@ describe('Retrospective Validation', () => {
         expect(result.success).toBe(false);
         if (!result.success) {
           expect(result.error.issues[0]?.message).toContain(
-            'product_owner, scrum_master, developers, stakeholder'
+            'product_owner, scrum_master, developers, stakeholder',
           );
         }
       });
@@ -1660,7 +1661,7 @@ describe('Retrospective Validation', () => {
     it('should require a Product Backlog item id', () => {
       expect(linkActionItemSchema.safeParse({}).success).toBe(false);
       expect(
-        linkActionItemSchema.safeParse({ pbiId: '550e8400-e29b-41d4-a716-446655440000' }).success
+        linkActionItemSchema.safeParse({ pbiId: '550e8400-e29b-41d4-a716-446655440000' }).success,
       ).toBe(true);
     });
   });

@@ -1,13 +1,14 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, waitFor, renderWithProviders, initTestI18n } from '../../test-utils';
+import { apiService } from '../../services';
 
 import {
   StatusHistorySection,
   type StatusHistorySectionProps,
   type StatusChangeHistoryItem,
 } from './StatusHistorySection';
-import { apiService } from '../../services';
 
 vi.mock('../../services', () => ({
   apiService: {
@@ -162,7 +163,7 @@ describe('StatusHistorySection Component', () => {
 
     it('renders with custom className', () => {
       const { container } = renderWithProviders(
-        <StatusHistorySection {...defaultProps} className="custom-class" />
+        <StatusHistorySection {...defaultProps} className="custom-class" />,
       );
 
       expect(container.querySelector('.status-history-section')).toHaveClass('custom-class');
@@ -261,9 +262,9 @@ describe('StatusHistorySection Component', () => {
           new Promise((resolve) =>
             setTimeout(
               () => resolve({ data: [], pagination: { total: 0, limit: 20, offset: 0 } }),
-              100
-            )
-          )
+              100,
+            ),
+          ),
       );
 
       renderWithProviders(<StatusHistorySection {...defaultProps} />);
@@ -280,9 +281,9 @@ describe('StatusHistorySection Component', () => {
           new Promise((resolve) =>
             setTimeout(
               () => resolve({ data: [], pagination: { total: 0, limit: 20, offset: 0 } }),
-              100
-            )
-          )
+              100,
+            ),
+          ),
       );
 
       const { container } = renderWithProviders(<StatusHistorySection {...defaultProps} />);
@@ -401,7 +402,7 @@ describe('StatusHistorySection Component', () => {
 
     it('uses external error state when provided', async () => {
       renderWithProviders(
-        <StatusHistorySection {...defaultProps} error={new Error('External error')} history={[]} />
+        <StatusHistorySection {...defaultProps} error={new Error('External error')} history={[]} />,
       );
 
       const button = screen.getByRole('button', { name: /status history/i });
@@ -424,7 +425,7 @@ describe('StatusHistorySection Component', () => {
         () => {
           expect(screen.getByText(/Attempt \d+ of 3 failed/)).toBeInTheDocument();
         },
-        { timeout: 10000 }
+        { timeout: 10000 },
       );
     });
   });
@@ -759,7 +760,7 @@ describe('StatusHistorySection Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <StatusHistorySection {...defaultProps} statusColorMap={customColors} />
+        <StatusHistorySection {...defaultProps} statusColorMap={customColors} />,
       );
 
       const button = screen.getByRole('button', { name: /status history/i });
@@ -799,7 +800,7 @@ describe('StatusHistorySection Component', () => {
       });
 
       const { container } = renderWithProviders(
-        <StatusHistorySection {...defaultProps} statusColorMap={customColors} />
+        <StatusHistorySection {...defaultProps} statusColorMap={customColors} />,
       );
 
       const button = screen.getByRole('button', { name: /status history/i });
@@ -897,7 +898,7 @@ describe('StatusHistorySection Component', () => {
 
     it('handles external error state', async () => {
       renderWithProviders(
-        <StatusHistorySection {...defaultProps} error={new Error('External error')} history={[]} />
+        <StatusHistorySection {...defaultProps} error={new Error('External error')} history={[]} />,
       );
 
       const button = screen.getByRole('button', { name: /status history/i });
@@ -1117,7 +1118,7 @@ describe('StatusHistorySection Component', () => {
           'BacklogItem',
           'item-1',
           20,
-          0
+          0,
         );
       });
     });

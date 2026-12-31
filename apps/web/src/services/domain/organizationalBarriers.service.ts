@@ -109,7 +109,7 @@ class OrganizationalBarriersService {
   }
 
   async escalateImpediment(
-    payload: EscalateImpedimentPayload
+    payload: EscalateImpedimentPayload,
   ): Promise<ApiResponse<OrganizationalBarrier>> {
     const { data } = await this.api.post('/organizational-barriers/escalate', payload);
     return data;
@@ -117,7 +117,7 @@ class OrganizationalBarriersService {
 
   async updateBarrier(
     id: string,
-    payload: UpdateBarrierPayload
+    payload: UpdateBarrierPayload,
   ): Promise<ApiResponse<OrganizationalBarrier>> {
     const { data } = await this.api.put(`/organizational-barriers/${id}`, payload);
     return data;
@@ -130,7 +130,7 @@ class OrganizationalBarriersService {
 
   async addStakeholderAction(
     barrierId: string,
-    payload: StakeholderActionPayload
+    payload: StakeholderActionPayload,
   ): Promise<ApiResponse<BarrierStakeholderAction>> {
     const { data } = await this.api.post(`/organizational-barriers/${barrierId}/actions`, payload);
     return data;
@@ -138,7 +138,7 @@ class OrganizationalBarriersService {
 
   async updateStakeholderAction(
     actionId: string,
-    payload: UpdateStakeholderActionPayload
+    payload: UpdateStakeholderActionPayload,
   ): Promise<ApiResponse<BarrierStakeholderAction>> {
     const { data } = await this.api.put(`/organizational-barriers/actions/${actionId}`, payload);
     return data;

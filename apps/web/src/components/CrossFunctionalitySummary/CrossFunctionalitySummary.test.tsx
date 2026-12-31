@@ -8,11 +8,12 @@
  * component offers no control of its own.
  */
 import React from 'react';
-import { screen, renderWithProviders, initTestI18n } from '../../test-utils';
 import { vi, beforeAll, describe, it, expect } from 'vitest';
 
-import { CrossFunctionalitySummary } from './CrossFunctionalitySummary';
+import { screen, renderWithProviders, initTestI18n } from '../../test-utils';
 import type { CrossFunctionalityRecord } from '../../services/domain/crossFunctionality.service';
+
+import { CrossFunctionalitySummary } from './CrossFunctionalitySummary';
 
 vi.mock('./CrossFunctionalitySummary.module.css', () => ({
   default: new Proxy({}, { get: (_target, key) => String(key) }),

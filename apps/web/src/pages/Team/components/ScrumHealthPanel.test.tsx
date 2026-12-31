@@ -13,14 +13,15 @@
  */
 import React from 'react';
 import userEvent from '@testing-library/user-event';
-import { screen, waitFor, renderWithProviders, initTestI18n, i18nT } from '../../../test-utils';
 import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
 import { SkillCoverage } from '@scrumooth/shared';
 
-import { ScrumHealthPanel } from './ScrumHealthPanel';
+import { screen, waitFor, renderWithProviders, initTestI18n, i18nT } from '../../../test-utils';
 import { crossFunctionalityService, healthCheckService } from '../../../services';
 import { useTeamStore } from '../../../store';
 import { mockCrossFunctionality } from '../../../__mocks__/facilitationData';
+
+import { ScrumHealthPanel } from './ScrumHealthPanel';
 
 vi.mock('../../../services');
 vi.mock('../../../store', () => ({
@@ -73,7 +74,7 @@ describe('ScrumHealthPanel', () => {
     renderPanel();
 
     expect(
-      await screen.findByText('No cross-functionality assessment recorded yet.')
+      await screen.findByText('No cross-functionality assessment recorded yet.'),
     ).toBeInTheDocument();
   });
 
@@ -122,7 +123,7 @@ describe('ScrumHealthPanel', () => {
         teamId: TEAM_ID,
         summary: 'We need to spread it.',
         skills: [{ name: 'Database migrations', coverage: SkillCoverage.PARTIAL, note: null }],
-      })
+      }),
     );
     expect(await screen.findByText('Assessment recorded')).toBeInTheDocument();
   });
@@ -153,7 +154,7 @@ describe('ScrumHealthPanel', () => {
 
     expect(await screen.findByText(i18nT('team:healthCheck.sectionTitle'))).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: i18nT('team:healthCheck.expand') })
+      screen.getByRole('button', { name: i18nT('team:healthCheck.expand') }),
     ).toBeInTheDocument();
   });
 

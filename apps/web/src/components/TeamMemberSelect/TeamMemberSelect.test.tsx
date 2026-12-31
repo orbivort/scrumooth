@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
-import { screen, fireEvent, renderWithProviders } from '@/test-utils';
 
-import { initTestI18n } from '@/test-utils';
-import { TeamMemberSelect } from './TeamMemberSelect';
 import type { TeamMember, User } from '../../types';
+
+import { TeamMemberSelect } from './TeamMemberSelect';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '@/test-utils';
 
 vi.mock('./TeamMemberSelect.module.css', () => ({
   default: {
@@ -46,7 +47,7 @@ describe('TeamMemberSelect Component', () => {
     it('should render select element', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByRole('combobox')).toBeInTheDocument();
@@ -55,7 +56,7 @@ describe('TeamMemberSelect Component', () => {
     it('should render default label', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('Assign to')).toBeInTheDocument();
@@ -69,7 +70,7 @@ describe('TeamMemberSelect Component', () => {
           onChange={mockOnChange}
           teamMembers={teamMembers}
           label="Select Team Member"
-        />
+        />,
       );
 
       expect(screen.getByText('Select Team Member')).toBeInTheDocument();
@@ -78,7 +79,7 @@ describe('TeamMemberSelect Component', () => {
     it('should render Unassigned option', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('Unassigned')).toBeInTheDocument();
@@ -98,7 +99,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('John Doe (Developers)')).toBeInTheDocument();
@@ -110,7 +111,7 @@ describe('TeamMemberSelect Component', () => {
     it('should display Product Owner role correctly', () => {
       const teamMembers = [createMockTeamMember({ role: 'product_owner' })];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('John Doe (Product Owner)')).toBeInTheDocument();
@@ -119,7 +120,7 @@ describe('TeamMemberSelect Component', () => {
     it('should display Scrum Master role correctly', () => {
       const teamMembers = [createMockTeamMember({ role: 'scrum_master' })];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('John Doe (Scrum Master)')).toBeInTheDocument();
@@ -128,7 +129,7 @@ describe('TeamMemberSelect Component', () => {
     it('should display Developer role correctly', () => {
       const teamMembers = [createMockTeamMember({ role: 'developers' })];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('John Doe (Developers)')).toBeInTheDocument();
@@ -137,7 +138,7 @@ describe('TeamMemberSelect Component', () => {
     it('should display unknown role as-is', () => {
       const teamMembers = [createMockTeamMember({ role: 'custom_role' as any })];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('John Doe (custom_role)')).toBeInTheDocument();
@@ -152,7 +153,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('John Doe (Developers)')).toBeInTheDocument();
@@ -165,7 +166,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('test@example.com (Developers)')).toBeInTheDocument();
@@ -178,7 +179,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('Unknown User (Developers)')).toBeInTheDocument();
@@ -191,7 +192,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('john@example.com (Developers)')).toBeInTheDocument();
@@ -209,7 +210,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="user-2" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="user-2" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       const select = screen.getByRole('combobox');
@@ -219,7 +220,7 @@ describe('TeamMemberSelect Component', () => {
     it('should have empty value when no selection', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       const select = screen.getByRole('combobox');
@@ -238,7 +239,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       const select = screen.getByRole('combobox');
@@ -250,7 +251,7 @@ describe('TeamMemberSelect Component', () => {
     it('should call onChange with empty string when Unassigned is selected', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="user-1" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="user-1" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       const select = screen.getByRole('combobox');
@@ -264,7 +265,7 @@ describe('TeamMemberSelect Component', () => {
     it('should not be disabled by default', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       const select = screen.getByRole('combobox');
@@ -274,7 +275,7 @@ describe('TeamMemberSelect Component', () => {
     it('should be disabled when disabled prop is true', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} disabled />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} disabled />,
       );
 
       const select = screen.getByRole('combobox');
@@ -284,7 +285,7 @@ describe('TeamMemberSelect Component', () => {
     it('should not call onChange when disabled', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} disabled />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} disabled />,
       );
 
       const select = screen.getByRole('combobox');
@@ -303,7 +304,7 @@ describe('TeamMemberSelect Component', () => {
           onChange={mockOnChange}
           teamMembers={teamMembers}
           label="Select Assignee"
-        />
+        />,
       );
 
       const select = screen.getByRole('combobox');
@@ -313,7 +314,7 @@ describe('TeamMemberSelect Component', () => {
     it('should have default aria-label', () => {
       const teamMembers = [createMockTeamMember()];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       const select = screen.getByRole('combobox');
@@ -335,7 +336,7 @@ describe('TeamMemberSelect Component', () => {
         }),
       ];
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       expect(screen.getByText('partial@example.com (Developers)')).toBeInTheDocument();
@@ -347,15 +348,15 @@ describe('TeamMemberSelect Component', () => {
           id: `member-${i}`,
           userId: `user-${i}`,
           user: createMockUser({ id: `user-${i}`, firstName: `User${i}`, lastName: 'Test' }),
-        })
+        }),
       );
       renderWithProviders(
-        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />
+        <TeamMemberSelect value="" onChange={mockOnChange} teamMembers={teamMembers} />,
       );
 
       teamMembers.forEach((member) => {
         expect(
-          screen.getByText(`User${member.userId.split('-')[1]} Test (Developers)`)
+          screen.getByText(`User${member.userId.split('-')[1]} Test (Developers)`),
         ).toBeInTheDocument();
       });
     });

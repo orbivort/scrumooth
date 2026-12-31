@@ -1,9 +1,10 @@
-import { renderHook, waitFor, act, initTestI18n, AllProviders } from '../test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-import { useSprintBoard } from './useSprintBoard';
+import { renderHook, waitFor, act, initTestI18n, AllProviders } from '../test-utils';
 import { apiService } from '../services';
 import type { Sprint, Task, ProductBacklogItem } from '../types';
+
+import { useSprintBoard } from './useSprintBoard';
 
 vi.mock('../services', () => ({
   apiService: {
@@ -16,7 +17,7 @@ const createMockTask = (
   id: string,
   status: Task['status'],
   estimatedHours = 4,
-  remainingHours = 4
+  remainingHours = 4,
 ): Task => ({
   id,
   title: `Task ${id}`,
@@ -31,7 +32,7 @@ const createMockTask = (
 const createMockPbi = (
   id: string,
   status: ProductBacklogItem['status'],
-  storyPoints = 5
+  storyPoints = 5,
 ): ProductBacklogItem => ({
   id,
   title: `PBI ${id}`,
@@ -48,7 +49,7 @@ const createMockSprint = (
   startDate: string,
   endDate: string,
   tasks: Task[] = [],
-  items: ProductBacklogItem[] = []
+  items: ProductBacklogItem[] = [],
 ): Sprint => ({
   id,
   name: `Sprint ${id}`,
@@ -176,7 +177,7 @@ describe('useSprintBoard', () => {
       const mockSprint = createMockSprint(
         'sprint-1',
         today.toISOString().split('T')[0],
-        futureDate.toISOString().split('T')[0]
+        futureDate.toISOString().split('T')[0],
       );
 
       vi.mocked(apiService.getActiveSprint).mockResolvedValue({
@@ -201,7 +202,7 @@ describe('useSprintBoard', () => {
       const mockSprint = createMockSprint(
         'sprint-1',
         new Date(pastDate.getTime() - 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        pastDate.toISOString().split('T')[0]
+        pastDate.toISOString().split('T')[0],
       );
 
       vi.mocked(apiService.getActiveSprint).mockResolvedValue({

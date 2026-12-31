@@ -1,11 +1,16 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
+import bcrypt from 'bcrypt';
+
 import app from '../../app.js';
 import prisma from '../../utils/prisma.js';
 import { generateUUIDv7 } from '../../utils/uuid.js';
-import bcrypt from 'bcrypt';
 import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
-import { getCsrfToken, extractCsrfFromCookies, replaceCsrfCookie } from '../helpers/test-helpers.js';
+import {
+  getCsrfToken,
+  extractCsrfFromCookies,
+  replaceCsrfCookie,
+} from '../helpers/test-helpers.js';
 import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
 
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
@@ -45,7 +50,7 @@ describe('User Profile Deletion Integration Tests', () => {
   const addTeamMember = async (
     teamId: string,
     userId: string,
-    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS'
+    role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS',
   ) => {
     const membershipId = generateUUIDv7();
 
@@ -99,7 +104,7 @@ describe('User Profile Deletion Integration Tests', () => {
 
   const loginAndGetCookies = async (
     email: string,
-    password: string = 'TestPassword123'
+    password: string = 'TestPassword123',
   ): Promise<string[]> => {
     const { csrfCookie, csrfToken } = await getCsrfToken();
 
@@ -356,7 +361,7 @@ describe('User Profile Deletion Integration Tests', () => {
       expect(clearCookies).toBeDefined();
       const clearCookiesArray = Array.isArray(clearCookies) ? clearCookies : [];
       expect(clearCookiesArray.some((c) => /(Max-Age=0|Expires=Thu, 01 Jan 1970)/.test(c))).toBe(
-        true
+        true,
       );
 
       const deletedUser = await prisma.user.findUnique({

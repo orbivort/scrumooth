@@ -1,10 +1,10 @@
 import React from 'react';
-import { screen, renderWithProviders } from '@/test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 import { Line } from 'react-chartjs-2';
 
-import { initTestI18n } from '@/test-utils';
 import { BurndownChart } from './BurndownChart';
+
+import { screen, renderWithProviders, initTestI18n } from '@/test-utils';
 
 const { mockLine } = vi.hoisted(() => ({
   mockLine: vi.fn(() => <div data-testid="mock-line-chart" />),
@@ -92,7 +92,7 @@ describe('BurndownChart Component', () => {
 
     it('should render chart when ideal array is empty', () => {
       renderWithProviders(
-        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [], actual: [100] }} />
+        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [], actual: [100] }} />,
       );
 
       const chart = screen.getByTestId('mock-line-chart');
@@ -101,7 +101,7 @@ describe('BurndownChart Component', () => {
 
     it('should render chart when actual array is empty', () => {
       renderWithProviders(
-        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [100], actual: [] }} />
+        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [100], actual: [] }} />,
       );
 
       const chart = screen.getByTestId('mock-line-chart');
@@ -190,7 +190,7 @@ describe('BurndownChart Component', () => {
 
     it('should show no data message when ideal array is empty', () => {
       renderWithProviders(
-        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [], actual: [100] }} />
+        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [], actual: [100] }} />,
       );
 
       const summary = screen.getByText('No burndown data available.');
@@ -199,7 +199,7 @@ describe('BurndownChart Component', () => {
 
     it('should show no data message when actual array is empty', () => {
       renderWithProviders(
-        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [100], actual: [] }} />
+        <BurndownChart data={{ dates: ['2026-02-01'], ideal: [100], actual: [] }} />,
       );
 
       const summary = screen.getByText('No burndown data available.');
@@ -250,7 +250,7 @@ describe('BurndownChart Component', () => {
       renderWithProviders(<BurndownChart data={mismatchedData} />);
 
       expect(mockWarn).toHaveBeenCalledWith(
-        'Burndown chart data validation failed: Array length mismatch - dates: 2, ideal: 3, actual: 2'
+        'Burndown chart data validation failed: Array length mismatch - dates: 2, ideal: 3, actual: 2',
       );
     });
   });

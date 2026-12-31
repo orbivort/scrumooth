@@ -230,7 +230,7 @@
   background: var(--color-background-hover);
   padding: var(--space-0-5) var(--space-2);
   border-radius: var(--radius-full);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* Input Wrapper */
@@ -251,7 +251,7 @@
    runs under the right-aligned icon, and hide the native spinner so it cannot
    collide with the icon. */
 .estimate-input {
-  padding-right: var(--space-10);
+  padding-inline-end: var(--space-10);
 }
 
 /* Remove number input arrows */
@@ -357,7 +357,7 @@
   box-sizing: border-box;
   appearance: none;
   cursor: pointer;
-  padding-right: var(--space-10);
+  padding-inline-end: var(--space-10);
   height: var(--space-12);
 }
 
@@ -548,7 +548,7 @@
 }
 
 /* High Contrast Mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .form-input,
   .form-select {
     border-width: var(--border-width-2);

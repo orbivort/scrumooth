@@ -146,7 +146,7 @@ describe('useTeamGroups', () => {
 
     it('should not retry a refusal, because being refused is a state and not a failure', async () => {
       vi.mocked(teamGroupService.getGroup).mockRejectedValue(
-        gateRefusal('GATE_TEAM_GROUP_MEMBERS_ONLY')
+        gateRefusal('GATE_TEAM_GROUP_MEMBERS_ONLY'),
       );
 
       const { result } = renderHook(() => useTeamGroupDetail(GROUP.id), {
@@ -254,7 +254,7 @@ describe('useTeamGroups', () => {
 
     it('should surface a refusal through the error the caller sees', async () => {
       vi.mocked(teamGroupService.deleteGroup).mockRejectedValue(
-        gateRefusal('GATE_TEAM_GROUP_NOT_EMPTY')
+        gateRefusal('GATE_TEAM_GROUP_NOT_EMPTY'),
       );
 
       const { result } = renderHook(() => useDeleteTeamGroup(), { wrapper: createWrapper() });

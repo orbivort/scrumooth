@@ -20,10 +20,10 @@ export class IncrementsPage extends BasePage {
     this.incrementList = page.locator('[class*="increment-list"], [class*="increments-list"]');
     this.incrementCard = page.locator('[class*="increment-card"], [class*="increment-item"]');
     this.createModal = page.locator(
-      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))'
+      '[class*="create-modal"], [class*="modal"]:has(h2:has-text("Create"))',
     );
     this.detailModal = page.locator(
-      '[class*="detail-modal"], [class*="modal"]:has(h2:has-text("Detail"))'
+      '[class*="detail-modal"], [class*="modal"]:has(h2:has-text("Detail"))',
     );
     this.emptyState = page.locator('[class*="empty-state"]').first();
     this.searchInput = page.locator('input[type="search"], input[placeholder*="search" i]');

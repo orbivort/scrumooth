@@ -11,8 +11,9 @@
  */
 
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import { vi, describe, it, expect, beforeEach, afterEach, beforeAll } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 
 import { CreateActionItemModal } from './CreateActionItemModal';
 
@@ -410,7 +411,7 @@ describe('CreateActionItemModal', () => {
       renderModal();
       expect(screen.getByPlaceholderText('Enter action item title')).toBeInTheDocument();
       expect(
-        screen.getByPlaceholderText('Add details about this action item...')
+        screen.getByPlaceholderText('Add details about this action item...'),
       ).toBeInTheDocument();
     });
 
@@ -424,7 +425,7 @@ describe('CreateActionItemModal', () => {
     it('should display description helper text', () => {
       renderModal();
       expect(
-        screen.getByText('Provide additional context to help the assignee understand the task')
+        screen.getByText('Provide additional context to help the assignee understand the task'),
       ).toBeInTheDocument();
     });
 
@@ -504,7 +505,7 @@ describe('CreateActionItemModal - unsaved changes and keyboard handling', () => 
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
     fireEvent.click(
-      screen.getByRole('button', { name: i18nT('common:unsavedChanges.discardChanges') })
+      screen.getByRole('button', { name: i18nT('common:unsavedChanges.discardChanges') }),
     );
 
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -519,7 +520,7 @@ describe('CreateActionItemModal - unsaved changes and keyboard handling', () => 
 
     expect(onClose).not.toHaveBeenCalled();
     expect(
-      screen.queryByText(i18nT('common:unsavedChanges.attentionRequired'))
+      screen.queryByText(i18nT('common:unsavedChanges.attentionRequired')),
     ).not.toBeInTheDocument();
   });
 
@@ -528,7 +529,7 @@ describe('CreateActionItemModal - unsaved changes and keyboard handling', () => 
 
     const dialog = screen.getByRole('dialog');
     const focusables = dialog.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
     );
     const first = focusables[0];
     const last = focusables[focusables.length - 1];

@@ -24,6 +24,8 @@ vi.mock('../../../utils/prisma', () => ({
   },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import {
   assertTeamMember,
   assertIncrementTeamMember,
@@ -38,7 +40,6 @@ import {
   getDoRShortfall,
 } from '../../../services/incrementAccess.js';
 import prisma from '../../../utils/prisma.js';
-import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;
 

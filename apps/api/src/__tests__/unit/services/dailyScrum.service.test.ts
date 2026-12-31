@@ -51,7 +51,7 @@ vi.mock('../../../utils/prisma', () => ({
         impediment: {
           create: vi.fn(),
         },
-      })
+      }),
     ),
   },
 }));
@@ -81,11 +81,12 @@ vi.mock('../../../services/notification.service', () => ({
   },
 }));
 
+import { GATE_CODES } from '@scrumooth/shared';
+
 import { dailyScrumService } from '../../../services/dailyScrum.service.js';
 import { notificationService } from '../../../services/notification.service.js';
 import prisma from '../../../utils/prisma.js';
 import { NotFoundError, ConflictError } from '../../../utils/errors.js';
-import { GATE_CODES } from '@scrumooth/shared';
 import { UserRole, NotificationType } from '../../../generated/prisma/client.js';
 
 const baseInclude = {
@@ -230,7 +231,7 @@ describe('DailyScrumService', () => {
         dailyScrumService.createDailyScrum('user-1', {
           sprintId: 'sprint-1',
           progressNotes: 'Progress',
-        })
+        }),
       ).rejects.toBeInstanceOf(ConflictError);
     });
 
@@ -248,7 +249,7 @@ describe('DailyScrumService', () => {
       expect(prisma.dailyScrum.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ scrumDate: new Date(2026, 7, 20) }),
-        })
+        }),
       );
     });
 
@@ -262,7 +263,7 @@ describe('DailyScrumService', () => {
           sprintId: 'sprint-1',
           scrumDate: '2026-08-20',
           planForNextDay: 'Plan',
-        })
+        }),
       ).rejects.toBeInstanceOf(ConflictError);
     });
 
@@ -303,7 +304,7 @@ describe('DailyScrumService', () => {
       expect(prisma.dailyScrum.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ focusMode: 'impediment' }),
-        })
+        }),
       );
       expect(result.focusMode).toBe('impediment');
     });
@@ -315,7 +316,7 @@ describe('DailyScrumService', () => {
         dailyScrumService.createDailyScrum('user-1', {
           sprintId: 'sprint-1',
           noAdaptationNeeded: true,
-        })
+        }),
       ).rejects.toBeInstanceOf(NotFoundError);
     });
   });
@@ -336,7 +337,7 @@ describe('DailyScrumService', () => {
       expect(prisma.dailyScrum.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ sprintGoal: 'Protect the checkout flow' }),
-        })
+        }),
       );
     });
 
@@ -356,7 +357,7 @@ describe('DailyScrumService', () => {
       expect(prisma.dailyScrum.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ sprintGoal: null }),
-        })
+        }),
       );
     });
 
@@ -389,7 +390,7 @@ describe('DailyScrumService', () => {
       const txUpdate = vi.fn().mockResolvedValue(mockScrum);
       (prisma.$transaction as ReturnType<typeof vi.fn>).mockImplementation(
         (callback: (tx: unknown) => Promise<unknown>) =>
-          callback({ dailyScrum: { update: txUpdate } })
+          callback({ dailyScrum: { update: txUpdate } }),
       );
       (prisma.dailyScrumSchedule.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue(null);
 
@@ -413,7 +414,7 @@ describe('DailyScrumService', () => {
         dailyScrumService.createDailyScrum('user-1', {
           sprintId: 'sprint-1',
           planForNextDay: 'Plan',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED,
@@ -431,7 +432,7 @@ describe('DailyScrumService', () => {
       expect(prisma.dailyScrum.create).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ noAdaptationNeeded: true }),
-        })
+        }),
       );
     });
 
@@ -444,7 +445,7 @@ describe('DailyScrumService', () => {
           backlogAdjustments: [
             { sprintBacklogItemId: 'item-1', actionType: 'REFINED', action: 'Split it' },
           ],
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
     });
 
@@ -457,11 +458,11 @@ describe('DailyScrumService', () => {
       const txUpdate = vi.fn().mockResolvedValue(mockScrum);
       (prisma.$transaction as ReturnType<typeof vi.fn>).mockImplementation(
         (callback: (tx: unknown) => Promise<unknown>) =>
-          callback({ dailyScrum: { update: txUpdate } })
+          callback({ dailyScrum: { update: txUpdate } }),
       );
 
       await expect(
-        dailyScrumService.updateDailyScrum('scrum-1', 'user-1', { planForNextDay: 'New plan' })
+        dailyScrumService.updateDailyScrum('scrum-1', 'user-1', { planForNextDay: 'New plan' }),
       ).resolves.toBeDefined();
     });
 
@@ -473,7 +474,7 @@ describe('DailyScrumService', () => {
       });
 
       await expect(
-        dailyScrumService.updateDailyScrum('scrum-1', 'user-1', { planForNextDay: 'New plan' })
+        dailyScrumService.updateDailyScrum('scrum-1', 'user-1', { planForNextDay: 'New plan' }),
       ).rejects.toMatchObject({
         statusCode: 400,
         code: GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED,
@@ -493,7 +494,7 @@ describe('DailyScrumService', () => {
           callback({
             dailyScrum: { update: txUpdate },
             dailyScrumBacklogItem: { deleteMany: txDeleteMany, createMany: vi.fn() },
-          })
+          }),
       );
 
       await dailyScrumService.updateDailyScrum('scrum-1', 'user-1', {
@@ -559,7 +560,7 @@ describe('DailyScrumService', () => {
 
       expect(prisma.sprintBacklogItem.findMany).toHaveBeenCalledTimes(1);
       expect(prisma.sprintBacklogItem.findMany).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { id: { in: ['item-1'] }, sprintId: 'sprint-1' } })
+        expect.objectContaining({ where: { id: { in: ['item-1'] }, sprintId: 'sprint-1' } }),
       );
     });
 
@@ -573,7 +574,7 @@ describe('DailyScrumService', () => {
           backlogAdjustments: [
             { sprintBacklogItemId: 'other-sprint-item', actionType: 'REFINED', action: 'Split it' },
           ],
-        })
+        }),
       ).rejects.toMatchObject({ statusCode: 400 });
       expect(prisma.dailyScrum.create).not.toHaveBeenCalled();
     });
@@ -691,7 +692,7 @@ describe('DailyScrumService', () => {
         dailyScrumService.createDailyScrum('po-user', {
           sprintId: 'sprint-1',
           noAdaptationNeeded: true,
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DEVELOPER_ONLY_DAILY_SCRUM,
@@ -705,7 +706,7 @@ describe('DailyScrumService', () => {
       });
 
       await expect(
-        dailyScrumService.updateDailyScrum('scrum-1', 'sm-user', { planForNextDay: 'Plan' })
+        dailyScrumService.updateDailyScrum('scrum-1', 'sm-user', { planForNextDay: 'Plan' }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DEVELOPER_ONLY_DAILY_SCRUM,
@@ -717,7 +718,7 @@ describe('DailyScrumService', () => {
       (prisma.teamMember.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue(null);
 
       await expect(
-        dailyScrumService.recordParticipation('scrum-1', 'outsider')
+        dailyScrumService.recordParticipation('scrum-1', 'outsider'),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DEVELOPER_ONLY_DAILY_SCRUM,
@@ -737,7 +738,7 @@ describe('DailyScrumService', () => {
         dailyScrumService.promoteToImpediment('scrum-1', 'po-user', {
           title: 'Blocked',
           description: 'Blocked on access',
-        })
+        }),
       ).rejects.toMatchObject({
         statusCode: 403,
         code: GATE_CODES.DEVELOPER_ONLY_DAILY_SCRUM,
@@ -765,7 +766,7 @@ describe('DailyScrumService', () => {
               deleteMany: ReturnType<typeof vi.fn>;
               createMany: ReturnType<typeof vi.fn>;
             };
-          }) => Promise<unknown>
+          }) => Promise<unknown>,
         ) =>
           callback({
             dailyScrum: { update: txUpdate },
@@ -773,7 +774,7 @@ describe('DailyScrumService', () => {
               deleteMany: vi.fn().mockResolvedValue({ count: 1 }),
               createMany: vi.fn().mockResolvedValue({ count: 1 }),
             },
-          })
+          }),
       );
 
       const result = await dailyScrumService.updateDailyScrum('scrum-1', 'user-1', {
@@ -794,7 +795,7 @@ describe('DailyScrumService', () => {
               },
             },
           }),
-        })
+        }),
       );
       expect(result).toEqual(mockScrum);
     });
@@ -803,7 +804,7 @@ describe('DailyScrumService', () => {
       (prisma.dailyScrum.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue(null);
 
       await expect(
-        dailyScrumService.updateDailyScrum('scrum-1', 'user-1', { planForNextDay: 'Plan' })
+        dailyScrumService.updateDailyScrum('scrum-1', 'user-1', { planForNextDay: 'Plan' }),
       ).rejects.toBeInstanceOf(NotFoundError);
     });
   });
@@ -1009,7 +1010,7 @@ describe('DailyScrumService', () => {
           titleKey: 'dailyScrumSignalTitle',
           messageKey: 'dailyScrumSignalMessage',
           messageParams: { sprintName: 'Sprint 1' },
-        })
+        }),
       );
       expect(result.sentCount).toBe(1);
     });
@@ -1018,7 +1019,7 @@ describe('DailyScrumService', () => {
       (prisma.sprint.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue(null);
 
       await expect(dailyScrumService.sendTeamSignal('sprint-1', 'user-1')).rejects.toBeInstanceOf(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -1045,7 +1046,7 @@ describe('DailyScrumService', () => {
         (callback: (tx: unknown) => Promise<unknown>) =>
           callback({
             impediment: { create: createMock },
-          })
+          }),
       );
 
       const result = await dailyScrumService.promoteToImpediment('scrum-1', 'user-1', {
@@ -1057,7 +1058,7 @@ describe('DailyScrumService', () => {
       expect(createMock).toHaveBeenCalledWith(
         expect.objectContaining({
           data: expect.objectContaining({ teamId: 'team-1', sprintId: 'sprint-1' }),
-        })
+        }),
       );
       expect(result.impediment).toEqual(mockImpediment);
     });

@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import nodemailer from 'nodemailer';
+
 import { SMTPProvider, type SMTPConfig } from '../../../services/email/providers/SMTPProvider.js';
 import { logger } from '../../../utils/logger.js';
 import type { EmailMessage } from '../../../services/email/types/email.types.js';
@@ -83,7 +84,7 @@ describe('SMTPProvider', () => {
           connectionTimeout: 30000,
           socketTimeout: 300000,
           tls: { rejectUnauthorized: true },
-        })
+        }),
       );
     });
 
@@ -110,7 +111,7 @@ describe('SMTPProvider', () => {
           connectionTimeout: 5000,
           socketTimeout: 60000,
           tls: { rejectUnauthorized: false },
-        })
+        }),
       );
     });
 
@@ -125,7 +126,7 @@ describe('SMTPProvider', () => {
           secure: false,
           pool: true,
           maxConnections: 5,
-        })
+        }),
       );
     });
   });
@@ -145,11 +146,11 @@ describe('SMTPProvider', () => {
           to: 'recipient@example.com',
           subject: 'Test Subject',
           html: '<p>Test content</p>',
-        })
+        }),
       );
       expect(infoSpy).toHaveBeenCalledWith(
         'Email sent successfully via SMTP',
-        expect.objectContaining({ messageId: 'msg-123', response: '250 OK' })
+        expect.objectContaining({ messageId: 'msg-123', response: '250 OK' }),
       );
     });
 
@@ -197,7 +198,7 @@ describe('SMTPProvider', () => {
             },
           ],
           headers: { 'X-Custom-Header': 'custom-value' },
-        })
+        }),
       );
     });
 
@@ -216,14 +217,14 @@ describe('SMTPProvider', () => {
         expect.objectContaining({
           from: 'noreply@example.com',
           to: 'no-name@example.com',
-        })
+        }),
       );
     });
 
     it('should return EMAIL_CONNECTION_ERROR for ECONNREFUSED', async () => {
       const transporter = createMockTransporter();
       transporter.sendMail.mockRejectedValue(
-        createNodeError('connect ECONNREFUSED', 'ECONNREFUSED')
+        createNodeError('connect ECONNREFUSED', 'ECONNREFUSED'),
       );
       const provider = new SMTPProvider(baseConfig);
 
@@ -237,7 +238,7 @@ describe('SMTPProvider', () => {
           originalError: 'connect ECONNREFUSED',
           host: 'smtp.example.com',
           port: 587,
-        })
+        }),
       );
       expect(errorSpy).toHaveBeenCalledWith(
         'Failed to send email via SMTP',
@@ -245,14 +246,14 @@ describe('SMTPProvider', () => {
           code: 'EMAIL_CONNECTION_ERROR',
           to: 'recipient@example.com',
           subject: 'Test Subject',
-        })
+        }),
       );
     });
 
     it('should return EMAIL_CONNECTION_ERROR for ENOTFOUND', async () => {
       const transporter = createMockTransporter();
       transporter.sendMail.mockRejectedValue(
-        createNodeError('getaddrinfo ENOTFOUND smtp.example.com', 'ENOTFOUND')
+        createNodeError('getaddrinfo ENOTFOUND smtp.example.com', 'ENOTFOUND'),
       );
       const provider = new SMTPProvider(baseConfig);
 
@@ -276,7 +277,7 @@ describe('SMTPProvider', () => {
     it('should return EMAIL_AUTH_ERROR for EAUTH', async () => {
       const transporter = createMockTransporter();
       transporter.sendMail.mockRejectedValue(
-        createNodeError('Invalid login: 535 Authentication failed', 'EAUTH')
+        createNodeError('Invalid login: 535 Authentication failed', 'EAUTH'),
       );
       const provider = new SMTPProvider(baseConfig);
 
@@ -286,7 +287,7 @@ describe('SMTPProvider', () => {
       expect(result.error?.code).toBe('EMAIL_AUTH_ERROR');
       expect(result.error?.message).toContain('authentication failed');
       expect(result.error?.details).toEqual(
-        expect.objectContaining({ originalError: 'Invalid login: 535 Authentication failed' })
+        expect.objectContaining({ originalError: 'Invalid login: 535 Authentication failed' }),
       );
     });
 
@@ -350,7 +351,7 @@ describe('SMTPProvider', () => {
     it('should return EMAIL_CONNECTION_ERROR for a TLS/certificate message', async () => {
       const transporter = createMockTransporter();
       transporter.sendMail.mockRejectedValue(
-        new Error('certificate is not yet valid - check TLS configuration')
+        new Error('certificate is not yet valid - check TLS configuration'),
       );
       const provider = new SMTPProvider(baseConfig);
 
@@ -375,7 +376,7 @@ describe('SMTPProvider', () => {
     it('should return EMAIL_CONNECTION_ERROR for a "timeout" message', async () => {
       const transporter = createMockTransporter();
       transporter.sendMail.mockRejectedValue(
-        new Error('socket timeout while waiting for response')
+        new Error('socket timeout while waiting for response'),
       );
       const provider = new SMTPProvider(baseConfig);
 
@@ -396,7 +397,7 @@ describe('SMTPProvider', () => {
       expect(result.error?.code).toBe('EMAIL_PROVIDER_ERROR');
       expect(result.error?.message).toBe('boom');
       expect(result.error?.details).toEqual(
-        expect.objectContaining({ originalError: 'boom', code: undefined })
+        expect.objectContaining({ originalError: 'boom', code: undefined }),
       );
     });
 
@@ -423,7 +424,7 @@ describe('SMTPProvider', () => {
       expect(result.error?.code).toBe('EMAIL_PROVIDER_ERROR');
       expect(result.error?.message).toBe('An unexpected error occurred while sending email');
       expect(result.error?.details).toEqual(
-        expect.objectContaining({ error: 'unexpected string error' })
+        expect.objectContaining({ error: 'unexpected string error' }),
       );
     });
   });
@@ -446,7 +447,7 @@ describe('SMTPProvider', () => {
       expect(transporter.sendMail).toHaveBeenCalledTimes(2);
       expect(infoSpy).toHaveBeenCalledWith(
         'Batch email send completed',
-        expect.objectContaining({ total: 2, success: 2, failed: 0 })
+        expect.objectContaining({ total: 2, success: 2, failed: 0 }),
       );
     });
 
@@ -470,7 +471,7 @@ describe('SMTPProvider', () => {
       expect(results[1]?.error?.code).toBe('EMAIL_CONNECTION_ERROR');
       expect(infoSpy).toHaveBeenCalledWith(
         'Batch email send completed',
-        expect.objectContaining({ total: 2, success: 1, failed: 1 })
+        expect.objectContaining({ total: 2, success: 1, failed: 1 }),
       );
     });
 
@@ -495,7 +496,7 @@ describe('SMTPProvider', () => {
       expect(result).toBe(true);
       expect(debugSpy).toHaveBeenCalledWith(
         'SMTP health check passed',
-        expect.objectContaining({ host: 'smtp.example.com' })
+        expect.objectContaining({ host: 'smtp.example.com' }),
       );
     });
 
@@ -509,7 +510,7 @@ describe('SMTPProvider', () => {
       expect(result).toBe(false);
       expect(errorSpy).toHaveBeenCalledWith(
         'SMTP health check error',
-        expect.objectContaining({ host: 'smtp.example.com', error: 'cannot connect' })
+        expect.objectContaining({ host: 'smtp.example.com', error: 'cannot connect' }),
       );
     });
 
@@ -523,7 +524,7 @@ describe('SMTPProvider', () => {
       expect(result).toBe(false);
       expect(errorSpy).toHaveBeenCalledWith(
         'SMTP health check error',
-        expect.objectContaining({ host: 'smtp.example.com', error: 'Unknown error' })
+        expect.objectContaining({ host: 'smtp.example.com', error: 'Unknown error' }),
       );
     });
   });
@@ -557,7 +558,7 @@ describe('SMTPProvider', () => {
       expect(transporter.close).toHaveBeenCalledTimes(1);
       expect(infoSpy).toHaveBeenCalledWith(
         'SMTP transporter closed',
-        expect.objectContaining({ host: 'smtp.example.com' })
+        expect.objectContaining({ host: 'smtp.example.com' }),
       );
     });
 
@@ -571,7 +572,7 @@ describe('SMTPProvider', () => {
       expect(() => provider.close()).not.toThrow();
       expect(errorSpy).toHaveBeenCalledWith(
         'Error closing SMTP transporter',
-        expect.objectContaining({ error: 'close failed' })
+        expect.objectContaining({ error: 'close failed' }),
       );
     });
 
@@ -589,7 +590,7 @@ describe('SMTPProvider', () => {
       expect(() => provider.close()).not.toThrow();
       expect(errorSpy).toHaveBeenCalledWith(
         'Error closing SMTP transporter',
-        expect.objectContaining({ error: 'Unknown error' })
+        expect.objectContaining({ error: 'Unknown error' }),
       );
     });
   });

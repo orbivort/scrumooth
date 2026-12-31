@@ -19,7 +19,7 @@ describe('useFormDraft', () => {
 
   it('should initialize with no draft', () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     expect(result.current.hasDraft).toBe(false);
@@ -29,7 +29,7 @@ describe('useFormDraft', () => {
 
   it('should save draft to localStorage', async () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     const draftData = { name: 'John', email: 'john@example.com' };
@@ -42,7 +42,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     expect(localStorage.getItem(`form-draft-${mockKey}`)).toBe(JSON.stringify(draftData));
@@ -53,7 +53,7 @@ describe('useFormDraft', () => {
     const draftData = { name: 'Jane', email: 'jane@example.com' };
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     act(() => {
@@ -64,7 +64,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     let loadedDraft: typeof mockInitialData | null = null;
@@ -80,7 +80,7 @@ describe('useFormDraft', () => {
     const draftData = { name: 'John', email: 'john@example.com' };
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     act(() => {
@@ -91,7 +91,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     let clearResult: { success: boolean; error?: string; clearedKeys: string[] };
@@ -114,7 +114,7 @@ describe('useFormDraft', () => {
     });
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 100 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 100 }),
     );
 
     act(() => {
@@ -125,7 +125,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current).toBeDefined();
       },
-      { timeout: 200 }
+      { timeout: 200 },
     );
 
     mockSetItem.mockRestore();
@@ -138,7 +138,7 @@ describe('useFormDraft', () => {
 
     try {
       const { result } = renderHook(() =>
-        useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 200 })
+        useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 200 }),
       );
 
       const draft1 = { name: 'First', email: 'first@example.com' };
@@ -169,7 +169,7 @@ describe('useFormDraft', () => {
 
   it('should update showRestorePrompt when setShowRestorePrompt is called', () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     act(() => {
@@ -189,7 +189,7 @@ describe('useFormDraft', () => {
     const draftData = { name: 'John', email: 'john@example.com' };
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     act(() => {
@@ -200,7 +200,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     let clearResult: { success: boolean; error?: string; clearedKeys: string[] };
@@ -220,7 +220,7 @@ describe('useFormDraft', () => {
     const draftData = { name: 'John', email: 'john@example.com' };
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     act(() => {
@@ -231,7 +231,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     const mockRemoveItem = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
@@ -255,7 +255,7 @@ describe('useFormDraft', () => {
     });
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     expect(result.current.isStorageAvailable).toBe(false);
@@ -265,7 +265,7 @@ describe('useFormDraft', () => {
 
   it('should not save draft when storage is unavailable', () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     act(() => {
@@ -291,7 +291,7 @@ describe('useFormDraft', () => {
     });
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     expect(result.current.isStorageAvailable).toBe(false);
@@ -311,7 +311,7 @@ describe('useFormDraft', () => {
     const draftData = { name: 'John', email: 'john@example.com' };
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     act(() => {
@@ -322,7 +322,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     const mockGetItem = vi.spyOn(Storage.prototype, 'getItem').mockReturnValue('still-exists');
@@ -343,7 +343,7 @@ describe('useFormDraft', () => {
     });
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: `${mockKey}-sec`, initialData: mockInitialData })
+      useFormDraft({ key: `${mockKey}-sec`, initialData: mockInitialData }),
     );
 
     expect(result.current.isStorageAvailable).toBe(false);
@@ -358,7 +358,7 @@ describe('useFormDraft', () => {
     const clearTimeoutSpy = vi.spyOn(global, 'clearTimeout');
 
     const { result, unmount } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 100 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 100 }),
     );
 
     act(() => {
@@ -376,7 +376,7 @@ describe('useFormDraft', () => {
     localStorage.setItem(`form-draft-${mockKey}`, 'invalid-json');
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     expect(result.current.draft).toBeNull();
@@ -385,7 +385,7 @@ describe('useFormDraft', () => {
 
   it('should handle QuotaExceededError during saveDraft silently', async () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     const mockSetItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -400,7 +400,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(false);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     mockSetItem.mockRestore();
@@ -408,7 +408,7 @@ describe('useFormDraft', () => {
 
   it('should handle SecurityError during saveDraft and mark storage unavailable', async () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     const mockSetItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -423,7 +423,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.isStorageAvailable).toBe(false);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     mockSetItem.mockRestore();
@@ -437,7 +437,7 @@ describe('useFormDraft', () => {
     });
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     expect(result.current.isStorageAvailable).toBe(false);
@@ -450,7 +450,7 @@ describe('useFormDraft', () => {
     localStorage.setItem(`form-draft-${mockKey}`, JSON.stringify({ name: 'test' }));
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData })
+      useFormDraft({ key: mockKey, initialData: mockInitialData }),
     );
 
     const mockGetItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
@@ -472,7 +472,7 @@ describe('useFormDraft', () => {
     const draftData = { name: 'John', email: 'john@example.com' };
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     act(() => {
@@ -483,7 +483,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     const mockRemoveItem = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
@@ -505,7 +505,7 @@ describe('useFormDraft', () => {
     const draftData = { name: 'John', email: 'john@example.com' };
 
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     act(() => {
@@ -516,7 +516,7 @@ describe('useFormDraft', () => {
       () => {
         expect(result.current.hasDraft).toBe(true);
       },
-      { timeout: 300 }
+      { timeout: 300 },
     );
 
     let callCount = 0;
@@ -541,7 +541,7 @@ describe('useFormDraft', () => {
 
   it('isQuotaExceededError should return false for non-DOMException errors', () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     const mockSetItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -559,7 +559,7 @@ describe('useFormDraft', () => {
 
   it('isQuotaExceededError should return false for DOMException with non-matching name', () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     const mockSetItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -577,7 +577,7 @@ describe('useFormDraft', () => {
 
   it('isSecurityError should return false for non-DOMException errors', () => {
     const { result } = renderHook(() =>
-      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 })
+      useFormDraft({ key: mockKey, initialData: mockInitialData, debounceMs: 50 }),
     );
 
     const mockSetItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {

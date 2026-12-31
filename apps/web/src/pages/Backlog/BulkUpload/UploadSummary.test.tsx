@@ -1,6 +1,7 @@
-import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, vi, beforeAll } from 'vitest';
+
+import { screen, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { UploadSummary } from './UploadSummary';
 import type { UploadResult } from './bulkUploadUtils';

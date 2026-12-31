@@ -9,17 +9,19 @@
 // The assessment is a team-level judgement recorded by the Scrum Master and readable by the team,
 // on the same footing as the values health check. It is deliberately *not* an inventory of who can
 // do what: that would turn a composition signal into an appraisal of individuals.
+import { GATE_CODES, summarizeSkillCoverage } from '@scrumooth/shared';
+
 import prisma from '../utils/prisma.js';
 import { NotFoundError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import { type SkillCoverage } from '../generated/prisma/client.js';
-import { GATE_CODES, summarizeSkillCoverage } from '@scrumooth/shared';
 import {
   AuditEventTypes,
   AuditActions,
   AuditResults,
   auditResourceEvent,
 } from '../utils/auditLogger.js';
+
 import {
   assertTeamMembership,
   assertTeamScrumMaster,
@@ -107,7 +109,7 @@ class CrossFunctionalityService {
       : [];
 
     return new Map(
-      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`.trim()])
+      authors.map((author) => [author.id, `${author.firstName} ${author.lastName}`.trim()]),
     );
   }
 
@@ -173,7 +175,7 @@ class CrossFunctionalityService {
       summary?: string | null;
       assessedAt?: string | Date | null;
       skills: SkillInput[];
-    }
+    },
   ) {
     await assertTeamScrumMaster(data.teamId, userId, ASSESSMENT_SM_REFUSAL);
 
@@ -210,7 +212,7 @@ class CrossFunctionalityService {
         teamId: assessment.teamId,
         skillCount: assessment.skills.length,
         gapCount: summarizeSkillCoverage(assessment.skills).gaps,
-      }
+      },
     );
 
     return formatAssessment(assessment, await this.buildNameMap([assessment]));

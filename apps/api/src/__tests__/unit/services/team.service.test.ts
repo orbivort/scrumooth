@@ -40,7 +40,7 @@ vi.mock('../../../utils/prisma', () => ({
     },
     // The interactive form is what the membership writes use; the callback gets the stub client.
     $transaction: vi.fn((callback: (tx: unknown) => Promise<unknown>) =>
-      callback({ teamMember: teamMemberMock })
+      callback({ teamMember: teamMemberMock }),
     ),
   },
 }));
@@ -56,11 +56,11 @@ vi.mock('../../../utils/logger', () => ({
 
 // Mock notification service
 const mockNotificationCreate = vi.hoisted(() =>
-  vi.fn().mockResolvedValue({ id: 'notification-id' })
+  vi.fn().mockResolvedValue({ id: 'notification-id' }),
 );
 
 const mockNotificationCreateLocalized = vi.hoisted(() =>
-  vi.fn().mockResolvedValue({ id: 'notification-id' })
+  vi.fn().mockResolvedValue({ id: 'notification-id' }),
 );
 
 vi.mock('../../../services/notification.service', () => ({
@@ -147,7 +147,7 @@ describe('TeamService', () => {
               { description: { contains: 'Alpha', mode: 'insensitive' } },
             ],
           }),
-        })
+        }),
       );
     });
 
@@ -189,7 +189,7 @@ describe('TeamService', () => {
       expect(prisma.team.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
           orderBy: { createdAt: 'desc' },
-        })
+        }),
       );
     });
   });
@@ -227,7 +227,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.team.findUnique).mockResolvedValue(null as any);
 
       await expect(teamService.getTeamById('non-existent-id', userId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -322,7 +322,7 @@ describe('TeamService', () => {
         expect.objectContaining({
           userId,
           type: 'TEAM_CREATED',
-        })
+        }),
       );
     });
 
@@ -390,7 +390,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.team.findUnique).mockResolvedValue(null as any);
 
       await expect(teamService.deleteTeam('non-existent-id', userId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -465,7 +465,7 @@ describe('TeamService', () => {
         expect.objectContaining({
           userId: otherUserId,
           type: 'TEAM_DELETED',
-        })
+        }),
       );
     });
   });
@@ -507,7 +507,7 @@ describe('TeamService', () => {
       // Mock for notification - team and remover
       vi.mocked(prisma.team.findUnique).mockResolvedValue(mockTeam as any);
       vi.mocked(prisma.user.findUnique).mockResolvedValue(
-        fixtures.users.validUser({ id: userId }) as any
+        fixtures.users.validUser({ id: userId }) as any,
       );
       vi.mocked(prisma.teamMember.delete).mockResolvedValue({} as any);
       mockNotificationCreateLocalized.mockClear();
@@ -547,7 +547,7 @@ describe('TeamService', () => {
       } as any);
 
       await expect(teamService.removeMember(mockTeam.id, userId, memberId)).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
 
@@ -570,7 +570,7 @@ describe('TeamService', () => {
       } as any);
 
       await expect(teamService.removeMember(mockTeam.id, userId, memberId)).rejects.toThrow(
-        ForbiddenError
+        ForbiddenError,
       );
     });
 
@@ -594,7 +594,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
 
       await expect(teamService.removeMember(mockTeam.id, userId, memberId)).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
 
@@ -631,7 +631,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.task.count).mockResolvedValue(2 as any);
 
       await expect(teamService.removeMember(mockTeam.id, userId, memberId)).rejects.toThrow(
-        ConflictError
+        ConflictError,
       );
     });
 
@@ -668,7 +668,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.task.count).mockResolvedValue(1 as any);
 
       await expect(teamService.removeMember(mockTeam.id, userId, memberId)).rejects.toThrow(
-        ConflictError
+        ConflictError,
       );
     });
 
@@ -705,7 +705,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.task.count).mockResolvedValue(0 as any);
       vi.mocked(prisma.team.findUnique).mockResolvedValue(mockTeam as any);
       vi.mocked(prisma.user.findUnique).mockResolvedValue(
-        fixtures.users.validUser({ id: userId }) as any
+        fixtures.users.validUser({ id: userId }) as any,
       );
       vi.mocked(prisma.teamMember.delete).mockResolvedValue({} as any);
       mockNotificationCreateLocalized.mockClear();
@@ -716,7 +716,7 @@ describe('TeamService', () => {
         expect.objectContaining({
           userId: memberUserId,
           type: 'TEAM_REMOVAL',
-        })
+        }),
       );
     });
   });
@@ -740,7 +740,7 @@ describe('TeamService', () => {
       } as any);
 
       vi.mocked(prisma.user.findUnique).mockResolvedValue(
-        fixtures.users.validUser({ id: 'existing-user-id', email: memberEmail }) as any
+        fixtures.users.validUser({ id: 'existing-user-id', email: memberEmail }) as any,
       );
 
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce({
@@ -756,7 +756,7 @@ describe('TeamService', () => {
       } as any);
 
       await expect(
-        teamService.addMember(teamId, userId, { email: memberEmail, role: 'DEVELOPERS' })
+        teamService.addMember(teamId, userId, { email: memberEmail, role: 'DEVELOPERS' }),
       ).rejects.toThrow(ConflictError);
     });
 
@@ -780,7 +780,7 @@ describe('TeamService', () => {
       } as any);
 
       vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(
-        fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any
+        fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any,
       );
 
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
@@ -801,7 +801,7 @@ describe('TeamService', () => {
 
       vi.mocked(prisma.team.findUnique).mockResolvedValue(mockTeam as any);
       vi.mocked(prisma.user.findUnique).mockResolvedValue(
-        fixtures.users.validUser({ id: userId }) as any
+        fixtures.users.validUser({ id: userId }) as any,
       );
       mockNotificationCreateLocalized.mockClear();
 
@@ -816,7 +816,7 @@ describe('TeamService', () => {
         expect.objectContaining({
           userId: newUserId,
           type: 'TEAM_INVITATION',
-        })
+        }),
       );
     });
 
@@ -838,7 +838,7 @@ describe('TeamService', () => {
       } as any);
 
       vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(
-        fixtures.users.validUser({ id: 'new-po-id', email: memberEmail }) as any
+        fixtures.users.validUser({ id: 'new-po-id', email: memberEmail }) as any,
       );
 
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
@@ -846,7 +846,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.teamMember.count).mockResolvedValue(1 as any);
 
       await expect(
-        teamService.addMember(teamId, userId, { email: memberEmail, role: 'PRODUCT_OWNER' })
+        teamService.addMember(teamId, userId, { email: memberEmail, role: 'PRODUCT_OWNER' }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: 'GATE_LEADERSHIP_ROLE_TAKEN',
@@ -873,7 +873,7 @@ describe('TeamService', () => {
       } as any);
 
       vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(
-        fixtures.users.validUser({ id: 'new-sm-id', email: memberEmail }) as any
+        fixtures.users.validUser({ id: 'new-sm-id', email: memberEmail }) as any,
       );
 
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
@@ -881,7 +881,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.teamMember.count).mockResolvedValue(1 as any);
 
       await expect(
-        teamService.addMember(teamId, userId, { email: memberEmail, role: 'SCRUM_MASTER' })
+        teamService.addMember(teamId, userId, { email: memberEmail, role: 'SCRUM_MASTER' }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: 'GATE_LEADERSHIP_ROLE_TAKEN',
@@ -910,7 +910,7 @@ describe('TeamService', () => {
       } as any);
 
       vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(
-        fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any
+        fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any,
       );
 
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
@@ -933,7 +933,7 @@ describe('TeamService', () => {
 
       vi.mocked(prisma.team.findUnique).mockResolvedValue(mockTeam as any);
       vi.mocked(prisma.user.findUnique).mockResolvedValue(
-        fixtures.users.validUser({ id: userId }) as any
+        fixtures.users.validUser({ id: userId }) as any,
       );
 
       const result = await teamService.addMember(teamId, userId, {
@@ -968,7 +968,7 @@ describe('TeamService', () => {
 
       vi.mocked(prisma.user.findUnique)
         .mockResolvedValueOnce(
-          fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any
+          fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any,
         )
         .mockResolvedValue(fixtures.users.validUser({ id: userId }) as any);
 
@@ -1018,7 +1018,7 @@ describe('TeamService', () => {
       } as any);
 
       vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(
-        fixtures.users.validUser({ id: 'new-member-id', email: memberEmail }) as any
+        fixtures.users.validUser({ id: 'new-member-id', email: memberEmail }) as any,
       );
 
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
@@ -1027,7 +1027,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.teamMember.count).mockResolvedValue(10 as any);
 
       await expect(
-        teamService.addMember(teamId, userId, { email: memberEmail, role: 'DEVELOPERS' })
+        teamService.addMember(teamId, userId, { email: memberEmail, role: 'DEVELOPERS' }),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: 'GATE_TEAM_SIZE_LIMIT',
@@ -1056,7 +1056,7 @@ describe('TeamService', () => {
       } as any);
 
       vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(
-        fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any
+        fixtures.users.validUser({ id: newUserId, email: memberEmail }) as any,
       );
 
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
@@ -1080,7 +1080,7 @@ describe('TeamService', () => {
 
       vi.mocked(prisma.team.findUnique).mockResolvedValue(mockTeam as any);
       vi.mocked(prisma.user.findUnique).mockResolvedValue(
-        fixtures.users.validUser({ id: userId }) as any
+        fixtures.users.validUser({ id: userId }) as any,
       );
 
       const result = await teamService.addMember(teamId, userId, {
@@ -1127,7 +1127,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.teamMember.count).mockResolvedValue(1 as any);
 
       await expect(
-        teamService.updateMemberRole(teamId, userId, memberId, 'SCRUM_MASTER')
+        teamService.updateMemberRole(teamId, userId, memberId, 'SCRUM_MASTER'),
       ).rejects.toMatchObject({
         statusCode: 409,
         code: 'GATE_LEADERSHIP_ROLE_TAKEN',
@@ -1186,7 +1186,7 @@ describe('TeamService', () => {
         expect.objectContaining({
           where: { id: memberId },
           data: { role: 'PRODUCT_OWNER' },
-        })
+        }),
       );
     });
 
@@ -1209,7 +1209,7 @@ describe('TeamService', () => {
       vi.mocked(prisma.teamMember.findUnique).mockResolvedValueOnce(null as any);
 
       await expect(
-        teamService.updateMemberRole(teamId, userId, 'non-existent-member', 'DEVELOPERS')
+        teamService.updateMemberRole(teamId, userId, 'non-existent-member', 'DEVELOPERS'),
       ).rejects.toThrow(NotFoundError);
 
       expect(prisma.teamMember.update).not.toHaveBeenCalled();
@@ -1245,7 +1245,7 @@ describe('TeamService', () => {
       } as any);
 
       await expect(
-        teamService.updateMemberRole(teamId, userId, memberId, 'DEVELOPERS')
+        teamService.updateMemberRole(teamId, userId, memberId, 'DEVELOPERS'),
       ).rejects.toThrow(NotFoundError);
 
       expect(prisma.teamMember.update).not.toHaveBeenCalled();

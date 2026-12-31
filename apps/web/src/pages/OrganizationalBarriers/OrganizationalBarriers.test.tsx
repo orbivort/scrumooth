@@ -11,6 +11,13 @@
  */
 import React from 'react';
 import userEvent from '@testing-library/user-event';
+import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
+import {
+  BarrierStatus,
+  StakeholderActionStatus,
+  type OrganizationalBarrier,
+} from '@scrumooth/shared';
+
 import {
   screen,
   within,
@@ -20,17 +27,11 @@ import {
   initTestI18n,
   i18nT,
 } from '../../test-utils';
-import { vi, beforeAll, beforeEach, describe, it, expect } from 'vitest';
-import {
-  BarrierStatus,
-  StakeholderActionStatus,
-  type OrganizationalBarrier,
-} from '@scrumooth/shared';
-
-import { OrganizationalBarriers } from './OrganizationalBarriers';
 import { organizationalBarriersService } from '../../services';
 import { useTeamStore } from '../../store';
 import { mockBarrierStats, mockBarriers } from '../../__mocks__/facilitationData';
+
+import { OrganizationalBarriers } from './OrganizationalBarriers';
 
 vi.mock('../../services');
 vi.mock('../../store', () => ({
@@ -107,7 +108,12 @@ const openDetail = async (user: User, title: string): Promise<HTMLElement> => {
 /** Fill the barrier form with a valid barrier and submit it. */
 const submitBarrierForm = async (
   user: User,
-  values: { title?: string; description?: string; status?: BarrierStatus; resolution?: string } = {}
+  values: {
+    title?: string;
+    description?: string;
+    status?: BarrierStatus;
+    resolution?: string;
+  } = {},
 ): Promise<void> => {
   const form = formQueries();
   const title = form.getByLabelText(i18nT('barriers:form.title'));
@@ -239,7 +245,7 @@ describe('OrganizationalBarriers', () => {
 
       const card = await screen.findByRole('button', { name: /Nobody owns the release train/ });
       expect(card).toHaveTextContent(
-        `${i18nT('barriers:list.owner')}: ${i18nT('barriers:list.unassigned')}`
+        `${i18nT('barriers:list.owner')}: ${i18nT('barriers:list.unassigned')}`,
       );
       expect(card).toHaveTextContent(i18nT('barriers:list.noTargetDate'));
       expect(card).not.toHaveTextContent(i18nT('barriers:list.overdue'));
@@ -278,7 +284,7 @@ describe('OrganizationalBarriers', () => {
 
     it('keeps the register quiet while the barriers are still loading', async () => {
       vi.mocked(organizationalBarriersService.getBarriers).mockReturnValue(
-        new Promise<never>(() => {})
+        new Promise<never>(() => {}),
       );
 
       renderWithProviders(<OrganizationalBarriers />);
@@ -300,8 +306,8 @@ describe('OrganizationalBarriers', () => {
 
       await waitFor(() =>
         expect(
-          screen.getByText('No barrier has been escalated beyond the team.')
-        ).toBeInTheDocument()
+          screen.getByText('No barrier has been escalated beyond the team.'),
+        ).toBeInTheDocument(),
       );
       expect(screen.getByText(i18nT('barriers:list.emptyHint'))).toBeInTheDocument();
     });
@@ -340,7 +346,7 @@ describe('OrganizationalBarriers', () => {
           teamId: 'team-1',
           status: BarrierStatus.OPEN,
           priority: undefined,
-        })
+        }),
       );
     });
 
@@ -350,7 +356,7 @@ describe('OrganizationalBarriers', () => {
 
       await user.selectOptions(
         screen.getByLabelText(i18nT('barriers:filters.priority')),
-        'CRITICAL'
+        'CRITICAL',
       );
 
       await waitFor(() =>
@@ -358,7 +364,7 @@ describe('OrganizationalBarriers', () => {
           teamId: 'team-1',
           status: undefined,
           priority: 'CRITICAL',
-        })
+        }),
       );
     });
 
@@ -413,7 +419,7 @@ describe('OrganizationalBarriers', () => {
 
       expect(await screen.findByText(BARRIER.actions[0]!.description)).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:detail.stakeholderActions') })
+        screen.getByRole('heading', { name: i18nT('barriers:detail.stakeholderActions') }),
       ).toBeInTheDocument();
     });
 
@@ -438,8 +444,8 @@ describe('OrganizationalBarriers', () => {
       expect(screen.getByText(BARRIER.description)).toBeInTheDocument();
       expect(
         await screen.findByText(
-          `${i18nT('barriers:detail.escalatedFrom')}: ${BARRIER.sourceImpedimentTitle}`
-        )
+          `${i18nT('barriers:detail.escalatedFrom')}: ${BARRIER.sourceImpedimentTitle}`,
+        ),
       ).toBeInTheDocument();
     });
 
@@ -474,7 +480,7 @@ describe('OrganizationalBarriers', () => {
       await openDetail(user, BARRIER.title);
 
       expect(
-        await screen.findByText(`${i18nT('barriers:detail.resolution')}: ${resolved.resolution}`)
+        await screen.findByText(`${i18nT('barriers:detail.resolution')}: ${resolved.resolution}`),
       ).toBeInTheDocument();
     });
   });
@@ -492,7 +498,7 @@ describe('OrganizationalBarriers', () => {
       await openRegister();
 
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:actions.new') })
+        screen.queryByRole('button', { name: i18nT('barriers:actions.new') }),
       ).not.toBeInTheDocument();
     });
 
@@ -513,16 +519,16 @@ describe('OrganizationalBarriers', () => {
       await openDetail(user, BARRIER.title);
 
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:actions.edit') })
+        screen.queryByRole('button', { name: i18nT('barriers:actions.edit') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:actions.delete') })
+        screen.queryByRole('button', { name: i18nT('barriers:actions.delete') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:action.add') })
+        screen.queryByRole('button', { name: i18nT('barriers:action.add') }),
       ).not.toBeInTheDocument();
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:action.complete') })
+        screen.queryByRole('button', { name: i18nT('barriers:action.complete') }),
       ).not.toBeInTheDocument();
       // What was agreed outside the team stays readable.
       expect(screen.getByText(BARRIER.actions[0]!.description)).toBeInTheDocument();
@@ -537,11 +543,11 @@ describe('OrganizationalBarriers', () => {
       await user.click(newBarrierButton());
 
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:form.createTitle') })
+        screen.getByRole('heading', { name: i18nT('barriers:form.createTitle') }),
       ).toBeInTheDocument();
       // The affordance that opened the form gives way to the form's own actions.
       expect(
-        screen.queryByRole('button', { name: i18nT('barriers:actions.new') })
+        screen.queryByRole('button', { name: i18nT('barriers:actions.new') }),
       ).not.toBeInTheDocument();
     });
 
@@ -553,11 +559,11 @@ describe('OrganizationalBarriers', () => {
       const form = formQueries();
       await user.type(
         form.getByLabelText(i18nT('barriers:form.title')),
-        'Procurement is six weeks long'
+        'Procurement is six weeks long',
       );
       await user.type(
         form.getByLabelText(i18nT('barriers:form.description')),
-        'The team cannot buy the licence it needs inside a Sprint.'
+        'The team cannot buy the licence it needs inside a Sprint.',
       );
       await user.selectOptions(form.getByLabelText(i18nT('barriers:form.priority')), 'HIGH');
       await user.selectOptions(form.getByLabelText(i18nT('barriers:form.owner')), 'user-1');
@@ -575,13 +581,13 @@ describe('OrganizationalBarriers', () => {
           priority: 'HIGH',
           ownerId: 'user-1',
           targetDate: '2026-11-01',
-        })
+        }),
       );
       expect(await screen.findByText(i18nT('barriers:actions.created'))).toBeInTheDocument();
       await waitFor(() =>
         expect(
-          screen.queryByRole('heading', { name: i18nT('barriers:form.createTitle') })
-        ).not.toBeInTheDocument()
+          screen.queryByRole('heading', { name: i18nT('barriers:form.createTitle') }),
+        ).not.toBeInTheDocument(),
       );
     });
 
@@ -594,14 +600,14 @@ describe('OrganizationalBarriers', () => {
       await user.type(form.getByLabelText(i18nT('barriers:form.title')), 'Shared staging slot');
       await user.type(
         form.getByLabelText(i18nT('barriers:form.description')),
-        'The platform group must agree a standing slot.'
+        'The platform group must agree a standing slot.',
       );
       await user.click(form.getByRole('button', { name: i18nT('barriers:actions.save') }));
 
       await waitFor(() =>
         expect(organizationalBarriersService.createBarrier).toHaveBeenCalledWith(
-          expect.objectContaining({ targetDate: null, ownerId: null, priority: 'MEDIUM' })
-        )
+          expect.objectContaining({ targetDate: null, ownerId: null, priority: 'MEDIUM' }),
+        ),
       );
     });
 
@@ -614,13 +620,13 @@ describe('OrganizationalBarriers', () => {
       await user.click(newBarrierButton());
 
       await user.click(
-        formQueries().getByRole('button', { name: i18nT('barriers:actions.cancel') })
+        formQueries().getByRole('button', { name: i18nT('barriers:actions.cancel') }),
       );
 
       await waitFor(() =>
         expect(
-          screen.queryByRole('heading', { name: i18nT('barriers:form.createTitle') })
-        ).not.toBeInTheDocument()
+          screen.queryByRole('heading', { name: i18nT('barriers:form.createTitle') }),
+        ).not.toBeInTheDocument(),
       );
       expect(organizationalBarriersService.createBarrier).not.toHaveBeenCalled();
       expect(newBarrierButton()).toBeInTheDocument();
@@ -641,7 +647,7 @@ describe('OrganizationalBarriers', () => {
       expect(await screen.findByText(i18nT('barriers:errors.save'))).toBeInTheDocument();
       // The half-written barrier is not thrown away with the failure.
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:form.createTitle') })
+        screen.getByRole('heading', { name: i18nT('barriers:form.createTitle') }),
       ).toBeInTheDocument();
     });
   });
@@ -656,11 +662,11 @@ describe('OrganizationalBarriers', () => {
 
       const form = formQueries();
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:form.editTitle') })
+        screen.getByRole('heading', { name: i18nT('barriers:form.editTitle') }),
       ).toBeInTheDocument();
       expect(form.getByLabelText(i18nT('barriers:form.title'))).toHaveValue(BARRIER.title);
       expect(form.getByLabelText(i18nT('barriers:form.description'))).toHaveValue(
-        BARRIER.description
+        BARRIER.description,
       );
       expect(form.getByLabelText(i18nT('barriers:form.priority'))).toHaveValue(BARRIER.priority);
       expect(form.getByLabelText(i18nT('barriers:form.status'))).toHaveValue(BARRIER.status);
@@ -685,7 +691,7 @@ describe('OrganizationalBarriers', () => {
           ownerId: 'user-9',
           targetDate: '2026-10-15',
           status: BarrierStatus.IN_PROGRESS,
-        })
+        }),
       );
       expect(await screen.findByText(i18nT('barriers:actions.saved'))).toBeInTheDocument();
     });
@@ -707,8 +713,8 @@ describe('OrganizationalBarriers', () => {
           expect.objectContaining({
             status: BarrierStatus.RESOLVED,
             resolution: 'The platform group agreed a standing staging slot.',
-          })
-        )
+          }),
+        ),
       );
     });
 
@@ -724,7 +730,7 @@ describe('OrganizationalBarriers', () => {
 
       expect(await screen.findByText(i18nT('barriers:errors.resolve'))).toBeInTheDocument();
       expect(
-        screen.getByRole('heading', { name: i18nT('barriers:form.editTitle') })
+        screen.getByRole('heading', { name: i18nT('barriers:form.editTitle') }),
       ).toBeInTheDocument();
     });
 
@@ -735,13 +741,13 @@ describe('OrganizationalBarriers', () => {
       await user.click(screen.getByRole('button', { name: i18nT('barriers:actions.edit') }));
 
       await user.click(
-        formQueries().getByRole('button', { name: i18nT('barriers:actions.cancel') })
+        formQueries().getByRole('button', { name: i18nT('barriers:actions.cancel') }),
       );
 
       await waitFor(() =>
         expect(
-          screen.queryByRole('heading', { name: i18nT('barriers:form.editTitle') })
-        ).not.toBeInTheDocument()
+          screen.queryByRole('heading', { name: i18nT('barriers:form.editTitle') }),
+        ).not.toBeInTheDocument(),
       );
       // The detail view the form was opened from is still there.
       expect(screen.getByRole('complementary', { name: BARRIER.title })).toBeInTheDocument();
@@ -764,7 +770,7 @@ describe('OrganizationalBarriers', () => {
       await user.click(screen.getByRole('button', { name: i18nT('barriers:actions.edit') }));
 
       await user.click(
-        formQueries().getByRole('button', { name: i18nT('barriers:actions.cancel') })
+        formQueries().getByRole('button', { name: i18nT('barriers:actions.cancel') }),
       );
 
       expect(organizationalBarriersService.updateBarrier).not.toHaveBeenCalled();
@@ -780,7 +786,7 @@ describe('OrganizationalBarriers', () => {
       await user.click(screen.getByRole('button', { name: i18nT('barriers:actions.delete') }));
 
       await waitFor(() =>
-        expect(organizationalBarriersService.deleteBarrier).toHaveBeenCalledWith(BARRIER.id)
+        expect(organizationalBarriersService.deleteBarrier).toHaveBeenCalledWith(BARRIER.id),
       );
       expect(await screen.findByText(i18nT('barriers:actions.deleted'))).toBeInTheDocument();
       await waitFor(() => expect(screen.queryByRole('complementary')).not.toBeInTheDocument());
@@ -811,7 +817,7 @@ describe('OrganizationalBarriers', () => {
 
       await user.type(
         screen.getByLabelText(i18nT('barriers:action.description')),
-        'Agree a standing staging slot with the platform group'
+        'Agree a standing staging slot with the platform group',
       );
       await user.selectOptions(screen.getByLabelText(i18nT('barriers:action.owner')), 'user-1');
       fireEvent.change(screen.getByLabelText(i18nT('barriers:action.dueDate')), {
@@ -826,8 +832,8 @@ describe('OrganizationalBarriers', () => {
             description: 'Agree a standing staging slot with the platform group',
             ownerId: 'user-1',
             dueDate: '2026-11-30',
-          }
-        )
+          },
+        ),
       );
     });
 
@@ -839,7 +845,7 @@ describe('OrganizationalBarriers', () => {
       await user.click(screen.getByRole('button', { name: i18nT('barriers:action.add') }));
       await user.type(
         screen.getByLabelText(i18nT('barriers:action.description')),
-        'Raise it with the platform group'
+        'Raise it with the platform group',
       );
       await user.click(screen.getByRole('button', { name: i18nT('barriers:action.add') }));
 
@@ -850,8 +856,8 @@ describe('OrganizationalBarriers', () => {
             description: 'Raise it with the platform group',
             ownerId: null,
             dueDate: null,
-          }
-        )
+          },
+        ),
       );
     });
 
@@ -865,8 +871,8 @@ describe('OrganizationalBarriers', () => {
       await waitFor(() =>
         expect(organizationalBarriersService.updateStakeholderAction).toHaveBeenCalledWith(
           BARRIER.actions[0]!.id,
-          { status: StakeholderActionStatus.DONE }
-        )
+          { status: StakeholderActionStatus.DONE },
+        ),
       );
     });
 
@@ -879,14 +885,14 @@ describe('OrganizationalBarriers', () => {
 
       await waitFor(() =>
         expect(organizationalBarriersService.deleteStakeholderAction).toHaveBeenCalledWith(
-          BARRIER.actions[0]!.id
-        )
+          BARRIER.actions[0]!.id,
+        ),
       );
     });
 
     it('reports a failed completion instead of dropping it', async () => {
       vi.mocked(organizationalBarriersService.updateStakeholderAction).mockRejectedValue(
-        new Error('boom')
+        new Error('boom'),
       );
 
       const user = userEvent.setup();
@@ -900,7 +906,7 @@ describe('OrganizationalBarriers', () => {
 
     it('reports a failed action write instead of dropping it', async () => {
       vi.mocked(organizationalBarriersService.addStakeholderAction).mockRejectedValue(
-        new Error('boom')
+        new Error('boom'),
       );
 
       const user = userEvent.setup();
@@ -910,7 +916,7 @@ describe('OrganizationalBarriers', () => {
       await user.click(screen.getByRole('button', { name: i18nT('barriers:action.add') }));
       await user.type(
         screen.getByLabelText(i18nT('barriers:action.description')),
-        'Raise it with the platform group'
+        'Raise it with the platform group',
       );
       await user.click(screen.getByRole('button', { name: i18nT('barriers:action.add') }));
 
@@ -919,7 +925,7 @@ describe('OrganizationalBarriers', () => {
 
     it('reports a failed action deletion instead of dropping it', async () => {
       vi.mocked(organizationalBarriersService.deleteStakeholderAction).mockRejectedValue(
-        new Error('boom')
+        new Error('boom'),
       );
 
       const user = userEvent.setup();

@@ -106,7 +106,7 @@ export const auditAuthEvent = (
     ipAddress?: string;
     userAgent?: string;
     reason?: string;
-  }
+  },
 ): void => {
   auditLog({
     eventType: AuditEventTypes.AUTH,
@@ -137,7 +137,7 @@ export const auditResourceEvent = (
     id?: string;
     name?: string;
   },
-  details?: Record<string, unknown>
+  details?: Record<string, unknown>,
 ): void => {
   auditLog({
     eventType,

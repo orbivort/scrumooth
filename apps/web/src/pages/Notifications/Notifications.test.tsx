@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 import userEvent from '@testing-library/user-event';
 
-import { Notifications } from './Notifications';
+import { screen, waitFor, fireEvent, renderWithProviders, initTestI18n } from '../../test-utils';
 import { useNotifications, useMarkAsRead, useMarkAllAsRead } from '../../hooks/useNotifications';
 import { NotificationType } from '../../types/notification.types';
+
+import { Notifications } from './Notifications';
 
 // Mock hooks
 vi.mock('../../hooks/useNotifications', () => ({
@@ -131,7 +132,7 @@ describe('Notifications Component', () => {
       });
 
       expect(
-        screen.getByText('Stay updated with team activities and important updates')
+        screen.getByText('Stay updated with team activities and important updates'),
       ).toBeInTheDocument();
     });
 
@@ -223,7 +224,7 @@ describe('Notifications Component', () => {
       });
 
       expect(
-        screen.getByText('You will see notifications here when there is activity')
+        screen.getByText('You will see notifications here when there is activity'),
       ).toBeInTheDocument();
     });
 

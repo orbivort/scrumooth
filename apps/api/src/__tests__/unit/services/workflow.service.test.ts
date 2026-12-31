@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import { WorkflowService } from '../../../services/workflow.service.js';
 import {
   NotFoundError,
@@ -226,7 +227,7 @@ describe('WorkflowService', () => {
       expect(createdReviewStateCalls[0]?.orderIndex).toBe(3);
       // The legacy direct IN_PROGRESS → DONE transition must be deactivated.
       expect(transitionUpdateMock).toHaveBeenCalledWith(
-        expect.objectContaining({ where: { id: 'trans-ip-done' } })
+        expect.objectContaining({ where: { id: 'trans-ip-done' } }),
       );
       expect(transitionUpdates.some((u) => u.isActive === false)).toBe(true);
     });
@@ -248,7 +249,7 @@ describe('WorkflowService', () => {
 
       (workflowService as any).initializationLocks.set(
         'productgoal',
-        Promise.resolve(mockWorkflow)
+        Promise.resolve(mockWorkflow),
       );
 
       const result = await workflowService.getWorkflowByEntityType('ProductGoal', 'user-1');
@@ -358,7 +359,7 @@ describe('WorkflowService', () => {
       (prisma.workflow.findUnique as any).mockResolvedValue(null);
 
       await expect(workflowService.getWorkflowTransitions('UnknownType')).rejects.toThrow(
-        NotFoundError
+        NotFoundError,
       );
     });
   });
@@ -439,7 +440,7 @@ describe('WorkflowService', () => {
         'NEW',
         'ACTIVE',
         'user-1',
-        ['PRODUCT_OWNER']
+        ['PRODUCT_OWNER'],
       );
 
       expect(result.isValid).toBe(true);
@@ -454,7 +455,7 @@ describe('WorkflowService', () => {
         'NEW',
         'ACTIVE',
         'user-1',
-        []
+        [],
       );
 
       expect(result.isValid).toBe(false);
@@ -478,7 +479,7 @@ describe('WorkflowService', () => {
         'NEW',
         'NONEXISTENT',
         'user-1',
-        []
+        [],
       );
 
       expect(result.isValid).toBe(false);
@@ -513,7 +514,7 @@ describe('WorkflowService', () => {
         'NEW',
         'ACTIVE',
         'user-1',
-        ['DEVELOPERS']
+        ['DEVELOPERS'],
       );
 
       expect(result.isValid).toBe(true);
@@ -549,7 +550,7 @@ describe('WorkflowService', () => {
         'NEW',
         'ACTIVE',
         'user-1',
-        []
+        [],
       );
 
       expect(result.allowed).toBe(false);
@@ -572,7 +573,7 @@ describe('WorkflowService', () => {
         null,
         'NEW',
         'user-1',
-        []
+        [],
       );
 
       expect(result.isValid).toBe(true);
@@ -599,7 +600,7 @@ describe('WorkflowService', () => {
         null,
         'ACTIVE',
         'user-1',
-        []
+        [],
       );
 
       expect(result.isValid).toBe(false);
@@ -634,7 +635,7 @@ describe('WorkflowService', () => {
         'NEW',
         'ACTIVE',
         'user-1',
-        []
+        [],
       );
 
       expect(result.isValid).toBe(true);
@@ -670,7 +671,7 @@ describe('WorkflowService', () => {
         'NEW',
         'ACTIVE',
         'user-1',
-        []
+        [],
       );
 
       expect(result.isValid).toBe(true);
@@ -707,7 +708,7 @@ describe('WorkflowService', () => {
         'NEW',
         'ACTIVE',
         'user-1',
-        []
+        [],
       );
 
       expect(result.isValid).toBe(true);
@@ -745,7 +746,7 @@ describe('WorkflowService', () => {
         'IN_PROGRESS',
         'REVIEW',
         'user-1',
-        ['DEVELOPERS']
+        ['DEVELOPERS'],
       );
 
       expect(result.isValid).toBe(true);
@@ -819,7 +820,7 @@ describe('WorkflowService', () => {
         'TODO',
         'IN_PROGRESS',
         'user-1',
-        ['DEVELOPERS']
+        ['DEVELOPERS'],
       );
       expect(devResult.isValid).toBe(true);
       expect(devResult.allowed).toBe(true);
@@ -830,7 +831,7 @@ describe('WorkflowService', () => {
         'TODO',
         'IN_PROGRESS',
         'user-2',
-        ['SCRUM_MASTER']
+        ['SCRUM_MASTER'],
       );
       expect(smResult.isValid).toBe(true);
       expect(smResult.allowed).toBe(false);
@@ -867,7 +868,7 @@ describe('WorkflowService', () => {
         'REVIEW',
         'IN_PROGRESS',
         'user-1',
-        ['DEVELOPERS']
+        ['DEVELOPERS'],
       );
 
       expect(result.isValid).toBe(true);
@@ -906,7 +907,7 @@ describe('WorkflowService', () => {
         'IN_PROGRESS',
         'DONE',
         'user-1',
-        ['DEVELOPERS']
+        ['DEVELOPERS'],
       );
 
       // The transition edge is absent from the graph, so the move is not allowed
@@ -987,7 +988,7 @@ describe('WorkflowService', () => {
           toStatus: 'ACTIVE',
           userId: 'user-1',
           userRoles: [],
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -1023,7 +1024,7 @@ describe('WorkflowService', () => {
           toStatus: 'ACTIVE',
           userId: 'user-1',
           userRoles: ['DEVELOPERS'],
-        })
+        }),
       ).rejects.toThrow(ForbiddenError);
     });
 
@@ -1047,7 +1048,7 @@ describe('WorkflowService', () => {
           toStatus: 'NONEXISTENT',
           userId: 'user-1',
           userRoles: [],
-        })
+        }),
       ).rejects.toThrow(BadRequestError);
     });
   });
@@ -1095,7 +1096,7 @@ describe('WorkflowService', () => {
         expect.objectContaining({
           take: 10,
           skip: 5,
-        })
+        }),
       );
     });
 
@@ -1171,7 +1172,7 @@ describe('WorkflowService', () => {
         'UnknownType',
         'NEW',
         'user-1',
-        []
+        [],
       );
 
       expect(result).toHaveLength(0);
@@ -1193,7 +1194,7 @@ describe('WorkflowService', () => {
         'ProductGoal',
         'NONEXISTENT',
         'user-1',
-        []
+        [],
       );
 
       expect(result).toHaveLength(0);
@@ -1227,7 +1228,7 @@ describe('WorkflowService', () => {
         'ProductGoal',
         'NEW',
         'user-1',
-        []
+        [],
       );
 
       expect(result).toHaveLength(0);
@@ -1261,7 +1262,7 @@ describe('WorkflowService', () => {
         'ProductGoal',
         'NEW',
         'user-1',
-        []
+        [],
       );
 
       expect(result).toHaveLength(1);
@@ -1296,7 +1297,7 @@ describe('WorkflowService', () => {
         'ProductGoal',
         'NEW',
         'user-1',
-        []
+        [],
       );
 
       expect(result).toHaveLength(0);
@@ -1324,7 +1325,7 @@ describe('WorkflowService', () => {
         'Custom Workflow',
         'Custom description',
         'PENDING',
-        'user-1'
+        'user-1',
       );
 
       expect(result).toBeDefined();
@@ -1335,7 +1336,13 @@ describe('WorkflowService', () => {
       (prisma.workflow.findUnique as any).mockResolvedValue({ id: 'existing' });
 
       await expect(
-        workflowService.createWorkflow('CustomEntity', 'Custom Workflow', null, 'PENDING', 'user-1')
+        workflowService.createWorkflow(
+          'CustomEntity',
+          'Custom Workflow',
+          null,
+          'PENDING',
+          'user-1',
+        ),
       ).rejects.toThrow(ConflictError);
     });
   });
@@ -1372,7 +1379,7 @@ describe('WorkflowService', () => {
         '#F59E0B',
         'eye',
         false,
-        2
+        2,
       );
 
       expect(result).toBeDefined();
@@ -1391,8 +1398,8 @@ describe('WorkflowService', () => {
           null,
           null,
           false,
-          1
-        )
+          1,
+        ),
       ).rejects.toThrow(NotFoundError);
     });
   });
@@ -1435,7 +1442,7 @@ describe('WorkflowService', () => {
         'ACTIVE',
         false,
         ['PRODUCT_OWNER'],
-        []
+        [],
       );
 
       expect(result).toBeDefined();
@@ -1446,7 +1453,7 @@ describe('WorkflowService', () => {
       (prisma.workflow.findUnique as any).mockResolvedValue(null);
 
       await expect(
-        workflowService.addWorkflowTransition('nonexistent', 'NEW', 'ACTIVE', false, [], [])
+        workflowService.addWorkflowTransition('nonexistent', 'NEW', 'ACTIVE', false, [], []),
       ).rejects.toThrow(NotFoundError);
     });
 
@@ -1466,7 +1473,7 @@ describe('WorkflowService', () => {
         .mockResolvedValueOnce(mockWorkflow);
 
       await expect(
-        workflowService.addWorkflowTransition('workflow-1', 'NEW', 'NONEXISTENT', false, [], [])
+        workflowService.addWorkflowTransition('workflow-1', 'NEW', 'NONEXISTENT', false, [], []),
       ).rejects.toThrow(BadRequestError);
     });
   });

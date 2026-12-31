@@ -1,4 +1,7 @@
 import React from 'react';
+import userEvent from '@testing-library/user-event';
+import { describe, it, expect, beforeEach, beforeAll, afterEach, vi } from 'vitest';
+
 import {
   screen,
   renderWithProviders,
@@ -7,13 +10,11 @@ import {
   i18nT,
   initTestI18n,
 } from '../../../test-utils';
-import userEvent from '@testing-library/user-event';
-import { describe, it, expect, beforeEach, beforeAll, afterEach, vi } from 'vitest';
-
-import { BulkUploadModal } from './BulkUploadModal';
 import { apiService } from '../../../services';
 import { BacklogProvider } from '../context/BacklogContext';
 import * as teamContextModule from '../../../contexts/TeamContext';
+
+import { BulkUploadModal } from './BulkUploadModal';
 
 const utils = vi.hoisted(() => ({
   parseCSV: vi.fn(),
@@ -80,7 +81,7 @@ const renderModal = (props = {}) =>
         existingItems={[]}
         {...props}
       />
-    </BacklogProvider>
+    </BacklogProvider>,
   );
 
 const goToPreview = async (user: ReturnType<typeof userEvent.setup>, count = 2) => {
@@ -141,13 +142,13 @@ describe('BulkUploadModal import flow', () => {
 
     // Summary step
     expect(
-      await screen.findByText(i18nT('backlog:bulkUpload.summary.importComplete'))
+      await screen.findByText(i18nT('backlog:bulkUpload.summary.importComplete')),
     ).toBeInTheDocument();
     expect(bulkCreate).toHaveBeenCalled();
     await waitFor(() => expect(onUploadComplete).toHaveBeenCalled());
 
     await user.click(
-      screen.getByRole('button', { name: i18nT('backlog:bulkUpload.summary.viewImportedItems') })
+      screen.getByRole('button', { name: i18nT('backlog:bulkUpload.summary.viewImportedItems') }),
     );
     expect(onClose).toHaveBeenCalled();
   });
@@ -162,7 +163,7 @@ describe('BulkUploadModal import flow', () => {
     await user.click(screen.getByRole('button', { name: /^Import 2 Items/ }));
 
     expect(
-      await screen.findByText(i18nT('backlog:bulkUpload.summary.importFailed'))
+      await screen.findByText(i18nT('backlog:bulkUpload.summary.importFailed')),
     ).toBeInTheDocument();
     expect(await screen.findByText(/Server boom/)).toBeInTheDocument();
   });
@@ -226,7 +227,7 @@ describe('BulkUploadModal import flow', () => {
       (_items: unknown, _team: string, _goal: string, signal: AbortSignal) =>
         new Promise((_resolve, reject) => {
           signal.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
-        })
+        }),
     );
 
     await goToPreview(user, 3);
@@ -255,7 +256,7 @@ describe('BulkUploadModal import flow', () => {
     await user.click(screen.getByRole('button', { name: /^Import 2 Items/ }));
 
     expect(
-      await screen.findByText(i18nT('backlog:bulkUpload.summary.importFailed'))
+      await screen.findByText(i18nT('backlog:bulkUpload.summary.importFailed')),
     ).toBeInTheDocument();
     expect(await screen.findByText(/Capacity exceeded/)).toBeInTheDocument();
   });
@@ -282,7 +283,7 @@ describe('BulkUploadModal import flow', () => {
 
     // Back returns to the upload step; the previously chosen file is still shown.
     expect(
-      await screen.findByText(i18nT('backlog:bulkUpload.dropzone.fileReady'))
+      await screen.findByText(i18nT('backlog:bulkUpload.dropzone.fileReady')),
     ).toBeInTheDocument();
   });
 

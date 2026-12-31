@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { productGoalsService } from './productGoals.service';
+
 import { coreApiService } from '../core/api.core';
+
+import { productGoalsService } from './productGoals.service';
 
 vi.mock('../core/api.core', () => ({
   coreApiService: {
@@ -210,7 +212,7 @@ describe('ProductGoalsService', () => {
       vi.mocked(mockApi.delete).mockRejectedValue(new Error('Goal not found'));
 
       await expect(productGoalsService.deleteProductGoal('invalid-id')).rejects.toThrow(
-        'Goal not found'
+        'Goal not found',
       );
     });
   });

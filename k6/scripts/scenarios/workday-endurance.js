@@ -81,7 +81,7 @@ function executeOperation(operation, token, csrfToken, jar, teamId, sprintId) {
         const res = http.put(
           `${config.baseUrl}/api/v1/sprints/${sprintId}/tasks/${task.id}`,
           JSON.stringify({ status: randomItem(['TODO', 'IN_PROGRESS', 'DONE']) }),
-          { headers, jar, tags: { operation: 'updateTask' } }
+          { headers, jar, tags: { operation: 'updateTask' } },
         );
         check(res, { 'task updated': (r) => r.status === 200 || r.status === 404 });
         recordResponseTime('task', res.timings.duration);
@@ -110,7 +110,7 @@ function executeOperation(operation, token, csrfToken, jar, teamId, sprintId) {
           headers,
           jar,
           tags: { operation: 'submitDailyScrum' },
-        }
+        },
       );
       check(res, { 'daily scrum submitted': (r) => r.status === 201 || r.status === 200 });
       recordResponseTime('dailyScrum', res.timings.duration);

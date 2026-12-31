@@ -13,6 +13,8 @@
  *    reword it without losing the translation.
  */
 import React from 'react';
+import { vi } from 'vitest';
+
 import {
   screen,
   fireEvent,
@@ -22,7 +24,6 @@ import {
   createMockTeam,
   createMockUser,
 } from '../../../../test-utils';
-import { vi } from 'vitest';
 import { UserRole } from '../../../../types';
 import { definitionService, teamGroupService } from '../../../../services';
 import type { DefinitionOfDone, Team, TeamGroupSummary } from '../../../../types';
@@ -153,11 +154,11 @@ describe('DefinitionOfDoneSection', () => {
 
   it('should render loading state initially', () => {
     (definitionService.getDefinitionOfDone as vi.Mock).mockImplementation(
-      () => new Promise(() => {})
+      () => new Promise(() => {}),
     );
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(screen.getByText(/Loading Definition of Done.../)).toBeInTheDocument();
@@ -167,7 +168,7 @@ describe('DefinitionOfDoneSection', () => {
     (definitionService.getDefinitionOfDone as vi.Mock).mockRejectedValue(new Error('Failed'));
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(await screen.findByText('Failed to Load')).toBeInTheDocument();
@@ -181,7 +182,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(await screen.findByText('Test item 1')).toBeInTheDocument();
@@ -197,7 +198,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     const { container } = renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive={false} />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive={false} />,
     );
 
     await screen.findByText('Test item 1');
@@ -215,7 +216,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(await screen.findByText('No Definition of Done yet')).toBeInTheDocument();
@@ -234,7 +235,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Edit DoD' }));
@@ -249,7 +250,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(await screen.findByText('Your team owns this agreement.')).toBeInTheDocument();
@@ -276,7 +277,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(await screen.findByText('Wir prüfen jeden Pull Request')).toBeInTheDocument();
@@ -301,7 +302,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(await screen.findByText('Code is peer-reviewed and approved')).toBeInTheDocument();
@@ -325,7 +326,7 @@ describe('DefinitionOfDoneSection', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     expect(await screen.findByText('Shipped behind a feature flag')).toBeInTheDocument();
@@ -343,7 +344,7 @@ describe('DefinitionOfDoneSection', () => {
           teamId={TEAM_ID}
           team={teamWith(UserRole.PRODUCT_OWNER, GROUP)}
           isActive
-        />
+        />,
       );
 
       // Which Definition of Done governs the team is never behind a control: it is the fact the criteria
@@ -356,7 +357,7 @@ describe('DefinitionOfDoneSection', () => {
 
       expect(screen.getByRole('link', { name: 'Manage this group in settings' })).toHaveAttribute(
         'href',
-        '/settings/team-groups?group=group-1'
+        '/settings/team-groups?group=group-1',
       );
     });
 
@@ -371,7 +372,7 @@ describe('DefinitionOfDoneSection', () => {
           teamId={TEAM_ID}
           team={teamWith(UserRole.SCRUM_MASTER, GROUP)}
           isActive
-        />
+        />,
       );
 
       expect(await screen.findByRole('button', { name: 'Edit DoD' })).toBeInTheDocument();
@@ -392,7 +393,7 @@ describe('DefinitionOfDoneSection', () => {
           teamId={TEAM_ID}
           team={teamWith(UserRole.PRODUCT_OWNER, GROUP)}
           isActive
-        />
+        />,
       );
 
       fireEvent.click(await screen.findByRole('button', { name: 'Edit DoD' }));
@@ -413,13 +414,13 @@ describe('DefinitionOfDoneSection', () => {
           teamId={TEAM_ID}
           team={teamWith(UserRole.DEVELOPERS, GROUP)}
           isActive
-        />
+        />,
       );
 
       expect(
         await screen.findByText(
-          'Maintained by the Product Owner or Scrum Master of a team in Payments product.'
-        )
+          'Maintained by the Product Owner or Scrum Master of a team in Payments product.',
+        ),
       ).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Edit DoD' })).not.toBeInTheDocument();
     });
@@ -435,7 +436,7 @@ describe('DefinitionOfDoneSection', () => {
           teamId={TEAM_ID}
           team={teamWith(UserRole.PRODUCT_OWNER, GROUP)}
           isActive
-        />
+        />,
       );
 
       expect(await screen.findByText('No Definition of Done yet')).toBeInTheDocument();
@@ -455,7 +456,7 @@ describe('DefinitionOfDoneSection', () => {
           teamId={TEAM_ID}
           team={teamWith(UserRole.DEVELOPERS, GROUP)}
           isActive
-        />
+        />,
       );
 
       expect(await screen.findByText('No Definition of Done yet')).toBeInTheDocument();
@@ -489,7 +490,7 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Edit DoD' }));
@@ -498,7 +499,7 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
     await waitFor(() => {
       expect(definitionService.updateDefinitionOfDone).toHaveBeenCalledWith(
         TEAM_ID,
-        expect.any(Array)
+        expect.any(Array),
       );
     });
   });
@@ -510,7 +511,7 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Edit DoD' }));
@@ -526,7 +527,7 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
     (definitionService.getDefinitionOfDone as vi.Mock).mockRejectedValue(new Error('Failed'));
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     const retry = await screen.findByRole('button', { name: 'Retry' });
@@ -544,7 +545,7 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
     });
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Configure DoD' }));
@@ -567,7 +568,7 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
         teamId={TEAM_ID}
         team={teamWith(UserRole.PRODUCT_OWNER, GROUP)}
         isActive
-      />
+      />,
     );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Edit DoD' }));
@@ -576,7 +577,7 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
     await waitFor(() => {
       expect(teamGroupService.updateSharedDefinitionOfDone).toHaveBeenCalledWith(
         GROUP.id,
-        expect.any(Object)
+        expect.any(Object),
       );
     });
     expect(definitionService.updateDefinitionOfDone).not.toHaveBeenCalled();
@@ -588,11 +589,11 @@ describe('DefinitionOfDoneSection - save and recovery flows', () => {
       data: withItems(),
     });
     (definitionService.updateDefinitionOfDone as vi.Mock).mockRejectedValue(
-      new Error('A Scrum Master must approve this change.')
+      new Error('A Scrum Master must approve this change.'),
     );
 
     renderWithProviders(
-      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />
+      <DefinitionOfDoneSection teamId={TEAM_ID} team={teamWith(null)} isActive />,
     );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Edit DoD' }));

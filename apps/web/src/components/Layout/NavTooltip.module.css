@@ -13,7 +13,7 @@
 
   /* A fixed left edge plus a margin, rather than a computed gap: the offset from
      the rail is a design value and belongs with the other design values. */
-  margin-left: var(--space-2);
+  margin-inline-start: var(--space-2);
 
   /* Sized to the label but capped, so a longer translation wraps inside the card
      instead of running off the viewport. */

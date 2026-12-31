@@ -149,7 +149,7 @@ export const DeleteConfirmModal: React.FC<DeleteConfirmModalProps> = ({
                         t(
                           selectedItem.storyPoints !== 1
                             ? 'deleteItem.storyPoints'
-                            : 'deleteItem.storyPoint'
+                            : 'deleteItem.storyPoint',
                         ) as string
                       }
                     </>

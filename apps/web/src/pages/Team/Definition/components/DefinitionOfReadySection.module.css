@@ -294,7 +294,7 @@
   }
 }
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .section {
     border-left-width: var(--border-width-4);
   }

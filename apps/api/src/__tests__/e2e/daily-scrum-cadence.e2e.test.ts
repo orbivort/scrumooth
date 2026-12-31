@@ -1,7 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app.js';
-import prisma from '../../utils/prisma.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import {
   uniqueTestId,
@@ -22,6 +20,9 @@ import {
   extractCsrfFromCookies,
   CSRF_CONSTANTS,
 } from '@e2e-helpers';
+
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
 
 /**
  * End-to-end coverage for the two commitments that turned the Daily Scrum's cadence and its
@@ -69,7 +70,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
    * schedule can only ever be read or written for the team the caller actually belongs to.
    */
   const asMember = async (
-    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER
+    role: (typeof ROLES)[keyof typeof ROLES] = ROLES.SCRUM_MASTER,
   ): Promise<{ cookies: string[]; teamId: string; userId: string }> => {
     const email = `cadence-${uniqueTestId()}@example.com`;
     testEmails.push(email);
@@ -117,7 +118,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
         'get',
         '/api/v1/daily-scrum-schedule',
         cookies,
-        teamId
+        teamId,
       ).expect(HTTP_STATUS.OK);
 
       expect(readResponse.body.data.startMinute).toBe(570);
@@ -178,7 +179,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
         'get',
         '/api/v1/daily-scrum-schedule',
         cookies,
-        teamId
+        teamId,
       ).expect(HTTP_STATUS.OK);
       expect(readResponse.body.data).toBeNull();
     });
@@ -195,7 +196,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
         `Cadence Sprint ${uniqueTestId()}`,
         'ACTIVE',
         new Date('2026-09-07T00:00:00.000Z'),
-        new Date('2026-09-18T00:00:00.000Z')
+        new Date('2026-09-18T00:00:00.000Z'),
       );
       testSprintIds.push(sprint.id);
 
@@ -216,7 +217,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
         'get',
         `/api/v1/daily-scrums/${sprint.id}/cadence`,
         cookies,
-        teamId
+        teamId,
       )
         .query({ date: '2026-09-09' })
         .expect(HTTP_STATUS.OK);
@@ -244,7 +245,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
         'post',
         '/api/v1/daily-scrum-schedule/non-working-days',
         cookies,
-        teamId
+        teamId,
       ).send(body);
 
       expect(duplicate.status).toBe(HTTP_STATUS.CONFLICT);
@@ -256,7 +257,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
       const sprint = await createTestSprintInDb(
         teamId,
         `Evidence Sprint ${uniqueTestId()}`,
-        'ACTIVE'
+        'ACTIVE',
       );
       testSprintIds.push(sprint.id);
       return sprint.id;
@@ -269,7 +270,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
       const response = await call('post', `/api/v1/daily-scrums/${sprintId}`, cookies, teamId).send(
         {
           planForNextDay: 'Pair on the checkout flow',
-        }
+        },
       );
 
       expect(response.status).toBe(HTTP_STATUS.BAD_REQUEST);
@@ -359,7 +360,7 @@ describe('E2E: Daily Scrum cadence and adaptation evidence', () => {
               action: 'Cut it',
             },
           ],
-        }
+        },
       );
 
       expect(response.status).toBe(HTTP_STATUS.BAD_REQUEST);

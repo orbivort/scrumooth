@@ -29,7 +29,7 @@ class SprintConfigService {
   }
 
   async createSprintConfiguration(
-    config: Partial<SprintConfiguration>
+    config: Partial<SprintConfiguration>,
   ): Promise<ApiResponse<SprintConfiguration>> {
     const payload = mapSprintConfigToBackend(config);
     const { data } = await this.api.post('/sprint-configuration', payload);
@@ -38,7 +38,7 @@ class SprintConfigService {
 
   async updateSprintConfiguration(
     id: string,
-    updates: Partial<SprintConfiguration>
+    updates: Partial<SprintConfiguration>,
   ): Promise<ApiResponse<SprintConfiguration>> {
     const payload = mapSprintConfigToBackend(updates);
     const { data } = await this.api.put(`/sprint-configuration/${id}`, payload);
@@ -48,7 +48,7 @@ class SprintConfigService {
   async generateSprintsForYear(
     teamId: string,
     duration: SprintDuration,
-    year: number
+    year: number,
   ): Promise<ApiResponse<SprintGenerationResult>> {
     const backendDuration = mapDurationToBackend(duration);
     const { data } = await this.api.post('/sprint-configuration/generate', {
@@ -61,7 +61,7 @@ class SprintConfigService {
 
   async getGeneratedSprints(
     teamId: string,
-    year?: number
+    year?: number,
   ): Promise<ApiResponse<GeneratedSprint[]>> {
     const { data } = await this.api.get('/sprint-configuration/sprints', {
       params: { teamId, year },
@@ -76,7 +76,7 @@ class SprintConfigService {
 
   async updateGeneratedSprint(
     sprintId: string,
-    updates: { sprintGoal?: string }
+    updates: { sprintGoal?: string },
   ): Promise<ApiResponse<GeneratedSprint>> {
     const { data } = await this.api.put(`/sprint-configuration/sprints/${sprintId}`, updates);
     return mapSprintResponse(data);

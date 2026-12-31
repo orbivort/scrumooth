@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, fireEvent, waitFor, act, renderWithProviders } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 
-import { initTestI18n } from '@/test-utils';
 import { HealthCheckSurvey } from './HealthCheckSurvey';
+
+import { screen, fireEvent, waitFor, act, renderWithProviders, initTestI18n } from '@/test-utils';
 
 // Mock CSS modules
 vi.mock('./HealthCheckSurvey.module.css', () => ({
@@ -37,7 +37,7 @@ const HEALTH_CHECK_ID = 'hc-456';
 
 const renderSurvey = (props = {}) =>
   renderWithProviders(
-    <HealthCheckSurvey teamId={TEAM_ID} healthCheckId={HEALTH_CHECK_ID} {...props} />
+    <HealthCheckSurvey teamId={TEAM_ID} healthCheckId={HEALTH_CHECK_ID} {...props} />,
   );
 
 describe('HealthCheckSurvey Component', () => {
@@ -164,7 +164,7 @@ describe('HealthCheckSurvey Component', () => {
         () =>
           new Promise((resolve) => {
             resolveMutation = resolve;
-          })
+          }),
       );
 
       const user = userEvent.setup();
@@ -216,8 +216,8 @@ describe('HealthCheckSurvey Component', () => {
             { scrumValue: 'OPENNESS', score: 4, anonymous: false },
             { scrumValue: 'RESPECT', score: 4, anonymous: false },
             { scrumValue: 'COURAGE', score: 4, anonymous: false },
-          ])
-        )
+          ]),
+        ),
       );
     });
 
@@ -242,8 +242,8 @@ describe('HealthCheckSurvey Component', () => {
       await waitFor(() =>
         expect(mockSubmitResponses).toHaveBeenCalledWith(
           HEALTH_CHECK_ID,
-          expect.arrayContaining([{ scrumValue: 'COMMITMENT', score: 2, anonymous: true }])
-        )
+          expect.arrayContaining([{ scrumValue: 'COMMITMENT', score: 2, anonymous: true }]),
+        ),
       );
     });
 

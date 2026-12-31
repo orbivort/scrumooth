@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   addNonWorkingDay,
   deleteNonWorkingDay,
@@ -39,14 +40,14 @@ describe('DailyScrumSchedule Controller', () => {
     it('reads the commitment for the team in context', async () => {
       const schedule = { id: 'schedule-1', teamId: 'team-123', startMinute: 570 };
       (dailyScrumScheduleService.getSchedule as ReturnType<typeof vi.fn>).mockResolvedValue(
-        schedule
+        schedule,
       );
 
       await getSchedule(mockReq as never, mockRes as never, mockNext);
 
       expect(dailyScrumScheduleService.getSchedule).toHaveBeenCalledWith('team-123');
       expect(mockRes.json).toHaveBeenCalledWith(
-        expect.objectContaining({ success: true, data: schedule })
+        expect.objectContaining({ success: true, data: schedule }),
       );
     });
 
@@ -79,7 +80,7 @@ describe('DailyScrumSchedule Controller', () => {
       expect(dailyScrumScheduleService.saveSchedule).toHaveBeenCalledWith(
         'sm-123',
         'team-123',
-        body
+        body,
       );
     });
 
@@ -110,7 +111,7 @@ describe('DailyScrumSchedule Controller', () => {
     it('forwards the requested window', async () => {
       mockReq.validatedQuery = { from: '2026-01-01', to: '2026-12-31' };
       (dailyScrumScheduleService.listNonWorkingDays as ReturnType<typeof vi.fn>).mockResolvedValue(
-        []
+        [],
       );
 
       await listNonWorkingDays(mockReq as never, mockRes as never, mockNext);
@@ -124,7 +125,7 @@ describe('DailyScrumSchedule Controller', () => {
     it('forwards an empty window so the service applies its default', async () => {
       mockReq.validatedQuery = {};
       (dailyScrumScheduleService.listNonWorkingDays as ReturnType<typeof vi.fn>).mockResolvedValue(
-        []
+        [],
       );
 
       await listNonWorkingDays(mockReq as never, mockRes as never, mockNext);
@@ -138,7 +139,7 @@ describe('DailyScrumSchedule Controller', () => {
     it('falls back to an empty query when validation is bypassed', async () => {
       mockReq.validatedQuery = undefined;
       (dailyScrumScheduleService.listNonWorkingDays as ReturnType<typeof vi.fn>).mockResolvedValue(
-        []
+        [],
       );
 
       await listNonWorkingDays(mockReq as never, mockRes as never, mockNext);
@@ -162,7 +163,7 @@ describe('DailyScrumSchedule Controller', () => {
       expect(dailyScrumScheduleService.addNonWorkingDay).toHaveBeenCalledWith(
         'sm-123',
         'team-123',
-        { date: '2026-12-25', name: 'Christmas Day' }
+        { date: '2026-12-25', name: 'Christmas Day' },
       );
       expect(mockRes.status).toHaveBeenCalledWith(201);
     });
@@ -181,7 +182,7 @@ describe('DailyScrumSchedule Controller', () => {
         {
           date: undefined,
           name: undefined,
-        }
+        },
       );
     });
   });
@@ -190,14 +191,14 @@ describe('DailyScrumSchedule Controller', () => {
     it('removes the exception scoped to the team in context', async () => {
       mockReq.params = { id: 'nwd-1' };
       (dailyScrumScheduleService.deleteNonWorkingDay as ReturnType<typeof vi.fn>).mockResolvedValue(
-        undefined
+        undefined,
       );
 
       await deleteNonWorkingDay(mockReq as never, mockRes as never, mockNext);
 
       expect(dailyScrumScheduleService.deleteNonWorkingDay).toHaveBeenCalledWith(
         'team-123',
-        'nwd-1'
+        'nwd-1',
       );
     });
 

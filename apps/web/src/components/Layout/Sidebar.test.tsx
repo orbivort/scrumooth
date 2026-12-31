@@ -4,13 +4,15 @@ import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vite
 import { MemoryRouter } from 'react-router';
 import { I18nextProvider } from 'react-i18next';
 import { act } from 'react';
-import type * as Services from '../../services';
-import { initTestI18n, i18nT } from '@/test-utils';
-import { getTestI18nInstance } from '../../i18n/testConfig';
 
-import { Layout } from './Sidebar';
+import type * as Services from '../../services';
+import { getTestI18nInstance } from '../../i18n/testConfig';
 import * as storeModule from '../../store';
 import * as teamContextModule from '../../contexts/TeamContext';
+
+import { Layout } from './Sidebar';
+
+import { initTestI18n, i18nT } from '@/test-utils';
 
 vi.mock('./Layout.module.css', () => ({
   default: {
@@ -246,7 +248,7 @@ const renderWithProviders = (
     authStore = createMockAuthStore(),
     uiStore = createMockUIStore(),
     teamContext = createMockTeamContext(),
-  } = {}
+  } = {},
 ) => {
   vi.spyOn(storeModule, 'useAuthStore').mockReturnValue(authStore as any);
   vi.spyOn(storeModule, 'useUIStore').mockReturnValue(uiStore as any);
@@ -256,7 +258,7 @@ const renderWithProviders = (
     ...render(
       <I18nextProvider i18n={getTestI18nInstance()}>
         <MemoryRouter initialEntries={[initialRoute]}>{ui}</MemoryRouter>
-      </I18nextProvider>
+      </I18nextProvider>,
     ),
     authStore,
     uiStore,
@@ -287,7 +289,7 @@ describe('Layout Component', () => {
       renderWithProviders(
         <Layout>
           <div data-testid="main-children">Main Content</div>
-        </Layout>
+        </Layout>,
       );
 
       expect(screen.getByText('Scrumooth')).toBeInTheDocument();
@@ -325,7 +327,7 @@ describe('Layout Component', () => {
       renderWithProviders(<Layout>Content</Layout>);
 
       const headings = Array.from(document.querySelectorAll('.nav-group-label')).map(
-        (element) => element.textContent
+        (element) => element.textContent,
       );
 
       expect(headings).toContain(i18nT('nav.groups.product'));
@@ -362,13 +364,13 @@ describe('Layout Component', () => {
       // No heading draws in this state, so the rule stands in for each of them.
       ['nav-productGoals', 'nav-sprintPlanning', 'nav-impediments'].forEach((testId) => {
         expect(
-          screen.getByTestId(testId).closest('div')?.querySelector('.nav-group-divider')
+          screen.getByTestId(testId).closest('div')?.querySelector('.nav-group-divider'),
         ).not.toBeNull();
       });
 
       // The first section is opened by the rail's own padding, which no rule can improve on.
       expect(
-        screen.getByTestId('nav-dashboard').closest('div')?.querySelector('.nav-group-divider')
+        screen.getByTestId('nav-dashboard').closest('div')?.querySelector('.nav-group-divider'),
       ).toBeNull();
     });
 
@@ -421,10 +423,10 @@ describe('Layout Component', () => {
       });
 
       const labels = Array.from(document.querySelectorAll('.nav-label')).map(
-        (element) => element.textContent
+        (element) => element.textContent,
       );
       const groupLabels = Array.from(document.querySelectorAll('.nav-group-label')).map(
-        (element) => element.textContent
+        (element) => element.textContent,
       );
 
       expect(labels.length).toBeGreaterThan(0);
@@ -911,7 +913,7 @@ describe('Layout Component', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('delete-error')).toHaveTextContent(
-          'Cannot delete account with active sprints'
+          'Cannot delete account with active sprints',
         );
       });
     });
@@ -942,7 +944,7 @@ describe('Layout Component', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('delete-error')).toHaveTextContent(
-          'Network error. Please check your connection and try again.'
+          'Network error. Please check your connection and try again.',
         );
       });
     });
@@ -966,12 +968,12 @@ describe('Layout Component', () => {
       // Sprint Configuration answers to no wider category, so it sits directly under the band rather
       // than under a heading that would have to invent one.
       expect(
-        screen.getByText(i18nT('nav.settings.sprintConfiguration')).closest('[role="group"]')
+        screen.getByText(i18nT('nav.settings.sprintConfiguration')).closest('[role="group"]'),
       ).toBeNull();
 
       // Team administration does have a category, so it keeps its heading.
       expect(
-        screen.getByText(i18nT('nav.settings.teamGroups')).closest('[role="group"]')
+        screen.getByText(i18nT('nav.settings.teamGroups')).closest('[role="group"]'),
       ).toHaveAttribute('aria-label', i18nT('nav.settings.teamsAndGroups'));
     });
 
@@ -1297,7 +1299,7 @@ describe('Layout Component', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('delete-error')).toHaveTextContent(
-          'Request timed out. Please try again.'
+          'Request timed out. Please try again.',
         );
       });
     });
@@ -1328,7 +1330,7 @@ describe('Layout Component', () => {
 
       await waitFor(() => {
         expect(screen.getByTestId('delete-error')).toHaveTextContent(
-          'Failed to delete account. Please try again.'
+          'Failed to delete account. Please try again.',
         );
       });
     });
@@ -1340,7 +1342,7 @@ describe('Layout Component', () => {
 
       expect(screen.getByLabelText(i18nT('aria.collapseSidebar'))).toHaveAttribute(
         'aria-expanded',
-        'true'
+        'true',
       );
     });
 
@@ -1351,7 +1353,7 @@ describe('Layout Component', () => {
 
       expect(screen.getByLabelText(i18nT('aria.expandSidebar'))).toHaveAttribute(
         'aria-expanded',
-        'false'
+        'false',
       );
     });
 
@@ -1368,7 +1370,7 @@ describe('Layout Component', () => {
 
       // Page modules mount `nav` landmarks of their own, so the shell's menu says which one it is.
       expect(
-        screen.getByRole('navigation', { name: i18nT('nav.mainNavigation') })
+        screen.getByRole('navigation', { name: i18nT('nav.mainNavigation') }),
       ).toBeInTheDocument();
     });
 

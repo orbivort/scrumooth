@@ -176,7 +176,7 @@ class AuthService {
   }
 
   async validateResetToken(
-    token: string
+    token: string,
   ): Promise<ApiResponse<{ valid: boolean; email?: string }>> {
     const { data } = await this.api.get(`/auth/reset-password/${token}`);
     return data;
@@ -185,7 +185,7 @@ class AuthService {
   async resetPassword(
     token: string,
     newPassword: string,
-    confirmPassword: string
+    confirmPassword: string,
   ): Promise<ApiResponse<{ message: string }>> {
     const { data } = await this.api.post('/auth/reset-password', {
       token,

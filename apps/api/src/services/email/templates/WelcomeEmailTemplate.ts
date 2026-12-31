@@ -5,13 +5,15 @@
  * Includes getting started tips and support information.
  */
 
+import type { Locale } from '@scrumooth/shared';
+
+import { i18nInstance } from '../../../i18n/config.js';
+
 import {
   BaseEmailTemplate,
   type BaseTemplateData,
   type RenderedEmail,
 } from './BaseEmailTemplate.js';
-import type { Locale } from '@scrumooth/shared';
-import { i18nInstance } from '../../../i18n/config.js';
 
 /**
  * Data required for the welcome email
@@ -62,7 +64,7 @@ export class WelcomeEmailTemplate extends BaseEmailTemplate<WelcomeEmailTemplate
    */
   private getHtmlTemplate(
     data: WelcomeEmailTemplateData,
-    t: ReturnType<typeof i18nInstance.getFixedT>
+    t: ReturnType<typeof i18nInstance.getFixedT>,
   ): string {
     const supportSection = data.supportEmail
       ? `<p style="margin: 0 0 8px 0; color: #6b7280; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px;">Need help? Contact us at <a href="mailto:{{supportEmail}}" style="color: #6b7280; text-decoration: underline;">{{supportEmail}}</a></p>`
@@ -240,7 +242,7 @@ export class WelcomeEmailTemplate extends BaseEmailTemplate<WelcomeEmailTemplate
    */
   private getTextTemplate(
     data: WelcomeEmailTemplateData,
-    t: ReturnType<typeof i18nInstance.getFixedT>
+    t: ReturnType<typeof i18nInstance.getFixedT>,
   ): string {
     const supportSection = data.supportEmail
       ? `\n\nNeed help? Contact us at ${data.supportEmail}`

@@ -36,7 +36,7 @@ async function switchToPseudoRtl(page: import('@playwright/test').Page): Promise
     // pseudo-rtl on reload.
     localStorage.setItem(
       'scrumooth.locale',
-      JSON.stringify({ state: { locale: 'pseudo-rtl' }, version: 0 })
+      JSON.stringify({ state: { locale: 'pseudo-rtl' }, version: 0 }),
     );
 
     // Also set the cookie that i18next LanguageDetector reads before the
@@ -67,7 +67,7 @@ async function assertNoHorizontalOverflow(page: import('@playwright/test').Page)
   }));
   expect(
     scrollWidth,
-    `Horizontal overflow detected: scrollWidth (${scrollWidth}) > clientWidth (${clientWidth})`
+    `Horizontal overflow detected: scrollWidth (${scrollWidth}) > clientWidth (${clientWidth})`,
   ).toBeLessThanOrEqual(clientWidth);
 }
 
@@ -77,7 +77,7 @@ async function assertNoHorizontalOverflow(page: import('@playwright/test').Page)
  */
 async function takeRtlScreenshot(
   page: import('@playwright/test').Page,
-  pageName: string
+  pageName: string,
 ): Promise<void> {
   await page.screenshot({
     path: `e2e/screenshots/rtl-${pageName}.png`,

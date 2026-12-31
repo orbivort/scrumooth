@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, fireEvent, renderWithProviders } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 
-import { initTestI18n } from '@/test-utils';
 import { Button } from './Button';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '@/test-utils';
 
 // Mock CSS modules
 vi.mock('./Button.module.css', () => ({
@@ -102,7 +102,7 @@ describe('Button Component', () => {
       renderWithProviders(
         <Button variant="primary" size="lg" className="extra-class">
           Combined Classes
-        </Button>
+        </Button>,
       );
 
       const button = screen.getByRole('button');
@@ -197,7 +197,7 @@ describe('Button Component', () => {
       renderWithProviders(
         <Button disabled loading>
           Disabled Loading Button
-        </Button>
+        </Button>,
       );
 
       const button = screen.getByRole('button');
@@ -221,7 +221,7 @@ describe('Button Component', () => {
       renderWithProviders(
         <Button onClick={handleClick} disabled>
           Disabled Button
-        </Button>
+        </Button>,
       );
 
       const button = screen.getByRole('button');
@@ -235,7 +235,7 @@ describe('Button Component', () => {
       renderWithProviders(
         <Button onClick={handleClick} loading>
           Loading Button
-        </Button>
+        </Button>,
       );
 
       const button = screen.getByRole('button');
@@ -310,7 +310,7 @@ describe('Button Component', () => {
       renderWithProviders(
         <Button aria-label="Close dialog" aria-expanded="false">
           Close
-        </Button>
+        </Button>,
       );
 
       const button = screen.getByRole('button');
@@ -345,7 +345,7 @@ describe('Button Component', () => {
       renderWithProviders(
         <Button>
           <span data-testid="child-span">Child Element</span>
-        </Button>
+        </Button>,
       );
 
       expect(screen.getByTestId('child-span')).toBeInTheDocument();
@@ -356,7 +356,7 @@ describe('Button Component', () => {
         <Button>
           <span>Icon</span>
           <span>Text</span>
-        </Button>
+        </Button>,
       );
 
       expect(screen.getByText('Icon')).toBeInTheDocument();

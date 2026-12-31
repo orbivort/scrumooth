@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, fireEvent, waitFor, renderWithProviders } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 
-import { initTestI18n } from '@/test-utils';
 import { SMNotes, SM_NOTES_MAX_LENGTH } from './SMNotes';
+
+import { screen, fireEvent, waitFor, renderWithProviders, initTestI18n } from '@/test-utils';
 
 // Mock CSS modules
 vi.mock('./SMNotes.module.css', () => ({
@@ -50,7 +50,7 @@ describe('SMNotes Component', () => {
   describe('View Mode Rendering', () => {
     it('renders in viewing mode with the title and viewing badge by default', () => {
       renderWithProviders(
-        <SMNotes value="Existing notes" onSave={() => undefined} alwaysShow={false} />
+        <SMNotes value="Existing notes" onSave={() => undefined} alwaysShow={false} />,
       );
 
       expect(screen.getByText('Scrum Master Notes')).toBeInTheDocument();
@@ -74,7 +74,7 @@ describe('SMNotes Component', () => {
 
     it('shows no edit button when disabled', () => {
       renderWithProviders(
-        <SMNotes value="Notes" onSave={() => undefined} alwaysShow={false} disabled />
+        <SMNotes value="Notes" onSave={() => undefined} alwaysShow={false} disabled />,
       );
 
       expect(screen.queryByRole('button', { name: /edit/i })).not.toBeInTheDocument();
@@ -124,15 +124,15 @@ describe('SMNotes Component', () => {
 
       expect(
         screen.getByPlaceholderText(
-          /Record observations, coaching notes, and facilitation insights/i
-        )
+          /Record observations, coaching notes, and facilitation insights/i,
+        ),
       ).toBeInTheDocument();
     });
 
     it('uses the provided placeholder prop when supplied', () => {
       const customPlaceholder = 'Custom placeholder text';
       renderWithProviders(
-        <SMNotes value="" onSave={() => undefined} alwaysShow placeholder={customPlaceholder} />
+        <SMNotes value="" onSave={() => undefined} alwaysShow placeholder={customPlaceholder} />,
       );
 
       expect(screen.getByPlaceholderText(customPlaceholder)).toBeInTheDocument();
@@ -204,7 +204,7 @@ describe('SMNotes Component', () => {
       await user.click(screen.getByRole('button', { name: /save/i }));
 
       expect(
-        await screen.findByText('Notes must be 2000 characters or fewer.')
+        await screen.findByText('Notes must be 2000 characters or fewer.'),
       ).toBeInTheDocument();
       expect(onSave).not.toHaveBeenCalled();
     });
@@ -264,7 +264,7 @@ describe('SMNotes Component', () => {
         () =>
           new Promise<unknown>((resolve) => {
             resolveSave = resolve;
-          })
+          }),
       );
       renderWithProviders(<SMNotes value="" onSave={onSave} alwaysShow />);
 
@@ -294,7 +294,7 @@ describe('SMNotes Component', () => {
     it('does not save and remains in edit mode when disabled', async () => {
       const onSave = vi.fn();
       renderWithProviders(
-        <SMNotes value="Read only" onSave={onSave} alwaysShow={false} disabled />
+        <SMNotes value="Read only" onSave={onSave} alwaysShow={false} disabled />,
       );
 
       // With disabled, the form should not show even via editing; value shown in view mode
@@ -332,7 +332,7 @@ describe('SMNotes Component', () => {
       const user = userEvent.setup();
       const onSave = vi.fn();
       renderWithProviders(
-        <SMNotes value="Note" onSave={onSave} alwaysShow={false} disabled={false} />
+        <SMNotes value="Note" onSave={onSave} alwaysShow={false} disabled={false} />,
       );
 
       await user.click(screen.getByRole('button', { name: /edit/i }));
@@ -367,7 +367,7 @@ describe('SMNotes Component', () => {
   describe('External Value Sync', () => {
     it('syncs the draft when the value prop changes externally', async () => {
       const { rerender } = renderWithProviders(
-        <SMNotes value="First" onSave={() => undefined} alwaysShow={false} />
+        <SMNotes value="First" onSave={() => undefined} alwaysShow={false} />,
       );
 
       rerender(<SMNotes value="Second" onSave={() => undefined} alwaysShow={false} />);
@@ -443,7 +443,7 @@ describe('SMNotes Component', () => {
           onSave={() => undefined}
           alwaysShow={false}
           loadHistory={loadHistory}
-        />
+        />,
       );
 
       // Nothing is fetched until the reader asks for the trail.
@@ -466,13 +466,13 @@ describe('SMNotes Component', () => {
           onSave={() => undefined}
           alwaysShow={false}
           loadHistory={loadHistory}
-        />
+        />,
       );
 
       fireEvent.click(screen.getByRole('button', { name: /^history$/i }));
 
       expect(
-        await screen.findByText('No earlier version of these notes exists.')
+        await screen.findByText('No earlier version of these notes exists.'),
       ).toBeInTheDocument();
     });
 
@@ -484,13 +484,13 @@ describe('SMNotes Component', () => {
           onSave={() => undefined}
           alwaysShow={false}
           loadHistory={loadHistory}
-        />
+        />,
       );
 
       fireEvent.click(screen.getByRole('button', { name: /^history$/i }));
 
       expect(
-        await screen.findByText('The revision history could not be loaded.')
+        await screen.findByText('The revision history could not be loaded.'),
       ).toBeInTheDocument();
       expect(screen.getByText('Existing notes')).toBeInTheDocument();
     });
@@ -504,7 +504,7 @@ describe('SMNotes Component', () => {
           onSave={onSave}
           alwaysShow={false}
           loadHistory={loadHistory}
-        />
+        />,
       );
 
       fireEvent.click(screen.getByRole('button', { name: /^history$/i }));

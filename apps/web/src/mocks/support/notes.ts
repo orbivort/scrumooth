@@ -25,7 +25,7 @@ interface WithNotes {
 export function withVisibleNotes<T extends WithNotes>(
   record: T,
   teamId: string,
-  userId: string
+  userId: string,
 ): T {
   if (roleOf(userId, teamId) === 'SCRUM_MASTER') {
     return record;

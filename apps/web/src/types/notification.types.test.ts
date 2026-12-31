@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-
 import { NOTIFICATION_TYPES } from '@scrumooth/shared';
 
 import { NotificationType } from './notification.types';
@@ -16,7 +15,7 @@ import { NotificationType } from './notification.types';
 describe('NotificationType', () => {
   it('holds exactly the types the API can store', () => {
     expect(Object.values(NotificationType).sort()).toEqual(
-      Object.values(NOTIFICATION_TYPES).sort()
+      Object.values(NOTIFICATION_TYPES).sort(),
     );
   });
 });

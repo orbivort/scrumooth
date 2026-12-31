@@ -178,7 +178,7 @@ export const normalizeNonWorkingDays = (value: unknown): string[] => {
 
 /** Build a usable calendar from possibly-missing or possibly-invalid input. */
 export const normalizeCalendar = (
-  input?: Partial<WorkingDayCalendar> | null
+  input?: Partial<WorkingDayCalendar> | null,
 ): WorkingDayCalendar => ({
   workingDays: normalizeWorkingDays(input?.workingDays),
   nonWorkingDays: normalizeNonWorkingDays(input?.nonWorkingDays),
@@ -206,7 +206,7 @@ const isWorkingDayIndex = (dayIndex: number, compiled: CompiledCalendar): boolea
 /** True when the given date is a working day for the team. */
 export const isWorkingDay = (
   value: Date | string | number,
-  calendar: WorkingDayCalendar
+  calendar: WorkingDayCalendar,
 ): boolean => {
   const dayIndex = isoDateToDayIndex(value);
   if (dayIndex === null) {
@@ -218,7 +218,7 @@ export const isWorkingDay = (
 /** Day indices for the inclusive range, or `null` when the input is unusable. */
 const resolveRange = (
   start: Date | string | number,
-  end: Date | string | number
+  end: Date | string | number,
 ): { firstDay: number; lastDay: number } | null => {
   const firstDay = isoDateToDayIndex(start);
   const lastDay = isoDateToDayIndex(end);
@@ -238,7 +238,7 @@ const resolveRange = (
 export const countWorkingDays = (
   start: Date | string | number,
   end: Date | string | number,
-  calendar: WorkingDayCalendar
+  calendar: WorkingDayCalendar,
 ): number => {
   const range = resolveRange(start, end);
   if (!range) {
@@ -259,7 +259,7 @@ export const countWorkingDays = (
 export const listWorkingDays = (
   start: Date | string | number,
   end: Date | string | number,
-  calendar: WorkingDayCalendar
+  calendar: WorkingDayCalendar,
 ): string[] => {
   const range = resolveRange(start, end);
   if (!range) {
@@ -288,7 +288,7 @@ export const sprintWorkingDayProgress = (
   sprintStart: Date | string | number,
   sprintEnd: Date | string | number,
   reference: Date | string | number,
-  calendar: WorkingDayCalendar
+  calendar: WorkingDayCalendar,
 ): SprintWorkingDayProgress => {
   const totalDays = countWorkingDays(sprintStart, sprintEnd, calendar);
 

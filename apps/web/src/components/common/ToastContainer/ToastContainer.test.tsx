@@ -1,10 +1,9 @@
-import { screen, renderWithProviders } from '@/test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 
-import { initTestI18n } from '@/test-utils';
 import { ToastContainer } from './ToastContainer';
 
+import { screen, renderWithProviders, initTestI18n } from '@/test-utils';
 import type { Toast } from '@/hooks/useToast';
 
 vi.mock('./ToastContainer.module.css', () => ({

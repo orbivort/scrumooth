@@ -16,7 +16,7 @@ interface DatabaseHealthStatus {
 }
 
 const createCheckHealth = (
-  mockQueryRaw: Mock<() => Promise<unknown>>
+  mockQueryRaw: Mock<() => Promise<unknown>>,
 ): ((timeoutMs?: number) => Promise<DatabaseHealthStatus>) => {
   return async (timeoutMs: number = 5000): Promise<DatabaseHealthStatus> => {
     const startTime = Date.now();

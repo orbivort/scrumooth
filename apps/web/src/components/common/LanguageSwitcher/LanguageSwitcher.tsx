@@ -20,7 +20,7 @@ interface LanguageSwitcherProps {
  */
 function getDisplaySortedLocales(): Locale[] {
   const sorted = [...SUPPORTED_LOCALES].sort((a, b) =>
-    LOCALE_LABELS[a].localeCompare(LOCALE_LABELS[b])
+    LOCALE_LABELS[a].localeCompare(LOCALE_LABELS[b]),
   );
 
   // Pin the default locale (English) to the front

@@ -1,6 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act } from '@testing-library/react';
 
+import type { Team, User } from '../types';
+import { apiService, sessionManager } from '../services';
+
 import {
   useUIStore,
   useTeamStore,
@@ -10,8 +13,6 @@ import {
   setQueryClient,
   initializeStoreSideEffects,
 } from './index';
-import type { Team, User } from '../types';
-import { apiService, sessionManager } from '../services';
 
 vi.mock('../services', () => ({
   apiService: {

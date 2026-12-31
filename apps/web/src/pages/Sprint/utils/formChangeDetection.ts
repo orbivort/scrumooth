@@ -74,7 +74,7 @@ export interface OriginalTaskData {
  */
 export function hasUnsavedChangesForEdit(
   formData: TaskFormData,
-  originalData: OriginalTaskData
+  originalData: OriginalTaskData,
 ): boolean {
   // Compare strings with trimming to handle whitespace-only changes
   const titleChanged = formData.title.trim() !== originalData.title.trim();

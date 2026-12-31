@@ -82,7 +82,7 @@ function configuredCadenceOf(teamId: string): SprintCadence {
 function sprintsInYear(teamId: string, year: number): Sprint[] {
   return database()
     .sprints.filter(
-      (sprint) => sprint.teamId === teamId && new Date(sprint.startDate).getUTCFullYear() === year
+      (sprint) => sprint.teamId === teamId && new Date(sprint.startDate).getUTCFullYear() === year,
     )
     .sort((left, right) => left.startDate.localeCompare(right.startDate));
 }
@@ -180,7 +180,7 @@ export const sprintConfigHandlers: RequestHandler[] = [
     }
 
     const sprint = database().sprints.find(
-      (candidate) => candidate.id === String(params.sprintId ?? '')
+      (candidate) => candidate.id === String(params.sprintId ?? ''),
     );
     if (!sprint) {
       return problems.notFound('Sprint');
@@ -256,7 +256,7 @@ export const sprintConfigHandlers: RequestHandler[] = [
       // it. A window that holds nothing gets the Sprint the cadence calls for.
       let sprint = db.sprints.find(
         (candidate) =>
-          candidate.teamId === teamId && toIsoDate(candidate.startDate) === window.startDate
+          candidate.teamId === teamId && toIsoDate(candidate.startDate) === window.startDate,
       );
 
       if (!sprint) {
@@ -299,7 +299,7 @@ export const sprintConfigHandlers: RequestHandler[] = [
         new Date(sprint.startDate).getUTCFullYear() === year &&
         !held.has(toIsoDate(sprint.startDate) ?? '') &&
         !db.tasks.some((task) => task.sprintId === sprint.id) &&
-        !db.sprintBacklogItems.some((entry) => entry.sprintId === sprint.id)
+        !db.sprintBacklogItems.some((entry) => entry.sprintId === sprint.id),
     );
     db.sprints = db.sprints.filter((sprint) => !strays.includes(sprint));
 
@@ -392,7 +392,7 @@ export const sprintConfigHandlers: RequestHandler[] = [
     }
 
     const config = database().sprintConfigurations.find(
-      (candidate) => candidate.id === String(params.id ?? '')
+      (candidate) => candidate.id === String(params.id ?? ''),
     );
     if (!config) {
       return problems.notFound('Sprint configuration');

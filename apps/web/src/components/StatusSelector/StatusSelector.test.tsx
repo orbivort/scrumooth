@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
+import userEvent from '@testing-library/user-event';
+
 import {
   screen,
   fireEvent,
@@ -7,7 +9,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../test-utils';
-import userEvent from '@testing-library/user-event';
 
 import { StatusSelector, type StatusConfig, type StatusSelectorProps } from './StatusSelector';
 
@@ -149,7 +150,7 @@ describe('StatusSelector Component', () => {
   describe('Loading State Tests', () => {
     it('renders loading spinner when isLoading is true', () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} isLoading={true} />
+        <StatusSelector {...defaultProps} isLoading={true} />,
       );
 
       expect(container.querySelector('.status-loading')).toBeInTheDocument();
@@ -157,7 +158,7 @@ describe('StatusSelector Component', () => {
 
     it('does not render arrow when loading', () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} isLoading={true} />
+        <StatusSelector {...defaultProps} isLoading={true} />,
       );
 
       expect(container.querySelector('.status-arrow')).not.toBeInTheDocument();
@@ -181,7 +182,7 @@ describe('StatusSelector Component', () => {
 
     it('applies disabled class when loading', () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} isLoading={true} />
+        <StatusSelector {...defaultProps} isLoading={true} />,
       );
 
       expect(container.querySelector('.status-disabled')).toBeInTheDocument();
@@ -198,7 +199,7 @@ describe('StatusSelector Component', () => {
   describe('Disabled State Tests', () => {
     it('renders lock icon when disabled', () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} disabled={true} />
+        <StatusSelector {...defaultProps} disabled={true} />,
       );
 
       expect(container.querySelector('.status-locked')).toBeInTheDocument();
@@ -206,7 +207,7 @@ describe('StatusSelector Component', () => {
 
     it('does not render arrow when disabled', () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} disabled={true} />
+        <StatusSelector {...defaultProps} disabled={true} />,
       );
 
       expect(container.querySelector('.status-arrow')).not.toBeInTheDocument();
@@ -230,7 +231,7 @@ describe('StatusSelector Component', () => {
 
     it('applies disabled class when disabled', () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} disabled={true} />
+        <StatusSelector {...defaultProps} disabled={true} />,
       );
 
       expect(container.querySelector('.status-disabled')).toBeInTheDocument();
@@ -286,7 +287,7 @@ describe('StatusSelector Component', () => {
         <div>
           <StatusSelector {...defaultProps} />
           <div data-testid="outside">Outside</div>
-        </div>
+        </div>,
       );
 
       const button = screen.getByRole('button');
@@ -452,7 +453,7 @@ describe('StatusSelector Component', () => {
   describe('Available Statuses Tests', () => {
     it('disables unavailable statuses', async () => {
       renderWithProviders(
-        <StatusSelector {...defaultProps} availableStatuses={['NEW', 'IN_PROGRESS']} />
+        <StatusSelector {...defaultProps} availableStatuses={['NEW', 'IN_PROGRESS']} />,
       );
 
       const button = screen.getByRole('button');
@@ -464,7 +465,7 @@ describe('StatusSelector Component', () => {
 
     it('shows lock icon on unavailable statuses', async () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} availableStatuses={['NEW']} />
+        <StatusSelector {...defaultProps} availableStatuses={['NEW']} />,
       );
 
       const button = screen.getByRole('button');
@@ -484,7 +485,7 @@ describe('StatusSelector Component', () => {
           {...defaultProps}
           onStatusChange={onStatusChange}
           availableStatuses={['NEW']}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -500,7 +501,7 @@ describe('StatusSelector Component', () => {
 
     it('applies disabled class to unavailable statuses', async () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} availableStatuses={['NEW']} />
+        <StatusSelector {...defaultProps} availableStatuses={['NEW']} />,
       );
 
       const button = screen.getByRole('button');
@@ -528,7 +529,7 @@ describe('StatusSelector Component', () => {
           {...defaultProps}
           onStatusChange={onStatusChange}
           availableStatuses={['NEW', 'IN_PROGRESS']}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -587,7 +588,7 @@ describe('StatusSelector Component', () => {
         () => {
           expect(container.querySelector('.animating')).not.toBeInTheDocument();
         },
-        { timeout: 1000 }
+        { timeout: 1000 },
       );
     });
   });
@@ -830,7 +831,7 @@ describe('StatusSelector Component', () => {
         <div>
           <StatusSelector {...defaultProps} />
           <div data-testid="outside">Outside</div>
-        </div>
+        </div>,
       );
 
       const button = screen.getByRole('button');
@@ -904,7 +905,7 @@ describe('StatusSelector Component', () => {
       };
 
       renderWithProviders(
-        <StatusSelector {...defaultProps} statusConfig={configWithSpecialChars} />
+        <StatusSelector {...defaultProps} statusConfig={configWithSpecialChars} />,
       );
 
       expect(screen.getByText(specialLabel)).toBeInTheDocument();
@@ -932,7 +933,7 @@ describe('StatusSelector Component', () => {
 
     it('handles both loading and disabled states', () => {
       const { container } = renderWithProviders(
-        <StatusSelector {...defaultProps} isLoading={true} disabled={true} />
+        <StatusSelector {...defaultProps} isLoading={true} disabled={true} />,
       );
 
       expect(container.querySelector('.status-loading')).toBeInTheDocument();
@@ -945,7 +946,7 @@ describe('StatusSelector Component', () => {
           {...defaultProps}
           currentStatus={'NEW' as TestStatus}
           statuses={['IN_PROGRESS', 'DONE']}
-        />
+        />,
       );
 
       expect(screen.getByText('New')).toBeInTheDocument();
@@ -957,7 +958,7 @@ describe('StatusSelector Component', () => {
           {...defaultProps}
           currentStatus={'NEW' as TestStatus}
           availableStatuses={['IN_PROGRESS', 'DONE']}
-        />
+        />,
       );
 
       const button = screen.getByRole('button');
@@ -972,7 +973,7 @@ describe('StatusSelector Component', () => {
     it('integrates with external state management', async () => {
       const onStatusChange = vi.fn();
       const { rerender } = renderWithProviders(
-        <StatusSelector {...defaultProps} onStatusChange={onStatusChange} />
+        <StatusSelector {...defaultProps} onStatusChange={onStatusChange} />,
       );
 
       const button = screen.getByRole('button');
@@ -990,7 +991,7 @@ describe('StatusSelector Component', () => {
           {...defaultProps}
           currentStatus="IN_PROGRESS"
           onStatusChange={onStatusChange}
-        />
+        />,
       );
 
       expect(screen.getByText('In Progress')).toBeInTheDocument();
@@ -1013,7 +1014,7 @@ describe('StatusSelector Component', () => {
     it('handles concurrent updates correctly', async () => {
       const onStatusChange = vi.fn();
       const { rerender } = renderWithProviders(
-        <StatusSelector {...defaultProps} onStatusChange={onStatusChange} />
+        <StatusSelector {...defaultProps} onStatusChange={onStatusChange} />,
       );
 
       const button = screen.getByRole('button');
@@ -1024,7 +1025,7 @@ describe('StatusSelector Component', () => {
           {...defaultProps}
           currentStatus="IN_PROGRESS"
           onStatusChange={onStatusChange}
-        />
+        />,
       );
 
       expect(screen.getByRole('button')).toHaveTextContent('In Progress');

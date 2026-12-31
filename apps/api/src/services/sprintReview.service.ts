@@ -1,7 +1,3 @@
-import prisma from '../utils/prisma.js';
-import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
-import { generateUUIDv7 } from '../utils/uuid.js';
-import { logger } from '../utils/logger.js';
 import {
   GATE_CODES,
   mayCompleteSprintEvents,
@@ -9,18 +5,24 @@ import {
   type GateCode,
   type SprintGoalOutcome,
 } from '@scrumooth/shared';
-import { NotificationService } from './notification.service.js';
-import { productBacklogService } from './backlog.service.js';
-import { reportsService } from './reports.service.js';
+
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { logger } from '../utils/logger.js';
 import { NotificationType, type FeedbackCategory } from '../generated/prisma/client.js';
 import { t as requestT } from '../i18n/requestT.js';
-import { redactSmNotesForCaller } from './smNotesAccess.js';
 import {
   auditResourceEvent,
   AuditActions,
   AuditEventTypes,
   AuditResults,
 } from '../utils/auditLogger.js';
+
+import { NotificationService } from './notification.service.js';
+import { productBacklogService } from './backlog.service.js';
+import { reportsService } from './reports.service.js';
+import { redactSmNotesForCaller } from './smNotesAccess.js';
 
 interface ReviewAttendeeInput {
   id?: string;
@@ -137,7 +139,7 @@ export const sprintReviewService = {
   async assertTeamMember(
     teamId: string,
     userId: string | undefined,
-    options?: { messageKey?: string; gateCode?: GateCode }
+    options?: { messageKey?: string; gateCode?: GateCode },
   ): Promise<void> {
     if (!userId) {
       throw new ForbiddenError(requestT('errors:unauthorized'));
@@ -153,7 +155,7 @@ export const sprintReviewService = {
         options?.messageKey ?? 'errors:sprintReview.teamMembersOnly',
         {},
         403,
-        options?.gateCode ?? GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY
+        options?.gateCode ?? GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY,
       );
     }
   },
@@ -193,7 +195,7 @@ export const sprintReviewService = {
       'errors:sprintReview.eventBeforeEndDate',
       { endDate: toLocalCalendarDay(sprint.endDate) ?? sprint.endDate.toISOString().slice(0, 10) },
       400,
-      GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE
+      GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE,
     );
   },
 
@@ -225,14 +227,14 @@ export const sprintReviewService = {
    */
   assertGoalOutcomeApplicable(
     sprintGoal: string | null | undefined,
-    outcome: SprintGoalOutcome | undefined
+    outcome: SprintGoalOutcome | undefined,
   ): void {
     if (outcome !== undefined && !sprintGoal?.trim()) {
       throw localizedError(
         'errors:sprintReview.goalOutcomeNotApplicable',
         {},
         400,
-        GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_NOT_APPLICABLE
+        GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_NOT_APPLICABLE,
       );
     }
   },
@@ -261,7 +263,7 @@ export const sprintReviewService = {
         sprintId: input.sprintId,
         outcome: input.outcome,
         noteLength: input.noteLength,
-      }
+      },
     );
   },
 
@@ -275,7 +277,7 @@ export const sprintReviewService = {
    */
   async resolveAttendeeUser(
     reviewTeamId: string,
-    data: { userId?: string | null; name?: string; email?: string; role?: string }
+    data: { userId?: string | null; name?: string; email?: string; role?: string },
   ): Promise<{ userId: string | null; name?: string; email?: string; role?: string }> {
     if (!data.userId) {
       return {
@@ -600,7 +602,7 @@ export const sprintReviewService = {
   assertKnownChildIds(
     label: string,
     existingIds: string[],
-    incoming: Array<{ id?: string }>
+    incoming: Array<{ id?: string }>,
   ): void {
     const known = new Set(existingIds);
     for (const row of incoming) {
@@ -628,7 +630,7 @@ export const sprintReviewService = {
       role: string;
       attended: boolean;
     }>,
-    inputs: ReviewAttendeeInput[]
+    inputs: ReviewAttendeeInput[],
   ) {
     const byId = new Map(existing.map((row) => [row.id, row]));
     const normalized: Array<{
@@ -720,7 +722,7 @@ export const sprintReviewService = {
           'errors:sprintReview.goalOutcomeRequired',
           {},
           400,
-          GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_REQUIRED
+          GATE_CODES.SPRINT_REVIEW_GOAL_OUTCOME_REQUIRED,
         );
       }
     }
@@ -732,21 +734,21 @@ export const sprintReviewService = {
       this.assertKnownChildIds(
         'Attendee',
         existing.attendees.map((row) => row.id),
-        data.attendees
+        data.attendees,
       );
     }
     if (data.feedback !== undefined) {
       this.assertKnownChildIds(
         'Feedback',
         existing.feedback.map((row) => row.id),
-        data.feedback
+        data.feedback,
       );
     }
     if (data.backlogAdjustments !== undefined) {
       this.assertKnownChildIds(
         'Backlog adjustment',
         existing.backlogAdjustments.map((row) => row.id),
-        data.backlogAdjustments
+        data.backlogAdjustments,
       );
     }
 
@@ -794,7 +796,7 @@ export const sprintReviewService = {
         const incomingIds = new Set(
           normalizedAttendees
             .map((row) => row.id)
-            .filter((value): value is string => Boolean(value))
+            .filter((value): value is string => Boolean(value)),
         );
         const removedIds = existing.attendees
           .map((row) => row.id)
@@ -836,7 +838,7 @@ export const sprintReviewService = {
 
       if (data.feedback !== undefined) {
         const incomingIds = new Set(
-          data.feedback.map((row) => row.id).filter((value): value is string => Boolean(value))
+          data.feedback.map((row) => row.id).filter((value): value is string => Boolean(value)),
         );
         const removedIds = existing.feedback
           .map((row) => row.id)
@@ -880,7 +882,7 @@ export const sprintReviewService = {
         const incomingIds = new Set(
           data.backlogAdjustments
             .map((row) => row.id)
-            .filter((value): value is string => Boolean(value))
+            .filter((value): value is string => Boolean(value)),
         );
         const removedIds = existing.backlogAdjustments
           .map((row) => row.id)
@@ -1120,7 +1122,7 @@ export const sprintReviewService = {
         reviewId: review.id,
         reviewDate: review.reviewDate,
         sprint: review.sprint,
-      }))
+      })),
     );
 
     return pendingAdjustments;
@@ -1182,7 +1184,7 @@ export const sprintReviewService = {
   async materializeAdjustment(
     adjustmentId: string,
     userId: string | undefined,
-    overrides: MaterializeAdjustmentOverrides = {}
+    overrides: MaterializeAdjustmentOverrides = {},
   ) {
     const adjustment = await prisma.backlogAdjustment.findUnique({
       where: { id: adjustmentId },
@@ -1360,7 +1362,7 @@ export const sprintReviewService = {
         reviewDate: review.reviewDate,
         sprint: review.sprint,
         category: feedback.category.toLowerCase(),
-      }))
+      })),
     );
 
     return pendingFeedback;

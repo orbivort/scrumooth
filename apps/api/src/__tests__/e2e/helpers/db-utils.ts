@@ -9,7 +9,7 @@ export const createTestUser = async (
   email?: string,
   password: string = DEFAULT_PASSWORD,
   firstName: string = 'Test',
-  lastName: string = 'User'
+  lastName: string = 'User',
 ): Promise<{
   id: string;
   email: string;
@@ -42,7 +42,7 @@ export const createTestUser = async (
 
 export const createTestTeamInDb = async (
   name?: string,
-  description: string = 'Test team for e2e testing'
+  description: string = 'Test team for e2e testing',
 ): Promise<{ id: string; name: string; description: string }> => {
   const teamName = name || `Team-${uniqueTestId()}`;
   const teamId = generateUUIDv7();
@@ -65,7 +65,7 @@ export const createTestTeamInDb = async (
 export const addTeamMember = async (
   teamId: string,
   userId: string,
-  role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS' = 'DEVELOPERS'
+  role: 'PRODUCT_OWNER' | 'SCRUM_MASTER' | 'DEVELOPERS' = 'DEVELOPERS',
 ): Promise<void> => {
   const membershipId = generateUUIDv7();
   await prisma.teamMember.create({
@@ -83,7 +83,7 @@ export const createTestSprintInDb = async (
   name?: string,
   status: 'PLANNED' | 'ACTIVE' | 'COMPLETED' | 'CANCELLED' = 'PLANNED',
   startDate?: Date,
-  endDate?: Date
+  endDate?: Date,
 ): Promise<{
   id: string;
   teamId: string;
@@ -124,7 +124,7 @@ export const createTestPBIInDb = async (
   teamId: string,
   title?: string,
   status: 'NEW' | 'REFINED' | 'READY' | 'IN_PROGRESS' | 'DONE' = 'NEW',
-  priority: 'MUST_HAVE' | 'SHOULD_HAVE' | 'COULD_HAVE' | 'WONT_HAVE' = 'COULD_HAVE'
+  priority: 'MUST_HAVE' | 'SHOULD_HAVE' | 'COULD_HAVE' | 'WONT_HAVE' = 'COULD_HAVE',
 ): Promise<{
   id: string;
   teamId: string;
@@ -163,7 +163,7 @@ export const createTestTaskInDb = async (
   pbiId: string,
   title?: string,
   status: 'TODO' | 'IN_PROGRESS' | 'REVIEW' | 'DONE' = 'TODO',
-  assigneeId?: string
+  assigneeId?: string,
 ): Promise<{ id: string; title: string; status: string }> => {
   const taskTitle = title || `Task-${uniqueTestId()}`;
   const taskId = generateUUIDv7();
@@ -192,7 +192,7 @@ export const createTestTaskInDb = async (
 export const createTestProductGoalInDb = async (
   teamId: string,
   title?: string,
-  status: 'NEW' | 'ACTIVE' | 'COMPLETED' | 'ABANDONED' = 'NEW'
+  status: 'NEW' | 'ACTIVE' | 'COMPLETED' | 'ABANDONED' = 'NEW',
 ): Promise<{ id: string; teamId: string; title: string; status: string }> => {
   const goalTitle = title || `Goal-${uniqueTestId()}`;
   const goalId = generateUUIDv7();
@@ -221,7 +221,7 @@ export const createTestImpedimentInDb = async (
   reportedById: string,
   title?: string,
   status: 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED' = 'OPEN',
-  sprintId?: string
+  sprintId?: string,
 ): Promise<{ id: string; teamId: string; title: string; status: string }> => {
   const impedimentTitle = title || `Impediment-${uniqueTestId()}`;
   const impedimentId = generateUUIDv7();
@@ -250,7 +250,7 @@ export const createTestRetrospectiveInDb = async (
   sprintId: string,
   teamId: string,
   facilitatorId: string,
-  status: 'DRAFT' | 'IN_PROGRESS' | 'COMPLETED' = 'DRAFT'
+  status: 'DRAFT' | 'IN_PROGRESS' | 'COMPLETED' = 'DRAFT',
 ): Promise<{ id: string; sprintId: string; teamId: string; status: string }> => {
   const retroId = generateUUIDv7();
 
@@ -274,7 +274,7 @@ export const createTestRetrospectiveInDb = async (
 };
 
 export const createTestDoDInDb = async (
-  teamId: string
+  teamId: string,
 ): Promise<{ id: string; teamId: string }> => {
   const dodId = generateUUIDv7();
 
@@ -314,7 +314,7 @@ export const createTestDoDInDb = async (
 };
 
 export const createTestDoRInDb = async (
-  teamId: string
+  teamId: string,
 ): Promise<{ id: string; teamId: string }> => {
   const dorId = generateUUIDv7();
 
@@ -513,7 +513,7 @@ export const createTestIncrementInDb = async (
    * The two verifications an Increment must carry before it can be marked VERIFIED or delivered:
    * its integration with prior Increments, and the written attestation that it is usable.
    */
-  verification: { integrationVerified?: boolean; usabilityVerified?: boolean } = {}
+  verification: { integrationVerified?: boolean; usabilityVerified?: boolean } = {},
 ): Promise<{
   id: string;
   sprintId: string;
@@ -557,7 +557,7 @@ export const createTestSprintConfigurationInDb = async (
   teamId: string,
   year: number = new Date().getFullYear(),
   duration: 'TWO_WEEKS' | 'FOUR_WEEKS' = 'TWO_WEEKS',
-  sprintStartDay: number = 1
+  sprintStartDay: number = 1,
 ): Promise<{
   id: string;
   teamId: string;
@@ -592,7 +592,7 @@ export const createTestSprintReviewInDb = async (
   incrementId: string,
   createdBy: string,
   reviewDate?: Date,
-  status: 'in_progress' | 'completed' = 'in_progress'
+  status: 'in_progress' | 'completed' = 'in_progress',
 ): Promise<{
   id: string;
   sprintId: string;
@@ -628,7 +628,7 @@ export const createTestRetrospectiveItemInDb = async (
   retrospectiveId: string,
   category: 'WENT_WELL' | 'DIDNT_GO_WELL' | 'IMPROVEMENT',
   content: string,
-  authorId?: string
+  authorId?: string,
 ): Promise<{
   id: string;
   retrospectiveId: string;
@@ -661,7 +661,7 @@ export const createTestRetroActionItemInDb = async (
   retrospectiveId: string,
   ownerId: string,
   title?: string,
-  status: 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED' = 'PENDING'
+  status: 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED' = 'PENDING',
 ): Promise<{
   id: string;
   retrospectiveId: string;
@@ -708,7 +708,7 @@ export const createTestNotificationInDb = async (
     | 'ACCOUNT_DELETION_CANCELLED',
   title: string,
   message?: string,
-  isRead: boolean = false
+  isRead: boolean = false,
 ): Promise<{
   id: string;
   userId: string;
@@ -744,7 +744,7 @@ export const createTestConsentRecordInDb = async (
   action: 'accept_all' | 'reject_all' | 'custom' | 'withdrawn' = 'accept_all',
   version: string = '1.0.0',
   ipAddress?: string,
-  userAgent?: string
+  userAgent?: string,
 ): Promise<{
   id: string;
   userId: string | null;
@@ -779,7 +779,7 @@ export const createTestStakeholderFeedbackInDb = async (
   reviewId: string,
   authorName: string,
   content: string,
-  category: 'POSITIVE' | 'NEGATIVE' | 'SUGGESTION' | 'QUESTION' = 'POSITIVE'
+  category: 'POSITIVE' | 'NEGATIVE' | 'SUGGESTION' | 'QUESTION' = 'POSITIVE',
 ): Promise<{
   id: string;
   reviewId: string;
@@ -812,7 +812,7 @@ export const createTestReviewAttendeeInDb = async (
   reviewId: string,
   name: string,
   role: string,
-  email?: string
+  email?: string,
 ): Promise<{
   id: string;
   reviewId: string;
@@ -843,7 +843,7 @@ export const createTestBurndownDataInDb = async (
   sprintId: string,
   date: Date,
   idealRemaining: number,
-  actualRemaining?: number
+  actualRemaining?: number,
 ): Promise<{
   id: string;
   sprintId: string;
@@ -879,7 +879,7 @@ export const createTestBurndownDataInDb = async (
  */
 export const seedPlanningParticipation = async (
   sprintId: string,
-  createdBy?: string
+  createdBy?: string,
 ): Promise<void> => {
   await prisma.sprintPlanningAttendee.createMany({
     data: [
@@ -916,7 +916,7 @@ export const seedPlanningParticipation = async (
 export const seedTeamDefinitions = async (
   teamId: string,
   pbiIds: string[],
-  createdBy: string
+  createdBy: string,
 ): Promise<void> => {
   await prisma.definitionOfDone.create({
     data: {
@@ -971,7 +971,7 @@ export const seedTeamDefinitions = async (
 
 export const addPBIToSprintBacklog = async (
   sprintId: string,
-  pbiId: string
+  pbiId: string,
 ): Promise<{
   id: string;
   sprintId: string;
@@ -996,7 +996,7 @@ export const addPBIToSprintBacklog = async (
 
 export const addPBIToIncrement = async (
   incrementId: string,
-  pbiId: string
+  pbiId: string,
 ): Promise<{
   id: string;
   incrementId: string;

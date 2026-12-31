@@ -28,7 +28,7 @@ class SprintBacklogService {
   async updateTask(
     sprintId: string,
     taskId: string,
-    updates: Partial<Task>
+    updates: Partial<Task>,
   ): Promise<ApiResponse<Task>> {
     const { data } = await this.api.put(`/sprint-backlog/${sprintId}/tasks/${taskId}`, updates);
     return data;
@@ -55,7 +55,7 @@ class SprintBacklogService {
     sprintId: string,
     pbiId: string,
     reason: string,
-    goalImpact: SprintGoalImpact
+    goalImpact: SprintGoalImpact,
   ): Promise<ApiResponse<SprintBacklogChangeResult>> {
     const { data } = await this.api.post(`/sprints/${sprintId}/backlog-items`, {
       pbiId,
@@ -74,7 +74,7 @@ class SprintBacklogService {
     pbiId: string,
     taskAction: 'delete' | 'return_to_backlog' | 'keep_in_sprint',
     reason: string,
-    goalImpact: SprintGoalImpact
+    goalImpact: SprintGoalImpact,
   ): Promise<ApiResponse<SprintBacklogChangeResult>> {
     const { data } = await this.api.delete(`/sprints/${sprintId}/backlog-items/${pbiId}`, {
       data: { taskAction, reason, goalImpact },
@@ -90,18 +90,18 @@ class SprintBacklogService {
   async acknowledgeSprintBacklogChange(
     sprintId: string,
     changeId: string,
-    payload: AcknowledgeSprintBacklogChangeRequest
+    payload: AcknowledgeSprintBacklogChangeRequest,
   ): Promise<ApiResponse<AcknowledgeSprintBacklogChangeResult>> {
     const { data } = await this.api.post(
       `/sprints/${sprintId}/backlog-changes/${changeId}/acknowledge`,
-      payload
+      payload,
     );
     return data;
   }
 
   async getSprintBacklogChanges(
     sprintId: string,
-    limit?: number
+    limit?: number,
   ): Promise<ApiResponse<BacklogChange[]>> {
     const { data } = await this.api.get(`/sprints/${sprintId}/backlog-changes`, {
       params: { limit },

@@ -85,7 +85,7 @@ export const BurndownChart: React.FC<BurndownChartProps> = ({
             <tbody>
               {burndownChartData.map((point, index) => {
                 const idealHours = Math.round(
-                  totalEstimatedHours * (1 - point.day / (sprintDuration || 1))
+                  totalEstimatedHours * (1 - point.day / (sprintDuration || 1)),
                 );
                 const actualHours = point.actual ?? 0;
                 const variance = point.actual !== null ? actualHours - idealHours : null;

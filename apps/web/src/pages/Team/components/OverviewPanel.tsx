@@ -61,7 +61,7 @@ export const OverviewPanel: React.FC<OverviewPanelProps> = ({ teamId, team, isUn
   const maxSize = team?.maxSize;
 
   const completedSprintsCount = sprintHistory.filter(
-    (sprint) => sprint.status === 'COMPLETED'
+    (sprint) => sprint.status === 'COMPLETED',
   ).length;
   // Only the Sprints whose completion was observed contribute: an unrecorded point is excluded
   // rather than counted as zero, exactly as the Reports page presents it.

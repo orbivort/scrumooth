@@ -26,7 +26,7 @@ import { database } from '../store';
  */
 function reflectionOf(entry: DailyScrumBacklogAdjustment): DailyScrumBacklogAdjustment {
   const item = database().sprintBacklogItems.find(
-    (candidate) => candidate.id === entry.sprintBacklogItemId
+    (candidate) => candidate.id === entry.sprintBacklogItemId,
   );
   const pbi = entry.pbiId
     ? database().backlogItems.find((candidate) => candidate.id === entry.pbiId)

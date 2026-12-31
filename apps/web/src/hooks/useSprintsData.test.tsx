@@ -1,10 +1,11 @@
-import { renderHook, waitFor, initTestI18n, AllProviders } from '../test-utils';
 import { describe, it, expect, vi, beforeEach, beforeAll } from 'vitest';
 
-import { useSprintsData } from './useSprintsData';
+import { renderHook, waitFor, initTestI18n, AllProviders } from '../test-utils';
 import * as storeModule from '../store';
 import { apiService } from '../services';
 import type { GeneratedSprint } from '../types';
+
+import { useSprintsData } from './useSprintsData';
 
 vi.mock('../store', () => ({
   useTeamStore: vi.fn(),
@@ -20,7 +21,7 @@ const createMockSprint = (
   id: string,
   startDate: string,
   endDate: string,
-  name?: string
+  name?: string,
 ): GeneratedSprint => ({
   id,
   name: name || `Sprint ${id}`,
@@ -103,14 +104,14 @@ describe('useSprintsData', () => {
         '1',
         today.toISOString().split('T')[0],
         new Date(today.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        'Current Sprint'
+        'Current Sprint',
       );
 
       const futureSprint = createMockSprint(
         '2',
         futureDate.toISOString().split('T')[0],
         new Date(futureDate.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        'Future Sprint'
+        'Future Sprint',
       );
 
       vi.mocked(apiService.getGeneratedSprints).mockResolvedValue({
@@ -136,7 +137,7 @@ describe('useSprintsData', () => {
         '1',
         new Date(pastDate.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
         pastDate.toISOString().split('T')[0],
-        'Past Sprint'
+        'Past Sprint',
       );
 
       vi.mocked(apiService.getGeneratedSprints).mockResolvedValue({
@@ -191,14 +192,14 @@ describe('useSprintsData', () => {
         '1',
         futureDate1.toISOString().split('T')[0],
         new Date(futureDate1.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        'Sprint 1'
+        'Sprint 1',
       );
 
       const sprint2 = createMockSprint(
         '2',
         futureDate2.toISOString().split('T')[0],
         new Date(futureDate2.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-        'Sprint 2'
+        'Sprint 2',
       );
 
       vi.mocked(apiService.getGeneratedSprints).mockResolvedValue({

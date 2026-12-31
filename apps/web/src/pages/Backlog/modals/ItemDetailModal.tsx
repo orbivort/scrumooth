@@ -67,7 +67,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
         onClose();
       }
     },
-    [onClose]
+    [onClose],
   );
 
   if (!isOpen || !selectedItem) return null;

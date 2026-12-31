@@ -9,6 +9,8 @@
  */
 import React from 'react';
 import userEvent from '@testing-library/user-event';
+import { vi, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+
 import {
   screen,
   within,
@@ -17,8 +19,6 @@ import {
   renderWithProviders,
   initTestI18n,
 } from '../../../../test-utils';
-import { vi, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-
 import { definitionService } from '../../../../services';
 
 import { VersionHistoryPopover } from './VersionHistoryPopover';

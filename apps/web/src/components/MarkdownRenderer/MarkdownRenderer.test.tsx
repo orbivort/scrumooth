@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, renderWithProviders, initTestI18n } from '../../test-utils';
 import { axe } from 'vi-axe';
+import type React from 'react';
+
+import { screen, renderWithProviders, initTestI18n } from '../../test-utils';
 
 import { MarkdownRenderer } from './MarkdownRenderer';
-import type React from 'react';
 
 vi.mock('./MarkdownRenderer.module.css', () => ({
   default: {
@@ -257,7 +258,7 @@ describe('MarkdownRenderer Component', () => {
       );
 
       renderWithProviders(
-        <MarkdownRenderer content="## Custom Section" customComponents={{ h2: CustomComponent }} />
+        <MarkdownRenderer content="## Custom Section" customComponents={{ h2: CustomComponent }} />,
       );
 
       expect(screen.getByText('Custom Component')).toBeInTheDocument();
@@ -270,7 +271,7 @@ describe('MarkdownRenderer Component', () => {
 
       const content = '# Custom Heading';
       renderWithProviders(
-        <MarkdownRenderer content={content} customComponents={{ h1: CustomH1 }} />
+        <MarkdownRenderer content={content} customComponents={{ h1: CustomH1 }} />,
       );
 
       const h1 = screen.getByRole('heading', { level: 1 });
@@ -293,7 +294,7 @@ describe('MarkdownRenderer Component', () => {
         <MarkdownRenderer
           content={content}
           customComponents={{ p: CustomParagraph, a: CustomLink }}
-        />
+        />,
       );
 
       expect(screen.getByText(/Paragraph with/)).toBeInTheDocument();
@@ -303,7 +304,7 @@ describe('MarkdownRenderer Component', () => {
   describe('ClassName Prop Tests', () => {
     it('should apply custom className to container', () => {
       const { container } = renderWithProviders(
-        <MarkdownRenderer content="# Test" className="custom-class" />
+        <MarkdownRenderer content="# Test" className="custom-class" />,
       );
 
       expect(container.firstChild).toHaveClass('custom-class');
@@ -311,7 +312,7 @@ describe('MarkdownRenderer Component', () => {
 
     it('should combine container class with default class', () => {
       const { container } = renderWithProviders(
-        <MarkdownRenderer content="# Test" className="my-class" />
+        <MarkdownRenderer content="# Test" className="my-class" />,
       );
 
       expect(container.firstChild).toHaveClass('container');
@@ -395,7 +396,7 @@ End of document`;
   describe('Accessibility Tests', () => {
     it('should have no accessibility violations for simple content', async () => {
       const { container } = renderWithProviders(
-        <MarkdownRenderer content="# Title\n\nParagraph" />
+        <MarkdownRenderer content="# Title\n\nParagraph" />,
       );
       const results = await axe(container);
       expect(results).toHaveNoViolations();

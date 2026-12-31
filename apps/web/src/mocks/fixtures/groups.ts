@@ -65,7 +65,7 @@ function sharedItems(seed: GroupSeed): SharedDoDItem[] {
   const seeded: SharedDoDItem[] = DOD_DEFAULTS.map((item, index) => ({
     id: fixtureId('shared-dod-item', `${seed.key}:${item.key}`),
     description: item.description,
-    category: item.category ?? null,
+    category: item.category,
     isActive: true,
     order: index,
     defaultKey: item.key,

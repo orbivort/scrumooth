@@ -8,9 +8,10 @@
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { initTestI18n, i18nT } from '../../../test-utils';
 import { vi, beforeAll, describe, expect, it } from 'vitest';
 import { GATE_CODES } from '@scrumooth/shared';
+
+import { initTestI18n, i18nT } from '../../../test-utils';
 
 import { GateRefusal } from './GateRefusal';
 import { useGateRefusal } from './useGateRefusal';
@@ -55,7 +56,7 @@ describe('GateRefusal', () => {
 
     expect(screen.getByText(i18nT('gate:dorScrumMasterOnly.rule'))).toBeInTheDocument();
     expect(
-      screen.queryByText(i18nT('common:gateRefusal.guideClauseLabel'))
+      screen.queryByText(i18nT('common:gateRefusal.guideClauseLabel')),
     ).not.toBeInTheDocument();
     expect(screen.getByText(i18nT('gate:dorScrumMasterOnly.recovery'))).toBeInTheDocument();
   });
@@ -64,13 +65,15 @@ describe('GateRefusal', () => {
     // A real gate code, deliberately absent from `gate.json`: the namespace is scoped to the
     // commitment surfaces, and a gate without copy must still say something true.
     render(
-      <Harness error={refusal(GATE_CODES.SPRINT_EVENTS_MISSING, 'The Sprint Review is missing.')} />
+      <Harness
+        error={refusal(GATE_CODES.SPRINT_EVENTS_MISSING, 'The Sprint Review is missing.')}
+      />,
     );
 
     expect(screen.getByRole('alert')).toHaveTextContent('The Sprint Review is missing.');
     expect(screen.getByRole('alert')).toHaveAttribute(
       'data-gate',
-      GATE_CODES.SPRINT_EVENTS_MISSING
+      GATE_CODES.SPRINT_EVENTS_MISSING,
     );
   });
 

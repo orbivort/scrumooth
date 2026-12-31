@@ -1,11 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach, beforeAll } from 'vitest';
-import { screen, waitFor, renderWithProviders, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
+
+import { screen, waitFor, renderWithProviders, initTestI18n } from '../../../test-utils';
+import { apiService } from '../../../services';
+import { logger } from '../../../utils/logger';
 
 import { PrivacyData } from './PrivacyData';
 import { DataExportButton } from './components';
-import { apiService } from '../../../services';
-import { logger } from '../../../utils/logger';
 
 vi.mock('./PrivacyData.module.css', () => ({
   default: {
@@ -130,7 +131,7 @@ describe('PrivacyData Component', () => {
 
       expect(screen.getByText('Privacy & Data')).toBeInTheDocument();
       expect(
-        screen.getByText('Manage your personal data and privacy settings')
+        screen.getByText('Manage your personal data and privacy settings'),
       ).toBeInTheDocument();
     });
 
@@ -154,8 +155,8 @@ describe('PrivacyData Component', () => {
       expect(screen.getByText('Right to Data Portability')).toBeInTheDocument();
       expect(
         screen.getByText(
-          /You have the right to receive your personal data in a structured, commonly used, and machine-readable format/
-        )
+          /You have the right to receive your personal data in a structured, commonly used, and machine-readable format/,
+        ),
       ).toBeInTheDocument();
     });
 
@@ -201,16 +202,16 @@ describe('PrivacyData Component', () => {
       renderWithProviders(<PrivacyData />);
 
       expect(
-        screen.getByText(/You can request a copy of all personal data we hold about you/)
+        screen.getByText(/You can request a copy of all personal data we hold about you/),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/You can correct inaccurate or incomplete personal data/)
+        screen.getByText(/You can correct inaccurate or incomplete personal data/),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/You can request deletion of your personal data/)
+        screen.getByText(/You can request deletion of your personal data/),
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/You can receive your data in a structured, machine-readable format/)
+        screen.getByText(/You can receive your data in a structured, machine-readable format/),
       ).toBeInTheDocument();
     });
 
@@ -220,8 +221,8 @@ describe('PrivacyData Component', () => {
       expect(screen.getByText('Questions about your data?')).toBeInTheDocument();
       expect(
         screen.getByText(
-          /Contact your HR Data Protection Team or the Corporate Data Protection Officer/
-        )
+          /Contact your HR Data Protection Team or the Corporate Data Protection Officer/,
+        ),
       ).toBeInTheDocument();
     });
 
@@ -335,8 +336,8 @@ describe('PrivacyData Component', () => {
       expect(screen.getByText('Questions about your data?')).toBeInTheDocument();
       expect(
         screen.getByText(
-          /Contact your HR Data Protection Team or the Corporate Data Protection Officer/
-        )
+          /Contact your HR Data Protection Team or the Corporate Data Protection Officer/,
+        ),
       ).toBeInTheDocument();
     });
   });
@@ -387,8 +388,8 @@ describe('PrivacyData Component', () => {
       expect(screen.getByText('Questions about your data?')).toBeInTheDocument();
       expect(
         screen.getByText(
-          /Contact your HR Data Protection Team or the Corporate Data Protection Officer/
-        )
+          /Contact your HR Data Protection Team or the Corporate Data Protection Officer/,
+        ),
       ).toBeInTheDocument();
     });
   });
@@ -396,7 +397,7 @@ describe('PrivacyData Component', () => {
   describe('Session Management', () => {
     it('should display loading state initially', () => {
       (apiService.getActiveSessions as any).mockReturnValueOnce(
-        new Promise((resolve) => setTimeout(() => resolve({ success: true, data: [] }), 1000))
+        new Promise((resolve) => setTimeout(() => resolve({ success: true, data: [] }), 1000)),
       );
 
       renderWithProviders(<PrivacyData />);
@@ -602,7 +603,7 @@ describe('PrivacyData Component', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByRole('button', { name: /Sign out all other sessions/i })
+          screen.getByRole('button', { name: /Sign out all other sessions/i }),
         ).toBeInTheDocument();
       });
     });
@@ -615,7 +616,7 @@ describe('PrivacyData Component', () => {
       });
 
       expect(
-        screen.queryByRole('button', { name: /Sign out all other sessions/i })
+        screen.queryByRole('button', { name: /Sign out all other sessions/i }),
       ).not.toBeInTheDocument();
     });
 
@@ -798,7 +799,7 @@ describe('PrivacyData Component', () => {
         expect(logger.error).toHaveBeenCalledWith(
           'Failed to revoke session',
           undefined,
-          expect.any(Object)
+          expect.any(Object),
         );
         expect(screen.getByText('Failed to revoke session')).toBeInTheDocument();
       });
@@ -842,7 +843,7 @@ describe('PrivacyData Component', () => {
         expect(logger.error).toHaveBeenCalledWith(
           'Failed to revoke all sessions',
           undefined,
-          expect.any(Object)
+          expect.any(Object),
         );
         expect(screen.getByText('Failed to sign out other sessions')).toBeInTheDocument();
       });

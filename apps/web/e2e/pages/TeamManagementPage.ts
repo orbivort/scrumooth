@@ -21,7 +21,7 @@ export class TeamManagementPage extends BasePage {
     this.memberList = page.locator('[class*="member-list"], [class*="team-members"]');
     this.memberCard = page.locator('[class*="member-card"], [class*="team-member"]');
     this.inviteModal = page.locator(
-      '[class*="invite-modal"], [class*="modal"]:has(h2:has-text("Invite"))'
+      '[class*="invite-modal"], [class*="modal"]:has(h2:has-text("Invite"))',
     );
     this.emailInput = page.locator('#email, [name="email"]');
     this.roleSelect = page.locator('#role, [name="role"]');

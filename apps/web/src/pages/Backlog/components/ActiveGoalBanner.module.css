@@ -107,7 +107,7 @@
 .goal-banner-stats {
   display: flex;
   gap: var(--space-6);
-  padding-left: var(--space-6);
+  padding-inline-start: var(--space-6);
   border-left: var(--border-width-1) solid var(--color-border-default);
 }
 
@@ -141,7 +141,7 @@
   }
 
   .goal-banner-stats {
-    padding-left: 0;
+    padding-inline-start: 0;
     border-left: none;
     padding-top: var(--space-4);
     border-top: var(--border-width-1) solid var(--color-success-300);

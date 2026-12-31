@@ -1,12 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 
-import { useDragAndDrop } from './useDragAndDrop';
 import { MoSCoWPriority, ItemStatus } from '../../../types';
 import type { ProductBacklogItem } from '../../../types';
 
+import { useDragAndDrop } from './useDragAndDrop';
+
 const createMockBacklogItem = (
-  overrides: Partial<ProductBacklogItem> = {}
+  overrides: Partial<ProductBacklogItem> = {},
 ): ProductBacklogItem => ({
   id: 'pbi-1',
   teamId: 'team-1',
@@ -31,7 +32,7 @@ const createMockDragEvent = (
     currentPriority?: string;
   },
   /** Where the pointer sits over the card, used to resolve before/after. */
-  pointer: { clientY?: number; rectTop?: number; rectHeight?: number } = {}
+  pointer: { clientY?: number; rectTop?: number; rectHeight?: number } = {},
 ): React.DragEvent => {
   const dataStore: Record<string, string> = {};
   const { clientY = 0, rectTop = 0, rectHeight = 100 } = pointer;
@@ -138,7 +139,7 @@ describe('useDragAndDrop', () => {
 
       expect(event.dataTransfer.setData).toHaveBeenCalledWith(
         'currentPriority',
-        MoSCoWPriority.SHOULD_HAVE
+        MoSCoWPriority.SHOULD_HAVE,
       );
     });
 
@@ -291,7 +292,7 @@ describe('useDragAndDrop', () => {
       act(() => {
         result.current.handleDragOverCard(
           createMockDragEvent({}, { clientY: 90, rectTop: 0, rectHeight: 100 }),
-          target
+          target,
         );
       });
 

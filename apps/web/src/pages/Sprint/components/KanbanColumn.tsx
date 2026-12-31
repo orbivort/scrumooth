@@ -164,7 +164,7 @@ const VirtualizedTaskList: React.FC<VirtualizedTaskListProps> = ({
     tasks,
     CARD_ESTIMATE_HEIGHT,
     OVERSCAN_COUNT,
-    { enabled: enableVirtualization }
+    { enabled: enableVirtualization },
   );
 
   if (enableVirtualization) {

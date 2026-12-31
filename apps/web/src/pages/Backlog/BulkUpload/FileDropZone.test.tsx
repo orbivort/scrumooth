@@ -1,6 +1,7 @@
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, vi, beforeAll } from 'vitest';
+
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../test-utils';
 
 import { FileDropZone } from './FileDropZone';
 import { downloadTemplate } from './bulkUploadUtils';

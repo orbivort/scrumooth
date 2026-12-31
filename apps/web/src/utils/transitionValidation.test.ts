@@ -22,8 +22,8 @@ export function validateAndPrepareTransition(
   options?: ValidateTransitionOptions,
   validateTaskStatusTransition?: (
     from: TaskStatus,
-    to: TaskStatus
-  ) => { valid: boolean; message?: string }
+    to: TaskStatus,
+  ) => { valid: boolean; message?: string },
 ): TransitionValidationResult {
   // Step 1: Validate status transition
   if (validateTaskStatusTransition) {

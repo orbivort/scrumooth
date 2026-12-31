@@ -95,7 +95,7 @@ export function paginationOf(page: {
 export function paginate<T>(
   items: readonly T[],
   page: number,
-  limit: number
+  limit: number,
 ): { page: number; limit: number; total: number; totalPages: number; slice: T[] } {
   const safeLimit = limit > 0 ? limit : 20;
   const total = items.length;

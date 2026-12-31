@@ -10,12 +10,13 @@
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { screen, renderWithProviders, initTestI18n } from '@/test-utils';
 
 import { SectionCountsProvider, usePublishSectionCount } from '../SectionCountsContext';
 import type { DefinitionSectionId } from '../hooks/useSectionDeepLink';
 
 import { SectionNav } from './SectionNav';
+
+import { screen, renderWithProviders, initTestI18n } from '@/test-utils';
 
 vi.mock('./SectionNav.module.css', () => ({
   default: new Proxy({}, { get: (_target, key) => String(key) }),
@@ -64,15 +65,15 @@ describe('SectionNav', () => {
 
     expect(screen.getByRole('link', { name: /Definition of Done/ })).toHaveAttribute(
       'href',
-      '#definition-of-done'
+      '#definition-of-done',
     );
     expect(screen.getByRole('link', { name: /Definition of Ready/ })).toHaveAttribute(
       'href',
-      '#definition-of-ready'
+      '#definition-of-ready',
     );
     expect(screen.getByRole('link', { name: /Agreements/ })).toHaveAttribute(
       'href',
-      '#working-agreements'
+      '#working-agreements',
     );
   });
 
@@ -81,10 +82,10 @@ describe('SectionNav', () => {
 
     expect(screen.getByRole('link', { name: /Definition of Ready/ })).toHaveAttribute(
       'aria-current',
-      'true'
+      'true',
     );
     expect(screen.getByRole('link', { name: /Definition of Done/ })).not.toHaveAttribute(
-      'aria-current'
+      'aria-current',
     );
     expect(screen.getByRole('link', { name: /Agreements/ })).not.toHaveAttribute('aria-current');
   });
@@ -101,7 +102,7 @@ describe('SectionNav', () => {
     // The number alone is decoration; the name is what a screen reader reads.
     expect(screen.getByText('5')).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'Definition of Done — 5 active items' })
+      screen.getByRole('link', { name: 'Definition of Done — 5 active items' }),
     ).toHaveAttribute('href', '#definition-of-done');
   });
 

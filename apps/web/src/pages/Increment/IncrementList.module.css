@@ -961,7 +961,7 @@
    HIGH CONTRAST MODE
    ======================================== */
 
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .increment-card,
   .stat-card {
     border-width: var(--border-width-2);

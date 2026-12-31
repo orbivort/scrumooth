@@ -1,8 +1,10 @@
 import React from 'react';
-import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
 import { vi } from 'vitest';
 
+import { screen, fireEvent, renderWithProviders, initTestI18n } from '../../../../test-utils';
+
 import { DeleteTeamModal } from './DeleteTeamModal';
+
 import type { Team } from '@/types/teamManagement.types';
 
 const mockTeam: Team = {
@@ -43,7 +45,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -58,7 +60,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -72,7 +74,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -86,7 +88,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/type.*team alpha.*to confirm/i)).toBeInTheDocument();
@@ -100,7 +102,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.getByRole('button', { name: /cancel/i })).toBeInTheDocument();
@@ -117,7 +119,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.getByLabelText(/type.*team alpha.*to confirm/i)).toBeInTheDocument();
@@ -131,7 +133,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.getByText(/awaiting confirmation/i)).toBeInTheDocument();
@@ -145,7 +147,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -162,7 +164,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -180,7 +182,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -200,7 +202,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -219,7 +221,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -236,7 +238,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -256,7 +258,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           hasProductGoals={true}
-        />
+        />,
       );
 
       expect(screen.queryByLabelText(/type.*team alpha.*to confirm/i)).not.toBeInTheDocument();
@@ -271,7 +273,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           hasProductGoals={true}
-        />
+        />,
       );
 
       fireEvent.keyDown(document.body, { key: 'Enter' });
@@ -287,7 +289,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           deleteError="Something went wrong"
-        />
+        />,
       );
 
       expect(screen.getByText(/something went wrong/i)).toBeInTheDocument();
@@ -303,7 +305,7 @@ describe('DeleteTeamModal', () => {
           isDeleting={false}
           hasProductGoals={true}
           deleteError="This error should not show"
-        />
+        />,
       );
 
       expect(screen.queryByText(/this error should not show/i)).not.toBeInTheDocument();
@@ -319,7 +321,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -339,7 +341,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={true}
-        />
+        />,
       );
 
       expect(screen.getByText(/deleting/i)).toBeInTheDocument();
@@ -353,7 +355,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={true}
-        />
+        />,
       );
 
       const cancelButton = screen.getByRole('button', { name: /cancel/i });
@@ -373,7 +375,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const cancelButton = screen.getByRole('button', { name: /cancel/i });
@@ -390,7 +392,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const closeButton = screen.getByRole('button', { name: /close modal/i });
@@ -410,13 +412,13 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           hasProductGoals={true}
-        />
+        />,
       );
 
       expect(screen.getByText(/deletion blocked/i)).toBeInTheDocument();
       // The text is split across elements, so check for partial match - use getAllByText since multiple elements contain this
       expect(
-        screen.getAllByText((content) => content.includes('product goals')).length
+        screen.getAllByText((content) => content.includes('product goals')).length,
       ).toBeGreaterThan(0);
     });
 
@@ -429,7 +431,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           hasProductGoals={true}
-        />
+        />,
       );
 
       expect(screen.queryByLabelText(/type.*team alpha.*to confirm/i)).not.toBeInTheDocument();
@@ -444,7 +446,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           hasProductGoals={true}
-        />
+        />,
       );
 
       const button = screen.getByRole('button', { name: /cannot delete/i });
@@ -460,7 +462,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           hasProductGoals={true}
-        />
+        />,
       );
 
       expect(screen.getByText(/required actions/i)).toBeInTheDocument();
@@ -478,7 +480,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           deleteError="Failed to delete team"
-        />
+        />,
       );
 
       expect(screen.getByText(/failed to delete team/i)).toBeInTheDocument();
@@ -492,7 +494,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -508,7 +510,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       // Translation: "{{count}} member(s) will be removed from this team"
@@ -526,7 +528,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       // Translation: "{{count}} member(s) will be removed from this team"
@@ -543,7 +545,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -561,7 +563,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -581,7 +583,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);
@@ -600,7 +602,7 @@ describe('DeleteTeamModal', () => {
           onConfirm={mockOnConfirm}
           isDeleting={false}
           hasProductGoals={true}
-        />
+        />,
       );
 
       const input = screen.queryByLabelText(/type.*team alpha.*to confirm/i);
@@ -617,7 +619,7 @@ describe('DeleteTeamModal', () => {
           onClose={mockOnClose}
           onConfirm={mockOnConfirm}
           isDeleting={false}
-        />
+        />,
       );
 
       const input = screen.getByLabelText(/type.*team alpha.*to confirm/i);

@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getSprintReviews,
   getSprintReviewById,
@@ -67,7 +68,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.getSprintReviews).toHaveBeenCalledWith(
         'team-123',
         undefined,
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -88,7 +89,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.getSprintReviews).toHaveBeenCalledWith(
         'team-123',
         'sprint-456',
-        'user-123'
+        'user-123',
       );
     });
 
@@ -119,7 +120,7 @@ describe('SprintReview Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintReviewService.getSprintReviewById).toHaveBeenCalledWith(
         'review-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -165,7 +166,7 @@ describe('SprintReview Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintReviewService.createSprintReview).toHaveBeenCalledWith(
         'user-123',
-        mockReq.validatedBody
+        mockReq.validatedBody,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -216,7 +217,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.updateSprintReview).toHaveBeenCalledWith(
         'review-123',
         'user-123',
-        mockReq.validatedBody
+        mockReq.validatedBody,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -249,7 +250,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.updateSprintReview).toHaveBeenCalledWith(
         'review-123',
         undefined,
-        {}
+        {},
       );
     });
 
@@ -283,7 +284,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.addStakeholderFeedback).toHaveBeenCalledWith(
         'review-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -374,7 +375,7 @@ describe('SprintReview Controller', () => {
       expect(mockNext).not.toHaveBeenCalled();
       expect(sprintReviewService.markAdjustmentImplemented).toHaveBeenCalledWith(
         'adj-123',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -468,7 +469,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.addAttendee).toHaveBeenCalledWith(
         'review-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({
@@ -504,7 +505,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.updateAttendee).toHaveBeenCalledWith(
         'attendee-123',
         'user-123',
-        mockReq.body
+        mockReq.body,
       );
       expect(mockRes._json).toEqual({
         success: true,
@@ -570,7 +571,7 @@ describe('SprintReview Controller', () => {
         'user-123',
         {
           title: 'Add SSO',
-        }
+        },
       );
       expect(mockRes._status).toBe(201);
       expect(mockRes._json).toEqual({ success: true, data: serviceResult });
@@ -602,7 +603,7 @@ describe('SprintReview Controller', () => {
       expect(sprintReviewService.linkAdjustmentToPbi).toHaveBeenCalledWith(
         'adj-123',
         'pbi-1',
-        'user-123'
+        'user-123',
       );
       expect(mockRes._json).toEqual({ success: true, data: linked });
     });

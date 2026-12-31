@@ -8,10 +8,11 @@
 // This lives in its own module (mirroring `retrospectiveAccess.ts` and `incrementAccess.ts`) for
 // two reasons: the three events must not drift apart, and the redaction on the read path has to be
 // a single, auditable decision rather than a `select` someone can forget.
-import prisma from '../utils/prisma.js';
-import { localizedError, NotFoundError } from '../utils/errors.js';
 import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
 import type { GateCode } from '@scrumooth/shared';
+
+import prisma from '../utils/prisma.js';
+import { localizedError, NotFoundError } from '../utils/errors.js';
 
 /** Why a notes request was refused, in the calling module's own gate vocabulary. */
 export interface SmNotesRefusal {
@@ -65,7 +66,7 @@ export interface SmNotesSubject {
  */
 export const resolveSmNotesSubject = async (
   entityType: SmNotesEntityType,
-  entityId: string
+  entityId: string,
 ): Promise<SmNotesSubject> => {
   switch (entityType) {
     case SmNotesEntityType.SPRINT: {
@@ -130,7 +131,7 @@ export const resolveSmNotesSubject = async (
  */
 export const assertSmNotesScrumMaster = async (
   subject: Pick<SmNotesSubject, 'teamId' | 'entityType'>,
-  userId: string | undefined
+  userId: string | undefined,
 ): Promise<void> => {
   const refusal = smNotesRefusal(subject.entityType);
 
@@ -156,7 +157,7 @@ export const assertSmNotesScrumMaster = async (
  */
 export const teamsLedBy = async (
   teamIds: readonly string[],
-  userId: string | undefined
+  userId: string | undefined,
 ): Promise<ReadonlySet<string>> => {
   if (!userId || teamIds.length === 0) {
     return new Set<string>();
@@ -178,7 +179,7 @@ export const teamsLedBy = async (
  */
 export const redactSmNotesForCaller = async <T extends { teamId: string; smNotes?: string | null }>(
   rows: T[],
-  userId: string | undefined
+  userId: string | undefined,
 ): Promise<T[]> => {
   if (rows.length === 0) {
     return rows;
@@ -186,7 +187,7 @@ export const redactSmNotesForCaller = async <T extends { teamId: string; smNotes
 
   const ledTeams = await teamsLedBy(
     rows.map((row) => row.teamId),
-    userId
+    userId,
   );
 
   return rows.map((row) => {

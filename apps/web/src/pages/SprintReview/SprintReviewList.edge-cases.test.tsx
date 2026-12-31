@@ -1,11 +1,12 @@
 import React from 'react';
-import { screen, waitFor, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import { vi, describe, it, expect, beforeEach, beforeAll } from 'vitest';
 
-import { SprintReviewList } from './SprintReviewList';
+import { screen, waitFor, renderWithProviders, initTestI18n, i18nT } from '../../test-utils';
 import { SprintStatus, IncrementStatus } from '../../types';
 import * as apiServiceModule from '../../services';
 import * as teamStoreModule from '../../store';
+
+import { SprintReviewList } from './SprintReviewList';
 
 vi.mock('react-router', async (importOriginal) => {
   const actual = await importOriginal();
@@ -220,7 +221,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.inProgress'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.inProgress')),
         ).toBeInTheDocument();
       });
     });
@@ -270,7 +271,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview')),
         ).toBeInTheDocument();
       });
     });
@@ -312,7 +313,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.incrementRequired'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.incrementRequired')),
         ).toBeInTheDocument();
       });
     });
@@ -800,7 +801,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       expect(screen.getByText(i18nT('sprint-review:list.activeSprints'))).toBeInTheDocument();
       expect(
-        screen.queryByText(i18nT('sprint-review:list.completedSprints'))
+        screen.queryByText(i18nT('sprint-review:list.completedSprints')),
       ).not.toBeInTheDocument();
     });
   });
@@ -894,7 +895,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
       await waitFor(() => {
         expect(screen.getByText(i18nT('sprint-review:list.viewReview'))).toBeInTheDocument();
         expect(
-          screen.queryByText(i18nT('sprint-review:list.createIncrement'))
+          screen.queryByText(i18nT('sprint-review:list.createIncrement')),
         ).not.toBeInTheDocument();
       });
     });
@@ -946,7 +947,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview')),
         ).toBeInTheDocument();
       });
     });
@@ -996,7 +997,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.readyForReview')),
         ).toBeInTheDocument();
       });
     });
@@ -1046,7 +1047,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       await waitFor(() => {
         expect(
-          screen.getByText(i18nT('sprint-review:list.reviewStatus.incrementRequired'))
+          screen.getByText(i18nT('sprint-review:list.reviewStatus.incrementRequired')),
         ).toBeInTheDocument();
       });
     });
@@ -1090,7 +1091,7 @@ describe('SprintReviewList - Additional Edge Case Tests', () => {
 
       await waitFor(() => {
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-          i18nT('sprint-review:list.title')
+          i18nT('sprint-review:list.title'),
         );
       });
     });

@@ -206,7 +206,7 @@ describe('auditLogger', () => {
 
         expect(mockAuditLoggerInfo).toHaveBeenCalledWith(
           `AUDIT: AUTH.${action}`,
-          expect.any(Object)
+          expect.any(Object),
         );
       });
     });
@@ -223,7 +223,7 @@ describe('auditLogger', () => {
           id: 'team-123',
           name: 'Engineering',
         },
-        { memberCount: 5 }
+        { memberCount: 5 },
       );
 
       expect(mockAuditLoggerInfo).toHaveBeenCalledOnce();
@@ -265,7 +265,7 @@ describe('auditLogger', () => {
 
         expect(mockAuditLoggerInfo).toHaveBeenCalledWith(
           `AUDIT: ${eventType}.UPDATE`,
-          expect.any(Object)
+          expect.any(Object),
         );
       });
     });

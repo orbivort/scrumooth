@@ -111,7 +111,7 @@ export default function sprintPlanningPeak() {
     const taskRes = http.post(
       `${config.baseUrl}/api/v1/sprints/${sprint.id}/tasks`,
       JSON.stringify(taskData),
-      { headers, jar, tags: { operation: 'createTask' } }
+      { headers, jar, tags: { operation: 'createTask' } },
     );
 
     check(taskRes, {

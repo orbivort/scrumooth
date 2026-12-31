@@ -1,12 +1,12 @@
-import { existsSync, readFileSync, rmSync } from 'fs';
-import path from 'path';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
+import path from 'node:path';
 
 import { defineConfig, type Plugin, type PluginOption, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
 
 const rootPackageJson = JSON.parse(
-  readFileSync(path.resolve(import.meta.dirname, '../../package.json'), 'utf-8')
+  readFileSync(path.resolve(import.meta.dirname, '../../package.json'), 'utf-8'),
 );
 
 export const webDefine = {
@@ -101,7 +101,7 @@ export default defineConfig(({ mode }) => {
     throw new Error(
       'Refusing to build: VITE_USE_MOCK_API=true in production mode. A production ' +
         'build is served to real users and must talk to the real backend. Run ' +
-        '`pnpm run build:demo` (vite build --mode demo) for the backend-free demo instead.'
+        '`pnpm run build:demo` (vite build --mode demo) for the backend-free demo instead.',
     );
   }
 
@@ -173,7 +173,7 @@ export default defineConfig(({ mode }) => {
         gzipSize: true,
         brotliSize: true,
         filename: path.resolve(import.meta.dirname, 'dist/stats.html'),
-      })
+      }),
     );
   }
 

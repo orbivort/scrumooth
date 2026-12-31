@@ -68,7 +68,7 @@ const CATEGORY_MAP: Record<string, string> = {
  */
 function getTranslatedLabel(item: DefinitionItem, t: TFunction<'backlog'>): string {
   const translationKey = DOR_ITEM_MAP[item.label] ?? DOD_ITEM_MAP[item.label];
-  return translationKey ? (t(translationKey as never) as string) : item.label;
+  return translationKey ? t(translationKey as never) : item.label;
 }
 
 /**
@@ -76,7 +76,7 @@ function getTranslatedLabel(item: DefinitionItem, t: TFunction<'backlog'>): stri
  */
 function getTranslatedCategory(category: string, t: TFunction<'backlog'>): string {
   const translationKey = CATEGORY_MAP[category];
-  return translationKey ? (t(translationKey as never) as string) : category;
+  return translationKey ? t(translationKey as never) : category;
 }
 
 export interface ValidationModalProps {
@@ -139,7 +139,7 @@ export const ValidationModal: React.FC<ValidationModalProps> = ({
               <h2>
                 {
                   t(
-                    validationType === 'ready' ? 'validation.dorShort' : 'validation.dodShort'
+                    validationType === 'ready' ? 'validation.dorShort' : 'validation.dodShort',
                   ) as string
                 }
               </h2>

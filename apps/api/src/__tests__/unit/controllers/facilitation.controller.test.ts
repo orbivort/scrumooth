@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+
 import {
   getCoachingEntries,
   createCoachingEntry,
@@ -14,7 +15,12 @@ import {
 import { coachingEntryService } from '../../../services/coachingEntry.service.js';
 import { workingAgreementService } from '../../../services/workingAgreement.service.js';
 import { crossFunctionalityService } from '../../../services/crossFunctionality.service.js';
-import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup.js';
+import {
+  createMockRequest,
+  createMockResponse,
+  createMockNext,
+  wait,
+} from '../../setup/testSetup.js';
 
 vi.mock('../../../services/coachingEntry.service', () => ({
   coachingEntryService: {
@@ -114,7 +120,7 @@ describe('Facilitation Controller', () => {
 
       expect(coaching.createCoachingEntry).toHaveBeenCalledWith(
         'user-123',
-        expect.objectContaining({ topic: 'OTHER' })
+        expect.objectContaining({ topic: 'OTHER' }),
       );
       expect(mockRes._status).toBe(201);
     });
@@ -180,7 +186,7 @@ describe('Facilitation Controller', () => {
 
       expect(agreements.createWorkingAgreement).toHaveBeenCalledWith(
         'user-123',
-        expect.objectContaining({ title: 'No meetings before 10:00' })
+        expect.objectContaining({ title: 'No meetings before 10:00' }),
       );
       expect(mockRes._status).toBe(201);
     });
@@ -251,7 +257,7 @@ describe('Facilitation Controller', () => {
 
       expect(crossFunctionality.getAssessmentById).toHaveBeenCalledWith(
         'assessment-123',
-        'user-123'
+        'user-123',
       );
     });
 
@@ -277,7 +283,7 @@ describe('Facilitation Controller', () => {
 
       expect(crossFunctionality.createAssessment).toHaveBeenCalledWith(
         'user-123',
-        expect.objectContaining({ teamId: 'team-123' })
+        expect.objectContaining({ teamId: 'team-123' }),
       );
       expect(mockRes._status).toBe(201);
     });

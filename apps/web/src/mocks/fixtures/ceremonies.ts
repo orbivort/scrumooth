@@ -71,7 +71,7 @@ function attendeesOf(teamKey: TeamKey): ReviewAttendee[] {
       role: 'stakeholder',
       // One invited stakeholder could not make it: the Review says who was there.
       attended: index === 0,
-    })
+    }),
   );
 
   return [...internal, ...external];
@@ -218,7 +218,7 @@ function dodVerificationsOf(
   teamKey: TeamKey,
   items: readonly string[],
   verifiedAt: string,
-  note = 'Reviewed with the corridor lead.'
+  note = 'Reviewed with the corridor lead.',
 ) {
   const definition = seededDefinitionOfDone(teamId_);
   const verifier = seededHolderOf(teamId_, 'SCRUM_MASTER') ?? '';
@@ -236,7 +236,7 @@ function dodVerificationsOf(
         dodItemDescription: criterion.description,
         dodItemCategory: criterion.category,
         notes: criterionIndex === 0 && itemIndex === 0 ? note : undefined,
-      }))
+      })),
   );
 }
 
@@ -371,7 +371,7 @@ const OPEN_INCREMENT_SEEDS: readonly OpenIncrementSeed[] = [
 /** The story points the listed items carry, so an Increment's total matches its contents. */
 function storyPointsOf(teamKey: TeamKey, itemKeys: readonly string[]): number {
   const points = new Map(
-    seededBacklogOf(teamId(teamKey)).map((item) => [item.id, item.storyPoints])
+    seededBacklogOf(teamId(teamKey)).map((item) => [item.id, item.storyPoints]),
   );
   return itemKeys.reduce((sum, key) => sum + (points.get(pbiId(teamKey, key)) ?? 0), 0);
 }
@@ -392,7 +392,7 @@ const OPEN_INCREMENTS: readonly Increment[] = OPEN_INCREMENT_SEEDS.map((seed) =>
       seed.teamKey,
       seed.items,
       isoInstant(-seed.composedDaysAgo, 15, 30),
-      'Verified when the item was marked Done.'
+      'Verified when the item was marked Done.',
     ),
     totalStoryPoints: storyPointsOf(seed.teamKey, seed.items),
     status: IncrementStatus.DRAFT,
@@ -560,7 +560,7 @@ export const RETROSPECTIVES: readonly SprintRetrospective[] = RETRO_SEEDS.map((s
       retrospectiveId: retroId,
       category: item.category,
       content: item.content,
-      authorId: seededDevelopersOf(id)[index % 2] ?? undefined,
+      authorId: seededDevelopersOf(id)[index % 2],
       authorName: undefined,
       votes: item.votes,
       order: index,
