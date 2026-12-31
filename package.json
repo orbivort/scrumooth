@@ -57,7 +57,6 @@
     "format:css": "prettier --write \"apps/web/src/**/*.css\"",
     "format:css:check": "prettier --check \"apps/web/src/**/*.css\"",
     "typecheck": "tsc -b tsconfig.build.json",
-    "prepare": "husky",
     "branch:validate": "node scripts/utility/validate-git-branch.js",
     "branch:create": "node scripts/utility/create-git-branch.js",
     "db:generate": "pnpm --filter=@scrumooth/api run db:generate",
@@ -93,8 +92,6 @@
     "loadtest:generate-data": "cd apps/api && pnpm run loadtest:data"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "catalog:",
     "concurrently": "^10.1.0",
     "dotenv-cli": "^11.0.0",
@@ -106,8 +103,6 @@
     "eslint-plugin-react-refresh": "catalog:",
     "eslint-plugin-unicorn": "^81.0.2",
     "globals": "catalog:",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.1",
     "prettier": "catalog:",
     "rimraf": "catalog:",
     "stylelint": "catalog:",
@@ -116,27 +111,6 @@
     "typescript": "catalog:",
     "typescript-eslint": "catalog:",
     "vitest": "catalog:"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "eslint --fix --max-warnings=1000",
-      "prettier --write"
-    ],
-    "*.{js,jsx,json,md}": [
-      "prettier --write"
-    ],
-    "*.css": [
-      "stylelint --fix --allow-empty-input",
-      "prettier --write"
-    ],
-    "apps/web/public/locales/**/*.json": [
-      "node scripts/i18n/sort.mjs",
-      "node scripts/i18n/validate.mjs"
-    ],
-    "apps/api/src/locales/**/*.json": [
-      "node scripts/i18n/sort.mjs",
-      "node scripts/i18n/validate.mjs"
-    ]
   },
   "engines": {
     "node": "^24.19.0",

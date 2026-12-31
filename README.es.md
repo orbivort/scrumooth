@@ -278,7 +278,6 @@ Todo lo necesario para ejecutar el Sprint — los cinco eventos, tres artefactos
 - **Pruebas de carga:** k6 (10 escenarios predefinidos)
 - **Linting:** ESLint + Stylelint
 - **Formato:** Prettier
-- **Git Hooks:** Husky + lint-staged
 
 <a id="project-structure"></a>
 

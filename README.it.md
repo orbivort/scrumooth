@@ -278,7 +278,6 @@ Tutto ciò che serve per condurre lo Sprint — i cinque eventi, tre artefatti e
 - **Test di carico:** k6 (10 scenari predefiniti)
 - **Linting:** ESLint + Stylelint
 - **Formattazione:** Prettier
-- **Git Hook:** Husky + lint-staged
 
 <a id="project-structure"></a>
 

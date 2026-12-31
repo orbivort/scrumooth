@@ -150,8 +150,6 @@ This document contains the license information for third-party packages used in 
 
 | Dependency Name                           | Version | License Type  | Copyright Holder       | Source/Repository URL                                                 |
 | ----------------------------------------- | ------- | ------------- | ---------------------- | --------------------------------------------------------------------- |
-| @commitlint/cli                           | 21.3.0  | MIT           | conventional-changelog | https://github.com/conventional-changelog/commitlint                  |
-| @commitlint/config-conventional           | 21.3.0  | MIT           | conventional-changelog | https://github.com/conventional-changelog/commitlint                  |
 | @eslint/js                                | 10.0.1  | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                                      |
 | concurrently                              | 10.1.0  | MIT           | Kimmo Brunfeldt        | https://github.com/open-cli-tools/concurrently                        |
 | dotenv-cli                                | 11.1.0  | MIT           | Scott Donaldson        | https://github.com/entropitor/dotenv-cli                              |
@@ -163,8 +161,6 @@ This document contains the license information for third-party packages used in 
 | eslint-plugin-react-refresh               | 0.5.8   | MIT           | Arnaud Barré           | https://github.com/ArnaudBarre/eslint-plugin-react-refresh            |
 | eslint-plugin-unicorn                     | 79.0.0  | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/eslint-plugin-unicorn                 |
 | globals                                   | 17.15.0 | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/globals                               |
-| husky                                     | 9.1.7   | MIT           | Typicode               | https://github.com/typicode/husky                                     |
-| lint-staged                               | 17.7.0  | MIT           | Andrey Okonetchnikov   | https://github.com/lint-staged/lint-staged                            |
 | prettier                                  | 3.10.3  | MIT           | Prettier               | https://github.com/prettier/prettier                                  |
 | rimraf                                    | 6.1.5   | BlueOak-1.0.0 | Isaac Z. Schlueter     | https://github.com/isaacs/rimraf                                      |
 | stylelint                                 | 18.2.0  | MIT           | stylelint              | https://github.com/stylelint/stylelint                                |

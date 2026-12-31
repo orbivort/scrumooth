@@ -178,7 +178,7 @@ committed `.env.demo`.
 
 ### Commit Messages
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/) and enforces them with `commitlint`:
+This project uses [Conventional Commits](https://www.conventionalcommits.org/). Commit subjects are also parsed when generating release changelog entries, so keep them in conventional form:
 
 ```
 <type>(<scope>): <subject>

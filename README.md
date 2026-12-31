@@ -278,7 +278,6 @@ Everything needed to run the Sprint — the Guide's five events, three artifacts
 - **Load Testing:** k6 (10 pre-built scenarios)
 - **Linting:** ESLint + Stylelint
 - **Formatting:** Prettier
-- **Git Hooks:** Husky + lint-staged
 
 <a id="project-structure"></a>
 

@@ -278,7 +278,6 @@ Alles, was zum Durchführen des Sprints nötig ist — die fünf Ereignisse, dre
 - **Lasttests:** k6 (10 vorgefertigte Szenarien)
 - **Linting:** ESLint + Stylelint
 - **Formatierung:** Prettier
-- **Git Hooks:** Husky + lint-staged
 
 <a id="project-structure"></a>
 
