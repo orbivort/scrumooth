@@ -346,7 +346,7 @@ cp apps/api/.env.production.example apps/api/.env.production
 docker compose up -d
 ```
 
-This starts the Caddy reverse proxy, backend, frontend, and PostgreSQL. Once running, open <http://localhost> (HTTPS is enabled by default on port 443). For a full manual setup (without Docker), see [Installation](#installation).
+This starts the Caddy reverse proxy, backend, frontend, and PostgreSQL. Once running, open <http://localhost>. For a public deployment, set `DOMAIN` in `.env` to your hostname (for example `DOMAIN=scrumooth.example.com`); Caddy provisions and renews HTTPS certificates automatically. For a full manual setup (without Docker), see [Installation](#installation).
 
 > **Note:** The production compose stack requires a root `.env` (from `.env.example`, containing the database credentials interpolated into Compose) and `apps/api/.env.production`. For Docker development with hot reload, first copy `.env.example` to `.env`, `apps/api/.env.example` to `apps/api/.env`, and `apps/web/.env.example` to `apps/web/.env`, then run `docker compose -f docker-compose.dev.yml up`.
 
@@ -356,8 +356,8 @@ This starts the Caddy reverse proxy, backend, frontend, and PostgreSQL. Once run
 
 - **Node.js** v24.19.0 or higher
 - **pnpm** v11.21.0 or higher
-- **PostgreSQL** v18 or higher
-- **Docker** & **Docker Compose** (optional, for the Quick Start)
+- **PostgreSQL** v18 or higher (optional if you run the database in Docker)
+- **Docker** & **Docker Compose** (required for the Dockerized database and containerized stack)
 
 <a id="installation"></a>
 
@@ -385,20 +385,26 @@ Copy the example environment files and configure your settings:
 ```bash
 # Backend configuration
 cp apps/api/.env.example apps/api/.env
+# Edit apps/api/.env and replace the placeholder DATABASE_URL password
+# (postgres:your_password) with your local or Dockerized PostgreSQL credentials
 
 # Frontend configuration
 cp apps/web/.env.example apps/web/.env
+
+# Compose interpolation values (required for the Dockerized database / stack)
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (and DB_PORT if 5432 is taken)
 ```
 
-These files are intentionally kept separate: `apps/web/.env*` holds only public `VITE_*` build-time values, while `apps/api/.env*` holds runtime secrets such as `DATABASE_URL` and `JWT_SECRET`. Do not merge them into a single root `.env`; see the [deployment architecture](./docs/architecture/deployment-architecture.md#environment-configuration) for details.
+These files are intentionally kept separate: `apps/web/.env*` holds only public `VITE_*` build-time values, while `apps/api/.env*` holds runtime secrets such as `DATABASE_URL` and `JWT_SECRET`. The root `.env` is used only for Compose interpolation (`DB_*`, `DB_PORT`, `DOMAIN`) and must not replace the app-owned files. See the [deployment architecture](./docs/architecture/deployment-architecture.md#environment-configuration) for details.
 
 Both example files are documented in full by their own comments. A local backend run needs only three values:
 
-| Variable       | Purpose                                                      |
-| -------------- | ------------------------------------------------------------ |
-| `DATABASE_URL` | PostgreSQL connection string                                 |
-| `JWT_SECRET`   | Signing key, at least 64 characters (`openssl rand -hex 64`) |
-| `CORS_ORIGIN`  | The frontend origin, e.g. `http://localhost:5173`            |
+| Variable       | Purpose                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL` | PostgreSQL connection string; must use your local PostgreSQL user, password, host, port, and database name |
+| `JWT_SECRET`   | Signing key, at least 64 characters (`openssl rand -hex 64`)                                               |
+| `CORS_ORIGIN`  | The frontend origin, e.g. `http://localhost:5173`                                                          |
 
 The frontend needs no configuration for local development: `VITE_API_URL` resolves to the dev proxy.
 To develop without a backend at all, set `VITE_USE_MOCK_API=true` and run `pnpm run dev:web` —
@@ -409,22 +415,60 @@ listed in [`apps/api/.env.example`](apps/api/.env.example) and
 
 ### 4. Database Setup
 
-Generate the Prisma client, then create your database schema. For local development you can use either approach:
+#### Option A: Run PostgreSQL in Docker (recommended)
+
+Start the development database container and point the host-run backend at its
+published port. Use the same `DB_USER`, `DB_PASSWORD`, and `DB_NAME` values in the
+root `.env` and in `apps/api/.env`'s `DATABASE_URL`:
+
+```bash
+# Start only the PostgreSQL service from the development Compose stack
+docker compose -f docker-compose.dev.yml up -d postgres
+
+# Verify it is healthy (uses DB_USER/DB_NAME from root .env)
+docker compose -f docker-compose.dev.yml ps postgres
+
+# Example apps/api/.env value for the container started above
+# DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@localhost:${DB_PORT:-5432}/<DB_NAME>
+```
+
+Then generate the Prisma client and create the schema:
 
 ```bash
 # Generate Prisma client (always required)
 pnpm run db:generate
 
-# Option A: Push schema directly (fast iteration, no migration files)
+# Option A1: Push schema directly (fast iteration, no migration files)
 pnpm run db:push
 
-# Option B: Create and apply a migration (recommended for tracked changes)
+# Option A2: Create and apply a migration (recommended for tracked changes)
 pnpm run db:migrate
 ```
+
+#### Option B: Use an existing host PostgreSQL
+
+Set `DATABASE_URL` in `apps/api/.env` to your host PostgreSQL credentials, then run
+`pnpm run db:generate` followed by `pnpm run db:push` or `pnpm run db:migrate`.
+
+#### Option C: Run the whole stack (app + database) in Docker
+
+To keep the API, web app, and PostgreSQL consistently containerized and start them
+together, use the development Compose stack after preparing the env files from Step 3:
+
+```bash
+docker compose -f docker-compose.dev.yml up
+```
+
+This starts PostgreSQL, the API (which runs Prisma migrations on startup), and the Vite
+dev server together. The containers rebuild `packages/shared` on change; open
+<http://localhost:5173>. Stop the stack with `docker compose -f docker-compose.dev.yml down`
+(add `-v` to also remove the development database volume).
 
 For production deployments use `pnpm run db:migrate:prod` to apply existing migrations without prompting.
 
 ### 5. Start Development Server
+
+If you used Option A or B, start the host development servers:
 
 ```bash
 pnpm run dev
@@ -437,6 +481,8 @@ pnpm run dev:api    # Backend only (http://localhost:5001)
 pnpm run dev:web   # Frontend only (http://localhost:5173)
 ```
 
+If you used Option C, the stack is already running; no separate `pnpm run dev` is needed.
+
 <a id="development-commands"></a>
 
 ## 🛠 Common Development Commands
@@ -445,12 +491,13 @@ For developers, the closest analogy is a linter for your Scrum process — with 
 
 The most common commands for everyday development:
 
-| Task                     | Command            |
-| ------------------------ | ------------------ |
-| Start backend + frontend | `pnpm run dev`     |
-| Start backend only       | `pnpm run dev:api` |
-| Start frontend only      | `pnpm run dev:web` |
-| Build all packages       | `pnpm run build`   |
+| Task                              | Command              |
+| --------------------------------- | -------------------- |
+| Start backend + frontend          | `pnpm run dev`       |
+| Watch shared + backend + frontend | `pnpm run dev:watch` |
+| Start backend only                | `pnpm run dev:api`   |
+| Start frontend only               | `pnpm run dev:web`   |
+| Build all packages                | `pnpm run build`     |
 
 <a id="testing"></a>
 

@@ -145,7 +145,7 @@ services:
     volumes:
       - scrumooth_postgres_dev_data:/var/lib/postgresql
     ports:
-      - "5432:5432"
+      - "${DB_PORT:-5432}:5432"
     networks:
       - scrumooth-dev-network
     # Security options
@@ -184,7 +184,3 @@ volumes:
 networks:
   scrumooth-dev-network:
     driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 172.29.0.0/16

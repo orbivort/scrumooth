@@ -3,7 +3,7 @@ set -e
 
 echo "Running Prisma migrations..."
 cd apps/api
-pnpm exec prisma migrate deploy
+./node_modules/.bin/prisma migrate deploy
 cd ../..
 
 echo "Building shared package..."

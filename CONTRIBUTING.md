@@ -72,15 +72,24 @@ pnpm install
 
 # 3. Configure the backend environment
 cp apps/api/.env.example apps/api/.env
+# Edit DATABASE_URL if you use a host PostgreSQL; if you use the Dockerized
+# database below, match the root .env DB_USER/DB_PASSWORD/DB_NAME and DB_PORT.
 
 # 4. Configure the frontend environment
 cp apps/web/.env.example apps/web/.env
 
-# 5. Generate the Prisma client and create the database schema
+# 5. (Recommended) Start PostgreSQL in Docker and point the backend at it
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (and DB_PORT if 5432 is taken)
+docker compose -f docker-compose.dev.yml up -d postgres
+# Set DATABASE_URL in apps/api/.env to:
+# postgresql://<DB_USER>:<DB_PASSWORD>@localhost:<DB_PORT>/<DB_NAME>
+
+# 6. Generate the Prisma client and create the database schema
 pnpm run db:generate
 pnpm run db:migrate
 
-# 6. Start the development servers (backend + frontend)
+# 7. Start the development servers (backend + frontend)
 pnpm run dev
 ```
 
@@ -90,7 +99,8 @@ Keep the two env files separate: `apps/web/.env*` contains public build-time `VI
 
 #### Docker Development
 
-For a containerized development environment, prepare the gitignored env files first:
+For a fully containerized development environment where PostgreSQL, the API, and the
+Vite dev server start together, prepare the gitignored env files first:
 
 ```bash
 cp .env.example .env
@@ -99,7 +109,15 @@ cp apps/web/.env.example apps/web/.env
 docker compose -f docker-compose.dev.yml up
 ```
 
-The dev containers rebuild `packages/shared` on change alongside the API and Vite dev servers. The root `.env` supplies Compose interpolation values (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DOMAIN`); the app-owned env files remain separate.
+This starts PostgreSQL, runs Prisma migrations in the API entrypoint, and serves the
+frontend on <http://localhost:5173>. The dev containers rebuild `packages/shared` on
+change alongside the API and Vite dev servers. The root `.env` supplies Compose
+interpolation values (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_PORT`, `DOMAIN`); the
+app-owned env files remain separate.
+
+To start only the database in Docker while running the backend/frontend on the host,
+use `docker compose -f docker-compose.dev.yml up -d postgres` and set `DATABASE_URL` in
+`apps/api/.env` to `postgresql://<DB_USER>:<DB_PASSWORD>@localhost:<DB_PORT>/<DB_NAME>`.
 
 ---
 

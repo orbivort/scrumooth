@@ -23,7 +23,7 @@
 ARG NODE_VERSION=24.19.0
 ARG DEBIAN_VARIANT=trixie
 ARG PNPM_VERSION=11.21.0
-ARG NGINX_VERSION=1.30
+ARG NGINX_VERSION=1.31
 
 # =============================================================================
 # Stage 1: Builder
@@ -149,10 +149,12 @@ RUN cd apps/web && pnpm exec vite build
 # =============================================================================
 FROM nginx:${NGINX_VERSION}-alpine AS production
 
-# Build arguments for labels
+# Build arguments for labels and nginx base path
 ARG VERSION
 ARG BUILD_DATE
 ARG VCS_REF
+# Must match the Vite base path baked into the bundle in the builder stage
+ARG VITE_BASE_PATH=/scrumooth/
 
 # OCI Image Labels (Open Container Initiative)
 LABEL org.opencontainers.image.title="Scrumooth Frontend" \
@@ -175,12 +177,21 @@ COPY --from=builder --chown=nginx:nginx /app/apps/web/dist .
 # Copy app version extracted from package.json
 COPY --from=builder /tmp/app_version /tmp/app_version
 
-# Copy nginx configuration
+# Copy nginx configuration and render the Vite base path into it
 COPY apps/web/nginx.conf /etc/nginx/nginx.conf
 
-# Create required directories and set permissions in a single layer
-# This ensures nginx can write logs and cache
-RUN mkdir -p /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp /var/cache/nginx/scgi_temp && \
+# Create required directories, render nginx base path, and set permissions.
+# This ensures nginx can write logs and cache.
+RUN set -eu; \
+    base="${VITE_BASE_PATH}"; \
+    case "$base" in /*) ;; *) base="/${base}" ;; esac; \
+    case "$base" in */) ;; *) base="${base}/" ;; esac; \
+    case "$base" in *[!A-Za-z0-9._~/-]*) echo "Invalid VITE_BASE_PATH: $base" >&2; exit 1 ;; esac; \
+    sed -i "s|__VITE_BASE_PATH__|${base}|g" /etc/nginx/nginx.conf; \
+    if [ "$base" = "/" ]; then \
+      sed -i '/# BEGIN_ROOT_REDIRECT/,/# END_ROOT_REDIRECT/d; /# BEGIN_GENERIC_FALLBACK/,/# END_GENERIC_FALLBACK/d' /etc/nginx/nginx.conf; \
+    fi; \
+    mkdir -p /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp /var/cache/nginx/scgi_temp && \
     chown -R nginx:nginx /usr/share/nginx/html && \
     chown -R nginx:nginx /var/cache/nginx && \
     chown -R nginx:nginx /var/log/nginx && \

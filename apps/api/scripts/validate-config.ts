@@ -153,9 +153,16 @@ class ConfigValidator {
         // Check for localhost in production
         if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
           if (this.env.NODE_ENV === 'production') {
-            this.addError(
-              `CORS_ORIGIN contains localhost in production: ${origin}. This is a security risk.`
-            );
+            if (this.env.ALLOW_LOCALHOST_ORIGINS === 'true') {
+              this.addWarning(
+                `CORS_ORIGIN contains localhost in production: ${origin} ` +
+                  '(allowed by ALLOW_LOCALHOST_ORIGINS=true). Use a production domain for public deployments.'
+              );
+            } else {
+              this.addError(
+                `CORS_ORIGIN contains localhost in production: ${origin}. This is a security risk.`
+              );
+            }
           }
         }
       } catch (error) {

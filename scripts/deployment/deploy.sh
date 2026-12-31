@@ -218,7 +218,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     volumes:
-      - scrumooth_postgres_data:/var/lib/postgresql/data
+      - scrumooth_postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
       interval: 10s
@@ -333,18 +333,16 @@ if [ ! -f "Caddyfile" ]; then
 
   cat > Caddyfile << EOF
 {\$DOMAIN:localhost} {
-    tls internal
-
     log {
         output stdout
         format console
     }
 
+    encode gzip
+
     handle /api/* {
         reverse_proxy backend:5010 {
             header_up X-Real-IP {remote_host}
-            header_up X-Forwarded-For {remote_host}
-            header_up X-Forwarded-Proto {scheme}
             header_up Host {host}
         }
     }
@@ -363,13 +361,9 @@ if [ ! -f "Caddyfile" ]; then
         X-Content-Type-Options "nosniff"
         X-XSS-Protection "1; mode=block"
         Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+        Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-ancestors 'self';"
         -Server
-    }
-}
-
-:80 {
-    handle /health {
-        reverse_proxy backend:5010
     }
 }
 EOF

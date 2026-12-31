@@ -395,10 +395,17 @@ export const validateConfig = (): void => {
       }
     }
 
+    const allowLocalhostOrigins = process.env.ALLOW_LOCALHOST_ORIGINS === 'true';
     for (const origin of config.cors.origin) {
       if (origin.includes('localhost') || origin.includes('127.0.0.1')) {
-        throw new Error(
-          `CORS_ORIGIN contains localhost/127.0.0.1 (${origin}). Use production domains in production.`
+        if (!allowLocalhostOrigins) {
+          throw new Error(
+            `CORS_ORIGIN contains localhost/127.0.0.1 (${origin}). Use production domains in production.`
+          );
+        }
+        logDeferred(
+          'warn',
+          `ALLOW_LOCALHOST_ORIGINS is enabled; allowing localhost CORS origin in production: ${origin}`
         );
       }
     }

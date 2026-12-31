@@ -14,6 +14,9 @@ services:
   caddy:
     image: caddy:2-alpine
     container_name: scrumooth-caddy
+    environment:
+      # Public hostname (automatic HTTPS) or http://localhost for local HTTP.
+      DOMAIN: "${DOMAIN:-http://localhost}"
     ports:
       - "80:80"
       - "443:443"
@@ -36,7 +39,9 @@ services:
     tmpfs:
       - /tmp
     healthcheck:
-      test: ["CMD", "caddy", "validate", "--config", "/etc/caddy/Caddyfile"]
+      # Probe through Caddy with the configured Host header. HTTP sites return
+      # the backend /health response; HTTPS sites return the redirect (2xx/3xx).
+      test: ["CMD-SHELL", "H=\"$${DOMAIN:-http://localhost}\"; H=\"$${H#*://}\"; H=\"$${H%%/*}\"; curl -fsS -o /dev/null -H \"Host: $$H\" http://127.0.0.1/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -355,7 +360,3 @@ volumes:
 networks:
   scrumooth-network:
     driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 172.28.0.0/16
