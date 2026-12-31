@@ -19,7 +19,7 @@
 # DEBIAN_VARIANT pins the OS base to trixie (Debian 13), matching the production
 # Dockerfile so dev and prod runtimes are consistent. The floating "-slim" tag
 # resolves to the aging bookworm (Debian 12) package set, which accumulates CVEs.
-ARG NODE_VERSION=24.19.0
+ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
 ARG PNPM_VERSION=11.21.0
 
@@ -171,7 +171,7 @@ COPY apps/web ./apps/web
 # removed the caches, and direct tsc does not re-populate them.
 RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
     export COREPACK_NPM_REGISTRY="$(cat /tmp/npm_registry)"; \
-    /app/node_modules/.bin/tsc -b packages/shared --force && \
+    /app/node_modules/.bin/tsc -b packages/shared/tsconfig.build.json --force && \
     pnpm store prune && \
     rm -rf /root/.cache /root/.npm /root/.local/share/pnpm/store /tmp/*.log'
 

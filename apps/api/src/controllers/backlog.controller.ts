@@ -1,9 +1,9 @@
 // Product Backlog Controller
 import { type Request, type Response } from 'express';
-import { productBacklogService } from '../services/backlog.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
-import type { ItemStatus } from '../generated/prisma/client';
+import { productBacklogService } from '../services/backlog.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
+import type { ItemStatus } from '../generated/prisma/client.js';
 
 /**
  * Get product backlog for a team

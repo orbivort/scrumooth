@@ -53,9 +53,9 @@ vi.mock('../../../utils/uuid', () => ({
 }));
 
 // Now import the service and other dependencies
-import { sprintConfigurationService } from '../../../services/sprintConfiguration.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError, BadRequestError } from '../../../utils/errors';
+import { sprintConfigurationService } from '../../../services/sprintConfiguration.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 describe('SprintConfigurationService', () => {

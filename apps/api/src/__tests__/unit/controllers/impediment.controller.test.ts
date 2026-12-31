@@ -6,10 +6,10 @@ import {
   updateImpediment,
   deleteImpediment,
   getImpedimentStats,
-} from '../../../controllers/impediment.controller';
-import { impedimentService } from '../../../services/impediment.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/impediment.controller.js';
+import { impedimentService } from '../../../services/impediment.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/impediment.service', () => ({
   impedimentService: {

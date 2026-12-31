@@ -1,16 +1,16 @@
 // Team Routes
 import { Router, type Router as RouterType } from 'express';
-import * as teamController from '../controllers/team.controller';
-import * as dodController from '../controllers/dod.controller';
-import * as dorController from '../controllers/dor.controller';
-import * as healthCheckController from '../controllers/teamHealthCheck.controller';
-import * as teamGroupController from '../controllers/teamGroup.controller';
-import { authenticate, requireRoles } from '../middleware/auth.middleware';
-import { createRequireTeamContext } from '../middleware/teamContext.middleware';
-import { validateBody, validateParams } from '../middleware/validation.middleware';
+import * as teamController from '../controllers/team.controller.js';
+import * as dodController from '../controllers/dod.controller.js';
+import * as dorController from '../controllers/dor.controller.js';
+import * as healthCheckController from '../controllers/teamHealthCheck.controller.js';
+import * as teamGroupController from '../controllers/teamGroup.controller.js';
+import { authenticate, requireRoles } from '../middleware/auth.middleware.js';
+import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
+import { validateBody, validateParams } from '../middleware/validation.middleware.js';
 import { GATE_CODES, UserRole } from '@scrumooth/shared';
-import { definitionItemsSchema } from '../validations/definitionItem.validation';
-import { joinTeamGroupSchema } from '../validations/teamGroup.validation';
+import { definitionItemsSchema } from '../validations/definitionItem.validation.js';
+import { joinTeamGroupSchema } from '../validations/teamGroup.validation.js';
 import { z } from 'zod';
 
 const router: RouterType = Router();

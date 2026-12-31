@@ -1,9 +1,9 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app';
-import prisma from '../../utils/prisma';
-import { generateUUIDv7 } from '../../utils/uuid';
-import { NotificationType } from '../../generated/prisma/client';
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
+import { generateUUIDv7 } from '../../utils/uuid.js';
+import { NotificationType } from '../../generated/prisma/client.js';
 import {
   uniqueTestId,
   HTTP_STATUS,

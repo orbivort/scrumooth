@@ -353,7 +353,7 @@ Esto inicia el proxy inverso Caddy, el backend, el frontend y PostgreSQL. Una ve
 
 ## 📋 Requisitos previos
 
-- **Node.js** v24.19.0 o superior
+- **Node.js** v24.24.0 o superior
 - **pnpm** v11.21.0 o superior
 - **PostgreSQL** v18 o superior
 - **Docker** y **Docker Compose** (opcional, para el inicio rápido)

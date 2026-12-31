@@ -22,8 +22,8 @@ vi.mock('../../../utils/logger', () => ({
 }));
 
 // Now import the service and other dependencies
-import { consentService } from '../../../services/consent.service';
-import prisma from '../../../utils/prisma';
+import { consentService } from '../../../services/consent.service.js';
+import prisma from '../../../utils/prisma.js';
 
 describe('ConsentService', () => {
   beforeEach(() => {

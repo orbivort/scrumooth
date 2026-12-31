@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { withSerializableTransaction } from '../../../utils/serializableTransaction';
-import prisma from '../../../utils/prisma';
-import { Prisma } from '../../../generated/prisma/client';
+import { withSerializableTransaction } from '../../../utils/serializableTransaction.js';
+import prisma from '../../../utils/prisma.js';
+import { Prisma } from '../../../generated/prisma/client.js';
 
 vi.mock('../../../utils/prisma', () => ({
   default: {

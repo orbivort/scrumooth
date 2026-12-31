@@ -5,9 +5,9 @@ import {
   pauseTimebox,
   resetTimebox,
   concludeTimebox,
-} from '../../../controllers/timebox.controller';
-import { timeboxService } from '../../../services/timebox.service';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/timebox.controller.js';
+import { timeboxService } from '../../../services/timebox.service.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/timebox.service', () => ({
   timeboxService: {

@@ -3,8 +3,8 @@ import {
   sprintService,
   sprintBacklogManagerService,
   incrementSprintService,
-} from '../../../services/sprint.service';
-import { NotFoundError, BadRequestError, ForbiddenError } from '../../../utils/errors';
+} from '../../../services/sprint.service.js';
+import { NotFoundError, BadRequestError, ForbiddenError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 // Mock prisma
@@ -229,9 +229,9 @@ vi.mock('../../../utils/dbTransaction', () => ({
   },
 }));
 
-import prisma from '../../../utils/prisma';
-import { workflowService } from '../../../services/workflow.service';
-import { withTransaction } from '../../../utils/dbTransaction';
+import prisma from '../../../utils/prisma.js';
+import { workflowService } from '../../../services/workflow.service.js';
+import { withTransaction } from '../../../utils/dbTransaction.js';
 
 /**
  * Sprint Planning and Sprint start gate on refinement: both read the workflow status of every

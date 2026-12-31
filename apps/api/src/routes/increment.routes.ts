@@ -1,9 +1,9 @@
 import { Router, type Router as RouterType } from 'express';
-import * as incrementController from '../controllers/increment.controller';
-import * as incrementIntegrationController from '../controllers/incrementIntegration.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { createRequireTeamContext } from '../middleware/teamContext.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+import * as incrementController from '../controllers/increment.controller.js';
+import * as incrementIntegrationController from '../controllers/incrementIntegration.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import { z } from 'zod';
 

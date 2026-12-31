@@ -38,7 +38,7 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -78,7 +78,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
 
       startDeletionGracePeriodJob();
 
@@ -127,9 +127,9 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
-      const prisma = await import('../../../utils/prisma');
+      const prisma = await import('../../../utils/prisma.js');
 
       startDeletionGracePeriodJob();
       const calls = (cron.default.schedule as any).mock.calls;
@@ -171,9 +171,9 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
-      const prisma = await import('../../../utils/prisma');
+      const prisma = await import('../../../utils/prisma.js');
 
       startDeletionGracePeriodJob();
       const calls = (cron.default.schedule as any).mock.calls;
@@ -216,7 +216,7 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -269,7 +269,7 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -316,7 +316,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -366,9 +366,9 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
-      const prisma = await import('../../../utils/prisma');
+      const prisma = await import('../../../utils/prisma.js');
 
       startDeletionGracePeriodJob();
       const calls = (cron.default.schedule as any).mock.calls;
@@ -411,7 +411,7 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -474,7 +474,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -529,7 +529,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -589,7 +589,7 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -649,7 +649,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -702,7 +702,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -749,7 +749,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -793,7 +793,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -837,7 +837,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -895,7 +895,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -960,7 +960,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1017,7 +1017,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1077,7 +1077,7 @@ describe('deletionGracePeriodJob', () => {
         },
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1136,7 +1136,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();
@@ -1195,7 +1195,7 @@ describe('deletionGracePeriodJob', () => {
         default: mockLogger,
       }));
 
-      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../../jobs/deletionGracePeriodJob.js');
       const cron = await import('node-cron');
 
       startDeletionGracePeriodJob();

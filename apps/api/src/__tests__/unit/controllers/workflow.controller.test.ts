@@ -10,10 +10,10 @@ import {
   createWorkflow,
   addWorkflowState,
   addWorkflowTransition,
-} from '../../../controllers/workflow.controller';
-import { workflowService } from '../../../services/workflow.service';
-import { NotFoundError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse } from '../../setup/testSetup';
+} from '../../../controllers/workflow.controller.js';
+import { workflowService } from '../../../services/workflow.service.js';
+import { NotFoundError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/workflow.service', () => ({
   workflowService: {

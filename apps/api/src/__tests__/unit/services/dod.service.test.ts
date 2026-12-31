@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { definitionOfDoneService } from '../../../services/dod.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError, BadRequestError, InternalServerError } from '../../../utils/errors';
+import { definitionOfDoneService } from '../../../services/dod.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError, BadRequestError, InternalServerError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 vi.mock('../../../utils/prisma', () => ({

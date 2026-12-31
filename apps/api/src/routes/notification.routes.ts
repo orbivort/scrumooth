@@ -1,8 +1,8 @@
 import { Router, type Router as RouterType } from 'express';
-import { NotificationController } from '../controllers/notification.controller';
-import { MessageController } from '../controllers/message.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { notificationRateLimit } from '../middleware/rateLimit.middleware';
+import { NotificationController } from '../controllers/notification.controller.js';
+import { MessageController } from '../controllers/message.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { notificationRateLimit } from '../middleware/rateLimit.middleware.js';
 
 const router: RouterType = Router();
 const controller = new NotificationController();

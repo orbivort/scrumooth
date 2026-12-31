@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { authService } from '../../../services/auth.service';
+import { authService } from '../../../services/auth.service.js';
 import {
   UnauthorizedError,
   ConflictError,
@@ -8,9 +8,9 @@ import {
   BadRequestError,
   AccountDeletionBlockedError,
   InvalidConfirmationError,
-} from '../../../utils/errors';
-import prisma from '../../../utils/prisma';
-import config from '../../../config';
+} from '../../../utils/errors.js';
+import prisma from '../../../utils/prisma.js';
+import config from '../../../config/index.js';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 
@@ -170,7 +170,7 @@ vi.mock('../../../utils/uuid', () => ({
 // Mock config so the registration domain restriction can be toggled per test.
 // Default: restriction disabled (open registration), preserving existing tests.
 const { mockAllowedEmailDomains } = vi.hoisted(() => ({ mockAllowedEmailDomains: [] as string[] }));
-import type * as ConfigModule from '../../../config';
+import type * as ConfigModule from '../../../config/index.js';
 
 vi.mock('../../../config', async (importOriginal) => {
   const actual = await importOriginal<typeof ConfigModule>();

@@ -1,8 +1,8 @@
 // SM Facilitation Dashboard Service
 // Aggregates Scrum event compliance, impediment health, DoD adherence trends,
 // Sprint Goal achievement, and retrospective action item completion for the SM role.
-import prisma from '../utils/prisma';
-import { teamHealthCheckService } from './teamHealthCheck.service';
+import prisma from '../utils/prisma.js';
+import { teamHealthCheckService } from './teamHealthCheck.service.js';
 import {
   IMPEDIMENT_PRIORITIES,
   evaluateAdaptationReflection,
@@ -20,8 +20,8 @@ import {
   dailyScrumScheduleService,
   resolveCadenceWindow,
   toLocalIsoDate,
-} from './dailyScrumSchedule.service';
-import { resolveSprintCompletions, summariseItemCompletion } from './sprintCompletion';
+} from './dailyScrumSchedule.service.js';
+import { resolveSprintCompletions, summariseItemCompletion } from './sprintCompletion.js';
 
 /**
  * Sort key for an impediment's declared impact. The enum's declaration order is meaningful

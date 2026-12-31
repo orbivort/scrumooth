@@ -1,6 +1,6 @@
 // Audit Logger for tracking security-relevant events
-import { auditLogger } from './logger';
-import { getRequestContext } from './requestContext';
+import { auditLogger } from './logger.js';
+import { getRequestContext } from './requestContext.js';
 
 /**
  * Audit log entry interface

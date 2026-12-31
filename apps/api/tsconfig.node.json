@@ -1,0 +1,14 @@
+{
+  "extends": "@scrumooth/config-typescript/node.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "prisma.config.ts",
+    "vitest.config.ts",
+    "vitest-setup.ts",
+    "scripts/validate-config.ts",
+    "src/utils/uuid.ts"
+  ]
+}

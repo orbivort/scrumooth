@@ -1,16 +1,16 @@
 // Data Export Controller for GDPR Article 20 Compliance
 
 import { type Request, type Response } from 'express';
-import { dataExportService } from '../services/dataExport.service';
+import { dataExportService } from '../services/dataExport.service.js';
 import {
   asyncHandler,
   createSuccessResponse,
   BadRequestError,
   UnauthorizedError,
-} from '../utils/errors';
-import { logger } from '../utils/logger';
-import { getParamValue } from '../utils/validation';
-import type { InitiateExportInput } from '../validations/dataExport.validation';
+} from '../utils/errors.js';
+import { logger } from '../utils/logger.js';
+import { getParamValue } from '../utils/validation.js';
+import type { InitiateExportInput } from '../validations/dataExport.validation.js';
 
 /**
  * Initiate a new data export for the authenticated user

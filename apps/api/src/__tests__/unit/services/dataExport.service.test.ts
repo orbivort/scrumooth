@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest';
-import { dataExportService } from '../../../services/dataExport.service';
-import { NotFoundError, ForbiddenError, ConflictError } from '../../../utils/errors';
+import { dataExportService } from '../../../services/dataExport.service.js';
+import { NotFoundError, ForbiddenError, ConflictError } from '../../../utils/errors.js';
 
 // Mock logger - must be before importing the service
 vi.mock('../../../utils/logger', () => ({
@@ -32,8 +32,8 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('mock-uuid-7'),
 }));
 
-import prisma from '../../../utils/prisma';
-import { logger } from '../../../utils/logger';
+import prisma from '../../../utils/prisma.js';
+import { logger } from '../../../utils/logger.js';
 
 describe('DataExportService', () => {
   beforeEach(() => {

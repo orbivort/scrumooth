@@ -1,8 +1,8 @@
 import { Router, type Router as RouterType } from 'express';
-import * as reportsController from '../controllers/reports.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { createRequireTeamContext } from '../middleware/teamContext.middleware';
-import { REPORTS_TEAM_REFUSAL } from '../services/reportsAccess';
+import * as reportsController from '../controllers/reports.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
+import { REPORTS_TEAM_REFUSAL } from '../services/reportsAccess.js';
 
 const router: RouterType = Router();
 

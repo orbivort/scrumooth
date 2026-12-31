@@ -17,7 +17,7 @@
  * the backlog (the Product Backlog itself, and the pool of items eligible for a Sprint). A
  * single definition is what keeps "the order" the same everywhere it is shown.
  */
-import type { Prisma } from '../generated/prisma/client';
+import type { Prisma } from '../generated/prisma/client.js';
 
 export const PRODUCT_BACKLOG_ORDER: Prisma.ProductBacklogItemOrderByWithRelationInput[] = [
   { rank: 'asc' },

@@ -25,9 +25,9 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
-import { productGoalSnapshotService } from '../../../services/productGoalSnapshot.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError, BadRequestError } from '../../../utils/errors';
+import { productGoalSnapshotService } from '../../../services/productGoalSnapshot.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
 
 describe('ProductGoalSnapshotService', () => {
   beforeEach(() => {

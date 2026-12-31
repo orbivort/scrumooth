@@ -8,7 +8,7 @@ import {
   EXPORT_CONSTANTS,
   EXPORT_SCHEMA_VERSION,
   DATA_CONTROLLER_INFO,
-} from '../../../validations/dataExport.validation';
+} from '../../../validations/dataExport.validation.js';
 
 describe('Data Export Validation', () => {
   describe('initiateExportSchema', () => {

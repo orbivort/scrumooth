@@ -1,15 +1,15 @@
 // Consent Routes for GDPR Article 7 Compliance
 
 import { Router, type Router as RouterType } from 'express';
-import * as consentController from '../controllers/consent.controller';
-import { optionalAuth, authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateQuery, validateParams } from '../middleware/validation.middleware';
-import { apiRateLimit } from '../middleware/rateLimit.middleware';
+import * as consentController from '../controllers/consent.controller.js';
+import { optionalAuth, authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateQuery, validateParams } from '../middleware/validation.middleware.js';
+import { apiRateLimit } from '../middleware/rateLimit.middleware.js';
 import {
   recordConsentSchema,
   getConsentHistorySchema,
   getConsentByIdSchema,
-} from '../validations/consent.validation';
+} from '../validations/consent.validation.js';
 
 const router: RouterType = Router();
 

@@ -1,12 +1,12 @@
 // Product Backlog Routes
 import { Router, type Router as RouterType } from 'express';
-import * as backlogController from '../controllers/backlog.controller';
-import * as dodController from '../controllers/dod.controller';
-import * as dorController from '../controllers/dor.controller';
-import * as sprintController from '../controllers/sprint.controller';
-import { MAX_REORDER_ITEMS } from '../services/backlog.service';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+import * as backlogController from '../controllers/backlog.controller.js';
+import * as dodController from '../controllers/dod.controller.js';
+import * as dorController from '../controllers/dor.controller.js';
+import * as sprintController from '../controllers/sprint.controller.js';
+import { MAX_REORDER_ITEMS } from '../services/backlog.service.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { z } from 'zod';
 
 const router: RouterType = Router();

@@ -4,9 +4,9 @@ import {
   dailyScrumScheduleService,
   type DailyScrumScheduleData,
   type NonWorkingDayRange,
-} from '../services/dailyScrumSchedule.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+} from '../services/dailyScrumSchedule.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /**
  * The team comes from the context middleware, never from the request body: a schedule is a

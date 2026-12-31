@@ -4,7 +4,7 @@ import {
   recordConsentSchema,
   getConsentHistorySchema,
   getConsentByIdSchema,
-} from '../../../validations/consent.validation';
+} from '../../../validations/consent.validation.js';
 
 describe('Consent Validation', () => {
   describe('recordConsentSchema', () => {

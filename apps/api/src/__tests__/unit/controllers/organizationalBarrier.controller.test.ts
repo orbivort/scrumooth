@@ -11,9 +11,9 @@ import {
   updateStakeholderAction,
   deleteStakeholderAction,
   getEscalatableImpediments,
-} from '../../../controllers/organizationalBarrier.controller';
-import { organizationalBarrierService } from '../../../services/organizationalBarrier.service';
-import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup';
+} from '../../../controllers/organizationalBarrier.controller.js';
+import { organizationalBarrierService } from '../../../services/organizationalBarrier.service.js';
+import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/organizationalBarrier.service', () => ({
   organizationalBarrierService: {

@@ -1,14 +1,14 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import prisma from '../../../utils/prisma';
-import { authService } from '../../../services/auth.service';
-import config from '../../../config';
+import prisma from '../../../utils/prisma.js';
+import { authService } from '../../../services/auth.service.js';
+import config from '../../../config/index.js';
 import crypto from 'node:crypto';
 import {
   SessionIdleTimeoutError,
   SessionRevokedError,
   SessionExpiredError,
   UnauthorizedError,
-} from '../../../utils/errors';
+} from '../../../utils/errors.js';
 
 vi.mock('../../../utils/prisma', () => ({
   default: {

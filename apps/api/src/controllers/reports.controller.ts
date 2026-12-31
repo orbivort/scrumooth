@@ -1,6 +1,6 @@
 import { type Request, type Response } from 'express';
-import { reportsService } from '../services/reports.service';
-import { asyncHandler, createSuccessResponse } from '../utils/errors';
+import { reportsService } from '../services/reports.service.js';
+import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
 
 /**
  * The team this request was authorized for.

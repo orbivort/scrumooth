@@ -8,11 +8,11 @@ import {
   getSprintSmNotesRevisions,
   getSprintReviewSmNotesRevisions,
   getRetrospectiveSmNotesRevisions,
-} from '../../../controllers/smDashboard.controller';
-import { smDashboardService } from '../../../services/smDashboard.service';
-import { smNotesService } from '../../../services/smNotes.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup';
+} from '../../../controllers/smDashboard.controller.js';
+import { smDashboardService } from '../../../services/smDashboard.service.js';
+import { smNotesService } from '../../../services/smNotes.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup.js';
 
 // Mock the module-level service singletons so the controller logic can be tested in isolation.
 vi.mock('../../../services/smDashboard.service', () => ({

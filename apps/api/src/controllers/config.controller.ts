@@ -1,5 +1,5 @@
 import { type Request, type Response } from 'express';
-import config from '../config';
+import config from '../config/index.js';
 
 export class ConfigController {
   async getNotificationConfig(_req: Request, res: Response) {

@@ -65,7 +65,7 @@ class PageErrorBoundaryClass extends Component<Props, State> {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+  override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     this.setState({ errorInfo });
 
     logger.error(`Page error in ${this.props.pageName}`, undefined, {
@@ -93,7 +93,7 @@ class PageErrorBoundaryClass extends Component<Props, State> {
     navigateTo(path);
   };
 
-  render(): ReactNode {
+  override render(): ReactNode {
     const { hasError, error, errorInfo } = this.state;
     const { children, pageName, t } = this.props;
 

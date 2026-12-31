@@ -5,10 +5,10 @@
 // no event record -- so it is recorded here. It is readable and writable only by the team's Scrum
 // Master: a note about a team's struggles with self-management is working material, not a published
 // assessment of the team.
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { type CoachingTopic } from '../generated/prisma/client';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { type CoachingTopic } from '../generated/prisma/client.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import { t as requestT } from '../i18n/requestT.js';
 import {
@@ -16,8 +16,8 @@ import {
   AuditActions,
   AuditResults,
   auditResourceEvent,
-} from '../utils/auditLogger';
-import { assertTeamScrumMaster, type TeamRoleRefusal } from './teamRoleAccess';
+} from '../utils/auditLogger.js';
+import { assertTeamScrumMaster, type TeamRoleRefusal } from './teamRoleAccess.js';
 
 /** The coaching log is the Scrum Master's own record, so it is theirs alone to read and write. */
 const COACHING_SM_REFUSAL: TeamRoleRefusal = {

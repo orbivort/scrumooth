@@ -4,9 +4,9 @@ import {
   getSprintHistory,
   getTeamMetrics,
   getInsights,
-} from '../../../controllers/reports.controller';
-import { reportsService } from '../../../services/reports.service';
-import { createMockRequest, createMockResponse } from '../../setup/testSetup';
+} from '../../../controllers/reports.controller.js';
+import { reportsService } from '../../../services/reports.service.js';
+import { createMockRequest, createMockResponse } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/reports.service', () => ({
   reportsService: {

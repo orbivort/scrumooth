@@ -81,12 +81,12 @@ vi.mock('../../../services/notification.service', () => ({
   },
 }));
 
-import { dailyScrumService } from '../../../services/dailyScrum.service';
-import { notificationService } from '../../../services/notification.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError, ConflictError } from '../../../utils/errors';
+import { dailyScrumService } from '../../../services/dailyScrum.service.js';
+import { notificationService } from '../../../services/notification.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError, ConflictError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { UserRole, NotificationType } from '../../../generated/prisma/client';
+import { UserRole, NotificationType } from '../../../generated/prisma/client.js';
 
 const baseInclude = {
   participants: {

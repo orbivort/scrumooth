@@ -15,7 +15,7 @@ import type {
   StakeholderFeedback,
   BacklogAdjustment,
   StatusChangeHistory,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 
 // Export Job Status
 export type ExportStatus = 'pending' | 'processing' | 'completed' | 'failed' | 'expired';

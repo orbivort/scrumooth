@@ -6,7 +6,7 @@
 // are gates and live in the service, where the answer is known.
 import { z } from 'zod';
 
-import { definitionItemsSchema } from './definitionItem.validation';
+import { definitionItemsSchema } from './definitionItem.validation.js';
 
 export const groupIdSchema = z.object({
   groupId: z.string().uuid('Invalid group ID'),

@@ -128,7 +128,7 @@ async function loadIndex(
     .spyOn(process, 'exit')
     .mockImplementation((() => undefined) as (code?: string | number | null) => never);
 
-  const appModule = await import('../../app');
+  const appModule = await import('../../app.js');
   const mockApp = appModule.default as unknown as { use: AnyMock; listen: AnyMock };
   mockApp.listen.mockImplementation((_port: number, cb?: () => void) => {
     if (mockState.autoInvokeListen && typeof cb === 'function') {
@@ -137,13 +137,13 @@ async function loadIndex(
     return { close: vi.fn((closeCb?: () => void) => closeCb?.()) };
   });
 
-  const prismaModule = await import('../../utils/prisma');
+  const prismaModule = await import('../../utils/prisma.js');
   const prismaTyped = prismaModule as unknown as {
     default: { $connect: AnyMock };
     disconnectPrisma: AnyMock;
   };
 
-  const indexModule = await import('../../index');
+  const indexModule = await import('../../index.js');
   const serverPromise = indexModule.default as Promise<unknown>;
 
   const handlers = new Map<string, Handler>();
@@ -182,7 +182,7 @@ describe('Index (Server Entry Point)', () => {
       await loadIndex();
 
       // Assert
-      const { startNotificationCleanup } = await import('../../jobs/notificationCleanup');
+      const { startNotificationCleanup } = await import('../../jobs/notificationCleanup.js');
       expect(startNotificationCleanup).toHaveBeenCalledTimes(1);
     });
 
@@ -191,7 +191,7 @@ describe('Index (Server Entry Point)', () => {
       await loadIndex();
 
       // Assert
-      const { startDeletionGracePeriodJob } = await import('../../jobs/deletionGracePeriodJob');
+      const { startDeletionGracePeriodJob } = await import('../../jobs/deletionGracePeriodJob.js');
       expect(startDeletionGracePeriodJob).toHaveBeenCalledTimes(1);
     });
 
@@ -200,7 +200,7 @@ describe('Index (Server Entry Point)', () => {
       await loadIndex();
 
       // Assert
-      const { startImpedimentEscalationJob } = await import('../../jobs/impedimentEscalationJob');
+      const { startImpedimentEscalationJob } = await import('../../jobs/impedimentEscalationJob.js');
       expect(startImpedimentEscalationJob).toHaveBeenCalledTimes(1);
     });
 
@@ -209,7 +209,7 @@ describe('Index (Server Entry Point)', () => {
       await loadIndex();
 
       // Assert
-      const { authService } = await import('../../services/auth.service');
+      const { authService } = await import('../../services/auth.service.js');
       expect(authService.initialize).toHaveBeenCalledTimes(1);
     });
 
@@ -260,7 +260,7 @@ describe('Index (Server Entry Point)', () => {
       await flush();
 
       // Assert
-      const { logger } = await import('../../utils/logger');
+      const { logger } = await import('../../utils/logger.js');
       expect(logger.error).toHaveBeenCalledWith('Failed to connect to database', {
         error: expect.any(Error),
       });
@@ -280,7 +280,7 @@ describe('Index (Server Entry Point)', () => {
       await serverPromise;
 
       // Assert
-      const { logger } = await import('../../utils/logger');
+      const { logger } = await import('../../utils/logger.js');
       expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('already in use'));
       expect(processExit).toHaveBeenCalledWith(1);
     });
@@ -347,7 +347,7 @@ describe('Index (Server Entry Point)', () => {
       await flush();
 
       // Assert
-      const { logger } = await import('../../utils/logger');
+      const { logger } = await import('../../utils/logger.js');
       expect(logger.info).toHaveBeenCalledWith('HTTP server closed');
       expect(disconnectPrisma).toHaveBeenCalled();
       expect(processExit).toHaveBeenCalledWith(0);
@@ -374,7 +374,7 @@ describe('Index (Server Entry Point)', () => {
       await flush();
 
       // Assert
-      const { logger } = await import('../../utils/logger');
+      const { logger } = await import('../../utils/logger.js');
       expect(logger.info).not.toHaveBeenCalledWith('HTTP server closed');
       expect(disconnectPrisma).toHaveBeenCalled();
       expect(processExit).toHaveBeenCalledWith(0);
@@ -409,7 +409,7 @@ describe('Index (Server Entry Point)', () => {
       handlers.get('uncaughtException')?.(new Error('boom'));
 
       // Assert
-      const { logger } = await import('../../utils/logger');
+      const { logger } = await import('../../utils/logger.js');
       expect(logger.error).toHaveBeenCalledWith('Uncaught Exception', { error: expect.any(Error) });
       expect(processExit).toHaveBeenCalledWith(1);
     });
@@ -422,7 +422,7 @@ describe('Index (Server Entry Point)', () => {
       handlers.get('unhandledRejection')?.(new Error('rejected'), Promise.resolve());
 
       // Assert
-      const { logger } = await import('../../utils/logger');
+      const { logger } = await import('../../utils/logger.js');
       expect(logger.error).toHaveBeenCalledWith('Unhandled Rejection', {
         reason: expect.any(Error),
         promise: expect.any(Promise),

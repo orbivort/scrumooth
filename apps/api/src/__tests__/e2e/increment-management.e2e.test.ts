@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app';
+import app from '../../app.js';
 import {
   uniqueTestId,
   HTTP_STATUS,

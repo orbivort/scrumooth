@@ -34,8 +34,8 @@ vi.mock('../../../utils/prisma', () => ({
 
 import type { NextFunction } from 'express';
 
-import { NotificationController } from '../../../controllers/notification.controller';
-import { createMockRequest, createMockResponse } from '../../setup/testSetup';
+import { NotificationController } from '../../../controllers/notification.controller.js';
+import { createMockRequest, createMockResponse } from '../../setup/testSetup.js';
 
 describe('Notification Controller', () => {
   let controller: NotificationController;

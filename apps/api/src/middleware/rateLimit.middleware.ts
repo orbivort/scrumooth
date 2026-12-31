@@ -1,6 +1,6 @@
 import type { Request } from 'express';
 import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
-import config from '../config';
+import config from '../config/index.js';
 
 // Check if we're in test environment
 const isTestEnvironment = config.nodeEnv === 'test';

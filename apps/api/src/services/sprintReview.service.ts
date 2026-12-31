@@ -1,7 +1,7 @@
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { logger } from '../utils/logger';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { logger } from '../utils/logger.js';
 import {
   GATE_CODES,
   mayCompleteSprintEvents,
@@ -9,18 +9,18 @@ import {
   type GateCode,
   type SprintGoalOutcome,
 } from '@scrumooth/shared';
-import { NotificationService } from './notification.service';
-import { productBacklogService } from './backlog.service';
-import { reportsService } from './reports.service';
-import { NotificationType, type FeedbackCategory } from '../generated/prisma/client';
+import { NotificationService } from './notification.service.js';
+import { productBacklogService } from './backlog.service.js';
+import { reportsService } from './reports.service.js';
+import { NotificationType, type FeedbackCategory } from '../generated/prisma/client.js';
 import { t as requestT } from '../i18n/requestT.js';
-import { redactSmNotesForCaller } from './smNotesAccess';
+import { redactSmNotesForCaller } from './smNotesAccess.js';
 import {
   auditResourceEvent,
   AuditActions,
   AuditEventTypes,
   AuditResults,
-} from '../utils/auditLogger';
+} from '../utils/auditLogger.js';
 
 interface ReviewAttendeeInput {
   id?: string;

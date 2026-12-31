@@ -11,24 +11,24 @@
 //  2. Nothing is asserted that the store cannot show. Points are read from the immutable record
 //     written when a Sprint closed (`sprintCompletion`), never from the live item statuses, and a
 //     point whose evidence does not survive is returned as `null` and left out of every average.
-import prisma from '../utils/prisma';
+import prisma from '../utils/prisma.js';
 import { t as requestT } from '../i18n/requestT.js';
 import {
   auditResourceEvent,
   AuditActions,
   AuditEventTypes,
   AuditResults,
-} from '../utils/auditLogger';
-import { smDashboardService } from './smDashboard.service';
-import { assertReportsTeamMember } from './reportsAccess';
+} from '../utils/auditLogger.js';
+import { smDashboardService } from './smDashboard.service.js';
+import { assertReportsTeamMember } from './reportsAccess.js';
 import {
   averageCompletedPoints,
   resolveSprintCompletions,
   summariseItemCompletion,
   type SprintCompletionPoint,
-} from './sprintCompletion';
+} from './sprintCompletion.js';
 import type { CompletionProvenance, SprintItemCompletion } from '@scrumooth/shared';
-import type { Prisma } from '../generated/prisma/client';
+import type { Prisma } from '../generated/prisma/client.js';
 
 /** How many Sprints a report looks back over. */
 const REPORTS_SPRINT_WINDOW = 10;

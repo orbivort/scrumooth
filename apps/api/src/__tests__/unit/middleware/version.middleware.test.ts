@@ -1,9 +1,9 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type { Request, Response } from 'express';
-import { versionMiddleware } from '../../../middleware/version.middleware';
-import { API_VERSIONS } from '../../../config/versions';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+import { versionMiddleware } from '../../../middleware/version.middleware.js';
+import { API_VERSIONS } from '../../../config/versions.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 describe('Version Middleware', () => {
   let mockReq: ReturnType<typeof createMockRequest>;

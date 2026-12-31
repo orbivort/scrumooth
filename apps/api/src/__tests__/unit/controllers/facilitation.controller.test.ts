@@ -10,11 +10,11 @@ import {
   getCrossFunctionality,
   getCrossFunctionalityAssessment,
   createCrossFunctionalityAssessment,
-} from '../../../controllers/facilitation.controller';
-import { coachingEntryService } from '../../../services/coachingEntry.service';
-import { workingAgreementService } from '../../../services/workingAgreement.service';
-import { crossFunctionalityService } from '../../../services/crossFunctionality.service';
-import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup';
+} from '../../../controllers/facilitation.controller.js';
+import { coachingEntryService } from '../../../services/coachingEntry.service.js';
+import { workingAgreementService } from '../../../services/workingAgreement.service.js';
+import { crossFunctionalityService } from '../../../services/crossFunctionality.service.js';
+import { createMockRequest, createMockResponse, createMockNext, wait } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/coachingEntry.service', () => ({
   coachingEntryService: {

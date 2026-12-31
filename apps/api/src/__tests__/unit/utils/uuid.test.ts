@@ -5,7 +5,7 @@ import {
   isValidUUID,
   extractTimestampFromUUIDv7,
   isUUIDv7,
-} from '../../../utils/uuid';
+} from '../../../utils/uuid.js';
 
 describe('UUID Utilities', () => {
   describe('generateUUIDv7', () => {

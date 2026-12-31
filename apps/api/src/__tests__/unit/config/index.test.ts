@@ -51,7 +51,7 @@ describe('config', () => {
       delete process.env.PORT;
       delete process.env.API_PREFIX;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.nodeEnv).toBe('development');
       expect(config.port).toBe(5000);
@@ -63,7 +63,7 @@ describe('config', () => {
       process.env.PORT = '3000';
       process.env.API_PREFIX = '/api/v2';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.nodeEnv).toBe('production');
       expect(config.port).toBe(3000);
@@ -75,7 +75,7 @@ describe('config', () => {
       delete process.env.JWT_EXPIRES_IN;
       delete process.env.JWT_REFRESH_EXPIRES_IN;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.jwt.secret).toBeDefined();
       expect(config.jwt.secret.length).toBeGreaterThanOrEqual(64);
@@ -88,7 +88,7 @@ describe('config', () => {
       process.env.JWT_EXPIRES_IN = '30m';
       process.env.JWT_REFRESH_EXPIRES_IN = '14d';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.jwt.secret).toBe('a'.repeat(64));
       expect(config.jwt.expiresIn).toBe('30m');
@@ -102,7 +102,7 @@ describe('config', () => {
       delete process.env.SESSION_CLEANUP_INTERVAL_MS;
       delete process.env.MAX_CONCURRENT_SESSIONS;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.session.idleTimeoutMs).toBe(1800000);
       expect(config.session.absoluteTimeoutMs).toBe(86400000);
@@ -114,7 +114,7 @@ describe('config', () => {
     it('should have default bcrypt configuration', async () => {
       delete process.env.BCRYPT_SALT_ROUNDS;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.bcrypt.saltRounds).toBe(12);
     });
@@ -122,7 +122,7 @@ describe('config', () => {
     it('should have default token hash configuration', async () => {
       delete process.env.TOKEN_HASH_ALGORITHM;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.tokenHash.algorithm).toBe('sha256');
     });
@@ -131,7 +131,7 @@ describe('config', () => {
       delete process.env.RATE_LIMIT_WINDOW_MS;
       delete process.env.RATE_LIMIT_MAX_REQUESTS;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.rateLimit.windowMs).toBe(900000);
       expect(config.rateLimit.max).toBe(100);
@@ -140,7 +140,7 @@ describe('config', () => {
     it('should have default CORS configuration', async () => {
       delete process.env.CORS_ORIGIN;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.cors.origin).toEqual(['http://localhost:5173']);
     });
@@ -148,7 +148,7 @@ describe('config', () => {
     it('should parse CORS_ORIGIN as comma-separated list', async () => {
       process.env.CORS_ORIGIN = 'http://localhost:3000, http://example.com,https://api.example.com';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.cors.origin).toEqual([
         'http://localhost:3000',
@@ -165,7 +165,7 @@ describe('config', () => {
       delete process.env.LOG_FORMAT;
       delete process.env.NODE_ENV;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.logging.level).toBe('debug');
       expect(config.logging.directory).toBe('logs');
@@ -178,7 +178,7 @@ describe('config', () => {
       process.env.NODE_ENV = 'production';
       delete process.env.LOG_LEVEL;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.logging.level).toBe('info');
     });
@@ -189,7 +189,7 @@ describe('config', () => {
       delete process.env.NOTIFICATION_CLEANUP_CRON;
       delete process.env.NOTIFICATION_MAX_PAGE_SIZE;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.notification.pollingIntervalMs).toBe(5000);
       expect(config.notification.retentionDays).toBe(30);
@@ -200,7 +200,7 @@ describe('config', () => {
     it('should enforce minimum notification polling interval of 1 second', async () => {
       process.env.NOTIFICATION_POLLING_INTERVAL_SECONDS = '0';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.notification.pollingIntervalMs).toBe(1000);
     });
@@ -208,7 +208,7 @@ describe('config', () => {
     it('should enforce minimum notification max page size of 10', async () => {
       process.env.NOTIFICATION_MAX_PAGE_SIZE = '5';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.notification.maxPageSize).toBe(10);
     });
@@ -216,7 +216,7 @@ describe('config', () => {
     it('should enforce maximum notification max page size of 100', async () => {
       process.env.NOTIFICATION_MAX_PAGE_SIZE = '200';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.notification.maxPageSize).toBe(100);
     });
@@ -224,7 +224,7 @@ describe('config', () => {
     it('should have default team configuration', async () => {
       delete process.env.TEAM_MAX_SIZE;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.team.maxSize).toBe(10);
     });
@@ -232,7 +232,7 @@ describe('config', () => {
     it('should use TEAM_MAX_SIZE env var for team config', async () => {
       process.env.TEAM_MAX_SIZE = '8';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.team.maxSize).toBe(8);
     });
@@ -243,7 +243,7 @@ describe('config', () => {
       delete process.env.EVENT_LOOP_WARN_THRESHOLD;
       delete process.env.EVENT_LOOP_CRITICAL_THRESHOLD;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.eventLoop.resolution).toBe(10);
       expect(config.eventLoop.warnThreshold).toBe(100);
@@ -254,7 +254,7 @@ describe('config', () => {
       process.env.NODE_ENV = 'production';
       delete process.env.EVENT_LOOP_MONITORING_ENABLED;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.eventLoop.enabled).toBe(true);
     });
@@ -263,7 +263,7 @@ describe('config', () => {
       process.env.NODE_ENV = 'development';
       delete process.env.EVENT_LOOP_MONITORING_ENABLED;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.eventLoop.enabled).toBe(false);
     });
@@ -272,7 +272,7 @@ describe('config', () => {
       process.env.EVENT_LOOP_MONITORING_ENABLED = 'false';
       process.env.NODE_ENV = 'production';
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.eventLoop.enabled).toBe(false);
     });
@@ -280,13 +280,13 @@ describe('config', () => {
     it('should have default health check configuration', async () => {
       delete process.env.HEALTH_CHECK_DATABASE_TIMEOUT;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.healthCheck.databaseTimeout).toBe(5000);
     });
 
     it('should have default deletion configuration', async () => {
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.deletion.scheduleConfirmationPhrase).toBe('SCHEDULE DELETION');
       expect(config.deletion.gracePeriodDays).toBe(14);
@@ -302,7 +302,7 @@ describe('config', () => {
       delete process.env.DB_CIRCUIT_BREAKER_FAILURE_THRESHOLD;
       delete process.env.DB_CIRCUIT_BREAKER_RESET_TIMEOUT_MS;
 
-      const { config } = await import('../../../config');
+      const { config } = await import('../../../config/index.js');
 
       expect(config.database.transaction.startSprint.maxWait).toBe(5000);
       expect(config.database.transaction.startSprint.timeout).toBe(15000);
@@ -320,7 +320,7 @@ describe('config', () => {
       delete process.env.DATABASE_URL;
       delete process.env.JWT_SECRET;
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'Missing required environment variables: DATABASE_URL, JWT_SECRET'
@@ -331,7 +331,7 @@ describe('config', () => {
       process.env.DATABASE_URL = 'postgresql://user:pass@localhost:5432/db';
       delete process.env.JWT_SECRET;
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow('Missing required environment variables: JWT_SECRET');
     });
@@ -340,7 +340,7 @@ describe('config', () => {
       process.env.DATABASE_URL = 'postgresql://user:pass@localhost:5432/db';
       process.env.JWT_SECRET = 'a'.repeat(64);
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).not.toThrow();
     });
@@ -350,7 +350,7 @@ describe('config', () => {
       process.env.JWT_SECRET = 'a'.repeat(64);
       process.env.TEAM_MAX_SIZE = '0';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow('TEAM_MAX_SIZE must be a positive integer');
     });
@@ -378,7 +378,7 @@ describe('config', () => {
       it(`should throw error for weak JWT_SECRET: "${weakSecret}"`, async () => {
         process.env.JWT_SECRET = weakSecret;
 
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
 
         expect(() => validateConfig()).toThrow(
           'JWT_SECRET must be changed from default value in production'
@@ -389,7 +389,7 @@ describe('config', () => {
     it('should throw error when JWT_SECRET is less than 64 characters in production', async () => {
       process.env.JWT_SECRET = 'a'.repeat(63);
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'JWT_SECRET must be at least 64 characters in production'
@@ -407,7 +407,7 @@ describe('config', () => {
       process.env.FRONTEND_URL = 'https://example.com';
       process.env.EMAIL_TEST_MODE = 'false';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).not.toThrow();
     });
@@ -419,7 +419,7 @@ describe('config', () => {
         process.env.JWT_SECRET = 'a'.repeat(64);
         process.env.DATABASE_URL = `postgresql://user:${weakPassword}@localhost:5432/db`;
 
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
 
         expect(() => validateConfig()).toThrow(
           `DATABASE_URL contains a weak password '${weakPassword}'`
@@ -431,7 +431,7 @@ describe('config', () => {
       process.env.JWT_SECRET = 'a'.repeat(64);
       process.env.CORS_ORIGIN = 'http://localhost:3000';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'CORS_ORIGIN contains localhost/127.0.0.1 (http://localhost:3000)'
@@ -442,7 +442,7 @@ describe('config', () => {
       process.env.JWT_SECRET = 'a'.repeat(64);
       process.env.CORS_ORIGIN = 'http://127.0.0.1:3000';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'CORS_ORIGIN contains localhost/127.0.0.1 (http://127.0.0.1:3000)'
@@ -455,7 +455,7 @@ describe('config', () => {
       process.env.DATABASE_URL = 'postgresql://user:password@localhost:5432/db';
       process.env.CORS_ORIGIN = 'http://localhost:3000';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).not.toThrow();
     });
@@ -470,7 +470,7 @@ describe('config', () => {
     it('should accept zero retention days (disables cleanup)', async () => {
       process.env.NOTIFICATION_RETENTION_DAYS = '0';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).not.toThrow();
     });
@@ -478,7 +478,7 @@ describe('config', () => {
     it('should accept valid notification max page size', async () => {
       process.env.NOTIFICATION_MAX_PAGE_SIZE = '25';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).not.toThrow();
     });
@@ -493,7 +493,7 @@ describe('config', () => {
     it('should throw error when event loop resolution is not positive', async () => {
       process.env.EVENT_LOOP_RESOLUTION = '0';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow('EVENT_LOOP_RESOLUTION must be a positive integer');
     });
@@ -501,7 +501,7 @@ describe('config', () => {
     it('should throw error when event loop resolution is negative', async () => {
       process.env.EVENT_LOOP_RESOLUTION = '-10';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow('EVENT_LOOP_RESOLUTION must be a positive integer');
     });
@@ -509,7 +509,7 @@ describe('config', () => {
     it('should throw error when event loop warn threshold is not positive', async () => {
       process.env.EVENT_LOOP_WARN_THRESHOLD = '0';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'EVENT_LOOP_WARN_THRESHOLD must be a positive integer'
@@ -519,7 +519,7 @@ describe('config', () => {
     it('should throw error when event loop critical threshold is not positive', async () => {
       process.env.EVENT_LOOP_CRITICAL_THRESHOLD = '0';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'EVENT_LOOP_CRITICAL_THRESHOLD must be a positive integer'
@@ -530,7 +530,7 @@ describe('config', () => {
       process.env.EVENT_LOOP_WARN_THRESHOLD = '500';
       process.env.EVENT_LOOP_CRITICAL_THRESHOLD = '500';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'EVENT_LOOP_WARN_THRESHOLD must be less than EVENT_LOOP_CRITICAL_THRESHOLD'
@@ -541,7 +541,7 @@ describe('config', () => {
       process.env.EVENT_LOOP_WARN_THRESHOLD = '600';
       process.env.EVENT_LOOP_CRITICAL_THRESHOLD = '500';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'EVENT_LOOP_WARN_THRESHOLD must be less than EVENT_LOOP_CRITICAL_THRESHOLD'
@@ -553,7 +553,7 @@ describe('config', () => {
       process.env.EVENT_LOOP_WARN_THRESHOLD = '100';
       process.env.EVENT_LOOP_CRITICAL_THRESHOLD = '500';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).not.toThrow();
     });
@@ -568,7 +568,7 @@ describe('config', () => {
     it('should throw error when health check database timeout is not positive', async () => {
       process.env.HEALTH_CHECK_DATABASE_TIMEOUT = '0';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'HEALTH_CHECK_DATABASE_TIMEOUT must be a positive integer'
@@ -578,7 +578,7 @@ describe('config', () => {
     it('should throw error when health check database timeout is negative', async () => {
       process.env.HEALTH_CHECK_DATABASE_TIMEOUT = '-1000';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).toThrow(
         'HEALTH_CHECK_DATABASE_TIMEOUT must be a positive integer'
@@ -588,7 +588,7 @@ describe('config', () => {
     it('should accept valid health check configuration', async () => {
       process.env.HEALTH_CHECK_DATABASE_TIMEOUT = '5000';
 
-      const { validateConfig } = await import('../../../config');
+      const { validateConfig } = await import('../../../config/index.js');
 
       expect(() => validateConfig()).not.toThrow();
     });
@@ -596,14 +596,14 @@ describe('config', () => {
 
   describe('replayDeferredLogs', () => {
     it('should export replayDeferredLogs function', async () => {
-      const { replayDeferredLogs } = await import('../../../config');
+      const { replayDeferredLogs } = await import('../../../config/index.js');
 
       expect(replayDeferredLogs).toBeDefined();
       expect(typeof replayDeferredLogs).toBe('function');
     });
 
     it('should not throw when called', async () => {
-      const { replayDeferredLogs } = await import('../../../config');
+      const { replayDeferredLogs } = await import('../../../config/index.js');
 
       expect(() => replayDeferredLogs()).not.toThrow();
     });
@@ -640,7 +640,7 @@ describe('config', () => {
         delete process.env.REGISTRATION_ALLOWED_EMAIL_DOMAINS;
 
         // Act
-        const { config } = await import('../../../config');
+        const { config } = await import('../../../config/index.js');
 
         // Assert
         expect(config.registration.allowedEmailDomains).toEqual([]);
@@ -654,7 +654,7 @@ describe('config', () => {
         const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
 
         // Act
-        const { config } = await import('../../../config');
+        const { config } = await import('../../../config/index.js');
 
         // Assert
         expect(config.registration.allowedEmailDomains).toEqual(['acme.com', 'acme.eu']);
@@ -669,7 +669,7 @@ describe('config', () => {
         process.env.REGISTRATION_ALLOWED_EMAIL_DOMAINS = 'Invalid_Domain';
 
         // Act
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
 
         // Assert
         expect(() => validateConfig()).toThrow('contains an invalid domain');
@@ -683,7 +683,7 @@ describe('config', () => {
         delete process.env.JWT_SECRET;
         const { logger } = await import('../../../utils/logger.js');
         const logMock = logger.log as unknown as ReturnType<typeof vi.fn>;
-        const { replayDeferredLogs } = await import('../../../config');
+        const { replayDeferredLogs } = await import('../../../config/index.js');
 
         // Act
         replayDeferredLogs();
@@ -702,7 +702,7 @@ describe('config', () => {
         logMock.mockImplementation(() => {
           throw new Error('logger exploded');
         });
-        const { replayDeferredLogs } = await import('../../../config');
+        const { replayDeferredLogs } = await import('../../../config/index.js');
 
         // Act & Assert
         expect(() => replayDeferredLogs()).not.toThrow();
@@ -718,7 +718,7 @@ describe('config', () => {
 
         // Act
         const { BACKLOG_CONFIG, isBacklogLimitEnabled } =
-          await import('../../../config/backlog.config');
+          await import('../../../config/backlog.config.js');
 
         // Assert
         expect(BACKLOG_CONFIG.MAX_ITEMS_PER_GOAL).toBe(200);
@@ -731,7 +731,7 @@ describe('config', () => {
 
         // Act
         const { BACKLOG_CONFIG, isBacklogLimitEnabled } =
-          await import('../../../config/backlog.config');
+          await import('../../../config/backlog.config.js');
 
         // Assert
         expect(BACKLOG_CONFIG.MAX_ITEMS_PER_GOAL).toBe(0);
@@ -761,7 +761,7 @@ describe('config', () => {
         }
 
         // Act
-        const { config } = await import('../../../config');
+        const { config } = await import('../../../config/index.js');
 
         // Assert
         expect(config.email.provider).toBe('smtp');
@@ -787,7 +787,7 @@ describe('config', () => {
         process.env.NOTIFICATION_RETENTION_DAYS = '0';
         const { logger } = await import('../../../utils/logger.js');
         const warnMock = logger.warn as unknown as ReturnType<typeof vi.fn>;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
 
         // Act
         validateConfig();
@@ -805,7 +805,7 @@ describe('config', () => {
         process.env.NOTIFICATION_RETENTION_DAYS = '400';
         const { logger } = await import('../../../utils/logger.js');
         const warnMock = logger.warn as unknown as ReturnType<typeof vi.fn>;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
 
         // Act
         validateConfig();
@@ -828,7 +828,7 @@ describe('config', () => {
           throw new Error('logger unavailable');
         });
         const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
 
         // Act
         validateConfig();
@@ -853,7 +853,7 @@ describe('config', () => {
           throw new Error('logger unavailable');
         });
         const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
 
         // Act
         validateConfig();
@@ -870,7 +870,7 @@ describe('config', () => {
       it('rejects a non-numeric impediment escalation threshold', async () => {
         setRequiredEnv();
         process.env.IMPEDIMENT_ESCALATION_THRESHOLD_DAYS = 'abc';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'IMPEDIMENT_ESCALATION_THRESHOLD_DAYS must be a positive integer'
         );
@@ -879,7 +879,7 @@ describe('config', () => {
       it('rejects a non-numeric sprint capacity tolerance', async () => {
         setRequiredEnv();
         process.env.SPRINT_CAPACITY_TOLERANCE_PCT = 'abc';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'SPRINT_CAPACITY_TOLERANCE_PCT must be a non-negative number'
         );
@@ -888,14 +888,14 @@ describe('config', () => {
       it('rejects an out-of-range email retry attempt count', async () => {
         setRequiredEnv();
         process.env.EMAIL_RETRY_MAX_ATTEMPTS = '0';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('EMAIL_RETRY_MAX_ATTEMPTS must be between 1 and 10');
       });
 
       it('rejects an email retry backoff under 100ms', async () => {
         setRequiredEnv();
         process.env.EMAIL_RETRY_BACKOFF_MS = '50';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('EMAIL_RETRY_BACKOFF_MS must be at least 100ms');
       });
 
@@ -903,7 +903,7 @@ describe('config', () => {
         setRequiredEnv();
         process.env.EMAIL_RETRY_BACKOFF_MS = '1000';
         process.env.EMAIL_RETRY_MAX_BACKOFF_MS = '500';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'EMAIL_RETRY_MAX_BACKOFF_MS must be greater than or equal to EMAIL_RETRY_BACKOFF_MS'
         );
@@ -912,7 +912,7 @@ describe('config', () => {
       it('rejects negative successful-email retention days', async () => {
         setRequiredEnv();
         process.env.EMAIL_RETENTION_SUCCESSFUL_DAYS = '-1';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'EMAIL_RETENTION_SUCCESSFUL_DAYS must be a non-negative integer'
         );
@@ -921,7 +921,7 @@ describe('config', () => {
       it('rejects negative failed-email retention days', async () => {
         setRequiredEnv();
         process.env.EMAIL_RETENTION_FAILED_DAYS = '-1';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'EMAIL_RETENTION_FAILED_DAYS must be a non-negative integer'
         );
@@ -930,7 +930,7 @@ describe('config', () => {
       it('rejects negative bounced-email retention days', async () => {
         setRequiredEnv();
         process.env.EMAIL_RETENTION_BOUNCED_DAYS = '-1';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'EMAIL_RETENTION_BOUNCED_DAYS must be a non-negative integer'
         );
@@ -939,7 +939,7 @@ describe('config', () => {
       it('rejects a non-positive email circuit breaker failure threshold', async () => {
         setRequiredEnv();
         process.env.EMAIL_CIRCUIT_BREAKER_FAILURE_THRESHOLD = '0';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'EMAIL_CIRCUIT_BREAKER_FAILURE_THRESHOLD must be a positive integer'
         );
@@ -948,7 +948,7 @@ describe('config', () => {
       it('rejects an email circuit breaker reset timeout under 1000ms', async () => {
         setRequiredEnv();
         process.env.EMAIL_CIRCUIT_BREAKER_RESET_TIMEOUT_MS = '500';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'EMAIL_CIRCUIT_BREAKER_RESET_TIMEOUT_MS must be at least 1000ms'
         );
@@ -958,7 +958,7 @@ describe('config', () => {
         setRequiredEnv();
         process.env.SMTP_RATE_LIMIT_ENABLED = 'true';
         process.env.SMTP_RATE_LIMIT_MAX_MESSAGES = '0';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'SMTP_RATE_LIMIT_MAX_MESSAGES must be a positive integer when rate limiting is enabled'
         );
@@ -969,7 +969,7 @@ describe('config', () => {
         process.env.SMTP_RATE_LIMIT_ENABLED = 'true';
         process.env.SMTP_RATE_LIMIT_MAX_MESSAGES = '100';
         process.env.SMTP_RATE_LIMIT_WINDOW_MS = '500';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow(
           'SMTP_RATE_LIMIT_WINDOW_MS must be at least 1000ms when rate limiting is enabled'
         );
@@ -980,7 +980,7 @@ describe('config', () => {
         process.env.SMTP_RATE_LIMIT_ENABLED = 'true';
         process.env.SMTP_RATE_LIMIT_MAX_MESSAGES = '100';
         process.env.SMTP_RATE_LIMIT_WINDOW_MS = '60000';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).not.toThrow();
       });
     });
@@ -989,49 +989,49 @@ describe('config', () => {
       it('rejects email test mode in production', async () => {
         setValidProductionEnv();
         process.env.EMAIL_TEST_MODE = 'true';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('EMAIL_TEST_MODE cannot be enabled in production');
       });
 
       it('requires EMAIL_PROVIDER in production', async () => {
         setValidProductionEnv();
         delete process.env.EMAIL_PROVIDER;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('EMAIL_PROVIDER must be set in production');
       });
 
       it('rejects an unknown EMAIL_PROVIDER in production', async () => {
         setValidProductionEnv();
         process.env.EMAIL_PROVIDER = 'carrier-pigeon';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('EMAIL_PROVIDER must be one of');
       });
 
       it('requires SMTP_HOST when the provider is smtp', async () => {
         setValidProductionEnv();
         process.env.SMTP_HOST = '';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SMTP_HOST must be set');
       });
 
       it('rejects an invalid SMTP port', async () => {
         setValidProductionEnv();
         process.env.SMTP_PORT = '70000';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SMTP_PORT must be a valid port number');
       });
 
       it('requires SMTP_USER when the provider is smtp', async () => {
         setValidProductionEnv();
         process.env.SMTP_USER = '';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SMTP_USER must be set');
       });
 
       it('requires SMTP_PASS when the provider is smtp', async () => {
         setValidProductionEnv();
         process.env.SMTP_PASS = '';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SMTP_PASS must be set');
       });
 
@@ -1039,7 +1039,7 @@ describe('config', () => {
         setValidProductionEnv();
         process.env.EMAIL_PROVIDER = 'sendgrid';
         process.env.SENDGRID_API_KEY = 'SG.abc123';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).not.toThrow();
       });
 
@@ -1047,7 +1047,7 @@ describe('config', () => {
         setValidProductionEnv();
         process.env.EMAIL_PROVIDER = 'sendgrid';
         delete process.env.SENDGRID_API_KEY;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SENDGRID_API_KEY must be set');
       });
 
@@ -1055,7 +1055,7 @@ describe('config', () => {
         setValidProductionEnv();
         process.env.EMAIL_PROVIDER = 'sendgrid';
         process.env.SENDGRID_API_KEY = 'not-sg';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SENDGRID_API_KEY must start with');
       });
 
@@ -1064,7 +1064,7 @@ describe('config', () => {
         process.env.EMAIL_PROVIDER = 'ses';
         process.env.SES_ACCESS_KEY_ID = 'AKIAEXAMPLE';
         process.env.SES_SECRET_ACCESS_KEY = 'secret';
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).not.toThrow();
       });
 
@@ -1072,7 +1072,7 @@ describe('config', () => {
         setValidProductionEnv();
         process.env.EMAIL_PROVIDER = 'ses';
         delete process.env.SES_ACCESS_KEY_ID;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SES_ACCESS_KEY_ID must be set');
       });
 
@@ -1081,21 +1081,21 @@ describe('config', () => {
         process.env.EMAIL_PROVIDER = 'ses';
         process.env.SES_ACCESS_KEY_ID = 'AKIAEXAMPLE';
         delete process.env.SES_SECRET_ACCESS_KEY;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('SES_SECRET_ACCESS_KEY must be set');
       });
 
       it('requires EMAIL_FROM_ADDRESS in production', async () => {
         setValidProductionEnv();
         delete process.env.EMAIL_FROM_ADDRESS;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('EMAIL_FROM_ADDRESS must be set in production');
       });
 
       it('requires FRONTEND_URL in production for email links', async () => {
         setValidProductionEnv();
         delete process.env.FRONTEND_URL;
-        const { validateConfig } = await import('../../../config');
+        const { validateConfig } = await import('../../../config/index.js');
         expect(() => validateConfig()).toThrow('FRONTEND_URL must be set in production');
       });
     });

@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { DodReflection } from '@scrumooth/shared';
 import {
@@ -8,18 +8,18 @@ import {
   assertRetrospectiveAccess,
   assertRetrospectiveTeamMember,
   type RetrospectiveMembership,
-} from './retrospectiveAccess';
-import { definitionOfDoneService } from './dod.service';
-import { productBacklogService } from './backlog.service';
-import { sprintReviewService } from './sprintReview.service';
-import { logger } from '../utils/logger';
+} from './retrospectiveAccess.js';
+import { definitionOfDoneService } from './dod.service.js';
+import { productBacklogService } from './backlog.service.js';
+import { sprintReviewService } from './sprintReview.service.js';
+import { logger } from '../utils/logger.js';
 import {
   auditResourceEvent,
   AuditActions,
   AuditEventTypes,
   AuditResults,
-} from '../utils/auditLogger';
-import { Prisma } from '../generated/prisma/client';
+} from '../utils/auditLogger.js';
+import { Prisma } from '../generated/prisma/client.js';
 import {
   type RetrospectiveCategory,
   type RetrospectiveItem as PrismaRetrospectiveItem,
@@ -30,7 +30,7 @@ import {
   type User,
   type RetroItemVote,
   type ActionItemStatus,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 
 export interface RetrospectiveItem {
   id: string;

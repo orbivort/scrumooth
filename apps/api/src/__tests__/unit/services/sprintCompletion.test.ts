@@ -9,7 +9,7 @@ vi.mock('../../../utils/prisma', () => ({
   },
 }));
 
-import prisma from '../../../utils/prisma';
+import prisma from '../../../utils/prisma.js';
 import {
   averageCompletedPoints,
   captureSprintCompletion,
@@ -17,7 +17,7 @@ import {
   summariseItemCompletion,
   type SprintCompletionInput,
   type SprintCompletionPoint,
-} from '../../../services/sprintCompletion';
+} from '../../../services/sprintCompletion.js';
 
 const DONE_STATE_ID = 'state-done';
 const OTHER_STATE_ID = 'state-in-progress';

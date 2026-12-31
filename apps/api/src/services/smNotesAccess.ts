@@ -8,8 +8,8 @@
 // This lives in its own module (mirroring `retrospectiveAccess.ts` and `incrementAccess.ts`) for
 // two reasons: the three events must not drift apart, and the redaction on the read path has to be
 // a single, auditable decision rather than a `select` someone can forget.
-import prisma from '../utils/prisma';
-import { localizedError, NotFoundError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { localizedError, NotFoundError } from '../utils/errors.js';
 import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
 import type { GateCode } from '@scrumooth/shared';
 

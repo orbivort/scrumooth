@@ -25,7 +25,7 @@ vi.mock('../../../controllers/dailyScrum.controller', () => {
   };
 });
 
-import dailyScrumRouter from '../../../routes/dailyScrum.routes';
+import dailyScrumRouter from '../../../routes/dailyScrum.routes.js';
 
 const app = express();
 app.use(express.json());

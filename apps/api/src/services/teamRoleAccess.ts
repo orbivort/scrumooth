@@ -4,9 +4,9 @@
 // caller this team's Scrum Master? The answer has to be the same everywhere, and it has to be
 // resolved from the resource's own team -- a role held in *some* team is not a role in *this* one.
 // The refusal is passed in so each module keeps its own localized message and stable gate code.
-import prisma from '../utils/prisma';
-import { localizedError } from '../utils/errors';
-import { UserRole } from '../generated/prisma/client';
+import prisma from '../utils/prisma.js';
+import { localizedError } from '../utils/errors.js';
+import { UserRole } from '../generated/prisma/client.js';
 import type { GateCode } from '@scrumooth/shared';
 
 /** A module's localized refusal: the message it shows and the gate code it returns. */

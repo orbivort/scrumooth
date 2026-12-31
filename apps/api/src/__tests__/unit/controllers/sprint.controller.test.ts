@@ -28,11 +28,11 @@ import {
   getSprintBacklogChanges,
   getAvailablePBIs,
   getDoDComplianceReport,
-} from '../../../controllers/sprint.controller';
-import { sprintService, sprintBacklogManagerService } from '../../../services/sprint.service';
-import { definitionOfDoneService } from '../../../services/dod.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse } from '../../setup/testSetup';
+} from '../../../controllers/sprint.controller.js';
+import { sprintService, sprintBacklogManagerService } from '../../../services/sprint.service.js';
+import { definitionOfDoneService } from '../../../services/dod.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/sprint.service', () => ({
   sprintService: {

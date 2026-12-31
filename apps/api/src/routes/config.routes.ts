@@ -1,5 +1,5 @@
 import { Router, type Router as RouterType } from 'express';
-import { ConfigController } from '../controllers/config.controller';
+import { ConfigController } from '../controllers/config.controller.js';
 import { SUPPORTED_LOCALES, LOCALE_LABELS } from '@scrumooth/shared';
 
 const router: RouterType = Router();

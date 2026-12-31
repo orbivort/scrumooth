@@ -1,16 +1,16 @@
 // Data Export Routes for GDPR Article 20 Compliance
 
 import { Router, type Router as RouterType } from 'express';
-import * as dataExportController from '../controllers/dataExport.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams } from '../middleware/validation.middleware';
-import { authRateLimit, apiRateLimit } from '../middleware/rateLimit.middleware';
+import * as dataExportController from '../controllers/dataExport.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams } from '../middleware/validation.middleware.js';
+import { authRateLimit, apiRateLimit } from '../middleware/rateLimit.middleware.js';
 import {
   initiateExportSchema,
   exportStatusSchema,
   exportDownloadSchema,
   exportCancellationSchema,
-} from '../validations/dataExport.validation';
+} from '../validations/dataExport.validation.js';
 
 const router: RouterType = Router();
 

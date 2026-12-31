@@ -28,10 +28,10 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
-import { crossFunctionalityService } from '../../../services/crossFunctionality.service';
-import prisma from '../../../utils/prisma';
-import { auditResourceEvent } from '../../../utils/auditLogger';
-import { NotFoundError } from '../../../utils/errors';
+import { crossFunctionalityService } from '../../../services/crossFunctionality.service.js';
+import prisma from '../../../utils/prisma.js';
+import { auditResourceEvent } from '../../../utils/auditLogger.js';
+import { NotFoundError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;

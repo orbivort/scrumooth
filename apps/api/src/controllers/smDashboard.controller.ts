@@ -1,8 +1,8 @@
 import { type Request, type Response } from 'express';
-import { smDashboardService } from '../services/smDashboard.service';
-import { smNotesService } from '../services/smNotes.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { smDashboardService } from '../services/smDashboard.service.js';
+import { smNotesService } from '../services/smNotes.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 import { SmNotesEntityType } from '@scrumooth/shared';
 
 /**

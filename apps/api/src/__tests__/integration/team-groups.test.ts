@@ -7,13 +7,13 @@
 // schema answers it.
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app';
-import prisma from '../../utils/prisma';
-import { generateUUIDv7 } from '../../utils/uuid';
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
+import { generateUUIDv7 } from '../../utils/uuid.js';
 import bcrypt from 'bcrypt';
 import { GATE_CODES } from '@scrumooth/shared';
-import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware';
-import { getCsrfToken, replaceCsrfCookie } from '../helpers/test-helpers';
+import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
+import { getCsrfToken, replaceCsrfCookie } from '../helpers/test-helpers.js';
 
 const uniqueId = () => `${Date.now()}-${Math.random().toString(36).substring(7)}`;
 

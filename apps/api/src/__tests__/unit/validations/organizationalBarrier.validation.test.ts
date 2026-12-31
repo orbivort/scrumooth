@@ -10,7 +10,7 @@ import {
   updateActionSchema,
   barrierListQuerySchema,
   barrierIdQuerySchema,
-} from '../../../validations/organizationalBarrier.validation';
+} from '../../../validations/organizationalBarrier.validation.js';
 
 const VALID_UUID = '123e4567-e89b-12d3-a456-426614174000';
 

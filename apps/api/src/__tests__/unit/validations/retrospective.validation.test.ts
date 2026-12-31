@@ -11,7 +11,7 @@ import {
   updateAttendeeSchema,
   dodReflectionSchema,
   linkActionItemSchema,
-} from '../../../validations/retrospective.validation';
+} from '../../../validations/retrospective.validation.js';
 
 describe('Retrospective Validation', () => {
   describe('createRetrospectiveSchema', () => {

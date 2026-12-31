@@ -24,10 +24,10 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
-import { incrementIntegrationService } from '../../../services/incrementIntegration.service';
-import prisma from '../../../utils/prisma';
-import { generateUUIDv7 } from '../../../utils/uuid';
-import { NotFoundError, BadRequestError } from '../../../utils/errors';
+import { incrementIntegrationService } from '../../../services/incrementIntegration.service.js';
+import prisma from '../../../utils/prisma.js';
+import { generateUUIDv7 } from '../../../utils/uuid.js';
+import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const mockIncrement = (overrides: Record<string, unknown> = {}) => ({

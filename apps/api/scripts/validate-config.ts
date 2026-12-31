@@ -131,7 +131,7 @@ class ConfigValidator {
           'DATABASE_URL uses localhost in production. Ensure this is correct for your deployment.'
         );
       }
-    } catch (error) {
+    } catch {
       this.addError(`Invalid DATABASE_URL format: ${dbUrl}`);
     }
   }
@@ -165,7 +165,7 @@ class ConfigValidator {
             }
           }
         }
-      } catch (error) {
+      } catch {
         this.addError(`Invalid CORS_ORIGIN URL: ${origin}`);
       }
     }

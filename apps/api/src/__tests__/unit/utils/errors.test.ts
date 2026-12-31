@@ -25,7 +25,7 @@ import {
   createSuccessResponse,
   asyncHandler,
   formatValidationErrors,
-} from '../../../utils/errors';
+} from '../../../utils/errors.js';
 import { type Request, type Response, type NextFunction } from 'express';
 
 describe('Error Utilities', () => {

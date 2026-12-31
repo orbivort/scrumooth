@@ -1,13 +1,13 @@
 // Product Goal Service
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { generateUUIDv7 } from '../utils/uuid';
-import { logger } from '../utils/logger';
-import type { Prisma, ProductGoal } from '../generated/prisma/client';
-import { workflowService } from './workflow.service';
-import { withTransaction, TRANSACTION_CONFIG } from '../utils/dbTransaction';
-import { hasMeasuredValues } from '../utils/validation';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { logger } from '../utils/logger.js';
+import type { Prisma, ProductGoal } from '../generated/prisma/client.js';
+import { workflowService } from './workflow.service.js';
+import { withTransaction, TRANSACTION_CONFIG } from '../utils/dbTransaction.js';
+import { hasMeasuredValues } from '../utils/validation.js';
 
 // Product Goal with relations
 export type ProductGoalWithRelations = ProductGoal & {

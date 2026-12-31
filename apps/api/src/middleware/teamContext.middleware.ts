@@ -1,9 +1,9 @@
 // Team Context Middleware
 import { type Request, type Response, type NextFunction } from 'express';
-import { BadRequestError, ForbiddenError, localizedError } from '../utils/errors';
-import { isValidUUID } from '../utils/validation';
-import prisma from '../utils/prisma';
-import { updateRequestContext } from '../utils/requestContext';
+import { BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
+import { isValidUUID } from '../utils/validation.js';
+import prisma from '../utils/prisma.js';
+import { updateRequestContext } from '../utils/requestContext.js';
 import { type GateCode } from '@scrumooth/shared';
 
 /** Resolve the team the request is acting in, wherever the client put it. */

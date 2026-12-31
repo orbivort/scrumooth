@@ -20,7 +20,7 @@
 # floating "node:<ver>-slim" tag resolves to the aging bookworm (Debian 12)
 # package set, which accumulates CVEs. Pinning to trixie matches the backend
 # images and keeps image scanners clean.
-ARG NODE_VERSION=24.19.0
+ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
 ARG PNPM_VERSION=11.21.0
 ARG NGINX_VERSION=1.31
@@ -136,7 +136,7 @@ RUN echo "VITE_BASE_PATH=${VITE_BASE_PATH}" > apps/web/.env.production && \
 # `--force` forces a complete rebuild and guarantees all .d.ts files are
 # emitted. Without it, Docker COPY sets identical file mtimes, which confuses
 # TypeScript's incremental build into skipping .d.ts emission.
-RUN cd packages/shared && pnpm exec tsc --build --force
+RUN cd packages/shared && pnpm exec tsc --build tsconfig.build.json --force
 
 # Run TypeScript strict checks before Vite build
 RUN cd apps/web && pnpm exec tsc --noEmit

@@ -2,10 +2,10 @@
   "files": [],
   "references": [
     {
-      "path": "./packages/shared"
+      "path": "./packages/shared/tsconfig.build.json"
     },
     {
-      "path": "./apps/api"
+      "path": "./apps/api/tsconfig.build.json"
     },
     {
       "path": "./apps/web"

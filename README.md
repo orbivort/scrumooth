@@ -353,7 +353,7 @@ This starts the Caddy reverse proxy, backend, frontend, and PostgreSQL. Once run
 
 ## 📋 Prerequisites
 
-- **Node.js** v24.19.0 or higher
+- **Node.js** v24.24.0 or higher
 - **pnpm** v11.21.0 or higher
 - **PostgreSQL** v18 or higher (optional if you run the database in Docker)
 - **Docker** & **Docker Compose** (required for the Dockerized database and containerized stack)

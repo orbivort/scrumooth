@@ -2,8 +2,8 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import crypto from 'node:crypto';
-import prisma from '../utils/prisma';
-import config from '../config';
+import prisma from '../utils/prisma.js';
+import config from '../config/index.js';
 import {
   UnauthorizedError,
   BadRequestError,
@@ -16,12 +16,12 @@ import {
   SessionExpiredError,
   AccountDeletionBlockedError,
   InvalidConfirmationError,
-} from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { logger } from '../utils/logger';
+} from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { logger } from '../utils/logger.js';
 import { getRequestLocale } from '../utils/requestContext.js';
 import { t as requestT } from '../i18n/requestT.js';
-import { NotificationService } from './notification.service';
+import { NotificationService } from './notification.service.js';
 
 const notificationService = new NotificationService();
 import { emailService } from './email/index.js';
@@ -30,8 +30,8 @@ import {
   PasswordChangeTemplate,
   WelcomeEmailTemplate,
 } from './email/templates/index.js';
-import type { User, RefreshToken } from '../generated/prisma/client';
-import type { DeletionEligibilityResult, ScheduledDeletion } from '../types/user.types';
+import type { User, RefreshToken } from '../generated/prisma/client.js';
+import type { DeletionEligibilityResult, ScheduledDeletion } from '../types/user.types.js';
 import type { Locale } from '@scrumooth/shared';
 
 interface TokenPayload {

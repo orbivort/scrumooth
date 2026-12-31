@@ -20,11 +20,11 @@ import {
   applyDodChanges,
   materializeActionItem,
   linkActionItemToPbi,
-} from '../../../controllers/retrospective.controller';
-import { retrospectiveService } from '../../../services/retrospective.service';
-import { BadRequestError, NotFoundError } from '../../../utils/errors';
+} from '../../../controllers/retrospective.controller.js';
+import { retrospectiveService } from '../../../services/retrospective.service.js';
+import { BadRequestError, NotFoundError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { createMockRequest, createMockResponse } from '../../setup/testSetup';
+import { createMockRequest, createMockResponse } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/retrospective.service', () => ({
   retrospectiveService: {

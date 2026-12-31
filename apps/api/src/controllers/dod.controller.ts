@@ -1,7 +1,7 @@
 import { type Request, type Response } from 'express';
-import { definitionOfDoneService } from '../services/dod.service';
-import { asyncHandler, createSuccessResponse } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { definitionOfDoneService } from '../services/dod.service.js';
+import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 export const getDefinitionOfDone = asyncHandler(async (req: Request, res: Response) => {
   const teamId = getParamValue(req.params.teamId);

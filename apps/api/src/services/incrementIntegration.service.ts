@@ -1,14 +1,14 @@
 // Increment Integration Service
 // Ensures each Increment is additive and compatible with all prior Increments.
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { generateUUIDv7 } from '../utils/uuid';
-import { assertIncrementTeamMember } from './incrementAccess';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { assertIncrementTeamMember } from './incrementAccess.js';
 import type {
   IntegrationTestResult,
   IntegrationVerificationBasis,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 
 interface CreateIntegrationTestData {
   currentIncrementId: string;

@@ -9,10 +9,10 @@ import {
   updateSharedDefinitionOfDone,
   joinTeamGroup,
   leaveTeamGroup,
-} from '../../../controllers/teamGroup.controller';
-import { teamGroupService } from '../../../services/teamGroup.service';
-import { UnauthorizedError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/teamGroup.controller.js';
+import { teamGroupService } from '../../../services/teamGroup.service.js';
+import { UnauthorizedError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/teamGroup.service', () => ({
   teamGroupService: {

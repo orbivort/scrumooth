@@ -21,8 +21,8 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
-import prisma from '../../../utils/prisma';
-import { timeboxService } from '../../../services/timebox.service';
+import prisma from '../../../utils/prisma.js';
+import { timeboxService } from '../../../services/timebox.service.js';
 import type { TimeboxStatus } from '@scrumooth/shared';
 
 const p = prisma as unknown as {

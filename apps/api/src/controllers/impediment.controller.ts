@@ -1,7 +1,7 @@
 import { type Request, type Response } from 'express';
-import { impedimentService } from '../services/impediment.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { impedimentService } from '../services/impediment.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 import { IMPEDIMENT_PRIORITIES, type ImpedimentPriority } from '@scrumooth/shared';
 
 /** Read a priority from an untrusted body, refusing anything outside the known set. */

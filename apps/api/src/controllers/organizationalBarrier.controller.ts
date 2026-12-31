@@ -4,9 +4,9 @@
 // writes, one barrier per impediment, a written resolution to close) live in the service, so a
 // route cannot be added that bypasses them.
 import { type Request, type Response } from 'express';
-import { organizationalBarrierService } from '../services/organizationalBarrier.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { organizationalBarrierService } from '../services/organizationalBarrier.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 import type { BarrierPriority, BarrierStatus } from '@scrumooth/shared';
 
 /** The team the request is acting in: the route guard's context, or the body/query. */

@@ -6,7 +6,7 @@ import {
   createTestPBI,
   createTestRefreshToken,
   generateTestUUID,
-} from '../setup/testSetup';
+} from '../setup/testSetup.js';
 
 export { generateTestUUID };
 

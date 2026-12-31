@@ -1,5 +1,5 @@
-import { eventLoopMonitor } from '../../utils/eventLoopMonitor';
-import { logger } from '../../utils/logger';
+import { eventLoopMonitor } from '../../utils/eventLoopMonitor.js';
+import { logger } from '../../utils/logger.js';
 
 export default async function teardown() {
   try {
@@ -11,7 +11,7 @@ export default async function teardown() {
     }
 
     if (process.env.DATABASE_URL) {
-      const { disconnectPrisma } = await import('../../utils/prisma');
+      const { disconnectPrisma } = await import('../../utils/prisma.js');
       await disconnectPrisma();
       logger.info('Prisma disconnected');
     }

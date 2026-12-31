@@ -40,8 +40,8 @@ vi.mock('../../../utils/logger', () => ({
   },
 }));
 
-import prisma from '../../../utils/prisma';
-import { logger } from '../../../utils/logger';
+import prisma from '../../../utils/prisma.js';
+import { logger } from '../../../utils/logger.js';
 import {
   withTransaction,
   withCircuitBreaker,
@@ -49,7 +49,7 @@ import {
   databaseCircuitBreaker,
   isRetryableError,
   TRANSACTION_CONFIG,
-} from '../../../utils/dbTransaction';
+} from '../../../utils/dbTransaction.js';
 
 describe('dbTransaction', () => {
   beforeEach(() => {

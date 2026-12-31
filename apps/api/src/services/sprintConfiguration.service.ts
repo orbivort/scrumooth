@@ -1,13 +1,13 @@
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { generateUUIDv7 } from '../utils/uuid';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import type {
   SprintConfiguration,
   GeneratedSprint,
   SprintDuration,
   SprintStatus,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 
 const DURATION_MAP: Record<SprintDuration, { days: number; label: string; offset: number }> = {
   ONE_WEEK: { days: 7, label: '1w', offset: 1 },

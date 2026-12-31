@@ -1,12 +1,12 @@
 import { type Request, type Response } from 'express';
-import { incrementIntegrationService } from '../services/incrementIntegration.service';
+import { incrementIntegrationService } from '../services/incrementIntegration.service.js';
 import {
   asyncHandler,
   createSuccessResponse,
   BadRequestError,
   UnauthorizedError,
-} from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+} from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /**
  * The authenticated caller. Integration tests and the verification they feed are authorized against

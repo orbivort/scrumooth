@@ -32,9 +32,9 @@ vi.mock('../../../utils/uuid', () => ({
 }));
 
 // Now import the service and other dependencies
-import { impedimentService } from '../../../services/impediment.service';
-import prisma from '../../../utils/prisma';
-import { ImpedimentStatus, NotificationType, UserRole } from '../../../generated/prisma/client';
+import { impedimentService } from '../../../services/impediment.service.js';
+import prisma from '../../../utils/prisma.js';
+import { ImpedimentStatus, NotificationType, UserRole } from '../../../generated/prisma/client.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;

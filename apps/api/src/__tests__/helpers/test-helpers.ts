@@ -1,6 +1,6 @@
 import request from 'supertest';
-import app from '../../app';
-import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware';
+import app from '../../app.js';
+import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
 
 export function getCookiesAsArray(response: request.Response): string[] {
   const setCookie = response.headers['set-cookie'];

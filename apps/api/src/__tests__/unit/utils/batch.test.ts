@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { processBatch } from '../../../utils/batch';
+import { processBatch } from '../../../utils/batch.js';
 
 describe('Batch Utility', () => {
   describe('processBatch', () => {

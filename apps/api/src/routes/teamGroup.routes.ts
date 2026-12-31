@@ -23,15 +23,15 @@ import {
   deleteTeamGroup,
   getSharedDefinitionOfDone,
   updateSharedDefinitionOfDone,
-} from '../controllers/teamGroup.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams } from '../middleware/validation.middleware';
+} from '../controllers/teamGroup.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams } from '../middleware/validation.middleware.js';
 import {
   createTeamGroupSchema,
   groupIdSchema,
   updateSharedDoDSchema,
   updateTeamGroupSchema,
-} from '../validations/teamGroup.validation';
+} from '../validations/teamGroup.validation.js';
 
 const router: RouterType = Router();
 

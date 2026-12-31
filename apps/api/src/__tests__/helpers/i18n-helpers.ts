@@ -9,11 +9,11 @@
  */
 
 import type { Response } from 'supertest';
-import type { PrismaClient } from '../../generated/prisma/client';
+import type { PrismaClient } from '../../generated/prisma/client.js';
 import type { Locale } from '@scrumooth/shared';
 import { SUPPORTED_LOCALES } from '@scrumooth/shared';
-import { i18nInstance } from '../../i18n/config';
-import { generateUUIDv7 } from '../../utils/uuid';
+import { i18nInstance } from '../../i18n/config.js';
+import { generateUUIDv7 } from '../../utils/uuid.js';
 import bcrypt from 'bcrypt';
 
 /**

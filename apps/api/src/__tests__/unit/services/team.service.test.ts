@@ -76,10 +76,10 @@ vi.mock('../../../utils/uuid', () => ({
 }));
 
 // Now import the service and other dependencies
-import { teamService } from '../../../services/team.service';
-import prisma from '../../../utils/prisma';
-import { fixtures } from '../../fixtures';
-import { NotFoundError, ForbiddenError, ConflictError } from '../../../utils/errors';
+import { teamService } from '../../../services/team.service.js';
+import prisma from '../../../utils/prisma.js';
+import { fixtures } from '../../fixtures/index.js';
+import { NotFoundError, ForbiddenError, ConflictError } from '../../../utils/errors.js';
 
 describe('TeamService', () => {
   beforeEach(() => {

@@ -48,9 +48,9 @@ vi.mock('../../../services/teamHealthCheck.service', () => ({
   },
 }));
 
-import { smDashboardService } from '../../../services/smDashboard.service';
-import { teamHealthCheckService } from '../../../services/teamHealthCheck.service';
-import prisma from '../../../utils/prisma';
+import { smDashboardService } from '../../../services/smDashboard.service.js';
+import { teamHealthCheckService } from '../../../services/teamHealthCheck.service.js';
+import prisma from '../../../utils/prisma.js';
 
 /** A two-week Sprint, Monday 2026-09-07 through Friday 2026-09-18: ten working days. */
 const SPRINT_START = new Date('2026-09-07T00:00:00.000Z');

@@ -8,9 +8,9 @@ import {
   attestUsability,
   reconcileSprintIncrement,
   getIncrementMetrics,
-} from '../../../controllers/increment.controller';
-import { incrementService } from '../../../services/increment.service';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/increment.controller.js';
+import { incrementService } from '../../../services/increment.service.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/increment.service', () => ({
   incrementService: {

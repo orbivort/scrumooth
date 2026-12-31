@@ -11,10 +11,10 @@ import {
   getMyTeams,
   getMyRoleInTeam,
   selectTeam,
-} from '../../../controllers/team.controller';
-import { teamService } from '../../../services/team.service';
-import { UnauthorizedError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/team.controller.js';
+import { teamService } from '../../../services/team.service.js';
+import { UnauthorizedError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/team.service', () => ({
   teamService: {

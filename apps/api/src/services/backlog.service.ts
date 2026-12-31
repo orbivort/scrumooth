@@ -1,28 +1,28 @@
 // Product Backlog Service
-import prisma from '../utils/prisma';
+import prisma from '../utils/prisma.js';
 import {
   AppError,
   NotFoundError,
   BadRequestError,
   ForbiddenError,
   localizedError,
-} from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
+} from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { IncrementCompositionResult } from '@scrumooth/shared';
-import { workflowService } from './workflow.service';
-import { incrementService } from './increment.service';
-import { checkDoDEligibility } from './incrementAccess';
-import { logger } from '../utils/logger';
-import { BACKLOG_CONFIG, isBacklogLimitEnabled } from '../config/backlog.config';
-import { PRODUCT_BACKLOG_ORDER } from '../config/backlogOrder';
+import { workflowService } from './workflow.service.js';
+import { incrementService } from './increment.service.js';
+import { checkDoDEligibility } from './incrementAccess.js';
+import { logger } from '../utils/logger.js';
+import { BACKLOG_CONFIG, isBacklogLimitEnabled } from '../config/backlog.config.js';
+import { PRODUCT_BACKLOG_ORDER } from '../config/backlogOrder.js';
 import type {
   ProductBacklogItem,
   ItemStatus,
   MoSCoWPriority,
   Prisma,
   TeamMember,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 
 // PBI with relations
 export type PBIWithRelations = ProductBacklogItem & {

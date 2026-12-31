@@ -1,9 +1,9 @@
 // Sprint Controller
 import { type Request, type Response } from 'express';
-import { sprintService, sprintBacklogManagerService } from '../services/sprint.service';
-import { definitionOfDoneService } from '../services/dod.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { sprintService, sprintBacklogManagerService } from '../services/sprint.service.js';
+import { definitionOfDoneService } from '../services/dod.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /**
  * Get all sprints for a team

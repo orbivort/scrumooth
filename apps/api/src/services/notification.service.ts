@@ -1,8 +1,8 @@
-import { type NotificationType, type Notification, type Prisma } from '../generated/prisma/client';
-import prisma from '../utils/prisma';
-import { generateUUIDv7 } from '../utils/uuid';
-import config from '../config';
-import { NotFoundError } from '../utils/errors';
+import { type NotificationType, type Notification, type Prisma } from '../generated/prisma/client.js';
+import prisma from '../utils/prisma.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import config from '../config/index.js';
+import { NotFoundError } from '../utils/errors.js';
 import type { Locale } from '@scrumooth/shared';
 import { DEFAULT_LOCALE } from '@scrumooth/shared';
 import { i18nInstance } from '../i18n/config.js';

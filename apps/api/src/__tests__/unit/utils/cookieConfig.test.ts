@@ -4,8 +4,8 @@ import {
   getRefreshTokenCookieOptions,
   getClearCookieOptions,
   COOKIE_NAMES,
-} from '../../../utils/cookieConfig';
-import config from '../../../config';
+} from '../../../utils/cookieConfig.js';
+import config from '../../../config/index.js';
 
 vi.mock('../../../config', () => ({
   default: {

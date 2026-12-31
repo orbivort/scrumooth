@@ -1,11 +1,11 @@
 // Workflow Management Service
 // Handles workflow configuration, validation, and status change tracking
-import prisma from '../utils/prisma';
-import { type Prisma } from '../generated/prisma/client';
-import { NotFoundError, BadRequestError, ForbiddenError, ConflictError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { WorkflowLockService } from './workflow-lock.service';
-import logger from '../utils/logger';
+import prisma from '../utils/prisma.js';
+import { type Prisma } from '../generated/prisma/client.js';
+import { NotFoundError, BadRequestError, ForbiddenError, ConflictError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { WorkflowLockService } from './workflow-lock.service.js';
+import logger from '../utils/logger.js';
 import { t as requestT } from '../i18n/requestT.js';
 
 // Workflow Types

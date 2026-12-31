@@ -1,16 +1,16 @@
 // Consent Controller for GDPR Article 7 Compliance
 
 import { type Request, type Response } from 'express';
-import { consentService } from '../services/consent.service';
+import { consentService } from '../services/consent.service.js';
 import {
   asyncHandler,
   createSuccessResponse,
   BadRequestError,
   UnauthorizedError,
-} from '../utils/errors';
-import { logger } from '../utils/logger';
-import { getParamValue } from '../utils/validation';
-import type { RecordConsentInput, GetConsentHistoryQuery } from '../validations/consent.validation';
+} from '../utils/errors.js';
+import { logger } from '../utils/logger.js';
+import { getParamValue } from '../utils/validation.js';
+import type { RecordConsentInput, GetConsentHistoryQuery } from '../validations/consent.validation.js';
 
 export const recordConsent = asyncHandler(async (req: Request, res: Response) => {
   const userId = req.userId;

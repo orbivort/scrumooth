@@ -14,8 +14,8 @@ vi.mock('../../../utils/requestContext', () => ({
 }));
 
 // Import after mocks are set up
-import { auditLogger } from '../../../utils/logger';
-import { getRequestContext } from '../../../utils/requestContext';
+import { auditLogger } from '../../../utils/logger.js';
+import { getRequestContext } from '../../../utils/requestContext.js';
 import {
   auditLog,
   auditAuthEvent,
@@ -23,7 +23,7 @@ import {
   AuditEventTypes,
   AuditActions,
   AuditResults,
-} from '../../../utils/auditLogger';
+} from '../../../utils/auditLogger.js';
 
 describe('auditLogger', () => {
   const mockAuditLoggerInfo = auditLogger.info as ReturnType<typeof vi.fn>;

@@ -43,7 +43,7 @@ class APIErrorBoundaryClass extends Component<APIErrorBoundaryProps, State> {
     throw error;
   }
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+  override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     // Log to structured logger
     logger.error('API Error caught', undefined, {
       error,
@@ -65,7 +65,7 @@ class APIErrorBoundaryClass extends Component<APIErrorBoundaryProps, State> {
     this.props.onRetry?.();
   };
 
-  render(): ReactNode {
+  override render(): ReactNode {
     const { hasError, error } = this.state;
     const { children, t } = this.props;
 

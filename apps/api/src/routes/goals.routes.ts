@@ -1,9 +1,9 @@
 // Product Goals Routes
 import { Router, type Router as RouterType } from 'express';
-import * as goalsController from '../controllers/goals.controller';
-import * as productGoalSnapshotController from '../controllers/productGoalSnapshot.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+import * as goalsController from '../controllers/goals.controller.js';
+import * as productGoalSnapshotController from '../controllers/productGoalSnapshot.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { z } from 'zod';
 
 const router: RouterType = Router();

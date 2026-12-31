@@ -17,21 +17,21 @@
 //
 // A group is a product-collaboration device, not a team decomposition: nothing inside a Scrum Team
 // changes, so *"no sub-teams or hierarchies"* is not infringed.
-import prisma from '../utils/prisma';
-import { ConflictError, NotFoundError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
+import prisma from '../utils/prisma.js';
+import { ConflictError, NotFoundError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { SharedDefinitionOfDone, TeamGroupDetail, TeamGroupSummary } from '@scrumooth/shared';
-import { UserRole } from '../generated/prisma/client';
-import { logger } from '../utils/logger';
+import { UserRole } from '../generated/prisma/client.js';
+import { logger } from '../utils/logger.js';
 import {
   AuditActions,
   AuditEventTypes,
   AuditResults,
   auditResourceEvent,
-} from '../utils/auditLogger';
-import { assertTeamMembership, type TeamRoleRefusal } from './teamRoleAccess';
-import { definitionOfDoneService, type DoDItemInput } from './dod.service';
+} from '../utils/auditLogger.js';
+import { assertTeamMembership, type TeamRoleRefusal } from './teamRoleAccess.js';
+import { definitionOfDoneService, type DoDItemInput } from './dod.service.js';
 
 /** Reading a group's roster asks for membership of one of the teams in it. */
 const GROUP_MEMBERSHIP_REFUSAL: TeamRoleRefusal = {

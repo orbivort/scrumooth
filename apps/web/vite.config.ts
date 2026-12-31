@@ -133,6 +133,15 @@ export default defineConfig(({ mode }) => {
   // Bundle analysis is opt-in via `vite build --mode analyze` (see build:analyze).
   const isAnalyze = mode === 'analyze';
 
+  const proxy: Record<string, { target: string; changeOrigin: boolean }> = isMockMode
+    ? {}
+    : {
+        '/api': {
+          target: proxyTarget,
+          changeOrigin: true,
+        },
+      };
+
   const plugins: PluginOption[] = [
     htmlVersionPlugin(),
     // Only a build that can actually serve mock traffic keeps the worker script.
@@ -173,14 +182,7 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
       // The proxy exists only for the real-backend case. In mock mode the guard
       // plugin answers escaped `/api` requests instead — see `mockApiGuardPlugin`.
-      proxy: isMockMode
-        ? {}
-        : {
-            '/api': {
-              target: proxyTarget,
-              changeOrigin: true,
-            },
-          },
+      proxy,
     },
     build: {
       outDir: 'dist',
@@ -220,6 +222,7 @@ export default defineConfig(({ mode }) => {
             ) {
               return 'vendor-markdown';
             }
+            return undefined;
           },
         },
       },

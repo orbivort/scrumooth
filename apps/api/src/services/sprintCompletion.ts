@@ -18,9 +18,9 @@
 //                        nothing are different facts.
 
 import type { CompletionProvenance, SprintItemCompletion } from '@scrumooth/shared';
-import prisma from '../utils/prisma';
-import { generateUUIDv7 } from '../utils/uuid';
-import type { Prisma } from '../generated/prisma/client';
+import prisma from '../utils/prisma.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import type { Prisma } from '../generated/prisma/client.js';
 
 /** The only item state that counts as delivered, and the name `executeStatusChange` resolves to. */
 const DONE_ITEM_STATUS = 'DONE';

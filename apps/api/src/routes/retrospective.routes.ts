@@ -1,11 +1,11 @@
 import express, { type Router as RouterType } from 'express';
-import authenticate from '../middleware/auth.middleware';
-import { createRequireTeamContext } from '../middleware/teamContext.middleware';
-import { validateBody } from '../middleware/validation.middleware';
+import authenticate from '../middleware/auth.middleware.js';
+import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
+import { validateBody } from '../middleware/validation.middleware.js';
 import {
   updateRetrospectiveSmNotes,
   getRetrospectiveSmNotesRevisions,
-} from '../controllers/smDashboard.controller';
+} from '../controllers/smDashboard.controller.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import { z } from 'zod';
 import {
@@ -29,7 +29,7 @@ import {
   applyDodChanges,
   materializeActionItem,
   linkActionItemToPbi,
-} from '../controllers/retrospective.controller';
+} from '../controllers/retrospective.controller.js';
 import {
   createRetrospectiveSchema,
   addItemSchema,
@@ -40,7 +40,7 @@ import {
   addAttendeeSchema,
   updateAttendeeSchema,
   linkActionItemSchema,
-} from '../validations/retrospective.validation';
+} from '../validations/retrospective.validation.js';
 
 const router: RouterType = express.Router();
 

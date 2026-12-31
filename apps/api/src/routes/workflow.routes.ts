@@ -1,7 +1,7 @@
 // Workflow Management Routes
 import { Router, type Router as RouterType } from 'express';
-import * as workflowController from '../controllers/workflow.controller';
-import { authenticate, requireRoles } from '../middleware/auth.middleware';
+import * as workflowController from '../controllers/workflow.controller.js';
+import { authenticate, requireRoles } from '../middleware/auth.middleware.js';
 import { UserRole } from '@scrumooth/shared';
 
 const router: RouterType = Router();

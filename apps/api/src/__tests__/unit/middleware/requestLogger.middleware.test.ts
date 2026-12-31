@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { requestLogger } from '../../../middleware/requestLogger.middleware';
-import { logRequest } from '../../../utils/logger';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+import { requestLogger } from '../../../middleware/requestLogger.middleware.js';
+import { logRequest } from '../../../utils/logger.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../utils/logger', () => ({
   logRequest: vi.fn(),

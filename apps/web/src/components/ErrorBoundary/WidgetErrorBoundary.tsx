@@ -28,7 +28,7 @@ class WidgetErrorBoundaryClass extends Component<Props, State> {
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+  override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     logger.error(`Widget error in ${this.props.widgetName}`, undefined, {
       error,
       componentStack: errorInfo.componentStack,
@@ -48,7 +48,7 @@ class WidgetErrorBoundaryClass extends Component<Props, State> {
     this.props.onRetry?.();
   };
 
-  render(): ReactNode {
+  override render(): ReactNode {
     const { hasError } = this.state;
     const { children, widgetName, t } = this.props;
 

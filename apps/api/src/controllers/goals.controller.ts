@@ -1,9 +1,9 @@
 // Product Goals Controller
 import { type Request, type Response } from 'express';
-import { productGoalService } from '../services/goals.service';
-import { workflowService } from '../services/workflow.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { productGoalService } from '../services/goals.service.js';
+import { workflowService } from '../services/workflow.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /**
  * Get product goals for a team

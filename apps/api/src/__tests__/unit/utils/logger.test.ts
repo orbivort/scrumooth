@@ -60,7 +60,7 @@ vi.mock('../../../utils/requestContext', () => ({
 }));
 
 // Import after mocks are set up
-import { getRequestContext } from '../../../utils/requestContext';
+import { getRequestContext } from '../../../utils/requestContext.js';
 
 describe('logger', () => {
   beforeEach(() => {
@@ -75,7 +75,7 @@ describe('logger', () => {
     it('should export logger and auditLogger when imported', async () => {
       // Dynamic import to ensure mocks are applied
       const { logger, auditLogger, logRequest, logError, logWithContext } =
-        await import('../../../utils/logger');
+        await import('../../../utils/logger.js');
 
       expect(logger).toBeDefined();
       expect(auditLogger).toBeDefined();
@@ -85,12 +85,12 @@ describe('logger', () => {
     });
 
     it('should have correct log level configuration', async () => {
-      const { logger } = await import('../../../utils/logger');
+      const { logger } = await import('../../../utils/logger.js');
       expect(logger.level).toBe('debug');
     });
 
     it('should have console transport configured', async () => {
-      const { logger } = await import('../../../utils/logger');
+      const { logger } = await import('../../../utils/logger.js');
       const transports = logger.transports;
       expect(transports.length).toBeGreaterThan(0);
     });
@@ -98,7 +98,7 @@ describe('logger', () => {
 
   describe('logRequest helper', () => {
     it('should log HTTP request details with all parameters', async () => {
-      const { logger, logRequest } = await import('../../../utils/logger');
+      const { logger, logRequest } = await import('../../../utils/logger.js');
       const infoSpy = vi.spyOn(logger, 'info').mockImplementation(() => logger);
 
       logRequest('GET', '/api/users', 200, 45, 'req-123');
@@ -113,7 +113,7 @@ describe('logger', () => {
     });
 
     it('should handle requests without requestId', async () => {
-      const { logger, logRequest } = await import('../../../utils/logger');
+      const { logger, logRequest } = await import('../../../utils/logger.js');
       const infoSpy = vi.spyOn(logger, 'info').mockImplementation(() => logger);
 
       logRequest('POST', '/api/auth/login', 201, 120);
@@ -130,7 +130,7 @@ describe('logger', () => {
 
   describe('logError helper', () => {
     it('should log error with message and stack', async () => {
-      const { logger, logError } = await import('../../../utils/logger');
+      const { logger, logError } = await import('../../../utils/logger.js');
       const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => logger);
       const testError = new Error('Test error message');
 
@@ -143,7 +143,7 @@ describe('logger', () => {
     });
 
     it('should include additional context', async () => {
-      const { logger, logError } = await import('../../../utils/logger');
+      const { logger, logError } = await import('../../../utils/logger.js');
       const errorSpy = vi.spyOn(logger, 'error').mockImplementation(() => logger);
       const testError = new Error('Database connection failed');
       const context = { component: 'Database', retryCount: 3 };
@@ -161,7 +161,7 @@ describe('logger', () => {
 
   describe('logWithContext helper', () => {
     it('should log with explicit context', async () => {
-      const { logger, logWithContext } = await import('../../../utils/logger');
+      const { logger, logWithContext } = await import('../../../utils/logger.js');
       const logSpy = vi.spyOn(logger, 'log').mockImplementation(() => logger);
 
       logWithContext('info', 'User action performed', { action: 'update', entityId: '123' });
@@ -180,7 +180,7 @@ describe('logger', () => {
       };
       vi.mocked(getRequestContext).mockReturnValue(mockContext);
 
-      const { logger, logWithContext } = await import('../../../utils/logger');
+      const { logger, logWithContext } = await import('../../../utils/logger.js');
       const logSpy = vi.spyOn(logger, 'log').mockImplementation(() => logger);
 
       logWithContext('warn', 'Warning message', { customField: 'value' });
@@ -197,7 +197,7 @@ describe('logger', () => {
       // Reset the mock to return undefined (no context) for this test
       vi.mocked(getRequestContext).mockReturnValue(undefined);
 
-      const { logger, logWithContext } = await import('../../../utils/logger');
+      const { logger, logWithContext } = await import('../../../utils/logger.js');
       const logSpy = vi.spyOn(logger, 'log').mockImplementation(() => logger);
 
       logWithContext('error', 'Error message');
@@ -226,7 +226,7 @@ describe('logger', () => {
       };
       vi.mocked(getRequestContext).mockReturnValue(mockContext);
 
-      const { logger } = await import('../../../utils/logger');
+      const { logger } = await import('../../../utils/logger.js');
       const infoSpy = vi.spyOn(logger, 'info').mockImplementation(() => logger);
 
       logger.info('Test message');
@@ -237,7 +237,7 @@ describe('logger', () => {
     it('should handle missing request context gracefully', async () => {
       vi.mocked(getRequestContext).mockReturnValue(undefined);
 
-      const { logger } = await import('../../../utils/logger');
+      const { logger } = await import('../../../utils/logger.js');
       const infoSpy = vi.spyOn(logger, 'info').mockImplementation(() => logger);
 
       logger.info('Test message');
@@ -248,13 +248,13 @@ describe('logger', () => {
 
   describe('auditLogger', () => {
     it('should have dedicated audit logger instance', async () => {
-      const { auditLogger } = await import('../../../utils/logger');
+      const { auditLogger } = await import('../../../utils/logger.js');
       expect(auditLogger).toBeDefined();
       expect(auditLogger.level).toBe('info');
     });
 
     it('should have logType set to audit in defaultMeta', async () => {
-      const { auditLogger } = await import('../../../utils/logger');
+      const { auditLogger } = await import('../../../utils/logger.js');
       expect(auditLogger.defaultMeta).toHaveProperty('logType', 'audit');
       expect(auditLogger.defaultMeta).toHaveProperty('service', 'agile-scrum-api');
     });
@@ -264,7 +264,7 @@ describe('logger', () => {
     it('should serialize metadata keys in formatted output (Branch #0 truthy)', async () => {
       vi.mocked(getRequestContext).mockReturnValue(undefined);
 
-      const { logger } = await import('../../../utils/logger');
+      const { logger } = await import('../../../utils/logger.js');
       const transport = logger.transports[0]!;
       const logSpy = vi.spyOn(transport, 'log').mockImplementation(() => {});
 
@@ -320,7 +320,7 @@ describe('logger', () => {
       };
       vi.mocked(getRequestContext).mockReturnValue(mockContext);
 
-      const { logger } = await import('../../../utils/logger');
+      const { logger } = await import('../../../utils/logger.js');
 
       const capturedInfo: Array<Record<string, unknown>> = [];
       const captureFormat = winston.format((info) => {
@@ -348,7 +348,7 @@ describe('logger', () => {
       };
       vi.mocked(getRequestContext).mockReturnValue(mockContext);
 
-      const { logger } = await import('../../../utils/logger');
+      const { logger } = await import('../../../utils/logger.js');
 
       const capturedInfo: Array<Record<string, unknown>> = [];
       const captureFormat = winston.format((info) => {
@@ -380,7 +380,7 @@ describe('logger', () => {
       mockConfigNodeEnv.value = 'production';
       vi.resetModules();
 
-      const { logger: prodLogger } = await import('../../../utils/logger');
+      const { logger: prodLogger } = await import('../../../utils/logger.js');
 
       expect(prodLogger.transports.length).toBe(4);
     });
@@ -389,7 +389,7 @@ describe('logger', () => {
       mockConfigNodeEnv.value = 'production';
       vi.resetModules();
 
-      const { auditLogger: prodAuditLogger } = await import('../../../utils/logger');
+      const { auditLogger: prodAuditLogger } = await import('../../../utils/logger.js');
 
       expect(prodAuditLogger.transports.length).toBe(2);
     });
@@ -399,7 +399,7 @@ describe('logger', () => {
       vi.resetModules();
 
       const { logger: devLogger, auditLogger: devAuditLogger } =
-        await import('../../../utils/logger');
+        await import('../../../utils/logger.js');
 
       expect(devLogger.transports.length).toBe(4);
       expect(devAuditLogger.transports.length).toBe(2);

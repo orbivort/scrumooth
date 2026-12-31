@@ -4,21 +4,21 @@
 // coaching record. They are readable and writable only by the team's Scrum Master (the rule lives
 // in `smNotesAccess`), and every real edit appends a revision so the record is a trail rather than
 // a field anyone can overwrite without a trace.
-import prisma from '../utils/prisma';
-import { localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { localizedError } from '../utils/errors.js';
 import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
 import {
   assertSmNotesScrumMaster,
   resolveSmNotesSubject,
   type SmNotesSubject,
-} from './smNotesAccess';
-import { generateUUIDv7 } from '../utils/uuid';
+} from './smNotesAccess.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   auditResourceEvent,
   AuditActions,
   AuditEventTypes,
   AuditResults,
-} from '../utils/auditLogger';
+} from '../utils/auditLogger.js';
 
 /** Default page size for a history read; the timeline loads on demand, not with the event. */
 const DEFAULT_REVISION_PAGE_SIZE = 20;

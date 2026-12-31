@@ -21,11 +21,11 @@ import {
   forgotPassword,
   validateResetToken,
   resetPassword,
-} from '../../../controllers/auth.controller';
-import { authService } from '../../../services/auth.service';
-import { BadRequestError, UnauthorizedError } from '../../../utils/errors';
-import prisma from '../../../utils/prisma';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/auth.controller.js';
+import { authService } from '../../../services/auth.service.js';
+import { BadRequestError, UnauthorizedError } from '../../../utils/errors.js';
+import prisma from '../../../utils/prisma.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/auth.service', () => ({
   authService: {

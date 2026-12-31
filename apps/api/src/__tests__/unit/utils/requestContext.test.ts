@@ -6,7 +6,7 @@ import {
   getUserId,
   getTeamId,
   updateRequestContext,
-} from '../../../utils/requestContext';
+} from '../../../utils/requestContext.js';
 
 describe('RequestContext', () => {
   describe('setRequestContext', () => {

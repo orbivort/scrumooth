@@ -83,11 +83,11 @@ vi.mock('uuid', () => ({
 }));
 
 // Now import the service and other dependencies
-import { retrospectiveService } from '../../../services/retrospective.service';
-import { definitionOfDoneService } from '../../../services/dod.service';
-import { productBacklogService } from '../../../services/backlog.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError, ForbiddenError } from '../../../utils/errors';
+import { retrospectiveService } from '../../../services/retrospective.service.js';
+import { definitionOfDoneService } from '../../../services/dod.service.js';
+import { productBacklogService } from '../../../services/backlog.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError, ForbiddenError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const USER_ID = 'user-1';

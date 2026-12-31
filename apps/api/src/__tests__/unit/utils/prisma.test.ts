@@ -82,7 +82,7 @@ describe('prisma module', () => {
     it('should create PrismaPg adapter with connection string from env', async () => {
       // Need to re-import with fresh module to trigger constructor calls
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       expect(mockPrismaPg).toHaveBeenCalledWith({
         connectionString: 'postgresql://user:pass@localhost:5432/testdb',
@@ -93,7 +93,7 @@ describe('prisma module', () => {
       process.env.DATABASE_URL = 'postgresql://admin:secret@prod-db:5432/proddb';
 
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       expect(mockPrismaPg).toHaveBeenCalledWith({
         connectionString: 'postgresql://admin:secret@prod-db:5432/proddb',
@@ -104,7 +104,7 @@ describe('prisma module', () => {
   describe('PrismaClient initialization', () => {
     it('should create PrismaClient with adapter and log configuration', async () => {
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       expect(mockPrismaClientArgs).toHaveBeenCalledWith({
         adapter: expect.objectContaining({ adapter: 'mocked' }),
@@ -120,14 +120,14 @@ describe('prisma module', () => {
   describe('query event listener', () => {
     it('should register query event listener', async () => {
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       expect(mockOn).toHaveBeenCalledWith('query', expect.any(Function));
     });
 
     it('should log warning for slow queries (>1000ms)', async () => {
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       const queryHandler = mockOn.mock.calls.find((call) => call[0] === 'query')?.[1];
       expect(queryHandler).toBeDefined();
@@ -147,7 +147,7 @@ describe('prisma module', () => {
 
     it('should not log warning for fast queries (<=1000ms)', async () => {
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       const queryHandler = mockOn.mock.calls.find((call) => call[0] === 'query')?.[1];
       expect(queryHandler).toBeDefined();
@@ -163,7 +163,7 @@ describe('prisma module', () => {
 
     it('should handle query at exactly 1000ms boundary', async () => {
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       const queryHandler = mockOn.mock.calls.find((call) => call[0] === 'query')?.[1];
       expect(queryHandler).toBeDefined();
@@ -179,7 +179,7 @@ describe('prisma module', () => {
 
     it('should handle queries with empty params', async () => {
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       const queryHandler = mockOn.mock.calls.find((call) => call[0] === 'query')?.[1];
       expect(queryHandler).toBeDefined();
@@ -216,7 +216,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockResolvedValue([{ '?column?': 1 }]);
 
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       expect(mockQueryRaw).not.toHaveBeenCalled();
 
@@ -231,7 +231,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockResolvedValue([{ '?column?': 1 }]);
 
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       await vi.advanceTimersByTimeAsync(30000);
 
@@ -243,7 +243,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockRejectedValue(dbError);
 
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       await vi.advanceTimersByTimeAsync(30000);
 
@@ -258,7 +258,7 @@ describe('prisma module', () => {
         .mockResolvedValueOnce([{ '?column?': 1 }]);
 
       vi.resetModules();
-      await import('../../../utils/prisma');
+      await import('../../../utils/prisma.js');
 
       await vi.advanceTimersByTimeAsync(30000);
       expect(mockLogger.error).toHaveBeenCalledTimes(1);
@@ -287,7 +287,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockResolvedValue([{ '?column?': 1 }]);
 
       vi.resetModules();
-      const { checkHealth } = await import('../../../utils/prisma');
+      const { checkHealth } = await import('../../../utils/prisma.js');
       const result = await checkHealth(5000);
 
       expect(result.status).toBe('connected');
@@ -300,7 +300,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockRejectedValue(new Error('Connection refused'));
 
       vi.resetModules();
-      const { checkHealth } = await import('../../../utils/prisma');
+      const { checkHealth } = await import('../../../utils/prisma.js');
       const result = await checkHealth(5000);
 
       expect(result.status).toBe('disconnected');
@@ -312,7 +312,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockImplementation(() => new Promise(() => {}));
 
       vi.resetModules();
-      const { checkHealth } = await import('../../../utils/prisma');
+      const { checkHealth } = await import('../../../utils/prisma.js');
       const resultPromise = checkHealth(100);
 
       await vi.advanceTimersByTimeAsync(150);
@@ -327,7 +327,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockImplementation(() => new Promise(() => {}));
 
       vi.resetModules();
-      const { checkHealth } = await import('../../../utils/prisma');
+      const { checkHealth } = await import('../../../utils/prisma.js');
       const resultPromise = checkHealth();
 
       await vi.advanceTimersByTimeAsync(5100);
@@ -340,7 +340,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockRejectedValue('string error');
 
       vi.resetModules();
-      const { checkHealth } = await import('../../../utils/prisma');
+      const { checkHealth } = await import('../../../utils/prisma.js');
       const result = await checkHealth(5000);
 
       expect(result.status).toBe('disconnected');
@@ -351,7 +351,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockRejectedValue(null);
 
       vi.resetModules();
-      const { checkHealth } = await import('../../../utils/prisma');
+      const { checkHealth } = await import('../../../utils/prisma.js');
       const result = await checkHealth(5000);
 
       expect(result.status).toBe('disconnected');
@@ -363,7 +363,7 @@ describe('prisma module', () => {
       mockQueryRaw.mockRejectedValue(dbError);
 
       vi.resetModules();
-      const { checkHealth } = await import('../../../utils/prisma');
+      const { checkHealth } = await import('../../../utils/prisma.js');
       await checkHealth(5000);
 
       expect(mockLogger.error).toHaveBeenCalledWith('Database health check failed', {
@@ -377,7 +377,7 @@ describe('prisma module', () => {
       mockDisconnect.mockResolvedValue(undefined);
 
       vi.resetModules();
-      const { disconnectPrisma } = await import('../../../utils/prisma');
+      const { disconnectPrisma } = await import('../../../utils/prisma.js');
       await disconnectPrisma();
 
       expect(mockDisconnect).toHaveBeenCalled();
@@ -389,7 +389,7 @@ describe('prisma module', () => {
       mockDisconnect.mockRejectedValue(disconnectError);
 
       vi.resetModules();
-      const { disconnectPrisma } = await import('../../../utils/prisma');
+      const { disconnectPrisma } = await import('../../../utils/prisma.js');
       await disconnectPrisma();
 
       expect(mockLogger.error).toHaveBeenCalledWith('Failed to disconnect from database', {
@@ -402,7 +402,7 @@ describe('prisma module', () => {
       mockDisconnect.mockRejectedValue('disconnect string error');
 
       vi.resetModules();
-      const { disconnectPrisma } = await import('../../../utils/prisma');
+      const { disconnectPrisma } = await import('../../../utils/prisma.js');
       await disconnectPrisma();
 
       expect(mockLogger.error).toHaveBeenCalledWith('Failed to disconnect from database', {
@@ -415,7 +415,7 @@ describe('prisma module', () => {
   describe('default export', () => {
     it('should export prisma client instance', async () => {
       vi.resetModules();
-      const prismaModule = await import('../../../utils/prisma');
+      const prismaModule = await import('../../../utils/prisma.js');
 
       expect(prismaModule.default).toBeDefined();
       expect(prismaModule.default.$on).toBeDefined();

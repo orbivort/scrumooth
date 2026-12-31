@@ -1,8 +1,8 @@
 // Winston Logger Configuration
 import winston from 'winston';
 import DailyRotateFile from 'winston-daily-rotate-file';
-import config from '../config';
-import { getRequestContext } from './requestContext';
+import config from '../config/index.js';
+import { getRequestContext } from './requestContext.js';
 
 const { combine, timestamp, printf, colorize, json } = winston.format;
 

@@ -61,9 +61,9 @@ vi.mock('../../../utils/validation', () => ({
   getParamValue: vi.fn(),
 }));
 
-import sprintRouter from '../../../routes/sprint.routes';
-import { incrementSprintService } from '../../../services/sprint.service';
-import { getParamValue } from '../../../utils/validation';
+import sprintRouter from '../../../routes/sprint.routes.js';
+import { incrementSprintService } from '../../../services/sprint.service.js';
+import { getParamValue } from '../../../utils/validation.js';
 
 const serviceMock = incrementSprintService as unknown as {
   getEligiblePBIsForIncrement: ReturnType<typeof vi.fn>;

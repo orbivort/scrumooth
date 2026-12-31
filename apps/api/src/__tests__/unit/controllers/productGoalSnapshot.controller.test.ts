@@ -3,10 +3,10 @@ import {
   getProductGoalForReview,
   submitProductGoalAssessment,
   getGoalSnapshots,
-} from '../../../controllers/productGoalSnapshot.controller';
-import { productGoalSnapshotService } from '../../../services/productGoalSnapshot.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/productGoalSnapshot.controller.js';
+import { productGoalSnapshotService } from '../../../services/productGoalSnapshot.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/productGoalSnapshot.service', () => ({
   productGoalSnapshotService: {

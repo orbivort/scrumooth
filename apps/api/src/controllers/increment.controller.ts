@@ -1,12 +1,12 @@
 import { type Request, type Response } from 'express';
-import { incrementService } from '../services/increment.service';
+import { incrementService } from '../services/increment.service.js';
 import {
   asyncHandler,
   createSuccessResponse,
   BadRequestError,
   UnauthorizedError,
-} from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+} from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /**
  * The authenticated caller. Every Increment operation is authorized against the team that owns the

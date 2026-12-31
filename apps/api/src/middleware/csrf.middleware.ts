@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
 import { type Request, type Response, type NextFunction } from 'express';
-import { ForbiddenError } from '../utils/errors';
-import { logger } from '../utils/logger';
-import config from '../config';
+import { ForbiddenError } from '../utils/errors.js';
+import { logger } from '../utils/logger.js';
+import config from '../config/index.js';
 
 const CSRF_TOKEN_LENGTH = 32;
 const CSRF_COOKIE_NAME = 'csrfToken';

@@ -10,11 +10,11 @@
 // rule has to be answered identically from every entry point. Unlike the Increment predicate it
 // returns the caller's team role: the Retrospective must redact the Scrum Master's notes for
 // everyone else, and returning the role here keeps that from costing a second membership lookup.
-import prisma from '../utils/prisma';
-import { localizedError, NotFoundError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { localizedError, NotFoundError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { GateCode } from '@scrumooth/shared';
-import { isSmNotesScrumMasterRole } from './smNotesAccess';
+import { isSmNotesScrumMasterRole } from './smNotesAccess.js';
 
 /** Why a Retrospective request was refused, in the caller's own gate vocabulary. */
 export interface RetrospectiveRefusal {

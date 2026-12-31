@@ -1,7 +1,7 @@
 // Error Handling Middleware
 import crypto from 'node:crypto';
 import { type Request, type Response, type NextFunction } from 'express';
-import { Prisma } from '../generated/prisma/client';
+import { Prisma } from '../generated/prisma/client.js';
 import {
   AppError,
   createErrorResponse,
@@ -9,8 +9,8 @@ import {
   SessionAbsoluteTimeoutError,
   SessionRevokedError,
   SessionExpiredError,
-} from '../utils/errors';
-import { logger, logError } from '../utils/logger';
+} from '../utils/errors.js';
+import { logger, logError } from '../utils/logger.js';
 import { t } from '../i18n/requestT.js';
 
 const SENSITIVE_FIELDS = [

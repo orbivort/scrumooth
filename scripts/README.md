@@ -88,7 +88,6 @@ General utility scripts for development and code quality.
 
 | Script                        | Purpose                                  | Usage                                                  |
 | ----------------------------- | ---------------------------------------- | ------------------------------------------------------ |
-| `add-import-extensions.js`    | Add `.js` extensions to relative imports | `node scripts/utility/add-import-extensions.js`        |
 | `create-git-branch.js`        | Create git branch with validation        | `pnpm run branch:create feat/user-dashboard`           |
 | `eslint-plugin-icon-rules.js` | ESLint plugin for icon usage             | Integrated in ESLint config                            |
 | `generate-icon-types.ts`      | Generate TypeScript types for icons      | `pnpm --filter=@scrumooth/web run generate:icon-types` |

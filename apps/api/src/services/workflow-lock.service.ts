@@ -6,8 +6,8 @@
  * can initialize workflows at a time, preventing race conditions.
  */
 
-import prisma from '../utils/prisma';
-import logger from '../utils/logger';
+import prisma from '../utils/prisma.js';
+import logger from '../utils/logger.js';
 
 /**
  * Lock key constants for different entity types

@@ -1,8 +1,8 @@
 import { type Request, type Response } from 'express';
-import { productGoalSnapshotService } from '../services/productGoalSnapshot.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
-import type { Prisma } from '../generated/prisma/client';
+import { productGoalSnapshotService } from '../services/productGoalSnapshot.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
+import type { Prisma } from '../generated/prisma/client.js';
 
 export const getProductGoalForReview = asyncHandler(async (req: Request, res: Response) => {
   const id = getParamValue(req.params.id);

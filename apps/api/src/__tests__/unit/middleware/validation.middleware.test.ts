@@ -3,10 +3,10 @@ import {
   validateBody,
   validateParams,
   validateQuery,
-} from '../../../middleware/validation.middleware';
-import { ValidationError } from '../../../utils/errors';
-import { logger } from '../../../utils/logger';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../middleware/validation.middleware.js';
+import { ValidationError } from '../../../utils/errors.js';
+import { logger } from '../../../utils/logger.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 import { z } from 'zod';
 
 vi.mock('../../../utils/logger', () => ({

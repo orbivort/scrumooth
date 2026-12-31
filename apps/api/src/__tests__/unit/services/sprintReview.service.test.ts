@@ -114,11 +114,11 @@ vi.mock('../../../services/notification.service', () => ({
 }));
 
 // Now import the service and other dependencies
-import { sprintReviewService } from '../../../services/sprintReview.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError, BadRequestError, ForbiddenError } from '../../../utils/errors';
+import { sprintReviewService } from '../../../services/sprintReview.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError, BadRequestError, ForbiddenError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { auditResourceEvent } from '../../../utils/auditLogger';
+import { auditResourceEvent } from '../../../utils/auditLogger.js';
 
 describe('SprintReviewService', () => {
   beforeEach(() => {

@@ -1,9 +1,9 @@
 // Workflow Controller
 import { type Request, type Response } from 'express';
-import { workflowService } from '../services/workflow.service';
-import { logger } from '../utils/logger';
-import { getParamValue } from '../utils/validation';
-import { NotFoundError } from '../utils/errors';
+import { workflowService } from '../services/workflow.service.js';
+import { logger } from '../utils/logger.js';
+import { getParamValue } from '../utils/validation.js';
+import { NotFoundError } from '../utils/errors.js';
 
 /**
  * Get workflow configuration for an entity type

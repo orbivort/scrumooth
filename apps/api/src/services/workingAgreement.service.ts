@@ -5,18 +5,18 @@
 // wrote them is recorded. An agreement is *retired* rather than deleted -- a working agreement that
 // silently disappears hides the fact that the team changed its mind, which is itself something the
 // team should be able to see.
-import prisma from '../utils/prisma';
-import { NotFoundError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { WorkingAgreementStatus } from '../generated/prisma/client';
+import prisma from '../utils/prisma.js';
+import { NotFoundError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { WorkingAgreementStatus } from '../generated/prisma/client.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import {
   AuditEventTypes,
   AuditActions,
   AuditResults,
   auditResourceEvent,
-} from '../utils/auditLogger';
-import { assertTeamMembership, type TeamRoleRefusal } from './teamRoleAccess';
+} from '../utils/auditLogger.js';
+import { assertTeamMembership, type TeamRoleRefusal } from './teamRoleAccess.js';
 
 /** Working agreements describe how one specific team works, so they belong to that team. */
 const AGREEMENT_TEAM_REFUSAL: TeamRoleRefusal = {

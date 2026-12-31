@@ -5,8 +5,8 @@ import {
   groupDoDScope,
   isGroupScope,
   resolveDoDScope,
-} from '../../../services/dodScope';
-import prisma from '../../../utils/prisma';
+} from '../../../services/dodScope.js';
+import prisma from '../../../utils/prisma.js';
 
 vi.mock('../../../utils/prisma', () => ({
   default: {

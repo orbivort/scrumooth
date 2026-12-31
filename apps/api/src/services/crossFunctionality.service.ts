@@ -9,22 +9,22 @@
 // The assessment is a team-level judgement recorded by the Scrum Master and readable by the team,
 // on the same footing as the values health check. It is deliberately *not* an inventory of who can
 // do what: that would turn a composition signal into an appraisal of individuals.
-import prisma from '../utils/prisma';
-import { NotFoundError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { type SkillCoverage } from '../generated/prisma/client';
+import prisma from '../utils/prisma.js';
+import { NotFoundError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { type SkillCoverage } from '../generated/prisma/client.js';
 import { GATE_CODES, summarizeSkillCoverage } from '@scrumooth/shared';
 import {
   AuditEventTypes,
   AuditActions,
   AuditResults,
   auditResourceEvent,
-} from '../utils/auditLogger';
+} from '../utils/auditLogger.js';
 import {
   assertTeamMembership,
   assertTeamScrumMaster,
   type TeamRoleRefusal,
-} from './teamRoleAccess';
+} from './teamRoleAccess.js';
 
 /** The assessment is the team's own signal, so the team reads it. */
 const ASSESSMENT_TEAM_REFUSAL: TeamRoleRefusal = {

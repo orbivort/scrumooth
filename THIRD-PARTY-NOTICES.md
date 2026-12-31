@@ -195,13 +195,13 @@ The following runtime engines, build tools, and infrastructure components are us
 
 | Component  | Version       | License Type                    | Copyright Holder                    | Source/Repository URL                | Where It Is Pinned                                            |
 | ---------- | ------------- | ------------------------------- | ----------------------------------- | ------------------------------------ | ------------------------------------------------------------- |
-| Node.js    | 24.19.0       | MIT                             | OpenJS Foundation                   | https://github.com/nodejs/node       | `package.json` engines, Dockerfiles (`NODE_VERSION`)          |
+| Node.js    | 24.24.0       | MIT                             | OpenJS Foundation                   | https://github.com/nodejs/node       | `package.json` engines, Dockerfiles (`NODE_VERSION`)          |
 | pnpm       | 11.21.0       | MIT                             | pnpm Contributors                   | https://github.com/pnpm/pnpm         | `package.json` `packageManager`, Dockerfiles (`PNPM_VERSION`) |
 | nginx      | 1.30 (1.30.4) | BSD-2-Clause                    | Nginx, Inc. / Igor Sysoev           | https://nginx.org                    | Frontend Dockerfile (`NGINX_VERSION`)                         |
 | PostgreSQL | 18-alpine     | PostgreSQL License (PostgreSQL) | PostgreSQL Global Development Group | https://www.postgresql.org/          | `docker-compose.yml` `postgres` / `backup` services           |
 | Caddy      | 2-alpine      | Apache-2.0                      | Matthew Holt and Caddy contributors | https://github.com/caddyserver/caddy | `docker-compose.yml` `caddy` service                          |
 
-> **Note on npm dependency versions:** All npm packages are resolved from the `pnpm-lock.yaml` lockfile, which is the single source of truth for the exact installed versions. The `engines` field in `package.json` (Node.js `^24.19.0`, pnpm `^11.21.0`) and the `packageManager` field define the minimum required toolchain versions, while the Dockerfiles pin the exact build/runtime versions used in production images.
+> **Note on npm dependency versions:** All npm packages are resolved from the `pnpm-lock.yaml` lockfile, which is the single source of truth for the exact installed versions. The `engines` field in `package.json` (Node.js `>=24.24.0 <25`, pnpm `^11.21.0`) and the `packageManager` field define the minimum required toolchain versions, while the Dockerfiles pin the exact build/runtime versions used in production images.
 
 ---
 

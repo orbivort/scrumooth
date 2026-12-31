@@ -50,10 +50,10 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
-import { smNotesService } from '../../../services/smNotes.service';
-import prisma from '../../../utils/prisma';
-import { auditResourceEvent } from '../../../utils/auditLogger';
-import { NotFoundError } from '../../../utils/errors';
+import { smNotesService } from '../../../services/smNotes.service.js';
+import prisma from '../../../utils/prisma.js';
+import { auditResourceEvent } from '../../../utils/auditLogger.js';
+import { NotFoundError } from '../../../utils/errors.js';
 import { GATE_CODES, SmNotesEntityType } from '@scrumooth/shared';
 
 const callerIsScrumMaster = () =>

@@ -2,12 +2,12 @@
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app';
-import prisma from '../../utils/prisma';
-import { COOKIE_NAMES } from '../../utils/cookieConfig';
-import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware';
-import { getCsrfToken } from '../helpers/test-helpers';
-import { setLocaleHeader, expectLocaleCookie, SUPPORTED_LOCALES } from '../helpers/i18n-helpers';
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
+import { COOKIE_NAMES } from '../../utils/cookieConfig.js';
+import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
+import { getCsrfToken } from '../helpers/test-helpers.js';
+import { setLocaleHeader, expectLocaleCookie, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
 import type { Locale } from '@scrumooth/shared';
 
 function getCookiesAsArray(response: request.Response): string[] {

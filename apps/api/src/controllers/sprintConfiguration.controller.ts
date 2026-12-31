@@ -1,7 +1,7 @@
 import { type Request, type Response } from 'express';
-import { sprintConfigurationService } from '../services/sprintConfiguration.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { sprintConfigurationService } from '../services/sprintConfiguration.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 export const getSprintConfiguration = asyncHandler(async (req: Request, res: Response) => {
   const { teamId } = req.query;

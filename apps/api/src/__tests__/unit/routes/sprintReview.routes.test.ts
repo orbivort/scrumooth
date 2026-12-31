@@ -46,7 +46,7 @@ vi.mock('../../../controllers/productGoalSnapshot.controller', () => {
   };
 });
 
-import sprintReviewRouter from '../../../routes/sprintReview.routes';
+import sprintReviewRouter from '../../../routes/sprintReview.routes.js';
 
 const app = express();
 app.use(express.json());

@@ -1,5 +1,5 @@
 import { monitorEventLoopDelay } from 'node:perf_hooks';
-import { logger } from './logger';
+import { logger } from './logger.js';
 
 interface EventLoopMetrics {
   min: number;

@@ -3,9 +3,9 @@ import {
   requireTeamContext,
   optionalTeamContext,
   requireTeamRoles,
-} from '../../../middleware/teamContext.middleware';
-import { BadRequestError, ForbiddenError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../middleware/teamContext.middleware.js';
+import { BadRequestError, ForbiddenError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 const mockTeamMember = {
   teamId: 'team-123',
@@ -33,8 +33,8 @@ vi.mock('../../../utils/validation', () => ({
   }),
 }));
 
-import prisma from '../../../utils/prisma';
-import { isValidUUID } from '../../../utils/validation';
+import prisma from '../../../utils/prisma.js';
+import { isValidUUID } from '../../../utils/validation.js';
 
 describe('Team Context Middleware', () => {
   let mockReq: ReturnType<typeof createMockRequest>;

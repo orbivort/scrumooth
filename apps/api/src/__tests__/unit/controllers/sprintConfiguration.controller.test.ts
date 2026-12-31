@@ -7,10 +7,10 @@ import {
   getGeneratedSprints,
   deleteGeneratedSprint,
   updateGeneratedSprint,
-} from '../../../controllers/sprintConfiguration.controller';
-import { sprintConfigurationService } from '../../../services/sprintConfiguration.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/sprintConfiguration.controller.js';
+import { sprintConfigurationService } from '../../../services/sprintConfiguration.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/sprintConfiguration.service', () => ({
   sprintConfigurationService: {

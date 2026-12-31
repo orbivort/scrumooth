@@ -7,11 +7,11 @@ import {
   deleteProductGoal,
   getActiveProductGoal,
   getProductGoalStatusHistory,
-} from '../../../controllers/goals.controller';
-import { productGoalService } from '../../../services/goals.service';
-import { workflowService } from '../../../services/workflow.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/goals.controller.js';
+import { productGoalService } from '../../../services/goals.service.js';
+import { workflowService } from '../../../services/workflow.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/goals.service', () => ({
   productGoalService: {

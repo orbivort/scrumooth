@@ -1,8 +1,8 @@
 // Timebox Controller
 import { type Request, type Response } from 'express';
-import { timeboxService } from '../services/timebox.service';
-import { asyncHandler, createSuccessResponse } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { timeboxService } from '../services/timebox.service.js';
+import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 import { type ScrumEvent } from '@scrumooth/shared';
 
 interface TimeboxKeyInput {

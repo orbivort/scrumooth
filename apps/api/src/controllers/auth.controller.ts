@@ -1,20 +1,20 @@
 // Auth Controller
 import { type Request, type Response } from 'express';
-import { authService } from '../services/auth.service';
+import { authService } from '../services/auth.service.js';
 import {
   asyncHandler,
   createSuccessResponse,
   BadRequestError,
   UnauthorizedError,
-} from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+} from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 import {
   getAccessTokenCookieOptions,
   getRefreshTokenCookieOptions,
   getClearCookieOptions,
   getLocaleCookieOptions,
   COOKIE_NAMES,
-} from '../utils/cookieConfig';
+} from '../utils/cookieConfig.js';
 import config from '../config/index.js';
 import {
   auditAuthEvent,
@@ -22,7 +22,7 @@ import {
   AuditEventTypes,
   AuditActions,
   AuditResults,
-} from '../utils/auditLogger';
+} from '../utils/auditLogger.js';
 import type {
   RegisterInput,
   LoginInput,
@@ -33,9 +33,9 @@ import type {
   ForceDeleteInput,
   ForgotPasswordInput,
   ResetPasswordInput,
-} from '../validations/auth.validation';
+} from '../validations/auth.validation.js';
 import { DEFAULT_LOCALE, isSupportedLocale } from '@scrumooth/shared';
-import prisma from '../utils/prisma';
+import prisma from '../utils/prisma.js';
 
 interface SessionInfo {
   userAgent?: string;

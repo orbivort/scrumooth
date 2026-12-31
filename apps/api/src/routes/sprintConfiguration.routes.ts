@@ -1,7 +1,7 @@
 import { Router, type Router as RouterType } from 'express';
-import * as sprintConfigController from '../controllers/sprintConfiguration.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+import * as sprintConfigController from '../controllers/sprintConfiguration.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { z } from 'zod';
 
 const router: RouterType = Router();

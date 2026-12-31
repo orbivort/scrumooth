@@ -15,10 +15,10 @@
 //
 // The Definition of Ready is a complementary practice rather than a Guide artifact, but the same
 // argument applies to it: one predicate, one answer, shared by the gate and the editor.
-import prisma from '../utils/prisma';
-import { localizedError } from '../utils/errors';
-import { doDScopeWhere, resolveDoDScope } from './dodScope';
-import { assertTeamScrumMaster } from './teamRoleAccess';
+import prisma from '../utils/prisma.js';
+import { localizedError } from '../utils/errors.js';
+import { doDScopeWhere, resolveDoDScope } from './dodScope.js';
+import { assertTeamScrumMaster } from './teamRoleAccess.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { GateCode } from '@scrumooth/shared';
 

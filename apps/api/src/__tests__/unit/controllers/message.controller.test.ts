@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import prisma from '../../../utils/prisma';
+import prisma from '../../../utils/prisma.js';
 import {
   createMockRequest,
   createMockResponse,
   createMockNext,
   generateTestUUID,
-} from '../../setup/testSetup';
-import type { MessageController as MessageControllerType } from '../../../controllers/message.controller';
+} from '../../setup/testSetup.js';
+import type { MessageController as MessageControllerType } from '../../../controllers/message.controller.js';
 
 // Mock prisma
 vi.mock('../../../utils/prisma', () => ({
@@ -44,7 +44,7 @@ describe('MessageController', () => {
     mockNext = createMockNext();
 
     // Import the controller fresh for each test
-    const module = await import('../../../controllers/message.controller');
+    const module = await import('../../../controllers/message.controller.js');
     MessageController = module.MessageController;
     messageController = new MessageController();
   });

@@ -5,8 +5,8 @@ import {
   apiRateLimit,
   authRateLimit,
   loginRateLimit,
-} from '../../../middleware/rateLimit.middleware';
-import config from '../../../config';
+} from '../../../middleware/rateLimit.middleware.js';
+import config from '../../../config/index.js';
 
 describe('Rate Limit Middleware', () => {
   let mockReq: Partial<Request>;

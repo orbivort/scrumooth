@@ -57,7 +57,7 @@ class ChunkErrorBoundaryClass extends Component<Props, State> {
     };
   }
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+  override componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
     if (this.state.hasError) {
       logger.error('Resource loading failed (chunk or i18n)', undefined, {
         error,
@@ -70,7 +70,7 @@ class ChunkErrorBoundaryClass extends Component<Props, State> {
     window.location.reload();
   };
 
-  render(): React.ReactNode {
+  override render(): React.ReactNode {
     const { t } = this.props;
 
     if (this.state.hasError) {

@@ -1,8 +1,8 @@
 import { type Request, type Response, type NextFunction } from 'express';
-import { NotificationService } from '../services/notification.service';
-import { type NotificationType } from '../generated/prisma/client';
-import prisma from '../utils/prisma';
-import { getParamValue } from '../utils/validation';
+import { NotificationService } from '../services/notification.service.js';
+import { type NotificationType } from '../generated/prisma/client.js';
+import prisma from '../utils/prisma.js';
+import { getParamValue } from '../utils/validation.js';
 
 const notificationService = new NotificationService();
 

@@ -1,9 +1,9 @@
 // Data Export Service for GDPR Article 20 Compliance
 
-import prisma from '../utils/prisma';
-import { logger } from '../utils/logger';
-import { generateUUIDv7 } from '../utils/uuid';
-import { NotFoundError, ForbiddenError, ConflictError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { logger } from '../utils/logger.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { NotFoundError, ForbiddenError, ConflictError } from '../utils/errors.js';
 import type {
   ExportJob,
   ExportStatus,
@@ -17,8 +17,8 @@ import type {
   JobQueueItem,
   TeamMembershipExport,
   SessionExport,
-} from '../types/dataExport.types';
-import { EXPORT_SCHEMA_VERSION, DATA_CONTROLLER_INFO } from '../validations/dataExport.validation';
+} from '../types/dataExport.types.js';
+import { EXPORT_SCHEMA_VERSION, DATA_CONTROLLER_INFO } from '../validations/dataExport.validation.js';
 
 // In-memory job queue (can be replaced with Redis/Bull for production)
 const jobQueue = new Map<string, JobQueueItem>();

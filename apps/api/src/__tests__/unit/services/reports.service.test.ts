@@ -38,12 +38,12 @@ vi.mock('../../../utils/auditLogger', () => ({
   AuditResults: { SUCCESS: 'SUCCESS' },
 }));
 
-import prisma from '../../../utils/prisma';
-import { smDashboardService } from '../../../services/smDashboard.service';
-import { assertReportsTeamMember } from '../../../services/reportsAccess';
+import prisma from '../../../utils/prisma.js';
+import { smDashboardService } from '../../../services/smDashboard.service.js';
+import { assertReportsTeamMember } from '../../../services/reportsAccess.js';
 import { t as requestT } from '../../../i18n/requestT.js';
-import { auditResourceEvent } from '../../../utils/auditLogger';
-import { reportsService } from '../../../services/reports.service';
+import { auditResourceEvent } from '../../../utils/auditLogger.js';
+import { reportsService } from '../../../services/reports.service.js';
 
 const MEMBER = 'user-1';
 const TEAM = 'team-1';

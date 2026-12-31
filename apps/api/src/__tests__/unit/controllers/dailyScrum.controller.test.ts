@@ -9,10 +9,10 @@ import {
   getParticipation,
   promoteToImpediment,
   sendTeamSignal,
-} from '../../../controllers/dailyScrum.controller';
-import { dailyScrumService } from '../../../services/dailyScrum.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/dailyScrum.controller.js';
+import { dailyScrumService } from '../../../services/dailyScrum.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/dailyScrum.service', () => ({
   dailyScrumService: {

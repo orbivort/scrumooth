@@ -5,9 +5,9 @@ import {
   getResults,
   getTrend,
   getLatestStatus,
-} from '../../../controllers/teamHealthCheck.controller';
-import { teamHealthCheckService } from '../../../services/teamHealthCheck.service';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/teamHealthCheck.controller.js';
+import { teamHealthCheckService } from '../../../services/teamHealthCheck.service.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/teamHealthCheck.service', () => ({
   teamHealthCheckService: {

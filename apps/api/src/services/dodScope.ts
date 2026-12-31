@@ -10,7 +10,7 @@
 // assuming `where: { teamId }`. That assumption was correct while a Definition of Done could only
 // belong to a team; it is now the one place the old assumption could silently return "no Definition
 // of Done" for a team that has one.
-import prisma from '../utils/prisma';
+import prisma from '../utils/prisma.js';
 
 /** The owner of the Definition of Done that governs a team. */
 export type DoDScope =

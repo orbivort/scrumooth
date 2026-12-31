@@ -121,10 +121,10 @@ vi.mock('../../../utils/logger', () => ({
 }));
 
 // Import the service and other dependencies
-import { authService } from '../../../services/auth.service';
-import prisma from '../../../utils/prisma';
-import { fixtures } from '../../fixtures';
-import { SessionAbsoluteTimeoutError } from '../../../utils/errors';
+import { authService } from '../../../services/auth.service.js';
+import prisma from '../../../utils/prisma.js';
+import { fixtures } from '../../fixtures/index.js';
+import { SessionAbsoluteTimeoutError } from '../../../utils/errors.js';
 import crypto from 'node:crypto';
 
 describe('AuthService - Token Refresh', () => {

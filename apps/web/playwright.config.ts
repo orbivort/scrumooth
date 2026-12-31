@@ -1,7 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
 type BrowserType = 'chromium' | 'firefox' | 'webkit' | 'Mobile Chrome' | 'Mobile Safari';
-type BrowserGroup = 'all' | 'desktop' | 'mobile';
 
 interface BrowserConfig {
   name: BrowserType;

@@ -13,7 +13,7 @@ vi.mock('../../../controllers/config.controller', () => ({
   },
 }));
 
-import configRouter from '../../../routes/config.routes';
+import configRouter from '../../../routes/config.routes.js';
 
 const app = express();
 app.use(express.json());

@@ -3,18 +3,18 @@
 
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app';
-import prisma from '../../utils/prisma';
-import { generateUUIDv7 } from '../../utils/uuid';
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
+import { generateUUIDv7 } from '../../utils/uuid.js';
 import bcrypt from 'bcrypt';
-import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware';
-import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers';
+import { CSRF_CONSTANTS } from '../../middleware/csrf.middleware.js';
+import { getCsrfToken, extractCsrfFromCookies } from '../helpers/test-helpers.js';
 import {
   setLocaleHeader,
   SUPPORTED_LOCALES,
   createI18nTestUser,
   getTranslatedMessage,
-} from '../helpers/i18n-helpers';
+} from '../helpers/i18n-helpers.js';
 import type { Locale } from '@scrumooth/shared';
 
 // Helper to generate unique test identifier
@@ -398,7 +398,7 @@ describe('Notifications Integration Tests', () => {
         const user = await createI18nTestUser(email, 'de', prisma);
 
         // Create a notification using the NotificationService's createLocalized method
-        const { NotificationService } = await import('../../services/notification.service');
+        const { NotificationService } = await import('../../services/notification.service.js');
         const notificationService = new NotificationService();
 
         const notification = await notificationService.createLocalized({
@@ -434,7 +434,7 @@ describe('Notifications Integration Tests', () => {
 
           const user = await createI18nTestUser(email, locale, prisma);
 
-          const { NotificationService } = await import('../../services/notification.service');
+          const { NotificationService } = await import('../../services/notification.service.js');
           const notificationService = new NotificationService();
 
           const notification = await notificationService.createLocalized({
@@ -461,7 +461,7 @@ describe('Notifications Integration Tests', () => {
         const user = await createI18nTestUser(email, 'fr', prisma);
 
         // Create a localized notification with valid type
-        const { NotificationService } = await import('../../services/notification.service');
+        const { NotificationService } = await import('../../services/notification.service.js');
         const notificationService = new NotificationService();
 
         await notificationService.createLocalized({
@@ -506,7 +506,7 @@ describe('Notifications Integration Tests', () => {
 
         const user = await createI18nTestUser(email, 'es', prisma);
 
-        const { NotificationService } = await import('../../services/notification.service');
+        const { NotificationService } = await import('../../services/notification.service.js');
         const notificationService = new NotificationService();
 
         const notification = await notificationService.createLocalized({
@@ -531,7 +531,7 @@ describe('Notifications Integration Tests', () => {
 
         const user = await createI18nTestUser(email, 'it', prisma);
 
-        const { NotificationService } = await import('../../services/notification.service');
+        const { NotificationService } = await import('../../services/notification.service.js');
         const notificationService = new NotificationService();
 
         const notification = await notificationService.createLocalized({
@@ -556,7 +556,7 @@ describe('Notifications Integration Tests', () => {
 
         const user = await createI18nTestUser(email, 'fr', prisma);
 
-        const { NotificationService } = await import('../../services/notification.service');
+        const { NotificationService } = await import('../../services/notification.service.js');
         const notificationService = new NotificationService();
 
         const notification = await notificationService.createLocalized({

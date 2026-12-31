@@ -39,7 +39,6 @@ export default tseslint.config(
       'apps/web/playwright.config.ts',
       'apps/web/temp/**',
       'temp/**',
-      '**/scripts/**',
       'k6/**',
     ],
   },
@@ -47,9 +46,9 @@ export default tseslint.config(
   {
     files: ['**/*.ts', '**/*.tsx'],
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: 'latest',
       globals: {
-        ...globals.es2022,
+        ...globals.es2024,
       },
     },
     rules: {
@@ -141,10 +140,10 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**/*.js'],
+    files: ['scripts/**/*.{js,mjs,ts}'],
     languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: 'script',
+      ecmaVersion: 'latest',
+      sourceType: 'module',
       globals: {
         ...globals.node,
       },
@@ -184,6 +183,7 @@ export default tseslint.config(
       '**/vite.config.ts',
       '**/vitest.config.ts',
       '**/playwright.config.ts',
+      '**/i18next.config.ts',
       '**/e2e/**/*',
       // Icon components are allowed to have inline SVGs (they ARE the shared icons)
       '**/components/common/Icons/*.tsx',

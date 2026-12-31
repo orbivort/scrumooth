@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { requestId } from '../../../middleware/requestId.middleware';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+import { requestId } from '../../../middleware/requestId.middleware.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('uuid', () => ({
   v4: vi.fn(() => 'generated-uuid-12345'),

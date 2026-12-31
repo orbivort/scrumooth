@@ -5,10 +5,10 @@
 // Authorization is resource-scoped: it is the *health check's own team* that governs access, not
 // the caller's position anywhere else. A Scrum Master of team A has no business reading team B's
 // values survey, so the rule is resolved from the row being read.
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { ScrumValue, UserRole } from '../generated/prisma/client';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { ScrumValue, UserRole } from '../generated/prisma/client.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const SCRUM_VALUES = [

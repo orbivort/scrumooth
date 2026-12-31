@@ -1,8 +1,8 @@
 // Team group controller: HTTP only, like every other controller in this codebase.
 import { type Request, type Response } from 'express';
-import { teamGroupService } from '../services/teamGroup.service';
-import { asyncHandler, createSuccessResponse, UnauthorizedError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { teamGroupService } from '../services/teamGroup.service.js';
+import { asyncHandler, createSuccessResponse, UnauthorizedError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /**
  * The group directory.

@@ -4,9 +4,9 @@ import {
   getIntegrationTests,
   verifyIntegration,
   getIncrementChain,
-} from '../../../controllers/incrementIntegration.controller';
-import { incrementIntegrationService } from '../../../services/incrementIntegration.service';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/incrementIntegration.controller.js';
+import { incrementIntegrationService } from '../../../services/incrementIntegration.service.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/incrementIntegration.service', () => ({
   incrementIntegrationService: {

@@ -13,10 +13,10 @@
 //
 // `accumulatedMs` holds the elapsed time already banked before the current run;
 // while RUNNING, total elapsed = accumulatedMs + (now - startedAt).
-import prisma from '../utils/prisma';
-import { generateUUIDv7 } from '../utils/uuid';
-import { auditResourceEvent } from '../utils/auditLogger';
-import { logger } from '../utils/logger';
+import prisma from '../utils/prisma.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { auditResourceEvent } from '../utils/auditLogger.js';
+import { logger } from '../utils/logger.js';
 import {
   timeboxFor,
   type ScrumEvent,

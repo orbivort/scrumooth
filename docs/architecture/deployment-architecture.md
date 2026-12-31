@@ -26,7 +26,7 @@ The backend is built using a two-stage Dockerfile at `apps/api/Dockerfile`:
 ```
 ┌──────────────────────────────────────────────────┐
 │                  BUILD STAGE                     │
-│  Base: node:24.19.0-trixie-slim                  │
+│  Base: node:24.24.0-trixie-slim                  │
 │                                                  │
 │  1. Install pnpm via corepack                    │
 │  2. Copy workspace config + package.json files   │
@@ -40,7 +40,7 @@ The backend is built using a two-stage Dockerfile at `apps/api/Dockerfile`:
                         ▼
 ┌──────────────────────────────────────────────────┐
 │                PRODUCTION STAGE                  │
-│  Base: node:24.19.0-trixie-slim                  │
+│  Base: node:24.24.0-trixie-slim                  │
 │                                                  │
 │  1. Create /app/logs directory                   │
 │  2. Copy dist/, prisma/, prisma.config.ts,       │
@@ -69,7 +69,7 @@ The frontend is built using a two-stage Dockerfile at `apps/web/Dockerfile`:
 ```
 ┌──────────────────────────────────────────────────┐
 │                  BUILD STAGE                     │
-│  Base: node:24.19.0-trixie-slim                  │
+│  Base: node:24.24.0-trixie-slim                  │
 │                                                  │
 │  1. Install pnpm via corepack                    │
 │  2. Copy workspace config + package.json files   │
@@ -108,7 +108,7 @@ Development images at `apps/api/Dockerfile.dev` and `apps/web/Dockerfile.dev` us
 
 - **Backend dev**: Mounts `src/`, `prisma/`, and `packages/shared/src` as volumes; exposes port 5001; runs Prisma migrations plus shared and API watchers in the entrypoint.
 - **Frontend dev**: Mounts `src/`, `public/`, and `packages/shared/src` as volumes; exposes Vite dev server on port 5173; runs the shared watcher alongside Vite.
-- Both use `node:24.19.0-trixie-slim` base and install workspace dependencies with `pnpm install`; both chown `/app/packages/shared` so the shared watcher can rewrite `dist/` as the non-root `scrumooth` user.
+- Both use `node:24.24.0-trixie-slim` base and install workspace dependencies with `pnpm install`; both chown `/app/packages/shared` so the shared watcher can rewrite `dist/` as the non-root `scrumooth` user.
 
 ## Docker Compose Services
 
@@ -301,7 +301,7 @@ Scrumooth uses GitHub Actions for continuous integration and delivery. Two prima
 | `bundle-size`              | ubuntu  | After build, on frontend/shared changes                            |
 | `performance`              | ubuntu  | After build, on backend/shared changes                             |
 
-**Environment**: Node.js 24.19.0, pnpm 11.21.0. E2E tests use Playwright across Chromium, Firefox, and WebKit (full suite) or Chromium-only (smoke tests).
+**Environment**: Node.js 24.24.0, pnpm 11.21.0. E2E tests use Playwright across Chromium, Firefox, and WebKit (full suite) or Chromium-only (smoke tests).
 
 ### Release Workflow (`release.yml`)
 
@@ -657,7 +657,7 @@ Response:
     "min": 3
   },
   "version": "1.0.0",
-  "nodeVersion": "v24.19.0"
+  "nodeVersion": "v24.24.0"
 }
 ```
 

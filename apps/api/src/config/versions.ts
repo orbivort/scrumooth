@@ -1,4 +1,4 @@
-import type { VersionInfo, VersionStatus } from '../types/version.types';
+import type { VersionInfo, VersionStatus } from '../types/version.types.js';
 
 export const API_VERSIONS = {
   CURRENT: 1 as const,

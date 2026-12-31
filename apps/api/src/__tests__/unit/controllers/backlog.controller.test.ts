@@ -8,10 +8,10 @@ import {
   deletePBI,
   reorderPBIs,
   createPBIBulk,
-} from '../../../controllers/backlog.controller';
-import { productBacklogService } from '../../../services/backlog.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/backlog.controller.js';
+import { productBacklogService } from '../../../services/backlog.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/backlog.service', () => ({
   productBacklogService: {

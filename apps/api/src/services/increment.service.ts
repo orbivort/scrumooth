@@ -1,16 +1,16 @@
-import prisma from '../utils/prisma';
-import { NotFoundError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import type { IncrementCompositionResult } from '@scrumooth/shared';
-import { generateUUIDv7 } from '../utils/uuid';
-import { incrementIntegrationService } from './incrementIntegration.service';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { incrementIntegrationService } from './incrementIntegration.service.js';
 import {
   assertIncrementTeamMember,
   getFullyDoDVerifiedPbiIds,
   isFullyDoDVerified,
-} from './incrementAccess';
-import { logger } from '../utils/logger';
-import type { IncrementStatus, DeliveryMethod } from '../generated/prisma/client';
+} from './incrementAccess.js';
+import { logger } from '../utils/logger.js';
+import type { IncrementStatus, DeliveryMethod } from '../generated/prisma/client.js';
 
 interface CreateIncrementData {
   name: string;

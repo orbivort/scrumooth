@@ -1,10 +1,10 @@
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { assertDoRScrumMaster, assertDoRTeamMember } from './incrementAccess';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { assertDoRScrumMaster, assertDoRTeamMember } from './incrementAccess.js';
 import { DOR_DEFAULTS, GATE_CODES } from '@scrumooth/shared';
 import type { DoRVersionItem, DoRVersionSnapshot } from '@scrumooth/shared';
-import type { DoRItem, DoRChecklistVerification, Prisma } from '../generated/prisma/client';
+import type { DoRItem, DoRChecklistVerification, Prisma } from '../generated/prisma/client.js';
 
 type DefinitionOfReadyWithItems = Awaited<
   ReturnType<typeof prisma.definitionOfReady.findUnique>

@@ -1,11 +1,11 @@
 // Product Goal Snapshot Service
 // Captures progress toward the Product Goal at each Sprint Review and
 // links the Product Goal to the Sprint Review response.
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { hasMeasuredValues } from '../utils/validation';
-import type { Prisma } from '../generated/prisma/client';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { hasMeasuredValues } from '../utils/validation.js';
+import type { Prisma } from '../generated/prisma/client.js';
 
 export const productGoalSnapshotService = {
   /**

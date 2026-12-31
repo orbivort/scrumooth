@@ -1,7 +1,7 @@
 import { Router, type Router as RouterType } from 'express';
-import * as healthCheckController from '../controllers/teamHealthCheck.controller';
-import authenticate from '../middleware/auth.middleware';
-import { validateParams, validateBody } from '../middleware/validation.middleware';
+import * as healthCheckController from '../controllers/teamHealthCheck.controller.js';
+import authenticate from '../middleware/auth.middleware.js';
+import { validateParams, validateBody } from '../middleware/validation.middleware.js';
 import { z } from 'zod';
 
 const router: RouterType = Router();

@@ -7,10 +7,10 @@ import {
   updateImpediment,
   deleteImpediment,
   getImpedimentStats,
-} from '../controllers/impediment.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { createRequireTeamContext } from '../middleware/teamContext.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+} from '../controllers/impediment.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const router: RouterType = Router();

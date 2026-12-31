@@ -1,16 +1,16 @@
 // Auth Routes
 import { Router, type Router as RouterType } from 'express';
-import * as authController from '../controllers/auth.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams } from '../middleware/validation.middleware';
+import * as authController from '../controllers/auth.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams } from '../middleware/validation.middleware.js';
 import {
   authRateLimit,
   loginRateLimit,
   forgotPasswordRateLimit,
   resetPasswordRateLimit,
   tokenRefreshRateLimit,
-} from '../middleware/rateLimit.middleware';
-import { generateCsrfTokenHandler } from '../middleware/csrf.middleware';
+} from '../middleware/rateLimit.middleware.js';
+import { generateCsrfTokenHandler } from '../middleware/csrf.middleware.js';
 import {
   registerSchema,
   loginSchema,
@@ -22,7 +22,7 @@ import {
   forgotPasswordSchema,
   validateResetTokenSchema,
   resetPasswordSchema,
-} from '../validations/auth.validation';
+} from '../validations/auth.validation.js';
 
 const router: RouterType = Router();
 

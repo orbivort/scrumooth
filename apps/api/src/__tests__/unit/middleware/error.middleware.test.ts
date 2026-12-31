@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { errorHandler, notFoundHandler } from '../../../middleware/error.middleware';
+import { errorHandler, notFoundHandler } from '../../../middleware/error.middleware.js';
 import {
   BadRequestError,
   UnauthorizedError,
@@ -12,10 +12,10 @@ import {
   SessionAbsoluteTimeoutError,
   SessionRevokedError,
   SessionExpiredError,
-} from '../../../utils/errors';
-import { logger, logError } from '../../../utils/logger';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
-import { Prisma } from '../../../generated/prisma/client';
+} from '../../../utils/errors.js';
+import { logger, logError } from '../../../utils/logger.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
+import { Prisma } from '../../../generated/prisma/client.js';
 
 vi.mock('../../../utils/logger', () => ({
   logger: {

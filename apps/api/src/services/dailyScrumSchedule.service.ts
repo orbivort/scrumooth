@@ -1,6 +1,6 @@
-import prisma from '../utils/prisma';
-import { BadRequestError, NotFoundError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
+import prisma from '../utils/prisma.js';
+import { BadRequestError, NotFoundError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   DEFAULT_WORKING_DAYS,
   START_MINUTE_MAX,
@@ -18,7 +18,7 @@ import {
 import {
   type DailyScrumSchedule as DailyScrumScheduleRow,
   type TeamNonWorkingDay as TeamNonWorkingDayRow,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 
 /**
  * Longest span a non-working-day read may cover, in days.

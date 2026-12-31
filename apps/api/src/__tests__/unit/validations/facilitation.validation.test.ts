@@ -9,7 +9,7 @@ import {
   updateWorkingAgreementSchema,
   createAssessmentSchema,
   teamQuerySchema,
-} from '../../../validations/facilitation.validation';
+} from '../../../validations/facilitation.validation.js';
 
 const VALID_UUID = '123e4567-e89b-12d3-a456-426614174000';
 

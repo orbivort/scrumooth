@@ -34,9 +34,9 @@ vi.mock('../../../utils/uuid', () => ({
 }));
 
 // Now import the service and other dependencies
-import { NotificationService } from '../../../services/notification.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError } from '../../../utils/errors';
+import { NotificationService } from '../../../services/notification.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError } from '../../../utils/errors.js';
 
 describe('NotificationService', () => {
   let notificationService: NotificationService;

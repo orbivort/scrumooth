@@ -5,10 +5,10 @@ import {
   getLatestConsent,
   withdrawConsent,
   getAnonymousConsent,
-} from '../../../controllers/consent.controller';
-import { consentService } from '../../../services/consent.service';
-import { BadRequestError, UnauthorizedError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/consent.controller.js';
+import { consentService } from '../../../services/consent.service.js';
+import { BadRequestError, UnauthorizedError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/consent.service', () => ({
   consentService: {

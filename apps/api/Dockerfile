@@ -24,7 +24,7 @@
 #   (e.g. perl, glibc, tar). Debian 13 ships current patched packages and keeps
 #   image scanners clean. Both the builder and production stages must use the
 #   same DEBIAN_VARIANT so runtime matches build-time behaviour.
-ARG NODE_VERSION=24.19.0
+ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
 ARG PNPM_VERSION=11.21.0
 
@@ -180,17 +180,13 @@ COPY apps/api ./apps/api
 # emitted. Without it, Docker COPY sets identical file mtimes, which confuses
 # TypeScript's incremental build into skipping .d.ts emission (the .d.ts.map is
 # written but the .d.ts itself is missing).
-RUN cd packages/shared && pnpm exec tsc --build --force
+RUN cd packages/shared && pnpm exec tsc --build tsconfig.build.json --force
 
 # Build backend
-RUN cd apps/api && pnpm exec tsc
+RUN cd apps/api && pnpm exec tsc -p tsconfig.build.json
 
 # Compile scripts folder (validate-config.ts)
-RUN cd apps/api && pnpm exec tsc scripts/validate-config.ts --outDir dist/scripts --esModuleInterop --moduleResolution nodenext --target ES2023 --module NodeNext --types node --ignoreConfig
-
-# Fix import extensions for ESM compatibility
-COPY scripts/utility/add-import-extensions.js /tmp/add-import-extensions.js
-RUN cd apps/api/dist && node /tmp/add-import-extensions.js
+RUN cd apps/api && pnpm exec tsc -p tsconfig.scripts.json
 
 # =============================================================================
 # Stage 2: Production

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { teamGroupService } from '../../../services/teamGroup.service';
-import { definitionOfDoneService } from '../../../services/dod.service';
-import prisma from '../../../utils/prisma';
-import { logger } from '../../../utils/logger';
+import { teamGroupService } from '../../../services/teamGroup.service.js';
+import { definitionOfDoneService } from '../../../services/dod.service.js';
+import prisma from '../../../utils/prisma.js';
+import { logger } from '../../../utils/logger.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 vi.mock('../../../utils/prisma', () => ({

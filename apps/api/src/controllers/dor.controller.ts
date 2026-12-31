@@ -1,7 +1,7 @@
 import { type Request, type Response } from 'express';
-import { definitionOfReadyService } from '../services/dor.service';
-import { asyncHandler, createSuccessResponse } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { definitionOfReadyService } from '../services/dor.service.js';
+import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 export const getDefinitionOfReady = asyncHandler(async (req: Request, res: Response) => {
   const teamId = getParamValue(req.params.teamId);

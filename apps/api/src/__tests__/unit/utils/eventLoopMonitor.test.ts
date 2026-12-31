@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { monitorEventLoopDelay } from 'node:perf_hooks';
-import { eventLoopMonitor } from '../../../utils/eventLoopMonitor';
+import { eventLoopMonitor } from '../../../utils/eventLoopMonitor.js';
 
 vi.mock('node:perf_hooks', () => ({
   monitorEventLoopDelay: vi.fn(),

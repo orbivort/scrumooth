@@ -5,10 +5,10 @@ import {
   downloadExport,
   cancelExport,
   getActiveExports,
-} from '../../../controllers/dataExport.controller';
-import { dataExportService } from '../../../services/dataExport.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/dataExport.controller.js';
+import { dataExportService } from '../../../services/dataExport.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/dataExport.service', () => ({
   dataExportService: {

@@ -15,9 +15,9 @@ import {
   deleteAttendee,
   materializeAdjustment,
   linkAdjustmentToPbi,
-} from '../../../controllers/sprintReview.controller';
-import { sprintReviewService } from '../../../services/sprintReview.service';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/sprintReview.controller.js';
+import { sprintReviewService } from '../../../services/sprintReview.service.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/sprintReview.service', () => ({
   sprintReviewService: {

@@ -9,7 +9,7 @@ import {
   forceDeleteSchema,
   updateProfileSchema,
   changePasswordSchema,
-} from '../../../validations/auth.validation';
+} from '../../../validations/auth.validation.js';
 
 describe('Auth Validation', () => {
   describe('registerSchema', () => {

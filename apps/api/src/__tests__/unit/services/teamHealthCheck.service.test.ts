@@ -27,10 +27,10 @@ vi.mock('../../../utils/uuid', () => ({
   generateUUIDv7: vi.fn().mockReturnValue('test-uuid'),
 }));
 
-import { teamHealthCheckService } from '../../../services/teamHealthCheck.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError, BadRequestError } from '../../../utils/errors';
-import { ScrumValue } from '../../../generated/prisma/client';
+import { teamHealthCheckService } from '../../../services/teamHealthCheck.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError, BadRequestError } from '../../../utils/errors.js';
+import { ScrumValue } from '../../../generated/prisma/client.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 /** The caller is the Scrum Master of whichever team the resource belongs to. */

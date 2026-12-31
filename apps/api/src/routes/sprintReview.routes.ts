@@ -1,9 +1,9 @@
 import { Router, type Router as RouterType } from 'express';
-import * as sprintReviewController from '../controllers/sprintReview.controller';
-import * as smDashboardController from '../controllers/smDashboard.controller';
-import * as productGoalSnapshotController from '../controllers/productGoalSnapshot.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+import * as sprintReviewController from '../controllers/sprintReview.controller.js';
+import * as smDashboardController from '../controllers/smDashboard.controller.js';
+import * as productGoalSnapshotController from '../controllers/productGoalSnapshot.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { z } from 'zod';
 
 const router: RouterType = Router();

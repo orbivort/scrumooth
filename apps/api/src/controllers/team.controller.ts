@@ -1,8 +1,8 @@
 // Team Controller
 import { type Request, type Response } from 'express';
-import { teamService } from '../services/team.service';
-import { asyncHandler, createSuccessResponse, UnauthorizedError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { teamService } from '../services/team.service.js';
+import { asyncHandler, createSuccessResponse, UnauthorizedError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /**
  * Get all teams for current user

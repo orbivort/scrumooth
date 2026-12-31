@@ -1,8 +1,8 @@
 // Validation Middleware using Zod
 import { type Request, type Response, type NextFunction } from 'express';
 import { type ZodSchema, ZodError } from 'zod';
-import { ValidationError } from '../utils/errors';
-import { logger } from '../utils/logger';
+import { ValidationError } from '../utils/errors.js';
+import { logger } from '../utils/logger.js';
 import { t } from '../i18n/requestT.js';
 
 /**

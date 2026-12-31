@@ -1,15 +1,15 @@
 // Main Entry Point
 import net from 'node:net';
 
-import app from './app';
-import config, { validateConfig } from './config';
-import prisma, { disconnectPrisma } from './utils/prisma';
-import { logger } from './utils/logger';
-import { startNotificationCleanup } from './jobs/notificationCleanup';
-import { startDeletionGracePeriodJob } from './jobs/deletionGracePeriodJob';
-import { startImpedimentEscalationJob } from './jobs/impedimentEscalationJob';
-import { authService } from './services/auth.service';
-import { eventLoopMonitor } from './utils/eventLoopMonitor';
+import app from './app.js';
+import config, { validateConfig } from './config/index.js';
+import prisma, { disconnectPrisma } from './utils/prisma.js';
+import { logger } from './utils/logger.js';
+import { startNotificationCleanup } from './jobs/notificationCleanup.js';
+import { startDeletionGracePeriodJob } from './jobs/deletionGracePeriodJob.js';
+import { startImpedimentEscalationJob } from './jobs/impedimentEscalationJob.js';
+import { authService } from './services/auth.service.js';
+import { eventLoopMonitor } from './utils/eventLoopMonitor.js';
 import { i18nInitPromise } from './i18n/config.js';
 
 // Validate configuration

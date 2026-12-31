@@ -22,7 +22,7 @@ vi.mock('../../utils/prisma', () => ({
 // The *first* dynamic import of that module graph transforms every route/service behind
 // it, which is slow enough to trip the per-test timeout on a loaded machine. Import it
 // once here so the cost lands in the file's import phase instead of inside a test.
-await import('../../app');
+await import('../../app.js');
 
 describe('App', () => {
   let app: Application;
@@ -44,31 +44,31 @@ describe('App', () => {
     it('should start event loop monitor when enabled in config', async () => {
       vi.stubEnv('EVENT_LOOP_MONITORING_ENABLED', 'true');
 
-      const appModule = await import('../../app');
+      const appModule = await import('../../app.js');
       app = appModule.default;
 
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
       expect(eventLoopMonitor.start).toHaveBeenCalledTimes(1);
     });
 
     it('should not start event loop monitor when disabled in config (default test env)', async () => {
-      const appModule = await import('../../app');
+      const appModule = await import('../../app.js');
       app = appModule.default;
 
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
       expect(eventLoopMonitor.start).not.toHaveBeenCalled();
     });
   });
 
   describe('GET /health', () => {
     beforeEach(async () => {
-      const appModule = await import('../../app');
+      const appModule = await import('../../app.js');
       app = appModule.default;
     });
 
     it('should return unhealthy status when checkHealth throws', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 1,
@@ -92,8 +92,8 @@ describe('App', () => {
     });
 
     it('should return unhealthy when database is disconnected', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 1,
@@ -115,8 +115,8 @@ describe('App', () => {
     });
 
     it('should return unhealthy when database times out', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 1,
@@ -135,8 +135,8 @@ describe('App', () => {
     });
 
     it('should return unhealthy when event loop exceeds critical threshold', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 50,
@@ -159,8 +159,8 @@ describe('App', () => {
     });
 
     it('should return degraded when event loop exceeds warn threshold but not critical', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 10,
@@ -182,8 +182,8 @@ describe('App', () => {
     });
 
     it('should return healthy when database connected and event loop is normal', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 1,
@@ -208,8 +208,8 @@ describe('App', () => {
     });
 
     it('should include all expected response fields', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 1,
@@ -236,8 +236,8 @@ describe('App', () => {
     });
 
     it('should prioritize database issues over event loop issues', async () => {
-      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor');
-      const { checkHealth } = await import('../../utils/prisma');
+      const { eventLoopMonitor } = await import('../../utils/eventLoopMonitor.js');
+      const { checkHealth } = await import('../../utils/prisma.js');
 
       (eventLoopMonitor.getMetrics as ReturnType<typeof vi.fn>).mockReturnValue({
         min: 50,
@@ -261,7 +261,7 @@ describe('App', () => {
 
   describe('404 handler', () => {
     beforeEach(async () => {
-      const appModule = await import('../../app');
+      const appModule = await import('../../app.js');
       app = appModule.default;
     });
 

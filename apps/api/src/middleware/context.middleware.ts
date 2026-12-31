@@ -1,6 +1,6 @@
 // Context Middleware for Request Context Propagation
 import { type Request, type Response, type NextFunction } from 'express';
-import { setRequestContext, type RequestContext } from '../utils/requestContext';
+import { setRequestContext, type RequestContext } from '../utils/requestContext.js';
 
 /**
  * Middleware that initializes request context in AsyncLocalStorage.

@@ -1,7 +1,7 @@
 import cron from 'node-cron';
-import prisma from '../utils/prisma';
-import logger from '../utils/logger';
-import { notificationService } from '../services/notification.service';
+import prisma from '../utils/prisma.js';
+import logger from '../utils/logger.js';
+import { notificationService } from '../services/notification.service.js';
 
 const EXPIRY_THRESHOLD_DAYS = 7;
 const DELETION_GRACE_PERIOD_CRON = '0 3 * * *';

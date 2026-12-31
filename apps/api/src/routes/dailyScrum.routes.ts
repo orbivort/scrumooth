@@ -1,7 +1,7 @@
 import { Router, type Router as RouterType } from 'express';
-import * as dailyScrumController from '../controllers/dailyScrum.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+import * as dailyScrumController from '../controllers/dailyScrum.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { z } from 'zod';
 import { DAILY_SCRUM_ADJUSTMENT_ACTIONS, DAILY_SCRUM_FOCUS_MODES } from '@scrumooth/shared';
 

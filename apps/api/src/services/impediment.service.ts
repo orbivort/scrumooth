@@ -1,12 +1,12 @@
-import prisma from '../utils/prisma';
+import prisma from '../utils/prisma.js';
 import {
   ImpedimentStatus,
   NotificationType,
   UserRole,
   type Prisma,
-} from '../generated/prisma/client';
-import { NotificationService } from './notification.service';
-import { ForbiddenError, NotFoundError, localizedError } from '../utils/errors';
+} from '../generated/prisma/client.js';
+import { NotificationService } from './notification.service.js';
+import { ForbiddenError, NotFoundError, localizedError } from '../utils/errors.js';
 import {
   DEFAULT_IMPEDIMENT_PRIORITY,
   GATE_CODES,

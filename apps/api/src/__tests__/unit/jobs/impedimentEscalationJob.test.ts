@@ -39,7 +39,7 @@ vi.mock('../../../config', () => ({
 import {
   processImpedimentEscalations,
   startImpedimentEscalationJob,
-} from '../../../jobs/impedimentEscalationJob';
+} from '../../../jobs/impedimentEscalationJob.js';
 
 const runScheduledCallback = async () => {
   const scheduledCallback = mockSchedule.mock.calls[0]?.[1] as () => Promise<void>;

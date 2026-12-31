@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import request from 'supertest';
 import express from 'express';
-import { contextMiddleware } from '../../middleware/context.middleware';
-import { requestId } from '../../middleware/requestId.middleware';
-import { getRequestContext, updateRequestContext } from '../../utils/requestContext';
-import { logger } from '../../utils/logger';
-import { localeResolver } from '../../middleware/locale.middleware';
-import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers';
+import { contextMiddleware } from '../../middleware/context.middleware.js';
+import { requestId } from '../../middleware/requestId.middleware.js';
+import { getRequestContext, updateRequestContext } from '../../utils/requestContext.js';
+import { logger } from '../../utils/logger.js';
+import { localeResolver } from '../../middleware/locale.middleware.js';
+import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
 import type { Locale } from '@scrumooth/shared';
 
 vi.mock('../../utils/logger', () => ({

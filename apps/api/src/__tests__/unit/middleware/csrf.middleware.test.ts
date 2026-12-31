@@ -6,9 +6,9 @@ import {
   csrfProtectionMiddleware,
   ensureCsrfToken,
   CSRF_CONSTANTS,
-} from '../../../middleware/csrf.middleware';
-import { ForbiddenError } from '../../../utils/errors';
-import config from '../../../config';
+} from '../../../middleware/csrf.middleware.js';
+import { ForbiddenError } from '../../../utils/errors.js';
+import config from '../../../config/index.js';
 
 vi.mock('../../../utils/logger', () => ({
   logger: {

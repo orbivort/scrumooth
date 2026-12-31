@@ -1,8 +1,8 @@
 // Database Transaction Utilities with Circuit Breaker and Retry Logic
-import type { Prisma } from '../generated/prisma/client';
-import prisma from './prisma';
-import { logger } from './logger';
-import config from '../config';
+import type { Prisma } from '../generated/prisma/client.js';
+import prisma from './prisma.js';
+import { logger } from './logger.js';
+import config from '../config/index.js';
 
 const RETRYABLE_ERROR_CODES = ['P2034', 'P2028', 'P2014'];
 

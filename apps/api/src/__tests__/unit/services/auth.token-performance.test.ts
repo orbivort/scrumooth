@@ -43,10 +43,10 @@ vi.mock('../../../utils/logger', () => ({
   },
 }));
 
-import { authService } from '../../../services/auth.service';
-import prisma from '../../../utils/prisma';
-import { fixtures } from '../../fixtures';
-import { SessionExpiredError } from '../../../utils/errors';
+import { authService } from '../../../services/auth.service.js';
+import prisma from '../../../utils/prisma.js';
+import { fixtures } from '../../fixtures/index.js';
+import { SessionExpiredError } from '../../../utils/errors.js';
 import { hash as realBcryptHash, compare as realBcryptCompare } from 'bcrypt';
 
 function generateTestToken(): string {

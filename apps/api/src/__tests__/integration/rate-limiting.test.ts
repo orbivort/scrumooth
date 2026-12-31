@@ -1,8 +1,8 @@
 import request from 'supertest';
 import { describe, it, expect } from 'vitest';
-import app from '../../app';
-import config from '../../config';
-import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers';
+import app from '../../app.js';
+import config from '../../config/index.js';
+import { setLocaleHeader, SUPPORTED_LOCALES } from '../helpers/i18n-helpers.js';
 import type { Locale } from '@scrumooth/shared';
 
 describe('Rate Limiting Integration', () => {

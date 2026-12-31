@@ -3,9 +3,9 @@ import {
   WorkflowLockService,
   WorkflowLockKey,
   LOCK_KEY_PREFIX,
-} from '../../../services/workflow-lock.service';
-import prisma from '../../../utils/prisma';
-import logger from '../../../utils/logger';
+} from '../../../services/workflow-lock.service.js';
+import prisma from '../../../utils/prisma.js';
+import logger from '../../../utils/logger.js';
 
 vi.mock('../../../utils/prisma', () => ({
   default: {

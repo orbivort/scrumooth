@@ -8,9 +8,9 @@ vi.mock('../../../i18n/requestT.js', () => ({
   t: vi.fn((key: string) => key),
 }));
 
-import prisma from '../../../utils/prisma';
+import prisma from '../../../utils/prisma.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { assertReportsTeamMember, REPORTS_TEAM_REFUSAL } from '../../../services/reportsAccess';
+import { assertReportsTeamMember, REPORTS_TEAM_REFUSAL } from '../../../services/reportsAccess.js';
 
 describe('assertReportsTeamMember', () => {
   beforeEach(() => {

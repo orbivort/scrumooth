@@ -16,10 +16,10 @@ import {
   getCrossFunctionality,
   getCrossFunctionalityAssessment,
   createCrossFunctionalityAssessment,
-} from '../controllers/facilitation.controller';
-import { authenticate } from '../middleware/auth.middleware';
-import { createRequireTeamContext } from '../middleware/teamContext.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
+} from '../controllers/facilitation.controller.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { createRequireTeamContext } from '../middleware/teamContext.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
 import { GATE_CODES } from '@scrumooth/shared';
 import {
   assessmentIdSchema,
@@ -31,7 +31,7 @@ import {
   teamQuerySchema,
   updateCoachingEntrySchema,
   updateWorkingAgreementSchema,
-} from '../validations/facilitation.validation';
+} from '../validations/facilitation.validation.js';
 
 const router: RouterType = Router();
 

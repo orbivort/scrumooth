@@ -1,5 +1,5 @@
 // Cookie Configuration for Secure Token Storage
-import config from '../config';
+import config from '../config/index.js';
 import {
   LOCALE_COOKIE_NAME,
   getLocaleCookieOptions,

@@ -61,14 +61,14 @@ vi.mock('../../../config/backlog.config', () => ({
 }));
 
 // Now import the service and other dependencies
-import { productBacklogService, MAX_REORDER_ITEMS } from '../../../services/backlog.service';
-import { incrementService } from '../../../services/increment.service';
-import prisma from '../../../utils/prisma';
-import { workflowService } from '../../../services/workflow.service';
-import { NotFoundError, BadRequestError, ForbiddenError, AppError } from '../../../utils/errors';
+import { productBacklogService, MAX_REORDER_ITEMS } from '../../../services/backlog.service.js';
+import { incrementService } from '../../../services/increment.service.js';
+import prisma from '../../../utils/prisma.js';
+import { workflowService } from '../../../services/workflow.service.js';
+import { NotFoundError, BadRequestError, ForbiddenError, AppError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { isBacklogLimitEnabled, BACKLOG_CONFIG } from '../../../config/backlog.config';
-import { PRODUCT_BACKLOG_ORDER } from '../../../config/backlogOrder';
+import { isBacklogLimitEnabled, BACKLOG_CONFIG } from '../../../config/backlog.config.js';
+import { PRODUCT_BACKLOG_ORDER } from '../../../config/backlogOrder.js';
 
 describe('ProductBacklogService', () => {
   beforeEach(() => {

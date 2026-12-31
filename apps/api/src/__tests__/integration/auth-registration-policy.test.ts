@@ -3,15 +3,15 @@
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import request from 'supertest';
-import app from '../../app';
-import prisma from '../../utils/prisma';
-import { getCsrfToken } from '../helpers/test-helpers';
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
+import { getCsrfToken } from '../helpers/test-helpers.js';
 
 // Mock the config registration section so the domain restriction can be
 // toggled per test while exercising the real HTTP + service stack.
 // Default: restriction disabled (open registration).
 const { mockAllowedEmailDomains } = vi.hoisted(() => ({ mockAllowedEmailDomains: [] as string[] }));
-import type * as ConfigModule from '../../config';
+import type * as ConfigModule from '../../config/index.js';
 
 vi.mock('../../config', async (importOriginal) => {
   const actual = await importOriginal<typeof ConfigModule>();

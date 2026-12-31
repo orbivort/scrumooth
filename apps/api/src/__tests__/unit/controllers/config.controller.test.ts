@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { ConfigController } from '../../../controllers/config.controller';
-import { createMockRequest, createMockResponse } from '../../setup/testSetup';
+import { ConfigController } from '../../../controllers/config.controller.js';
+import { createMockRequest, createMockResponse } from '../../setup/testSetup.js';
 
 vi.mock('../../../config', () => ({
   default: {

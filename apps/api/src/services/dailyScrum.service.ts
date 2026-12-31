@@ -1,5 +1,5 @@
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ConflictError, localizedError } from '../utils/errors.js';
 import {
   DEFAULT_IMPEDIMENT_PRIORITY,
   GATE_CODES,
@@ -17,7 +17,7 @@ import {
   type DailyScrumCadence,
   type ImpedimentPriority,
 } from '@scrumooth/shared';
-import { generateUUIDv7 } from '../utils/uuid';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   NotificationType,
   ImpedimentStatus,
@@ -27,16 +27,16 @@ import {
   type ItemStatus,
   type User,
   type Prisma,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 import { t } from '../i18n/requestT.js';
-import { notificationService } from './notification.service';
+import { notificationService } from './notification.service.js';
 import {
   dailyScrumScheduleService,
   fromDateOnly,
   resolveCadenceWindow,
   toLocalIsoDate,
   toScheduleDto,
-} from './dailyScrumSchedule.service';
+} from './dailyScrumSchedule.service.js';
 
 /** An adaptation as the caller declares it: what was done, and a note explaining it. */
 export interface DailyScrumAdjustmentInput {

@@ -1,8 +1,8 @@
 import { type Request, type Response } from 'express';
-import { retrospectiveService } from '../services/retrospective.service';
-import { AppError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
-import { logger } from '../utils/logger';
+import { retrospectiveService } from '../services/retrospective.service.js';
+import { AppError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
+import { logger } from '../utils/logger.js';
 
 /**
  * Respond to a failed Retrospective request.

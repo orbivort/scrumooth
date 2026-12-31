@@ -4,11 +4,11 @@
 // One controller rather than three, because the three services are small and share a single shape:
 // a team-scoped read plus a write whose role rule lives in the service.
 import { type Request, type Response } from 'express';
-import { coachingEntryService } from '../services/coachingEntry.service';
-import { workingAgreementService } from '../services/workingAgreement.service';
-import { crossFunctionalityService } from '../services/crossFunctionality.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { coachingEntryService } from '../services/coachingEntry.service.js';
+import { workingAgreementService } from '../services/workingAgreement.service.js';
+import { crossFunctionalityService } from '../services/crossFunctionality.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 /** The team the request is acting in: the route guard's context, or the body/query. */
 const resolveTeamId = (req: Request): string | undefined =>

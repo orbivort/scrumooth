@@ -5,10 +5,10 @@ import {
   getSchedule,
   listNonWorkingDays,
   saveSchedule,
-} from '../../../controllers/dailyScrumSchedule.controller';
-import { dailyScrumScheduleService } from '../../../services/dailyScrumSchedule.service';
-import { BadRequestError } from '../../../utils/errors';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/dailyScrumSchedule.controller.js';
+import { dailyScrumScheduleService } from '../../../services/dailyScrumSchedule.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/dailyScrumSchedule.service', () => ({
   dailyScrumScheduleService: {

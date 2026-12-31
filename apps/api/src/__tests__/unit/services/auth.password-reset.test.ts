@@ -9,9 +9,9 @@
  */
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { authService } from '../../../services/auth.service';
-import { BadRequestError } from '../../../utils/errors';
-import prisma from '../../../utils/prisma';
+import { authService } from '../../../services/auth.service.js';
+import { BadRequestError } from '../../../utils/errors.js';
+import prisma from '../../../utils/prisma.js';
 import bcrypt from 'bcrypt';
 
 // Mock prisma

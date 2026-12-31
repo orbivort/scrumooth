@@ -1,22 +1,22 @@
 // Team Service
-import prisma from '../utils/prisma';
-import config from '../config';
-import { NotFoundError, ForbiddenError, ConflictError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import config from '../config/index.js';
+import { NotFoundError, ForbiddenError, ConflictError, localizedError } from '../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
-import { generateUUIDv7 } from '../utils/uuid';
+import { generateUUIDv7 } from '../utils/uuid.js';
 import {
   withSerializableTransaction,
   type TransactionClient,
-} from '../utils/serializableTransaction';
-import { NotificationService } from './notification.service';
+} from '../utils/serializableTransaction.js';
+import { NotificationService } from './notification.service.js';
 import {
   NotificationType,
   type Team,
   type TeamMember,
   type User,
   type UserRole,
-} from '../generated/prisma/client';
-import { logger } from '../utils/logger';
+} from '../generated/prisma/client.js';
+import { logger } from '../utils/logger.js';
 
 const notificationService = new NotificationService();
 

@@ -5,9 +5,9 @@ import {
   getDoRHistory,
   verifyDoRForPBI,
   getDoRVerificationsForPBI,
-} from '../../../controllers/dor.controller';
-import { definitionOfReadyService } from '../../../services/dor.service';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/dor.controller.js';
+import { definitionOfReadyService } from '../../../services/dor.service.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/dor.service', () => ({
   definitionOfReadyService: {

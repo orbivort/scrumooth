@@ -1,6 +1,6 @@
 // Sprint Service
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, ForbiddenError, localizedError } from '../utils/errors.js';
 import {
   GATE_CODES,
   SPRINT_CHANGE_APPROVAL_STATUSES,
@@ -20,13 +20,13 @@ import {
   type SprintChangeDecision,
   type SprintGoalImpact,
 } from '@scrumooth/shared';
-import { generateUUIDv7 } from '../utils/uuid';
-import { workflowService } from './workflow.service';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { workflowService } from './workflow.service.js';
 import {
   withTransaction,
   TRANSACTION_CONFIG,
   type TransactionOptions,
-} from '../utils/dbTransaction';
+} from '../utils/dbTransaction.js';
 import {
   NotificationType,
   ImpedimentStatus,
@@ -40,18 +40,18 @@ import {
   type User,
   type ItemStatus,
   type SprintBacklogItem,
-} from '../generated/prisma/client';
-import { logger } from '../utils/logger';
-import { processBatch } from '../utils/batch';
-import { notificationService } from './notification.service';
-import { reportsService } from './reports.service';
-import { captureSprintCompletion } from './sprintCompletion';
-import { config } from '../config';
-import { PRODUCT_BACKLOG_ORDER } from '../config/backlogOrder';
+} from '../generated/prisma/client.js';
+import { logger } from '../utils/logger.js';
+import { processBatch } from '../utils/batch.js';
+import { notificationService } from './notification.service.js';
+import { reportsService } from './reports.service.js';
+import { captureSprintCompletion } from './sprintCompletion.js';
+import { config } from '../config/index.js';
+import { PRODUCT_BACKLOG_ORDER } from '../config/backlogOrder.js';
 import { t as requestT } from '../i18n/requestT.js';
-import { redactSmNotesForCaller } from './smNotesAccess';
-import { getActiveDoDItemIds, getDoRShortfall } from './incrementAccess';
-import { assertTeamMembership } from './teamRoleAccess';
+import { redactSmNotesForCaller } from './smNotesAccess.js';
+import { getActiveDoDItemIds, getDoRShortfall } from './incrementAccess.js';
+import { assertTeamMembership } from './teamRoleAccess.js';
 
 // Sprint with relations (optimized for API responses)
 export type SprintWithRelations = Omit<Sprint, 'createdBy' | 'updatedBy'> & {

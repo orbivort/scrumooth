@@ -1,7 +1,7 @@
 import cron from 'node-cron';
-import config from '../config';
-import logger from '../utils/logger';
-import { impedimentService } from '../services/impediment.service';
+import config from '../config/index.js';
+import logger from '../utils/logger.js';
+import { impedimentService } from '../services/impediment.service.js';
 
 /**
  * Sweep unresolved impediments that have aged past the configured threshold and tell each team's

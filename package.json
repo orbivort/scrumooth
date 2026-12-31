@@ -37,8 +37,8 @@
     "build": "pnpm run -r build",
     "build:watch": "pnpm run -r build --watch",
     "build:force": "pnpm run -r build --force",
-    "clean": "rimraf packages/shared/dist apps/api/dist apps/web/dist packages/shared/tsconfig.tsbuildinfo apps/api/tsconfig.tsbuildinfo apps/web/tsconfig.tsbuildinfo",
-    "clean:all": "rimraf --verbose packages/shared/dist apps/api/dist apps/web/dist packages/shared/tsconfig.tsbuildinfo apps/api/tsconfig.tsbuildinfo apps/web/tsconfig.tsbuildinfo packages/shared/node_modules packages/config-typescript/node_modules apps/api/node_modules apps/web/node_modules node_modules || exit 0",
+    "clean": "rimraf packages/shared/dist apps/api/dist apps/web/dist packages/shared/*.tsbuildinfo apps/api/*.tsbuildinfo apps/web/*.tsbuildinfo",
+    "clean:all": "rimraf --verbose packages/shared/dist apps/api/dist apps/web/dist packages/shared/*.tsbuildinfo apps/api/*.tsbuildinfo apps/web/*.tsbuildinfo packages/shared/node_modules packages/config-typescript/node_modules apps/api/node_modules apps/web/node_modules node_modules || exit 0",
     "test": "pnpm run -r test",
     "test:watch": "pnpm run -r test:watch",
     "test:coverage": "pnpm run -r test:coverage",
@@ -56,7 +56,7 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "format:css": "prettier --write \"apps/web/src/**/*.css\"",
     "format:css:check": "prettier --check \"apps/web/src/**/*.css\"",
-    "typecheck": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -b tsconfig.build.json && tsc -p apps/api/tsconfig.node.json --noEmit && tsc -p apps/web/tsconfig.node.json --noEmit",
     "branch:validate": "node scripts/utility/validate-git-branch.js",
     "branch:create": "node scripts/utility/create-git-branch.js",
     "db:generate": "pnpm --filter=@scrumooth/api run db:generate",
@@ -113,7 +113,7 @@
     "vitest": "catalog:"
   },
   "engines": {
-    "node": "^24.19.0",
+    "node": ">=24.24.0 <25",
     "pnpm": "^11.21.0"
   }
 }

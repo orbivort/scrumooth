@@ -6,16 +6,16 @@
 // and therefore needs someone with organizational authority. This service is that register: it is
 // readable by the team, written by its Scrum Master, and it keeps the actions taken with
 // stakeholders so the work of removing a barrier is inspectable rather than asserted.
-import prisma from '../utils/prisma';
-import { NotFoundError, BadRequestError, localizedError } from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { NotificationService } from './notification.service';
+import prisma from '../utils/prisma.js';
+import { NotFoundError, BadRequestError, localizedError } from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { NotificationService } from './notification.service.js';
 import {
   AuditEventTypes,
   AuditActions,
   AuditResults,
   auditResourceEvent,
-} from '../utils/auditLogger';
+} from '../utils/auditLogger.js';
 import {
   BarrierStatus,
   type ImpedimentPriority,
@@ -23,7 +23,7 @@ import {
   StakeholderActionStatus,
   type UserRole,
   type Prisma,
-} from '../generated/prisma/client';
+} from '../generated/prisma/client.js';
 import {
   DEFAULT_IMPEDIMENT_PRIORITY,
   GATE_CODES,
@@ -39,7 +39,7 @@ import {
   assertTeamMembership,
   assertTeamScrumMaster,
   type TeamRoleRefusal,
-} from './teamRoleAccess';
+} from './teamRoleAccess.js';
 
 const notificationService = new NotificationService();
 

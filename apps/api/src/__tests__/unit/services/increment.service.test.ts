@@ -69,10 +69,10 @@ vi.mock('../../../utils/uuid', () => ({
 }));
 
 // Now import the service and other dependencies
-import { incrementService } from '../../../services/increment.service';
-import { incrementIntegrationService } from '../../../services/incrementIntegration.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError } from '../../../utils/errors';
+import { incrementService } from '../../../services/increment.service.js';
+import { incrementIntegrationService } from '../../../services/incrementIntegration.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError } from '../../../utils/errors.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const USER_ID = 'user-123';

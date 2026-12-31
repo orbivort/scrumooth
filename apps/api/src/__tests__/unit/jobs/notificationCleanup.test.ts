@@ -46,7 +46,7 @@ describe('notificationCleanupJob', () => {
       mockValidate.mockReturnValue(true);
 
       // Import after mocks are set up
-      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup');
+      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup.js');
 
       startNotificationCleanup();
       expect(mockSchedule).toHaveBeenCalledWith('0 4 * * *', expect.any(Function));
@@ -55,7 +55,7 @@ describe('notificationCleanupJob', () => {
     it('should not schedule the job if cron expression is invalid', async () => {
       mockValidate.mockReturnValue(false);
 
-      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup');
+      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup.js');
 
       startNotificationCleanup();
       expect(mockSchedule).not.toHaveBeenCalled();
@@ -68,7 +68,7 @@ describe('notificationCleanupJob', () => {
       mockValidate.mockReturnValue(true);
       mockDeleteOldNotifications.mockResolvedValue(10);
 
-      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup');
+      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup.js');
 
       startNotificationCleanup();
 
@@ -87,7 +87,7 @@ describe('notificationCleanupJob', () => {
       const testError = new Error('Database error');
       mockDeleteOldNotifications.mockRejectedValue(testError);
 
-      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup');
+      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup.js');
 
       startNotificationCleanup();
 
@@ -110,7 +110,7 @@ describe('notificationCleanupJob', () => {
 
       // Re-import to get the new config
       vi.resetModules();
-      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup');
+      const { startNotificationCleanup } = await import('../../../jobs/notificationCleanup.js');
 
       startNotificationCleanup();
 

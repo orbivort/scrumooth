@@ -1,7 +1,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import request from 'supertest';
-import app from '../../app';
-import prisma from '../../utils/prisma';
+import app from '../../app.js';
+import prisma from '../../utils/prisma.js';
 import {
   uniqueTestId,
   HTTP_STATUS,

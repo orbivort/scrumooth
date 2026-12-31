@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { WorkflowService } from '../../../services/workflow.service';
+import { WorkflowService } from '../../../services/workflow.service.js';
 import {
   NotFoundError,
   BadRequestError,
   ForbiddenError,
   ConflictError,
-} from '../../../utils/errors';
+} from '../../../utils/errors.js';
 
 // Mock prisma
 vi.mock('../../../utils/prisma', () => ({
@@ -76,8 +76,8 @@ vi.mock('../../../utils/logger', () => ({
   },
 }));
 
-import prisma from '../../../utils/prisma';
-import { WorkflowLockService } from '../../../services/workflow-lock.service';
+import prisma from '../../../utils/prisma.js';
+import { WorkflowLockService } from '../../../services/workflow-lock.service.js';
 
 describe('WorkflowService', () => {
   let workflowService: WorkflowService;

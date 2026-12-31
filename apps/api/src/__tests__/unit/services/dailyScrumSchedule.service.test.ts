@@ -30,9 +30,9 @@ import {
   dailyScrumScheduleService,
   resolveCadenceWindow,
   toLocalIsoDate,
-} from '../../../services/dailyScrumSchedule.service';
-import prisma from '../../../utils/prisma';
-import { NotFoundError } from '../../../utils/errors';
+} from '../../../services/dailyScrumSchedule.service.js';
+import prisma from '../../../utils/prisma.js';
+import { NotFoundError } from '../../../utils/errors.js';
 
 const scheduleRow = (overrides: Record<string, unknown> = {}) => ({
   id: 'schedule-1',

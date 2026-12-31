@@ -1,12 +1,12 @@
 // Authentication Middleware
 import { type Request, type Response, type NextFunction } from 'express';
-import { authService } from '../services/auth.service';
-import { UnauthorizedError, ForbiddenError } from '../utils/errors';
+import { authService } from '../services/auth.service.js';
+import { UnauthorizedError, ForbiddenError } from '../utils/errors.js';
 import { type UserRole } from '@scrumooth/shared';
-import { logger } from '../utils/logger';
-import prisma from '../utils/prisma';
-import { COOKIE_NAMES } from '../utils/cookieConfig';
-import { updateRequestContext } from '../utils/requestContext';
+import { logger } from '../utils/logger.js';
+import prisma from '../utils/prisma.js';
+import { COOKIE_NAMES } from '../utils/cookieConfig.js';
+import { updateRequestContext } from '../utils/requestContext.js';
 import { t } from '../i18n/requestT.js';
 
 /**

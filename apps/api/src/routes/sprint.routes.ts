@@ -1,12 +1,12 @@
 // Sprint Routes
 import { Router, type Router as RouterType } from 'express';
-import * as sprintController from '../controllers/sprint.controller';
-import * as smDashboardController from '../controllers/smDashboard.controller';
-import { incrementSprintService } from '../services/sprint.service';
-import { authenticate } from '../middleware/auth.middleware';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware';
-import { asyncHandler, createSuccessResponse } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import * as sprintController from '../controllers/sprint.controller.js';
+import * as smDashboardController from '../controllers/smDashboard.controller.js';
+import { incrementSprintService } from '../services/sprint.service.js';
+import { authenticate } from '../middleware/auth.middleware.js';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation.middleware.js';
+import { asyncHandler, createSuccessResponse } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 import { z } from 'zod';
 
 const router: RouterType = Router();

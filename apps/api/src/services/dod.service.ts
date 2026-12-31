@@ -1,12 +1,12 @@
-import prisma from '../utils/prisma';
+import prisma from '../utils/prisma.js';
 import {
   NotFoundError,
   BadRequestError,
   InternalServerError,
   localizedError,
-} from '../utils/errors';
-import { generateUUIDv7 } from '../utils/uuid';
-import { assertDoDTeamMember } from './incrementAccess';
+} from '../utils/errors.js';
+import { generateUUIDv7 } from '../utils/uuid.js';
+import { assertDoDTeamMember } from './incrementAccess.js';
 import {
   doDScopeFields,
   doDScopeWhere,
@@ -14,10 +14,10 @@ import {
   isGroupScope,
   resolveDoDScope,
   type DoDScope,
-} from './dodScope';
+} from './dodScope.js';
 import { DOD_DEFAULTS, GATE_CODES } from '@scrumooth/shared';
 import type { DoDVersionItem, DoDVersionSnapshot } from '@scrumooth/shared';
-import type { DoDItem, DoDChecklistVerification, Prisma } from '../generated/prisma/client';
+import type { DoDItem, DoDChecklistVerification, Prisma } from '../generated/prisma/client.js';
 
 /**
  * Read a persisted snapshot's `items` JSON back into typed items.

@@ -1,7 +1,7 @@
 import { type Request, type Response } from 'express';
-import { teamHealthCheckService } from '../services/teamHealthCheck.service';
-import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors';
-import { getParamValue } from '../utils/validation';
+import { teamHealthCheckService } from '../services/teamHealthCheck.service.js';
+import { asyncHandler, createSuccessResponse, BadRequestError } from '../utils/errors.js';
+import { getParamValue } from '../utils/validation.js';
 
 export const createHealthCheck = asyncHandler(async (req: Request, res: Response) => {
   const teamId = getParamValue(req.params.teamId ?? req.params.id);

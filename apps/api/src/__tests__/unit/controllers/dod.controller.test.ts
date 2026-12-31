@@ -5,9 +5,9 @@ import {
   getDoDHistory,
   verifyDoDForPBI,
   getDoDVerificationsForPBI,
-} from '../../../controllers/dod.controller';
-import { definitionOfDoneService } from '../../../services/dod.service';
-import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup';
+} from '../../../controllers/dod.controller.js';
+import { definitionOfDoneService } from '../../../services/dod.service.js';
+import { createMockRequest, createMockResponse, createMockNext } from '../../setup/testSetup.js';
 
 vi.mock('../../../services/dod.service', () => ({
   definitionOfDoneService: {

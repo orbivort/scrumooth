@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
-import { API_VERSIONS } from '../config/versions';
-import type { VersionInfo } from '../types/version.types';
-import { BadRequestError } from '../utils/errors';
+import { API_VERSIONS } from '../config/versions.js';
+import type { VersionInfo } from '../types/version.types.js';
+import { BadRequestError } from '../utils/errors.js';
 
 const VERSION_PATTERN = /\/api\/v(\w+)\//;
 

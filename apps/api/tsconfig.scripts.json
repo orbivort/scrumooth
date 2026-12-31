@@ -1,0 +1,12 @@
+{
+  "extends": "@scrumooth/config-typescript/node.json",
+  "compilerOptions": {
+    "outDir": "./dist/scripts",
+    "rootDir": "./scripts",
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false
+  },
+  "include": ["scripts/validate-config.ts"],
+  "exclude": ["node_modules", "dist"]
+}

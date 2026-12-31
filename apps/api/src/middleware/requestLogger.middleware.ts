@@ -1,6 +1,6 @@
 // Request Logger Middleware
 import { type Request, type Response, type NextFunction } from 'express';
-import { logRequest } from '../utils/logger';
+import { logRequest } from '../utils/logger.js';
 
 export const requestLogger = (req: Request, res: Response, next: NextFunction): void => {
   const start = Date.now();

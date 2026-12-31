@@ -1,7 +1,7 @@
 // Consent Service for GDPR Article 7 Compliance
 
-import prisma from '../utils/prisma';
-import { logger } from '../utils/logger';
+import prisma from '../utils/prisma.js';
+import { logger } from '../utils/logger.js';
 
 const CONSENT_VERSION = '1.0.0';
 

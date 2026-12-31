@@ -283,7 +283,7 @@ curl http://localhost:5010/health
 
 | Attribute    | Value                                    |
 | ------------ | ---------------------------------------- |
-| Base Image   | `node:24.19.0-trixie-slim` (Debian slim) |
+| Base Image   | `node:24.24.0-trixie-slim` (Debian slim) |
 | Architecture | `linux/amd64` (see note below)           |
 | Exposed Port | `5010`                                   |
 | User         | `node` (non-root)                        |
@@ -1142,7 +1142,7 @@ Expected response:
     "min": 3
   },
   "version": "1.0.0",
-  "nodeVersion": "v24.19.0"
+  "nodeVersion": "v24.24.0"
 }
 ```
 

@@ -13,8 +13,8 @@ import {
   assertTeamScrumMaster,
   isTeamScrumMasterRole,
   type TeamRoleRefusal,
-} from '../../../services/teamRoleAccess';
-import prisma from '../../../utils/prisma';
+} from '../../../services/teamRoleAccess.js';
+import prisma from '../../../utils/prisma.js';
 import { GATE_CODES } from '@scrumooth/shared';
 
 const asMock = (fn: unknown) => fn as unknown as ReturnType<typeof vi.fn>;
