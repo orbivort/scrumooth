@@ -9,6 +9,16 @@ const rootPackageJson = JSON.parse(
   readFileSync(path.resolve(import.meta.dirname, '../../package.json'), 'utf-8')
 );
 
+export const webDefine = {
+  __APP_VERSION__: JSON.stringify(rootPackageJson.version),
+};
+
+export const webResolve = {
+  alias: {
+    '@': path.resolve(import.meta.dirname, './src'),
+  },
+};
+
 // Simple plugin to replace version placeholder in HTML
 const htmlVersionPlugin = (): Plugin => ({
   name: 'html-version',
@@ -69,7 +79,8 @@ const mockApiGuardPlugin = (body: string): Plugin => ({
         next();
         return;
       }
-      console.warn(`[vite] /api request escaped mock interception; answered 503 (${req.url}).`);
+      const pathname = req.url.split('?')[0];
+      console.warn(`[vite] /api request escaped mock interception; answered 503 (${pathname}).`);
       res.statusCode = 503;
       res.setHeader('Content-Type', 'application/json');
       res.end(body);
@@ -79,7 +90,7 @@ const mockApiGuardPlugin = (body: string): Plugin => ({
 
 export default defineConfig(({ mode }) => {
   // Load env file based on mode
-  const env = loadEnv(mode, process.cwd(), '');
+  const env = loadEnv(mode, import.meta.dirname, 'VITE_');
 
   // Mock mode must never reach a real production build: a deployment that silently
   // serves fabricated data is far worse than a failed build, and mocking is an
@@ -95,7 +106,11 @@ export default defineConfig(({ mode }) => {
   }
 
   // Read configuration from environment variables with defaults
-  const port = parseInt(env.VITE_DEV_PORT || '5173', 10);
+  const port = Number.parseInt(env.VITE_DEV_PORT || '5173', 10);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error(`Invalid VITE_DEV_PORT: ${env.VITE_DEV_PORT}`);
+  }
+  const devHost = env.VITE_DEV_HOST || '127.0.0.1';
   const apiUrl = env.VITE_API_URL || 'http://localhost:5001/api/v1';
 
   // Extract base URL for proxy (remove /api/v1 suffix if present).
@@ -128,7 +143,9 @@ export default defineConfig(({ mode }) => {
   // Base path for deployments served from a sub-path (default '/' for root domains
   // such as the Pages demo). For sub-directory hosting, set
   // VITE_BASE_PATH='/repo-name/'.
-  const base = env.VITE_BASE_PATH || '/';
+  const rawBase = (env.VITE_BASE_PATH || '/').trim();
+  const base =
+    !rawBase || rawBase === '/' ? '/' : `/${rawBase.replace(/^\/+/, '').replace(/\/+$/, '')}/`;
 
   // Bundle analysis is opt-in via `vite build --mode analyze` (see build:analyze).
   const isAnalyze = mode === 'analyze';
@@ -155,16 +172,15 @@ export default defineConfig(({ mode }) => {
         open: false,
         gzipSize: true,
         brotliSize: true,
-        filename: 'dist/stats.html',
+        filename: path.resolve(import.meta.dirname, 'dist/stats.html'),
       })
     );
   }
 
   return {
+    root: import.meta.dirname,
     base,
-    define: {
-      __APP_VERSION__: JSON.stringify(rootPackageJson.version),
-    },
+    define: webDefine,
     plugins,
     // Relocate Vite's dependency cache out of the default node_modules/.vite.
     // In the dev container node_modules is root-owned (read-only to the non-root
@@ -172,12 +188,11 @@ export default defineConfig(({ mode }) => {
     // Vite default for local (non-container) development.
     cacheDir: env.VITE_CACHE_DIR || 'node_modules/.vite',
     resolve: {
-      alias: {
-        '@': path.resolve(import.meta.dirname, './src'),
-      },
+      ...webResolve,
+      dedupe: ['react', 'react-dom'],
     },
     server: {
-      host: '0.0.0.0',
+      host: devHost,
       port,
       strictPort: true,
       // The proxy exists only for the real-backend case. In mock mode the guard
@@ -192,37 +207,39 @@ export default defineConfig(({ mode }) => {
       sourcemap: mode === 'development',
       rolldownOptions: {
         output: {
-          manualChunks(id) {
-            if (
-              id.includes('node_modules/react/') ||
-              id.includes('node_modules/react-dom/') ||
-              id.includes('node_modules/react-router/')
-            ) {
-              return 'vendor-react';
-            }
-            if (id.includes('node_modules/@tanstack/react-query/')) {
-              return 'vendor-query';
-            }
-            if (
-              id.includes('node_modules/chart.js/') ||
-              id.includes('node_modules/react-chartjs-2/')
-            ) {
-              return 'vendor-charts';
-            }
-            if (id.includes('node_modules/date-fns/') || id.includes('node_modules/zustand/')) {
-              return 'vendor-utils';
-            }
-            if (id.includes('node_modules/axios/')) {
-              return 'vendor-http';
-            }
-            if (
-              id.includes('node_modules/react-markdown/') ||
-              id.includes('node_modules/remark-gfm/') ||
-              id.includes('node_modules/rehype-sanitize/')
-            ) {
-              return 'vendor-markdown';
-            }
-            return undefined;
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vendor-react',
+                test: /node_modules[\\/](react|react-dom|react-router)[\\/]/,
+                priority: 40,
+              },
+              {
+                name: 'vendor-query',
+                test: /node_modules[\\/]@tanstack[\\/]react-query[\\/]/,
+                priority: 30,
+              },
+              {
+                name: 'vendor-charts',
+                test: /node_modules[\\/](chart\.js|react-chartjs-2)[\\/]/,
+                priority: 30,
+              },
+              {
+                name: 'vendor-utils',
+                test: /node_modules[\\/](date-fns|zustand)[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'vendor-http',
+                test: /node_modules[\\/]axios[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'vendor-markdown',
+                test: /node_modules[\\/](react-markdown|remark-gfm|rehype-sanitize)[\\/]/,
+                priority: 20,
+              },
+            ],
           },
         },
       },

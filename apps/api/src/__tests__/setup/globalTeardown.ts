@@ -1,7 +1,7 @@
 import { eventLoopMonitor } from '../../utils/eventLoopMonitor.js';
 import { logger } from '../../utils/logger.js';
 
-export default async function teardown() {
+export async function teardown() {
   try {
     logger.info('Starting global teardown for tests');
 

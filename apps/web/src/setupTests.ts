@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 import 'vi-axe/extend-expect';
 import { vi, afterEach, afterAll, beforeAll } from 'vitest';
 import { cleanup } from '@testing-library/react';

@@ -1,23 +1,21 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig, configDefaults } from 'vitest/config';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  root: __dirname,
   test: {
     globals: true,
     environment: 'node',
     include: ['src/__tests__/**/*.test.ts'],
-    exclude: ['node_modules', 'dist', 'coverage', 'prisma', 'src/__tests__/', 'src/generated/'],
+    exclude: [...configDefaults.exclude, 'dist/**', 'coverage/**', 'prisma/**', 'src/generated/**'],
     setupFiles: ['./vitest-setup.ts'],
     globalSetup: [
       './src/__tests__/setup/globalSetup.ts',
       './src/__tests__/setup/globalTeardown.ts',
     ],
-    deps: {
-      interopDefault: true,
-    },
     env: {
       NODE_ENV: 'test',
     },
@@ -60,13 +58,9 @@ export default defineConfig({
     },
     testTimeout: 30000,
     hookTimeout: 30000,
-    retry: 0,
-    sequence: {
-      shuffle: false,
-    },
-    maxConcurrency: 1,
-    bail: 0,
-    isolate: true,
+    // `maxConcurrency` only limits `test.concurrent`, not files. Serialize test
+    // files instead so integration/e2e tests do not race on the shared database.
+    fileParallelism: false,
     clearMocks: true,
     restoreMocks: true,
     unstubGlobals: true,

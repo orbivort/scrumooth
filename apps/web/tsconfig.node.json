@@ -2,6 +2,7 @@
   "extends": "@scrumooth/config-typescript/node-bundler.json",
   "compilerOptions": {
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node"]
   },
   "include": ["vite.config.ts", "vitest.config.ts", "playwright.config.ts", "i18next.config.ts"]

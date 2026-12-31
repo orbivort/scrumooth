@@ -196,6 +196,7 @@ RUN chown -R scrumooth:nodejs /app/apps/web /app/packages/shared
 ENV NODE_ENV=development \
     PORT=5173 \
     CI=true \
+    VITE_DEV_HOST=0.0.0.0 \
     VITE_CACHE_DIR=/app/apps/web/.vite
 
 # Switch to non-root user

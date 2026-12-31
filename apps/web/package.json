@@ -33,7 +33,7 @@
     "build:analyze": "tsc -b && vite build --mode analyze",
     "preview": "vite preview",
     "preview:demo": "vite preview --mode demo",
-    "serve": "vite preview --host",
+    "serve": "vite preview",
     "clean": "rimraf dist coverage",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
     "lint": "eslint .",

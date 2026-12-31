@@ -1,28 +1,18 @@
-import path from 'path';
-import { readFileSync } from 'fs';
-
-import { defineConfig } from 'vitest/config';
+import { defineConfig, configDefaults, coverageConfigDefaults } from 'vitest/config';
 import react from '@vitejs/plugin-react';
+
+import { webDefine, webResolve } from './vite.config.ts';
 
 // Dedicated Vitest config for the frontend package. Keeping the test block
 // separate from vite.config.ts follows the current convention (see the
 // backend and shared packages) and lets the build config stay focused.
-const rootPackageJson = JSON.parse(
-  readFileSync(path.resolve(import.meta.dirname, '../../package.json'), 'utf-8')
-);
-
 export default defineConfig({
+  root: import.meta.dirname,
   plugins: [react()],
-  resolve: {
-    alias: {
-      '@': path.resolve(import.meta.dirname, './src'),
-    },
-  },
-  // Define globals consistently with vite.config.ts (e.g. __APP_VERSION__) so
-  // components render identically in tests and in the production build.
-  define: {
-    __APP_VERSION__: JSON.stringify(rootPackageJson.version),
-  },
+  resolve: webResolve,
+  // Share __APP_VERSION__ with vite.config.ts so components render identically
+  // in tests and in the production build.
+  define: webDefine,
   test: {
     globals: true,
     environment: 'jsdom',
@@ -44,24 +34,30 @@ export default defineConfig({
     },
     include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     exclude: [
-      'node_modules',
-      'dist',
-      'coverage',
-      'e2e',
-      'playwright-report',
-      'test-results',
-      'src/__mocks__/',
+      ...configDefaults.exclude,
+      'dist/**',
+      'coverage/**',
+      'e2e/**',
+      'playwright-report/**',
+      'test-results/**',
+      'src/__mocks__/**',
       'src/**/*.scenarios.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}',
       '**/*.css',
       '**/*.module.css',
     ],
+    clearMocks: true,
+    restoreMocks: true,
+    unstubGlobals: true,
+    unstubEnvs: true,
     testTimeout: 30000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html', 'lcov'],
       reportsDirectory: './coverage',
       exclude: [
-        'node_modules/',
+        ...coverageConfigDefaults.exclude,
+        '**/node_modules/**',
+        '**/dist/**',
         'src/setupTests.ts',
         'src/test-utils.tsx',
         // Vitest 5 matches these against project-root-relative paths without
