@@ -6,5 +6,11 @@ cd apps/api
 pnpm exec prisma migrate deploy
 cd ../..
 
-echo "Starting development server..."
-exec pnpm -w run dev:api
+echo "Building shared package..."
+pnpm --filter=@scrumooth/shared run build
+
+echo "Starting shared watcher and development server..."
+exec /app/node_modules/.bin/concurrently --kill-others-on-fail \
+  --names shared,api \
+  "pnpm --filter=@scrumooth/shared run dev" \
+  "pnpm --filter=@scrumooth/api run dev"

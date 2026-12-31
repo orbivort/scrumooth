@@ -339,13 +339,16 @@ Le moyen le plus rapide d'exécuter une instance locale est d'utiliser Docker Co
 ```bash
 git clone https://github.com/orbivort/scrumooth.git
 cd scrumooth
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (strong URL-safe DB_PASSWORD)
 cp apps/api/.env.production.example apps/api/.env.production
+# Edit apps/api/.env.production with your production settings
 docker compose up -d
 ```
 
 Cela démarre le proxy inverse Caddy, le backend, le frontend et PostgreSQL. Une fois en cours d'exécution, ouvrez <http://localhost> (HTTPS est activé par défaut sur le port 443). Pour une configuration manuelle complète (sans Docker), consultez [Installation](#installation).
 
-> **Remarque :** Le stack Compose de production nécessite `apps/api/.env.production`. Si vous préférez un environnement de développement entièrement préconfiguré avec rechargement à chaud, utilisez plutôt `docker compose -f docker-compose.dev.yml up`.
+> **Remarque :** Le stack Compose de production nécessite un `.env` à la racine (depuis `.env.example`, pour les valeurs de base de données interpolées) et `apps/api/.env.production`. Pour le développement Docker avec rechargement à chaud, copiez d'abord `.env.example` vers `.env`, `apps/api/.env.example` vers `apps/api/.env` et `apps/web/.env.example` vers `apps/web/.env`, puis exécutez `docker compose -f docker-compose.dev.yml up`.
 
 <a id="prerequisites"></a>
 
@@ -512,8 +515,17 @@ Le projet inclut une configuration Docker pour le développement et le déploiem
 
 ### Utiliser Docker Compose
 
+Prepare the env files first (runtime `.env` files are gitignored):
+
 ```bash
-# Development environment (with hot reload)
+cp .env.example .env
+cp apps/api/.env.production.example apps/api/.env.production
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+```
+
+```bash
+# Development environment (with hot reload; rebuilds packages/shared on change)
 docker compose -f docker-compose.dev.yml up
 
 # Production environment (detached)

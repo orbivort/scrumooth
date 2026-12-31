@@ -181,11 +181,13 @@ RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
 # image). However, the Vite dev server DOES need write access to the frontend
 # package directory at runtime: it writes a temporary bundled copy of
 # vite.config.ts (vite.config.ts.timestamp-*.mjs) next to the config file, and
-# (with the VITE_CACHE_DIR override below) its dependency cache. So we chown
-# ONLY /app/apps/web (which excludes the node_modules volume) to the
-# runtime user. The bind-mounted host source dirs (src/public) are host-owned
-# and already writable by the container user via the mount.
-RUN chown -R scrumooth:nodejs /app/apps/web
+# (with the VITE_CACHE_DIR override below) its dependency cache. The shared
+# package watcher also needs to write dist/ inside /app/packages/shared. So we
+# chown ONLY /app/apps/web (which excludes the node_modules volume) and
+# /app/packages/shared to the runtime user. The bind-mounted host source dirs
+# (src/public) are host-owned and already writable by the container user via
+# the mount.
+RUN chown -R scrumooth:nodejs /app/apps/web /app/packages/shared
 
 # Set development environment
 # VITE_CACHE_DIR relocates Vite's dependency cache out of the root-owned
@@ -209,5 +211,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
 # Use dumb-init as PID 1 for proper signal handling
 ENTRYPOINT ["dumb-init", "--"]
 
-# Start development server with hot reload
-CMD ["pnpm", "run", "dev:web"]
+# Start development server with hot reload, rebuilding the shared package on change
+CMD ["sh", "-c", "pnpm --filter=@scrumooth/shared run build && exec /app/node_modules/.bin/concurrently --kill-others-on-fail --names shared,web \"pnpm --filter=@scrumooth/shared run dev\" \"pnpm --filter=@scrumooth/web run dev\""]

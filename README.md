@@ -339,13 +339,16 @@ The fastest way to run a local instance is with Docker Compose:
 ```bash
 git clone https://github.com/orbivort/scrumooth.git
 cd scrumooth
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (use a strong URL-safe DB_PASSWORD)
 cp apps/api/.env.production.example apps/api/.env.production
+# Edit apps/api/.env.production with your production settings
 docker compose up -d
 ```
 
 This starts the Caddy reverse proxy, backend, frontend, and PostgreSQL. Once running, open <http://localhost> (HTTPS is enabled by default on port 443). For a full manual setup (without Docker), see [Installation](#installation).
 
-> **Note:** The production compose stack requires `apps/api/.env.production`. If you prefer a fully pre-configured, hot-reloading development environment, use `docker compose -f docker-compose.dev.yml up` instead.
+> **Note:** The production compose stack requires a root `.env` (from `.env.example`, containing the database credentials interpolated into Compose) and `apps/api/.env.production`. For Docker development with hot reload, first copy `.env.example` to `.env`, `apps/api/.env.example` to `apps/api/.env`, and `apps/web/.env.example` to `apps/web/.env`, then run `docker compose -f docker-compose.dev.yml up`.
 
 <a id="prerequisites"></a>
 
@@ -514,6 +517,22 @@ The project includes Docker configuration for both development and production de
 
 ### Using Docker Compose
 
+Prepare the env files first (the runtime `.env` files are gitignored and not in a clean checkout):
+
+```bash
+# Compose interpolation values (DB_USER, DB_PASSWORD, DB_NAME, DOMAIN)
+cp .env.example .env
+
+# Production backend settings
+cp apps/api/.env.production.example apps/api/.env.production
+
+# Development settings
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+```
+
+Then start the stack:
+
 ```bash
 # Development environment (with hot reload)
 docker compose -f docker-compose.dev.yml up
@@ -524,6 +543,8 @@ docker compose up -d
 # Tear down
 docker compose down
 ```
+
+The dev containers rebuild `packages/shared` on change alongside the API and Vite dev servers.
 
 ### Build Docker Images Manually
 

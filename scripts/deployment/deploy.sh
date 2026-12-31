@@ -49,6 +49,9 @@ DOMAIN=${2:-localhost}
 REGISTRY="ghcr.io/orbivort/scrumooth"
 ENV_FILE=".env.production"
 COMPOSE_FILE="docker-compose.prod.yml"
+# Pass the generated env file for Compose interpolation (DB_*, DOMAIN) as well
+# as backend env_file usage.
+COMPOSE_CMD=(docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE")
 
 # =============================================================================
 # Helper Functions
@@ -383,7 +386,7 @@ fi
 log_step "Deploying Services"
 
 log_info "Starting services..."
-docker compose -f $COMPOSE_FILE up -d
+"${COMPOSE_CMD[@]}" up -d
 
 log_info "Waiting for services to be healthy..."
 sleep 30
@@ -396,7 +399,7 @@ log_step "Verifying Deployment"
 
 # Check service status
 log_info "Checking service status..."
-docker compose -f $COMPOSE_FILE ps
+"${COMPOSE_CMD[@]}" ps
 
 # Check health endpoint
 log_info "Checking health endpoint..."
@@ -424,7 +427,7 @@ done
 
 if [ $RETRY_COUNT -ge $MAX_RETRIES ]; then
   log_error "Health check failed after $MAX_RETRIES attempts"
-  log_error "Check logs with: docker compose -f $COMPOSE_FILE logs"
+  log_error "Check logs with: docker compose --env-file $ENV_FILE -f $COMPOSE_FILE logs"
   exit 1
 fi
 
@@ -453,13 +456,13 @@ fi
 echo ""
 echo -e "${YELLOW}Next Steps:${NC}"
 echo "  1. Configure email settings in $ENV_FILE"
-echo "  2. Restart backend: docker compose -f $COMPOSE_FILE restart backend"
-echo "  3. View logs: docker compose -f $COMPOSE_FILE logs -f"
+echo "  2. Restart backend: docker compose --env-file $ENV_FILE -f $COMPOSE_FILE restart backend"
+echo "  3. View logs: docker compose --env-file $ENV_FILE -f $COMPOSE_FILE logs -f"
 echo "  4. Create first admin user through the UI"
 echo ""
 echo -e "${YELLOW}Useful Commands:${NC}"
-echo "  • Stop:     docker compose -f $COMPOSE_FILE down"
-echo "  • Restart:  docker compose -f $COMPOSE_FILE restart"
-echo "  • Logs:     docker compose -f $COMPOSE_FILE logs -f"
-echo "  • Status:   docker compose -f $COMPOSE_FILE ps"
+echo "  • Stop:     docker compose --env-file $ENV_FILE -f $COMPOSE_FILE down"
+echo "  • Restart:  docker compose --env-file $ENV_FILE -f $COMPOSE_FILE restart"
+echo "  • Logs:     docker compose --env-file $ENV_FILE -f $COMPOSE_FILE logs -f"
+echo "  • Status:   docker compose --env-file $ENV_FILE -f $COMPOSE_FILE ps"
 echo ""

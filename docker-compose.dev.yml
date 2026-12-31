@@ -28,7 +28,7 @@ services:
     environment:
       - NODE_ENV=development
       - PORT=5001
-      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/scrumooth_dev
+      - DATABASE_URL=postgresql://${DB_USER:?DB_USER must be set in .env}:${DB_PASSWORD:?DB_PASSWORD must be set in .env}@postgres:5432/${DB_NAME:?DB_NAME must be set in .env}
       # Override relative LOG_DIR/EMAIL_TEST_OUTPUT_DIR from apps/api/.env
       # (env_file) with absolute paths under the writable /app/logs directory. The
       # backend runs as the non-root 'scrumooth' user with CWD /app/apps/api,
@@ -99,7 +99,6 @@ services:
       - ./apps/web/src:/app/apps/web/src
       - ./apps/web/public:/app/apps/web/public
       - ./packages/shared/src:/app/packages/shared/src
-      - ./packages/shared/dist:/app/packages/shared/dist
       # Exclude node_modules to use container's installed dependencies
       - /app/node_modules
       - /app/apps/web/node_modules
@@ -139,9 +138,9 @@ services:
     image: postgres:18-alpine
     container_name: scrumooth-postgres-dev
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=scrumooth_dev
+      - POSTGRES_USER=${DB_USER:?DB_USER must be set in .env}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+      - POSTGRES_DB=${DB_NAME:?DB_NAME must be set in .env}
       - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --locale=en_US.UTF-8
     volumes:
       - scrumooth_postgres_dev_data:/var/lib/postgresql
@@ -153,7 +152,7 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d scrumooth_dev"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:?DB_USER must be set in .env} -d ${DB_NAME:?DB_NAME must be set in .env}"]
       interval: 10s
       timeout: 5s
       retries: 5

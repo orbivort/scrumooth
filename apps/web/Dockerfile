@@ -199,7 +199,7 @@ EXPOSE 80
 # Health check with reasonable defaults
 # Uses wget spider mode to check if nginx is responding
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://app.local/ || exit 1
+  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1/ || exit 1
 
 # nginx runs as foreground process by default in official images
 # No need for dumb-init as nginx handles signals properly

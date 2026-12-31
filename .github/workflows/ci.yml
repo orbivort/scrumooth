@@ -43,6 +43,7 @@ jobs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
       shared: ${{ steps.filter.outputs.shared }}
+      docker: ${{ steps.filter.outputs.docker }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -70,6 +71,23 @@ jobs:
               - 'tsconfig.build.json'
               - 'packages/config-typescript/**'
               - 'eslint.config.js'
+            docker:
+              - 'docker-compose*.yml'
+              - '.dockerignore'
+              - 'Caddyfile'
+              - '.env.example'
+              - 'apps/*/Dockerfile*'
+              - 'apps/*/nginx.conf'
+              - 'apps/*/.env*.example'
+              - 'apps/api/scripts/docker-entrypoint*.sh'
+              - 'apps/api/**'
+              - 'apps/web/**'
+              - 'packages/**'
+              - 'scripts/maintenance/database/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'tsconfig*.json'
 
   validate-branch-name:
     name: Validate Branch Name
@@ -537,6 +555,33 @@ jobs:
             apps/api/dist
             apps/web/dist
           retention-days: 7
+
+  docker-validation:
+    name: Docker Config Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [detect-changes]
+    if: needs.detect-changes.outputs.docker == 'true'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Validate Compose configurations
+        run: |
+          cp .env.example .env
+          cp apps/api/.env.production.example apps/api/.env.production
+          cp apps/api/.env.example apps/api/.env
+          cp apps/web/.env.example apps/web/.env
+          docker compose -f docker-compose.yml config > /dev/null
+          docker compose -f docker-compose.dev.yml config > /dev/null
+
+      - name: Check Dockerfiles
+        run: |
+          docker build --check -f apps/api/Dockerfile .
+          docker build --check -f apps/api/Dockerfile.dev .
+          docker build --check -f apps/web/Dockerfile .
+          docker build --check -f apps/web/Dockerfile.dev .
+          docker build --check -f scripts/maintenance/database/Dockerfile scripts/maintenance/database
 
   security-audit:
     name: Security Audit

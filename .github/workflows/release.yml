@@ -405,8 +405,10 @@ jobs:
             echo '```bash'
             echo "git clone --depth 1 --branch v${VERSION_NO_V} https://github.com/${REPO}.git"
             echo "cd scrumooth"
-            echo "cp apps/api/.env.example apps/api/.env.production"
-            echo "# Edit .env.production with your settings"
+            echo "cp .env.example .env"
+            echo "# Edit .env with DB_USER, DB_PASSWORD, DB_NAME (use a strong URL-safe DB_PASSWORD)"
+            echo "cp apps/api/.env.production.example apps/api/.env.production"
+            echo "# Edit apps/api/.env.production with your settings"
             echo "docker compose up -d"
             echo '```'
             echo ""

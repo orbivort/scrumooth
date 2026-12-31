@@ -107,7 +107,7 @@ log_debug "Database host: $DB_HOST"
 
 while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
   # Try to connect to database
-  if echo "SELECT 1" | npx prisma db execute --stdin > /dev/null 2>&1; then
+  if echo "SELECT 1" | ./node_modules/.bin/prisma db execute --stdin > /dev/null 2>&1; then
     log_info "Database connection established successfully"
     break
   fi
@@ -137,7 +137,7 @@ log_info "Running Prisma migrations..."
 
 # Capture migration output and exit code
 set +e
-MIGRATION_OUTPUT=$(npx prisma migrate deploy 2>&1)
+MIGRATION_OUTPUT=$(./node_modules/.bin/prisma migrate deploy 2>&1)
 MIGRATION_EXIT_CODE=$?
 set -e
 
@@ -152,7 +152,7 @@ if [ $MIGRATION_EXIT_CODE -ne 0 ]; then
   log_error "  3. Insufficient database permissions"
   log_error ""
   log_error "To resolve:"
-  log_error "  1. Check migration status: npx prisma migrate status"
+  log_error "  1. Check migration status: ./node_modules/.bin/prisma migrate status"
   log_error "  2. Review migration files in prisma/migrations/"
   log_error "  3. Check database logs for errors"
   exit 1

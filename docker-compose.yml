@@ -74,6 +74,10 @@ services:
       - "5010"
     env_file:
       - ./apps/api/.env.production
+    environment:
+      # Derive DATABASE_URL from the same root .env values that initialize
+      # PostgreSQL, so the two cannot diverge.
+      - DATABASE_URL=postgresql://${DB_USER:?DB_USER must be set in .env}:${DB_PASSWORD:?DB_PASSWORD must be set in .env}@postgres:5432/${DB_NAME:?DB_NAME must be set in .env}
     depends_on:
       postgres:
         condition: service_healthy
@@ -179,12 +183,10 @@ services:
   postgres:
     image: postgres:18-alpine
     container_name: scrumooth-postgres
-    env_file:
-      - ./apps/api/.env.production
     environment:
-      - POSTGRES_USER=${DB_USER:-scrumooth}
-      - POSTGRES_PASSWORD=${DB_PASSWORD:-Str0ng!DBp@ss2026}
-      - POSTGRES_DB=${DB_NAME:-scrumooth}
+      - POSTGRES_USER=${DB_USER:?DB_USER must be set in .env}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+      - POSTGRES_DB=${DB_NAME:?DB_NAME must be set in .env}
       - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --locale=en_US.UTF-8
     volumes:
       - scrumooth_postgres_data:/var/lib/postgresql
@@ -195,7 +197,7 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-scrumooth} -d ${DB_NAME:-scrumooth}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:?DB_USER must be set in .env} -d ${DB_NAME:?DB_NAME must be set in .env}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -278,10 +280,9 @@ services:
       - ./backups:/backups
       - ./scripts/maintenance/database:/scripts:ro
     environment:
-      - POSTGRES_USER=${DB_USER:-scrumooth}
-      - POSTGRES_PASSWORD=${DB_PASSWORD:-Str0ng!DBp@ss2026}
-      - DB_NAME=${DB_NAME:-scrumooth}
-      - DB_USER=${DB_USER:-scrumooth}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+      - DB_NAME=${DB_NAME:?DB_NAME must be set in .env}
+      - DB_USER=${DB_USER:?DB_USER must be set in .env}
       - PGHOST=postgres
     command: >
       sh -c "

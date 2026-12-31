@@ -262,7 +262,7 @@ RUN set -eu; \
     fi; \
     printf '%s' "${NPM_REGISTRY}" > /tmp/npm_registry
 
-# Export registry so npm and npx prisma generate honor the mirror too
+# Export registry so npm/postinstall scripts honor the mirror too
 RUN export npm_config_registry="$(cat /tmp/npm_registry)" && \
     printf 'registry=%s\n' "$(cat /tmp/npm_registry)" > .npmrc
 
@@ -270,9 +270,12 @@ RUN export npm_config_registry="$(cat /tmp/npm_registry)" && \
 # This avoids pnpm's symlink-based node_modules structure which breaks in Docker COPY.
 #
 # Steps (order matters for image size):
-#   1. Strip pnpm-specific entries: the workspace dep (@scrumooth/shared) and any
-#      "catalog:" protocol deps (i18next, intl-pluralrules, date-fns) are removed
-#      from the copied package.json with jq, since npm cannot resolve them.
+#   1. Strip pnpm-specific entries: workspace deps (@scrumooth/shared, the
+#      private @scrumooth/config-typescript preset) and any "catalog:" protocol
+#      deps (i18next, intl-pluralrules, date-fns) are removed from the copied
+#      package.json with jq, since npm cannot resolve those protocols. The
+#      shared package build output is copied into node_modules separately below
+#      and catalog runtime deps are re-added in step 4.
 #   2. `npm install --omit=dev` installs only production dependencies. Note that
 #      @prisma/client (prod dep) hard-depends on the `prisma` CLI, which in turn
 #      depends on @prisma/studio-core + @prisma/dev (Prisma Studio UI) and their
@@ -293,7 +296,7 @@ RUN set -eu; \
       sed -i "s|deb.debian.org/debian-security|${APT_MIRROR}/debian-security|g" /etc/apt/sources.list.d/debian.sources; \
     fi; \
     apt-get update && apt-get install -y --no-install-recommends jq && rm -rf /var/lib/apt/lists/* && \
-    jq 'del(.dependencies["@scrumooth/shared"]) | .dependencies |= with_entries(select(.value | startswith("catalog:") | not)) | .devDependencies |= with_entries(select(.value | startswith("catalog:") | not))' package.json > package.json.tmp && \
+    jq '(.dependencies // {}) |= with_entries(select((.value | startswith("catalog:") or startswith("workspace:")) | not)) | (.devDependencies // {}) |= with_entries(select((.value | startswith("catalog:") or startswith("workspace:")) | not))' package.json > package.json.tmp && \
     mv package.json.tmp package.json && \
     npm install --omit=dev --registry="$(cat /tmp/npm_registry)" && \
     npm prune --omit=dev --registry="$(cat /tmp/npm_registry)" && \
@@ -316,7 +319,7 @@ COPY --from=builder --chown=node:node /app/packages/shared/package.json ./node_m
 # from the builder above), so we delete the redundant copy to avoid a 14MB
 # duplicate in the image.
 ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
-RUN npx prisma generate && rm -rf /app/src/generated && rm -rf /root/.npm /home/node/.npm
+RUN ./node_modules/.bin/prisma generate && rm -rf /app/src/generated && rm -rf /root/.npm /home/node/.npm
 
 # Copy entrypoint script
 COPY --chown=node:node apps/api/scripts/docker-entrypoint.sh ./docker-entrypoint.sh

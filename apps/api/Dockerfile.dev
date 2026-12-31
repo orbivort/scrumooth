@@ -186,13 +186,14 @@ RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
     rm -rf /root/.cache /root/.npm /root/.local/share/pnpm/store /tmp/*.log'
 
 # Create required directories with proper permissions.
-# NOTE: only /app/logs needs to be writable by the runtime user. The entrypoint
-# script (below) is copied with --chown. We deliberately do NOT run
+# NOTE: only /app/logs and /app/packages/shared need to be writable by the
+# runtime user. /app/packages/shared is chowned so the shared-package TypeScript
+# watcher can rewrite dist/ as the non-root user. We deliberately do NOT run
 # `chown -R /app`: node_modules is already installed (root-owned, world-readable)
 # and is never written at runtime, so chowning it would duplicate ~700MB into a
 # new layer and bloat the image.
 RUN mkdir -p /app/logs/emails && \
-    chown -R scrumooth:nodejs /app/logs
+    chown -R scrumooth:nodejs /app/logs /app/packages/shared
 
 # Copy entrypoint script
 COPY --chown=scrumooth:nodejs apps/api/scripts/docker-entrypoint.dev.sh ./docker-entrypoint.sh

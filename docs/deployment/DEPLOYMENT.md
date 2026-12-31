@@ -123,7 +123,7 @@ The script will:
 
 > **Note**: The script is designed for Linux/macOS. Windows users should run it in WSL or Git Bash. See [scripts/deployment/README.md](../../scripts/deployment/README.md) for the full reference (including its handling of build-time Vite variables).
 
-> **Important**: Because the script pulls pre-built images and creates its own `.env.production` and `docker-compose.prod.yml`, it is the recommended path for a **checkout-free, image-only** deployment. It also configures the automated backup services, so you do not need the repository source tree at runtime.
+> **Important**: Because the script pulls pre-built images and creates its own `.env.production` and `docker-compose.prod.yml`, it is the recommended path for a **checkout-free, image-only** deployment. You do not need the repository source tree at runtime. The script passes `.env.production` to Compose with `--env-file` so its `DB_*` and `DOMAIN` values are interpolated on every run. See [scripts/deployment/README.md](../../scripts/deployment/README.md) for the generated service list.
 
 ### Option B: Manual Deployment
 
@@ -281,13 +281,13 @@ curl http://localhost:5010/health
 
 ### Backend Image
 
-| Attribute    | Value                             |
-| ------------ | --------------------------------- |
-| Base Image   | `node:24.14.1-slim` (Debian slim) |
-| Architecture | `linux/amd64` (see note below)    |
-| Exposed Port | `5010`                            |
-| User         | `node` (non-root)                 |
-| Health Check | HTTP GET `/health` endpoint       |
+| Attribute    | Value                                    |
+| ------------ | ---------------------------------------- |
+| Base Image   | `node:24.19.0-trixie-slim` (Debian slim) |
+| Architecture | `linux/amd64` (see note below)           |
+| Exposed Port | `5010`                                   |
+| User         | `node` (non-root)                        |
+| Health Check | HTTP GET `/health` endpoint              |
 
 > **Note on architecture**: The published images are currently built for the runner's default platform (`linux/amd64`) only. `linux/arm64` images are not published yet. If you need ARM64, either build the images from source on an ARM host, or track the release workflow to add a `platforms` matrix.
 
@@ -370,6 +370,8 @@ These defaults assume the standard nginx `/api` → backend proxy and a `/scrumo
 ### Method 1: Docker Compose (Recommended)
 
 Docker Compose provides the simplest way to deploy the full Scrumooth stack with proper networking, health checks, and service dependencies.
+
+> **Repository Compose vs. standalone Compose:** If you deploy from a checkout of this repository, `docker-compose.yml` reads application secrets from `apps/api/.env.production` and uses the repository root `.env` (copied from `.env.example`) only for Compose interpolation (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DOMAIN`). The standalone `docker-compose.yml` created in this method instead passes a single root `.env` to the containers directly; do not mix the two env file layouts. The security requirement is the same: generate strong secrets and never commit runtime `.env` files.
 
 #### Step 1: Pull Images
 
@@ -501,7 +503,7 @@ docker compose ps
 
 ```bash
 # Run Prisma migrations
-docker compose exec backend npx prisma migrate deploy
+docker compose exec backend ./node_modules/.bin/prisma migrate deploy
 ```
 
 ### Method 2: Individual Container Deployment
@@ -1041,10 +1043,10 @@ After starting the containers, initialize the database schema:
 
 ```bash
 # Run Prisma migrations
-docker compose exec backend npx prisma migrate deploy
+docker compose exec backend ./node_modules/.bin/prisma migrate deploy
 
 # Verify migrations
-docker compose exec backend npx prisma migrate status
+docker compose exec backend ./node_modules/.bin/prisma migrate status
 ```
 
 ### Database Connection Options
@@ -1066,14 +1068,14 @@ DATABASE_URL=postgresql://user:password@pgbouncer:6432/scrumooth
 
 ```bash
 # Before upgrading
-docker compose exec backend npx prisma migrate status
+docker compose exec backend ./node_modules/.bin/prisma migrate status
 
 # After pulling new images
 docker compose pull
 docker compose up -d
 
 # Run new migrations
-docker compose exec backend npx prisma migrate deploy
+docker compose exec backend ./node_modules/.bin/prisma migrate deploy
 ```
 
 > **One-time step: the consolidated migration.** The incremental migrations that followed
@@ -1082,7 +1084,7 @@ docker compose exec backend npx prisma migrate deploy
 > running `migrate deploy`:
 >
 > ```bash
-> docker compose exec backend npx prisma migrate resolve \
+> docker compose exec backend ./node_modules/.bin/prisma migrate resolve \
 >   --applied 20260926000000_consolidate_incremental_migrations
 > ```
 >
@@ -1620,10 +1622,10 @@ docker compose stop backend frontend
 
 ```bash
 # Check for pending migrations
-docker compose run --rm backend npx prisma migrate status
+docker compose run --rm backend ./node_modules/.bin/prisma migrate status
 
 # Apply migrations
-docker compose run --rm backend npx prisma migrate deploy
+docker compose run --rm backend ./node_modules/.bin/prisma migrate deploy
 ```
 
 > If this installation predates the consolidated migration
@@ -1883,17 +1885,17 @@ If the deployment included database migrations that need to be rolled back:
 1. **Check migration status**:
 
 ```bash
-docker compose exec backend npx prisma migrate status
+docker compose exec backend ./node_modules/.bin/prisma migrate status
 ```
 
 2. **Rollback specific migration**:
 
 ```bash
 # List applied migrations
-docker compose exec backend npx prisma migrate status
+docker compose exec backend ./node_modules/.bin/prisma migrate status
 
 # Mark migration as rolled back (manual intervention required)
-docker compose exec backend npx prisma migrate resolve --rolled-back <migration_name>
+docker compose exec backend ./node_modules/.bin/prisma migrate resolve --rolled-back <migration_name>
 ```
 
 3. **Restore from backup** (if needed):
@@ -2036,20 +2038,20 @@ When upgrading, database migrations are applied automatically by the entrypoint 
 1. **Check pending migrations**:
 
 ```bash
-docker compose exec backend npx prisma migrate status
+docker compose exec backend ./node_modules/.bin/prisma migrate status
 ```
 
 2. **Preview migration SQL**:
 
 ```bash
 # View migration SQL without applying
-docker compose exec backend npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script
+docker compose exec backend ./node_modules/.bin/prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --script
 ```
 
 3. **Manual migration** (if automatic fails):
 
 ```bash
-docker compose exec backend npx prisma migrate deploy
+docker compose exec backend ./node_modules/.bin/prisma migrate deploy
 ```
 
 ---
@@ -2258,7 +2260,7 @@ docker compose restart backend
 
 ```bash
 # Test database connection
-docker compose exec backend npx prisma db execute --stdin <<< "SELECT 1"
+docker compose exec backend ./node_modules/.bin/prisma db execute --stdin <<< "SELECT 1"
 ```
 
 ### SMTP Credentials Rotation

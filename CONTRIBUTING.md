@@ -88,6 +88,19 @@ Keep the two env files separate: `apps/web/.env*` contains public build-time `VI
 
 > **Tip:** To run the frontend without a backend, set `VITE_USE_MOCK_API=true` in `apps/web/.env`, then `pnpm run dev:web`. See [Developing without a backend](#developing-without-a-backend) below.
 
+#### Docker Development
+
+For a containerized development environment, prepare the gitignored env files first:
+
+```bash
+cp .env.example .env
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+docker compose -f docker-compose.dev.yml up
+```
+
+The dev containers rebuild `packages/shared` on change alongside the API and Vite dev servers. The root `.env` supplies Compose interpolation values (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DOMAIN`); the app-owned env files remain separate.
+
 ---
 
 ## Development Workflow
