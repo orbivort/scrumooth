@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.7] - 2026-12-31
+
+### Security
+
+- Remediate the remaining dependency advisories, so `pnpm audit` reports no known vulnerabilities
+  (7 findings: 1 high, 5 moderate, 1 low):
+  - `js-yaml` 4.3.2 → 4.3.3 — **transitive development dependency**, pulled by `cosmiconfig`
+    through `stylelint` and `@commitlint/cli`. Fixes **high** severity uncontrolled resource
+    consumption ([GHSA-2xrw-5p2q-h55j](https://github.com/advisories/GHSA-2xrw-5p2q-h55j)); the
+    `js-yaml` override in `pnpm-workspace.yaml` was raised to `^4.3.3`. Used only by lint and commit
+    tooling, absent from the backend runtime tree and the shipped frontend bundle
+  - `glob` 14.0.9 → 15.0.20 — **transitive development dependency**, pulled by `rimraf` and
+    `i18next-cli`. Both consumers already declare the 15.x range, so the `glob` override was raised
+    from `^14.0.8` to `^15.0.14` (the previous override was pinning it below the patched release).
+    Fixes **moderate** severity `includeChildMatches: false` ignore-pattern leak
+    ([GHSA-ph72-6qx5-m2gq](https://github.com/advisories/GHSA-ph72-6qx5-m2gq)) and **low** severity
+    `childrenIgnored()` bypass for literal path prefixes
+    ([GHSA-w4g8-mp59-hhc3](https://github.com/advisories/GHSA-w4g8-mp59-hhc3)). `rimraf` and
+    `i18next-cli` were smoke-tested against 15.0.20
+  - `minimatch` 11.0.13 / 11.0.20 → 11.0.31 and `@isaacs/nonrecursive-glob-match` 1.1.0 / 1.1.9 →
+    1.1.14 — **transitive development dependencies**, pulled by `eslint` (`@eslint/config-array`),
+    `eslint-plugin-import-x`, `typescript-eslint`, and `glob`. The scoped `minimatch@^11.0.0`
+    override in `pnpm-workspace.yaml` was raised from `^11.0.11` to `^11.0.25`. Fixes **moderate**
+    severity superlinear compile-time CPU DoS in `mergeRows`
+    ([GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr)), DFA cache eviction
+    bypass memory retention ([GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g)),
+    and cache-weight bypass of the `optimizationLevel: 2` expansion limit
+    ([GHSA-x3pc-7mcg-p4r2](https://github.com/advisories/GHSA-x3pc-7mcg-p4r2)). The `minimatch@3.1.5`
+    copy pinned by `eslint-plugin-react` and `multimatch` is unchanged and remains covered by the
+    existing documented `ignoreGhsas` entry
+
 ## [3.1.6] - 2026-12-23
 
 ### Security
