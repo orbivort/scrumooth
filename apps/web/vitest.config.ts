@@ -16,7 +16,6 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
-      '@scrumooth/shared': path.resolve(import.meta.dirname, '../shared/dist'),
     },
   },
   // Define globals consistently with vite.config.ts (e.g. __APP_VERSION__) so

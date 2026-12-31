@@ -877,7 +877,7 @@ Group management itself lives under `/api/v1/team-groups`:
 
 - **One Product Owner and one Scrum Master per team, and no more than `TEAM_MAX_SIZE` members.** Both
   are read-modify-write rules, so the count and the write share one `Serializable` transaction
-  (`packages/backend/src/utils/serializableTransaction.ts`). Where two requests race, PostgreSQL
+  (`apps/api/src/utils/serializableTransaction.ts`). Where two requests race, PostgreSQL
   aborts one and the bounded retry re-runs it, which then sees the winner's row and returns the same
   refusal a single request would have produced — `409 GATE_LEADERSHIP_ROLE_TAKEN` or
   `409 GATE_TEAM_SIZE_LIMIT`. The refusal is never a server error.

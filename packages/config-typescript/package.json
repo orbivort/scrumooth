@@ -1,0 +1,16 @@
+{
+  "name": "@scrumooth/config-typescript",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Shared TypeScript configuration presets for Scrumooth",
+  "files": [
+    "*.json"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./node.json": "./node.json",
+    "./node-bundler.json": "./node-bundler.json",
+    "./react.json": "./react.json"
+  }
+}

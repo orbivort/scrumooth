@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'packages/frontend/**'
+      - 'apps/web/**'
       - 'packages/shared/**'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -40,14 +40,14 @@ jobs:
           pnpm-version: ${{ env.PNPM_VERSION }}
           build-shared: 'true'
 
-      # The demo build reads its flags from the committed `packages/frontend/.env.demo`.
+      # The demo build reads its flags from the committed `apps/web/.env.demo`.
       # It is the only supported way to ship a build with mocks enabled: a production
       # build refuses to run with VITE_USE_MOCK_API=true (guard in vite.config.ts), so
       # this workflow never hand-writes a production env file.
       - name: Build frontend (demo mode)
-        run: pnpm --filter=@scrumooth/frontend run build:demo
+        run: pnpm --filter=@scrumooth/web run build:demo
 
-      # Security and cache headers live in `packages/frontend/public/_headers` (Cloudflare
+      # Security and cache headers live in `apps/web/public/_headers` (Cloudflare
       # Pages format) and are copied into `dist/` by Vite. Cloudflare Pages serves static
       # assets before falling back to root `index.html` for client-side routes, so no
       # `_redirects` catch-all is needed.
@@ -59,7 +59,7 @@ jobs:
           packageManager: pnpm
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           command: >-
-            pages deploy ./packages/frontend/dist
+            pages deploy ./apps/web/dist
             --project-name=scrumooth
             --branch=main
             --commit-hash=${{ github.sha }}

@@ -1,10 +1,10 @@
 {
-  "name": "@scrumooth/backend",
+  "name": "@scrumooth/api",
   "version": "3.1.6",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "Backend API for Scrumooth - Self-hosted Scrum tool, faithful to the Scrum Guide",
+  "description": "HTTP API for Scrumooth - Self-hosted Scrum tool, faithful to the Scrum Guide",
   "keywords": [
     "scrum",
     "scrum-tool",
@@ -18,7 +18,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/orbivort/scrumooth.git",
-    "directory": "packages/backend"
+    "directory": "apps/api"
   },
   "bugs": {
     "url": "https://github.com/orbivort/scrumooth/issues"
@@ -87,6 +87,7 @@
   "devDependencies": {
     "@eslint/js": "catalog:",
     "@faker-js/faker": "^10.6.0",
+    "@scrumooth/config-typescript": "workspace:*",
     "@types/bcrypt": "^6.0.0",
     "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.10",

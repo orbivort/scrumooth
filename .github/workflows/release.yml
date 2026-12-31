@@ -99,7 +99,7 @@ jobs:
         include:
           - image: backend
             context: .
-            file: packages/backend/Dockerfile
+            file: apps/api/Dockerfile
             target: production
             extra-build-args: ''
           - image: backup
@@ -109,7 +109,7 @@ jobs:
             extra-build-args: ''
           - image: frontend
             context: .
-            file: packages/frontend/Dockerfile
+            file: apps/web/Dockerfile
             target: production
             extra-build-args: |
               VITE_BASE_PATH=/scrumooth/
@@ -405,7 +405,7 @@ jobs:
             echo '```bash'
             echo "git clone --depth 1 --branch v${VERSION_NO_V} https://github.com/${REPO}.git"
             echo "cd scrumooth"
-            echo "cp packages/backend/.env.example packages/backend/.env.production"
+            echo "cp apps/api/.env.example apps/api/.env.production"
             echo "# Edit .env.production with your settings"
             echo "docker compose up -d"
             echo '```'

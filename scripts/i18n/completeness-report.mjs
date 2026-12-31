@@ -11,8 +11,8 @@ import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
 
 const LOCALES_DIRS = [
-  { label: 'Frontend', path: join(process.cwd(), 'packages/frontend/public/locales') },
-  { label: 'Backend', path: join(process.cwd(), 'packages/backend/src/locales') },
+  { label: 'Frontend', path: join(process.cwd(), 'apps/web/public/locales') },
+  { label: 'Backend', path: join(process.cwd(), 'apps/api/src/locales') },
 ];
 
 const BASE_LOCALE = 'en';

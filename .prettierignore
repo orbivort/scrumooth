@@ -49,6 +49,9 @@ coverage/
 !.env.example
 
 # Monorepo workspace environment files
+apps/*/.env
+apps/*/.env.*
+!apps/*/.env.example
 packages/*/.env
 packages/*/.env.*
 !packages/*/.env.example

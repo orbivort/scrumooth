@@ -13,7 +13,7 @@ services:
   backend:
     build:
       context: .
-      dockerfile: packages/backend/Dockerfile.dev
+      dockerfile: apps/api/Dockerfile.dev
       args:
         BUILD_DATE: "${BUILD_DATE:-}"
         VCS_REF: "${VCS_REF:-}"
@@ -24,26 +24,26 @@ services:
     ports:
       - "5001:5001"
     env_file:
-      - ./packages/backend/.env
+      - ./apps/api/.env
     environment:
       - NODE_ENV=development
       - PORT=5001
       - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/scrumooth_dev
-      # Override relative LOG_DIR/EMAIL_TEST_OUTPUT_DIR from packages/backend/.env
+      # Override relative LOG_DIR/EMAIL_TEST_OUTPUT_DIR from apps/api/.env
       # (env_file) with absolute paths under the writable /app/logs directory. The
-      # backend runs as the non-root 'scrumooth' user with CWD /app/packages/backend,
+      # backend runs as the non-root 'scrumooth' user with CWD /app/apps/api,
       # so relative paths resolve inside the root-owned package dir and fail with EACCES.
       - EMAIL_TEST_MODE=true
       - LOG_DIR=/app/logs
       - EMAIL_TEST_OUTPUT_DIR=/app/logs/emails
     volumes:
       # Mount source code for hot reload
-      - ./packages/backend/src:/app/packages/backend/src
-      - ./packages/backend/prisma:/app/packages/backend/prisma
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/prisma:/app/apps/api/prisma
       - ./packages/shared/src:/app/packages/shared/src
       # Exclude node_modules to use container's installed dependencies
       - /app/node_modules
-      - /app/packages/backend/node_modules
+      - /app/apps/api/node_modules
       - /app/packages/shared/node_modules
     depends_on:
       postgres:
@@ -79,7 +79,7 @@ services:
   frontend:
     build:
       context: .
-      dockerfile: packages/frontend/Dockerfile.dev
+      dockerfile: apps/web/Dockerfile.dev
       args:
         BUILD_DATE: "${BUILD_DATE:-}"
         VCS_REF: "${VCS_REF:-}"
@@ -90,19 +90,19 @@ services:
     ports:
       - "5173:5173"
     env_file:
-      - ./packages/frontend/.env
+      - ./apps/web/.env
     environment:
       - NODE_ENV=development
       - VITE_API_URL=http://localhost:5001/api/v1
     volumes:
       # Mount source code for hot reload
-      - ./packages/frontend/src:/app/packages/frontend/src
-      - ./packages/frontend/public:/app/packages/frontend/public
+      - ./apps/web/src:/app/apps/web/src
+      - ./apps/web/public:/app/apps/web/public
       - ./packages/shared/src:/app/packages/shared/src
       - ./packages/shared/dist:/app/packages/shared/dist
       # Exclude node_modules to use container's installed dependencies
       - /app/node_modules
-      - /app/packages/frontend/node_modules
+      - /app/apps/web/node_modules
       - /app/packages/shared/node_modules
     depends_on:
       backend:

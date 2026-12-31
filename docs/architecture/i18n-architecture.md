@@ -2,7 +2,7 @@
 
 **Status**: Implemented (Phase 1–4) · Phase 5 (RTL) pending
 **Last Updated**: 2026-07-26
-**Scope**: Frontend (`packages/frontend/`), Backend (`packages/backend/`), Shared (`packages/shared/`)
+**Scope**: Frontend (`apps/web/`), Backend (`apps/api/`), Shared (`packages/shared/`)
 
 > This document describes the internationalization architecture as implemented in the codebase. It is intentionally concise — for full source-of-truth, read the files referenced in each section.
 
@@ -106,7 +106,7 @@ Scrumooth supports 5 locales (`en`, `de`, `fr`, `it`, `es`) end-to-end across fr
 
 ### ADR-002: Translation File Format — Namespaced JSON per Locale
 
-**Decision:** One JSON file per `(locale, namespace)` pair. Frontend files live in `packages/frontend/public/locales/{lng}/{ns}.json` (served as static HTTP assets). Backend files live in `packages/backend/src/locales/{lng}/{ns}.json` (bundled at build time via `with { type: 'json' }` ESM import attributes).
+**Decision:** One JSON file per `(locale, namespace)` pair. Frontend files live in `apps/web/public/locales/{lng}/{ns}.json` (served as static HTTP assets). Backend files live in `apps/api/src/locales/{lng}/{ns}.json` (bundled at build time via `with { type: 'json' }` ESM import attributes).
 **Frontend namespaces (16):** `auth`, `backlog`, `common`, `daily-scrum`, `dashboard`, `errors`, `impediments`, `increments`, `notifications`, `reports`, `retrospective`, `sprint`, `sprint-review`, `settings`, `team`, `validation`.
 **Backend namespaces (5):** `emails`, `notifications`, `errors`, `validation`, `retrospectives`.
 **Rationale:** Namespacing enables route-level lazy loading (`useTranslation('dashboard')` only fetches `/locales/{lng}/dashboard.json`). JSON (not YAML/PO) keeps diffs reviewable and tooling simple.
@@ -193,7 +193,7 @@ Scrumooth supports 5 locales (`en`, `de`, `fr`, `it`, `es`) end-to-end across fr
 
 ### 5.1 Package Dependencies
 
-**File:** `packages/frontend/package.json`
+**File:** `apps/web/package.json`
 
 | Package                            | Purpose                                              |
 | ---------------------------------- | ---------------------------------------------------- |
@@ -206,7 +206,7 @@ Scrumooth supports 5 locales (`en`, `de`, `fr`, `it`, `es`) end-to-end across fr
 
 ### 5.2 i18next Configuration
 
-**File:** `packages/frontend/src/i18n/config.ts` (75 lines)
+**File:** `apps/web/src/i18n/config.ts` (75 lines)
 
 Key options:
 
@@ -231,7 +231,7 @@ Key options:
 
 ### 5.3 I18nProvider
 
-**File:** `packages/frontend/src/i18n/I18nProvider.tsx` (325 lines)
+**File:** `apps/web/src/i18n/I18nProvider.tsx` (325 lines)
 
 The provider manages three concerns:
 
@@ -245,7 +245,7 @@ The provider manages three concerns:
 
 ### 5.4 useI18nStore (Zustand)
 
-**File:** `packages/frontend/src/i18n/useI18nStore.ts` (37 lines)
+**File:** `apps/web/src/i18n/useI18nStore.ts` (37 lines)
 
 Holds `{ locale: Locale }` with Zustand persist (key: `scrumooth.locale`).
 
@@ -260,7 +260,7 @@ Holds `{ locale: Locale }` with Zustand persist (key: `scrumooth.locale`).
 
 ### 5.5 Type-Safe Translation Keys
 
-**File:** `packages/frontend/src/i18n/types.ts`
+**File:** `apps/web/src/i18n/types.ts`
 
 Enumerates all keys per namespace as TypeScript types. **`enableSelector: true` is NOT yet enabled** in i18next config — keys are currently `string`-typed. Enabling it would make `t('dashboard.titile')` (typo) a compile-time error. Recommended future improvement (see §14).
 
@@ -293,7 +293,7 @@ Each route component declares its namespaces via `useTranslation()`. `i18next-ht
 
 ### 6.1 Backend i18next Instance
 
-**File:** `packages/backend/src/i18n/config.ts` (81 lines)
+**File:** `apps/api/src/i18n/config.ts` (81 lines)
 
 Initialized at startup via `i18next.createInstance()`. All 5 locales × 5 namespaces are bundled via `with { type: 'json' }` ESM import attributes (Node 24+/TS 6.x; the feature itself requires Node 22+/TS 5.3+):
 
@@ -308,7 +308,7 @@ Options: `fallbackLng: DEFAULT_LOCALE`, `supportedLngs: [...SUPPORTED_LOCALES]`,
 
 ### 6.2 LocaleResolver Middleware
 
-**File:** `packages/backend/src/middleware/locale.middleware.ts` (61 lines)
+**File:** `apps/api/src/middleware/locale.middleware.ts` (61 lines)
 
 **Priority (verified):** Authenticated: `User.locale > Accept-Language > DEFAULT_LOCALE`; Unauthenticated: `Accept-Language > DEFAULT_LOCALE`.
 
@@ -331,7 +331,7 @@ res.cookie('scrumooth_locale', locale, {
 
 ### 6.3 Request-Scoped `t()` Accessor
 
-**File:** `packages/backend/src/i18n/requestT.ts` (13 lines)
+**File:** `apps/api/src/i18n/requestT.ts` (13 lines)
 
 ```typescript
 export function t(key: string, options?: Record<string, unknown>): string {
@@ -349,19 +349,19 @@ Errors thrown in services use `t('errors:resourceNotFound', { resource: 'Sprint'
 
 ### 6.5 Localized Validation Messages
 
-**File:** `packages/backend/src/middleware/validation.middleware.ts`
+**File:** `apps/api/src/middleware/validation.middleware.ts`
 
 `resolveMessage(key, params)` helper translates Zod error messages. Migration is complete — all auth validation schemas use `validation:` namespaced keys; the `as unknown as [string, ...string[]]` double cast has been eliminated.
 
 ### 6.6 Localized Email Templates
 
-**File:** `packages/backend/src/services/email/templates/PasswordResetTemplate.ts`
+**File:** `apps/api/src/services/email/templates/PasswordResetTemplate.ts`
 
 All strings are localized via `t()` and HTML-escaped via `escapeHtml()`. The template is fully i18n-complete.
 
 ### 6.7 Localized Notifications
 
-**File:** `packages/backend/src/services/notification.service.ts`
+**File:** `apps/api/src/services/notification.service.ts`
 
 **Dual storage pattern (verified):** `createLocalized()` persists BOTH the rendered text (`title`, `message`) AND the canonical key/params (`messageKey`, `params`):
 
@@ -579,8 +579,8 @@ For self-hosted deployments where users typically share one or a few timezones, 
 ### 10.1 File Layout
 
 ```
-packages/frontend/public/locales/{lng}/{ns}.json   ← 16 ns × 5 locales = 80 files
-packages/backend/src/locales/{lng}/{ns}.json        ← 5 ns × 5 locales = 25 files
+apps/web/public/locales/{lng}/{ns}.json   ← 16 ns × 5 locales = 80 files
+apps/api/src/locales/{lng}/{ns}.json        ← 5 ns × 5 locales = 25 files
 packages/shared/i18n/glossary.json                  ← 1 file (Scrum terms per locale)
 ```
 
@@ -625,7 +625,7 @@ The `i18n:glossary` script flags any locale JSON value that uses a non-glossary 
 
 ### 11.1 Developer Workflow (Adding a New String)
 
-1. Add the key to `packages/frontend/public/locales/en/{ns}.json` (English is the source of truth).
+1. Add the key to `apps/web/public/locales/en/{ns}.json` (English is the source of truth).
 2. Add the same key (value `__pending__` or translated) to `de`, `fr`, `es`, `it` JSON files.
 3. Use `t('ns:key')` in the component.
 4. Run `pnpm run i18n:check` locally → must pass.
@@ -680,7 +680,7 @@ Components that render translated text use `useTranslation` with a test i18next 
 ### 12.3 E2E Tests (Playwright)
 
 - Use `data-testid` attributes (not text selectors) to find elements.
-- Pre-load namespaces via the E2E fixture (`packages/frontend/e2e/fixtures/index.ts`).
+- Pre-load namespaces via the E2E fixture (`apps/web/e2e/fixtures/index.ts`).
 - One smoke test per locale: switch language, verify `document.documentElement.lang` matches, verify no `__pending__` strings visible.
 
 ### 12.4 CI Translation Completeness
@@ -715,14 +715,14 @@ Adding an RTL language (e.g., `ar`) adds ~2–3 engineer-days for CSS auditing a
 Copy `en/` to `pt/` and replace values with `__pending__`:
 
 ```powershell
-$dest = "packages/frontend/public/locales/pt"
+$dest = "apps/web/public/locales/pt"
 New-Item -ItemType Directory -Path $dest -Force
-Get-ChildItem packages/frontend/public/locales/en -Filter *.json | ForEach-Object {
+Get-ChildItem apps/web/public/locales/en -Filter *.json | ForEach-Object {
   # ... copy JSON, replace string values with "__pending__"
 }
 ```
 
-Repeat for backend: `packages/backend/src/locales/pt/{5 namespaces}.json`.
+Repeat for backend: `apps/api/src/locales/pt/{5 namespaces}.json`.
 
 **Why `__pending__` and not empty strings:** empty strings pass `i18n:check` (key exists) and render blank. `__pending__` is visually obvious in the UI during development.
 
@@ -750,15 +750,15 @@ const DATE_FNS_LOCALES = { /* ... */ pt };
 
 All 15 formatters auto-pick up the new locale via `Record<Locale, …>`. No per-formatter changes.
 
-#### `packages/backend/src/i18n/config.ts`
+#### `apps/api/src/i18n/config.ts`
 
 Add 5 `with { type: 'json' }` imports and register `pt` in `resources`. The `supportedLngs: [...SUPPORTED_LOCALES]` option auto-picks up the new locale.
 
-#### `packages/frontend/src/i18n/config.ts`
+#### `apps/web/src/i18n/config.ts`
 
 **No code change.** Frontend uses `i18next-http-backend` to fetch JSON over HTTP. Adding `pt/*.json` files to `public/locales/pt/` is sufficient.
 
-#### `packages/frontend/src/i18n/types.ts`
+#### `apps/web/src/i18n/types.ts`
 
 If `types.ts` enumerates locales, add `pt`. (Verify by reading the file before editing.)
 
@@ -811,12 +811,12 @@ Add `pt` entries to `packages/shared/i18n/glossary.json` (sourced from the offic
 
 ### 13.8 Onboarding Checklist
 
-- [ ] Create `packages/frontend/public/locales/pt/{16 ns}.json` (scaffold with `__pending__`)
-- [ ] Create `packages/backend/src/locales/pt/{5 ns}.json` (scaffold with `__pending__`)
+- [ ] Create `apps/web/public/locales/pt/{16 ns}.json` (scaffold with `__pending__`)
+- [ ] Create `apps/api/src/locales/pt/{5 ns}.json` (scaffold with `__pending__`)
 - [ ] Update `packages/shared/src/constants/index.ts` (6 constants)
 - [ ] Update `packages/shared/src/utils/formatters.ts` (date-fns locale import + `DATE_FNS_LOCALES`)
-- [ ] Update `packages/backend/src/i18n/config.ts` (5 imports + `resources.pt`)
-- [ ] Update `packages/frontend/src/i18n/types.ts` (if it enumerates locales)
+- [ ] Update `apps/api/src/i18n/config.ts` (5 imports + `resources.pt`)
+- [ ] Update `apps/web/src/i18n/types.ts` (if it enumerates locales)
 - [ ] Update Prisma schema if `User.locale` has a CHECK constraint or enum
 - [ ] Update validation schemas that hardcode locale enums
 - [ ] Add `pt` entries to `packages/shared/i18n/glossary.json`
@@ -859,8 +859,8 @@ Add `pt` entries to `packages/shared/i18n/glossary.json` (sourced from the offic
 
 | Location                             | Locales                  | Namespaces per locale | Total files |
 | ------------------------------------ | ------------------------ | --------------------- | ----------- |
-| `packages/frontend/public/locales/`  | 5 (en, de, fr, it, es)   | 16                    | 80          |
-| `packages/backend/src/locales/`      | 5 (en, de, fr, it, es)   | 5                     | 25          |
+| `apps/web/public/locales/`           | 5 (en, de, fr, it, es)   | 16                    | 80          |
+| `apps/api/src/locales/`              | 5 (en, de, fr, it, es)   | 5                     | 25          |
 | `packages/shared/i18n/glossary.json` | 1 (multi-locale content) | —                     | 1           |
 | **Total i18n resource files**        |                          |                       | **106**     |
 
@@ -872,25 +872,25 @@ Add `pt` entries to `packages/shared/i18n/glossary.json` (sourced from the offic
 
 | File                                                     | Purpose                                                     |
 | -------------------------------------------------------- | ----------------------------------------------------------- |
-| `packages/frontend/src/i18n/config.ts`                   | i18next init (75 lines)                                     |
-| `packages/frontend/src/i18n/I18nProvider.tsx`            | React provider (325 lines: 15s timeout, error/retry UI)     |
-| `packages/frontend/src/i18n/useI18nStore.ts`             | Zustand locale store + cookie sync (37 lines)               |
-| `packages/frontend/src/i18n/types.ts`                    | TypeScript key types (16 namespaces)                        |
-| `packages/backend/src/i18n/config.ts`                    | Backend i18next instance (81 lines, 5 ns × 5 locales)       |
-| `packages/backend/src/i18n/requestT.ts`                  | Per-request `t()` accessor (13 lines)                       |
-| `packages/backend/src/middleware/locale.middleware.ts`   | Locale resolver (61 lines)                                  |
-| `packages/backend/src/utils/requestContext.ts`           | `AsyncLocalStorage` for request-scoped locale (86 lines)    |
+| `apps/web/src/i18n/config.ts`                            | i18next init (75 lines)                                     |
+| `apps/web/src/i18n/I18nProvider.tsx`                     | React provider (325 lines: 15s timeout, error/retry UI)     |
+| `apps/web/src/i18n/useI18nStore.ts`                      | Zustand locale store + cookie sync (37 lines)               |
+| `apps/web/src/i18n/types.ts`                             | TypeScript key types (16 namespaces)                        |
+| `apps/api/src/i18n/config.ts`                            | Backend i18next instance (81 lines, 5 ns × 5 locales)       |
+| `apps/api/src/i18n/requestT.ts`                          | Per-request `t()` accessor (13 lines)                       |
+| `apps/api/src/middleware/locale.middleware.ts`           | Locale resolver (61 lines)                                  |
+| `apps/api/src/utils/requestContext.ts`                   | `AsyncLocalStorage` for request-scoped locale (86 lines)    |
 | `packages/shared/src/constants/index.ts`                 | `SUPPORTED_LOCALES`, `LOCALE_LABELS`, date format constants |
 | `packages/shared/src/utils/locale.ts`                    | `isRTL`, `getDirection`, `normalizeLocale` (24 lines)       |
 | `packages/shared/src/utils/formatters.ts`                | 15 locale-aware formatters (211 lines)                      |
 | `packages/shared/src/utils/intlCache.ts`                 | LRU cache for Intl formatters                               |
 | `packages/shared/i18n/glossary.json`                     | Scrum term translations per locale                          |
 | `scripts/i18n/pseudo-localize.mjs`                       | Pseudo-localization generator                               |
-| `packages/frontend/e2e/tests/i18n-a11y.spec.ts`          | a11y E2E tests per locale                                   |
-| `packages/frontend/e2e/tests/i18n-rtl.spec.ts`           | RTL dry-run E2E tests                                       |
+| `apps/web/e2e/tests/i18n-a11y.spec.ts`                   | a11y E2E tests per locale                                   |
+| `apps/web/e2e/tests/i18n-rtl.spec.ts`                    | RTL dry-run E2E tests                                       |
 | `scripts/utility/eslint-plugin-i18n-security.js`         | XSS prevention for i18n                                     |
 | `scripts/utility/eslint-plugin-no-literal-jsx-string.js` | Hardcoded string prevention                                 |
-| `packages/backend/src/utils/cookieConfig.ts`             | Centralized cookie configuration                            |
+| `apps/api/src/utils/cookieConfig.ts`                     | Centralized cookie configuration                            |
 
 **Tooling scripts (in `scripts/i18n/`):**
 

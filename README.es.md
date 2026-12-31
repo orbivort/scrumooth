@@ -286,8 +286,8 @@ Todo lo necesario para ejecutar el Sprint — los cinco eventos, tres artefactos
 
 ```
 scrumooth/
-├── packages/
-│   ├── backend/              # API REST Express.js
+├── apps/
+│   ├── api/                  # API REST Express.js
 │   │   ├── src/
 │   │   │   ├── controllers/  # Manejadores de rutas API
 │   │   │   ├── services/     # Capa de lógica de negocio
@@ -298,17 +298,19 @@ scrumooth/
 │   │   ├── prisma/           # Esquema de base de datos y migraciones
 │   │   ├── Dockerfile        # Imagen de producción
 │   │   └── Dockerfile.dev    # Imagen de desarrollo
-│   ├── frontend/             # Frontend React + Vite
-│   │   ├── src/
-│   │   │   ├── components/   # Componentes React
-│   │   │   ├── pages/        # Páginas a nivel de ruta
-│   │   │   ├── hooks/        # Hooks de React personalizados
-│   │   │   ├── services/     # Servicios de cliente API
-│   │   │   ├── stores/       # Stores de Zustand
-│   │   │   └── styles/       # CSS y design tokens
-│   │   ├── e2e/              # Pruebas end-to-end de Playwright
-│   │   ├── Dockerfile        # Imagen de producción
-│   │   └── Dockerfile.dev    # Imagen de desarrollo
+│   └── web/                  # Frontend React + Vite
+│       ├── src/
+│       │   ├── components/   # Componentes React
+│       │   ├── pages/        # Páginas a nivel de ruta
+│       │   ├── hooks/        # Hooks de React personalizados
+│       │   ├── services/     # Servicios de cliente API
+│       │   ├── stores/       # Stores de Zustand
+│       │   └── styles/       # CSS y design tokens
+│       ├── e2e/              # Pruebas end-to-end de Playwright
+│       ├── Dockerfile        # Imagen de producción
+│       └── Dockerfile.dev    # Imagen de desarrollo
+├── packages/
+│   ├── config-typescript/    # Preajustes compartidos de TypeScript
 │   └── shared/               # Tipos, constantes y utilidades compartidas
 ├── docs/
 │   ├── api/                  # Referencia de la API REST
@@ -337,13 +339,13 @@ La forma más rápida de ejecutar una instancia local es con Docker Compose:
 ```bash
 git clone https://github.com/orbivort/scrumooth.git
 cd scrumooth
-cp packages/backend/.env.production.example packages/backend/.env.production
+cp apps/api/.env.production.example apps/api/.env.production
 docker compose up -d
 ```
 
 Esto inicia el proxy inverso Caddy, el backend, el frontend y PostgreSQL. Una vez en ejecución, abra <http://localhost> (HTTPS está habilitado por defecto en el puerto 443). Para una configuración manual completa (sin Docker), consulte [Instalación](#installation).
 
-> **Nota:** El stack de Compose de producción requiere `packages/backend/.env.production`. Si prefiere un entorno de desarrollo completamente preconfigurado con recarga en caliente, utilice `docker compose -f docker-compose.dev.yml up` en su lugar.
+> **Nota:** El stack de Compose de producción requiere `apps/api/.env.production`. Si prefiere un entorno de desarrollo completamente preconfigurado con recarga en caliente, utilice `docker compose -f docker-compose.dev.yml up` en su lugar.
 
 <a id="prerequisites"></a>
 
@@ -379,10 +381,10 @@ Copie los archivos de entorno de ejemplo y configure sus ajustes:
 
 ```bash
 # Backend configuration
-cp packages/backend/.env.example packages/backend/.env
+cp apps/api/.env.example apps/api/.env
 
 # Frontend configuration
-cp packages/frontend/.env.example packages/frontend/.env
+cp apps/web/.env.example apps/web/.env
 ```
 
 Ambos archivos de ejemplo están documentados por completo en sus propios comentarios. Una ejecución local del backend solo necesita tres valores:
@@ -393,7 +395,7 @@ Ambos archivos de ejemplo están documentados por completo en sus propios coment
 | `JWT_SECRET`   | Clave de firma, de al menos 64 caracteres (`openssl rand -hex 64`) |
 | `CORS_ORIGIN`  | El origen del frontend, p. ej. `http://localhost:5173`             |
 
-El frontend no necesita ninguna configuración para el desarrollo local: `VITE_API_URL` se resuelve con el proxy de desarrollo. Para desarrollar sin backend alguno, establezca `VITE_USE_MOCK_API=true` y ejecute `pnpm run dev:frontend` — consulte [Desarrollo sin backend](./CONTRIBUTING.md#developing-without-a-backend) y la [arquitectura del mock](./docs/architecture/frontend-mock-architecture.md). Todas las variables restantes se enumeran en [`packages/backend/.env.example`](packages/backend/.env.example) y [`packages/frontend/.env.example`](packages/frontend/.env.example).
+El frontend no necesita ninguna configuración para el desarrollo local: `VITE_API_URL` se resuelve con el proxy de desarrollo. Para desarrollar sin backend alguno, establezca `VITE_USE_MOCK_API=true` y ejecute `pnpm run dev:web` — consulte [Desarrollo sin backend](./CONTRIBUTING.md#developing-without-a-backend) y la [arquitectura del mock](./docs/architecture/frontend-mock-architecture.md). Todas las variables restantes se enumeran en [`apps/api/.env.example`](apps/api/.env.example) y [`apps/web/.env.example`](apps/web/.env.example).
 
 ### 4. Configuración de la base de datos
 
@@ -421,8 +423,8 @@ pnpm run dev
 Esto iniciará los servidores de backend y frontend de forma simultánea. Para ejecutarlos de forma independiente:
 
 ```bash
-pnpm run dev:backend    # Backend only (http://localhost:5001)
-pnpm run dev:frontend   # Frontend only (http://localhost:5173)
+pnpm run dev:api    # Backend only (http://localhost:5001)
+pnpm run dev:web   # Frontend only (http://localhost:5173)
 ```
 
 <a id="development-commands"></a>
@@ -433,12 +435,12 @@ Para quienes desarrollan, la analogía más cercana es un linter para su proceso
 
 Los comandos más comunes para el desarrollo diario:
 
-| Tarea                        | Comando                 |
-| ---------------------------- | ----------------------- |
-| Iniciar backend + frontend   | `pnpm run dev`          |
-| Iniciar solo backend         | `pnpm run dev:backend`  |
-| Iniciar solo frontend        | `pnpm run dev:frontend` |
-| Construir todos los paquetes | `pnpm run build`        |
+| Tarea                        | Comando            |
+| ---------------------------- | ------------------ |
+| Iniciar backend + frontend   | `pnpm run dev`     |
+| Iniciar solo backend         | `pnpm run dev:api` |
+| Iniciar solo frontend        | `pnpm run dev:web` |
+| Construir todos los paquetes | `pnpm run build`   |
 
 <a id="testing"></a>
 
@@ -522,12 +524,12 @@ docker compose down
 
 ```bash
 # Development images (with dev dependencies and watch mode)
-docker build -t scrumooth-backend:dev -f packages/backend/Dockerfile.dev .
-docker build -t scrumooth-frontend:dev -f packages/frontend/Dockerfile.dev .
+docker build -t scrumooth-backend:dev -f apps/api/Dockerfile.dev .
+docker build -t scrumooth-frontend:dev -f apps/web/Dockerfile.dev .
 
 # Production images (build from the repo root)
-docker build -t scrumooth-backend -f packages/backend/Dockerfile .
-docker build -t scrumooth-frontend -f packages/frontend/Dockerfile .
+docker build -t scrumooth-backend -f apps/api/Dockerfile .
+docker build -t scrumooth-frontend -f apps/web/Dockerfile .
 ```
 
 <details>
@@ -598,22 +600,22 @@ npm install -g pnpm@11.21.0
 
 ### Errores de conexión a la base de datos al iniciar
 
-Verifique que su `DATABASE_URL` en `packages/backend/.env` apunte a una instancia de PostgreSQL 18+ en ejecución y que la base de datos exista. Ejecute `pnpm run db:validate` para validar el esquema de Prisma contra la conexión.
+Verifique que su `DATABASE_URL` en `apps/api/.env` apunte a una instancia de PostgreSQL 18+ en ejecución y que la base de datos exista. Ejecute `pnpm run db:validate` para validar el esquema de Prisma contra la conexión.
 
 ### Puerto ya en uso (5001 o 5173)
 
 Los puertos predeterminados se pueden sobrescribir mediante variables de entorno:
 
-- Backend: `PORT` en `packages/backend/.env`
-- Frontend: `VITE_DEV_PORT` en `packages/frontend/.env`
+- Backend: `PORT` en `apps/api/.env`
+- Frontend: `VITE_DEV_PORT` en `apps/web/.env`
 
 ### El frontend no puede alcanzar el backend
 
-Compruebe que `VITE_API_URL` en `packages/frontend/.env` coincida con la dirección real del backend y que `CORS_ORIGIN` en `packages/backend/.env` permita el origen del frontend.
+Compruebe que `VITE_API_URL` en `apps/web/.env` coincida con la dirección real del backend y que `CORS_ORIGIN` en `apps/api/.env` permita el origen del frontend.
 
 ### ¿Quiere desarrollar sin un backend?
 
-Establezca `VITE_USE_MOCK_API=true` en `packages/frontend/.env` para usar la misma Mock API que impulsa la demo en vivo.
+Establezca `VITE_USE_MOCK_API=true` en `apps/web/.env` para usar la misma Mock API que impulsa la demo en vivo.
 
 <a id="roadmap"></a>
 

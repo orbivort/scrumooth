@@ -29,7 +29,7 @@ Development:  http://localhost:5001/api/v1
 
 Replace `<your-domain>` with the hostname of your own instance. For local
 development, the backend listens on port `5001` by default (override it with
-`PORT` in `packages/backend/.env`).
+`PORT` in `apps/api/.env`).
 
 Throughout this reference, `api.example.com` is a reserved placeholder domain
 used in example requests — it is not a real Scrumooth endpoint.

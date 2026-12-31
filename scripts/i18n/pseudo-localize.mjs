@@ -14,7 +14,7 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
 
-const LOCALES_DIR = join(process.cwd(), 'packages/frontend/public/locales');
+const LOCALES_DIR = join(process.cwd(), 'apps/web/public/locales');
 const SOURCE_LOCALE = 'en';
 const TARGET_LOCALE = 'pseudo';
 

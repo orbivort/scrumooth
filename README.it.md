@@ -286,8 +286,8 @@ Tutto ciò che serve per condurre lo Sprint — i cinque eventi, tre artefatti e
 
 ```
 scrumooth/
-├── packages/
-│   ├── backend/              # API REST Express.js
+├── apps/
+│   ├── api/                  # API REST Express.js
 │   │   ├── src/
 │   │   │   ├── controllers/  # Gestori delle route API
 │   │   │   ├── services/     # Livello di logica di business
@@ -298,17 +298,19 @@ scrumooth/
 │   │   ├── prisma/           # Schema del database e migrazioni
 │   │   ├── Dockerfile        # Immagine di produzione
 │   │   └── Dockerfile.dev    # Immagine di sviluppo
-│   ├── frontend/             # Frontend React + Vite
-│   │   ├── src/
-│   │   │   ├── components/   # Componenti React
-│   │   │   ├── pages/        # Pagine a livello di route
-│   │   │   ├── hooks/        # Hook React personalizzati
-│   │   │   ├── services/     # Servizi client API
-│   │   │   ├── stores/       # Store Zustand
-│   │   │   └── styles/       # CSS e design token
-│   │   ├── e2e/              # Test end-to-end Playwright
-│   │   ├── Dockerfile        # Immagine di produzione
-│   │   └── Dockerfile.dev    # Immagine di sviluppo
+│   └── web/                  # Frontend React + Vite
+│       ├── src/
+│       │   ├── components/   # Componenti React
+│       │   ├── pages/        # Pagine a livello di route
+│       │   ├── hooks/        # Hook React personalizzati
+│       │   ├── services/     # Servizi client API
+│       │   ├── stores/       # Store Zustand
+│       │   └── styles/       # CSS e design token
+│       ├── e2e/              # Test end-to-end Playwright
+│       ├── Dockerfile        # Immagine di produzione
+│       └── Dockerfile.dev    # Immagine di sviluppo
+├── packages/
+│   ├── config-typescript/    # Preset TypeScript condivisi
 │   └── shared/               # Tipi, costanti e utilità condivisi
 ├── docs/
 │   ├── api/                  # Riferimento API REST
@@ -337,13 +339,13 @@ Il modo più rapido per eseguire un'istanza locale è usare Docker Compose:
 ```bash
 git clone https://github.com/orbivort/scrumooth.git
 cd scrumooth
-cp packages/backend/.env.production.example packages/backend/.env.production
+cp apps/api/.env.production.example apps/api/.env.production
 docker compose up -d
 ```
 
 Questo avvia il reverse proxy Caddy, il backend, il frontend e PostgreSQL. Una volta in esecuzione, apri <http://localhost> (HTTPS è abilitato per impostazione predefinita sulla porta 443). Per una configurazione manuale completa (senza Docker), consulta [Installazione](#installation).
 
-> **Nota:** Lo stack Compose di produzione richiede `packages/backend/.env.production`. Se preferisci un ambiente di sviluppo completamente preconfigurato con hot reload, usa invece `docker compose -f docker-compose.dev.yml up`.
+> **Nota:** Lo stack Compose di produzione richiede `apps/api/.env.production`. Se preferisci un ambiente di sviluppo completamente preconfigurato con hot reload, usa invece `docker compose -f docker-compose.dev.yml up`.
 
 <a id="prerequisites"></a>
 
@@ -379,10 +381,10 @@ Copia i file di ambiente di esempio e configura le tue impostazioni:
 
 ```bash
 # Backend configuration
-cp packages/backend/.env.example packages/backend/.env
+cp apps/api/.env.example apps/api/.env
 
 # Frontend configuration
-cp packages/frontend/.env.example packages/frontend/.env
+cp apps/web/.env.example apps/web/.env
 ```
 
 Entrambi i file di esempio sono documentati per intero dai loro stessi commenti. Un'esecuzione locale del backend necessita solo di tre valori:
@@ -394,11 +396,11 @@ Entrambi i file di esempio sono documentati per intero dai loro stessi commenti.
 | `CORS_ORIGIN`  | L'origine del frontend, ad es. `http://localhost:5173`        |
 
 Il frontend non richiede alcuna configurazione per lo sviluppo locale: `VITE_API_URL` viene risolto dal proxy di sviluppo.
-Per sviluppare senza alcun backend, imposta `VITE_USE_MOCK_API=true` ed esegui `pnpm run dev:frontend` —
+Per sviluppare senza alcun backend, imposta `VITE_USE_MOCK_API=true` ed esegui `pnpm run dev:web` —
 vedi [Sviluppare senza un backend](./CONTRIBUTING.md#developing-without-a-backend) e
 l'[architettura mock](./docs/architecture/frontend-mock-architecture.md). Ogni variabile rimanente è elencata in
-[`packages/backend/.env.example`](packages/backend/.env.example) e
-[`packages/frontend/.env.example`](packages/frontend/.env.example).
+[`apps/api/.env.example`](apps/api/.env.example) e
+[`apps/web/.env.example`](apps/web/.env.example).
 
 ### 4. Configurazione del database
 
@@ -426,8 +428,8 @@ pnpm run dev
 Questo avvierà sia il server backend sia quello frontend in modo concorrente. Per eseguirli in modo indipendente:
 
 ```bash
-pnpm run dev:backend    # Backend only (http://localhost:5001)
-pnpm run dev:frontend   # Frontend only (http://localhost:5173)
+pnpm run dev:api    # Backend only (http://localhost:5001)
+pnpm run dev:web   # Frontend only (http://localhost:5173)
 ```
 
 <a id="development-commands"></a>
@@ -438,12 +440,12 @@ Per chi sviluppa, l'analogia più vicina è un linter per il tuo processo Scrum 
 
 I comandi più comuni per lo sviluppo quotidiano:
 
-| Attività                    | Comando                 |
-| --------------------------- | ----------------------- |
-| Avviare backend + frontend  | `pnpm run dev`          |
-| Avviare solo il backend     | `pnpm run dev:backend`  |
-| Avviare solo il frontend    | `pnpm run dev:frontend` |
-| Compilare tutti i pacchetti | `pnpm run build`        |
+| Attività                    | Comando            |
+| --------------------------- | ------------------ |
+| Avviare backend + frontend  | `pnpm run dev`     |
+| Avviare solo il backend     | `pnpm run dev:api` |
+| Avviare solo il frontend    | `pnpm run dev:web` |
+| Compilare tutti i pacchetti | `pnpm run build`   |
 
 <a id="testing"></a>
 
@@ -527,12 +529,12 @@ docker compose down
 
 ```bash
 # Development images (with dev dependencies and watch mode)
-docker build -t scrumooth-backend:dev -f packages/backend/Dockerfile.dev .
-docker build -t scrumooth-frontend:dev -f packages/frontend/Dockerfile.dev .
+docker build -t scrumooth-backend:dev -f apps/api/Dockerfile.dev .
+docker build -t scrumooth-frontend:dev -f apps/web/Dockerfile.dev .
 
 # Production images (build from the repo root)
-docker build -t scrumooth-backend -f packages/backend/Dockerfile .
-docker build -t scrumooth-frontend -f packages/frontend/Dockerfile .
+docker build -t scrumooth-backend -f apps/api/Dockerfile .
+docker build -t scrumooth-frontend -f apps/web/Dockerfile .
 ```
 
 <details>
@@ -603,22 +605,22 @@ npm install -g pnpm@11.21.0
 
 ### Errori di connessione al database all'avvio
 
-Verifica che la tua `DATABASE_URL` in `packages/backend/.env` punti a un'istanza PostgreSQL 18+ in esecuzione e che il database esista. Esegui `pnpm run db:validate` per validare lo schema Prisma rispetto alla connessione.
+Verifica che la tua `DATABASE_URL` in `apps/api/.env` punti a un'istanza PostgreSQL 18+ in esecuzione e che il database esista. Esegui `pnpm run db:validate` per validare lo schema Prisma rispetto alla connessione.
 
 ### Porta già in uso (5001 o 5173)
 
 Le porte predefinite possono essere sovrascritte tramite variabili di ambiente:
 
-- Backend: `PORT` in `packages/backend/.env`
-- Frontend: `VITE_DEV_PORT` in `packages/frontend/.env`
+- Backend: `PORT` in `apps/api/.env`
+- Frontend: `VITE_DEV_PORT` in `apps/web/.env`
 
 ### Il frontend non riesce a raggiungere il backend
 
-Verifica che `VITE_API_URL` in `packages/frontend/.env` corrisponda all'indirizzo effettivo del backend e che `CORS_ORIGIN` in `packages/backend/.env` consenta l'origine del frontend.
+Verifica che `VITE_API_URL` in `apps/web/.env` corrisponda all'indirizzo effettivo del backend e che `CORS_ORIGIN` in `apps/api/.env` consenta l'origine del frontend.
 
 ### Vuoi sviluppare senza backend?
 
-Imposta `VITE_USE_MOCK_API=true` in `packages/frontend/.env` per utilizzare la stessa Mock API che alimenta la demo dal vivo.
+Imposta `VITE_USE_MOCK_API=true` in `apps/web/.env` per utilizzare la stessa Mock API che alimenta la demo dal vivo.
 
 <a id="roadmap"></a>
 

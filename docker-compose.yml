@@ -61,7 +61,7 @@ services:
   backend:
     build:
       context: .
-      dockerfile: packages/backend/Dockerfile
+      dockerfile: apps/api/Dockerfile
       target: production
       args:
         BUILD_DATE: "${BUILD_DATE:-}"
@@ -73,7 +73,7 @@ services:
     expose:
       - "5010"
     env_file:
-      - ./packages/backend/.env.production
+      - ./apps/api/.env.production
     depends_on:
       postgres:
         condition: service_healthy
@@ -114,20 +114,21 @@ services:
   frontend:
     build:
       context: .
-      dockerfile: packages/frontend/Dockerfile
+      dockerfile: apps/web/Dockerfile
       target: production
       args:
         BUILD_DATE: "${BUILD_DATE:-}"
         VCS_REF: "${VCS_REF:-}"
         NPM_REGISTRY: "${NPM_REGISTRY:-__default__}"
         # Vite environment variables (non-sensitive only)
-        # Read from .env.production file
+        # Resolved by Compose from the shell environment or a root .env
+        # (interpolation only; app runtime env files stay under apps/*)
         VITE_BASE_PATH: "${VITE_BASE_PATH:-/scrumooth/}"
         # Use relative URL for API - nginx proxies /api to backend:5010
         VITE_API_URL: "${VITE_API_URL:-/api/v1}"
         # Mock mode is off by default and stays off in a release build: `vite build`
         # refuses VITE_USE_MOCK_API=true outside demo mode. A backend-free demo image
-        # is built from the committed `packages/frontend/.env.demo` (--mode demo)
+        # is built from the committed `apps/web/.env.demo` (--mode demo)
         # rather than by flipping this here.
         VITE_USE_MOCK_API: "${VITE_USE_MOCK_API:-false}"
         VITE_BACKLOG_ITEM_LIMIT: "${VITE_BACKLOG_ITEM_LIMIT:-100}"
@@ -179,7 +180,7 @@ services:
     image: postgres:18-alpine
     container_name: scrumooth-postgres
     env_file:
-      - ./packages/backend/.env.production
+      - ./apps/api/.env.production
     environment:
       - POSTGRES_USER=${DB_USER:-scrumooth}
       - POSTGRES_PASSWORD=${DB_PASSWORD:-Str0ng!DBp@ss2026}

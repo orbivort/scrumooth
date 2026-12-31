@@ -17,9 +17,11 @@ This document provides a comprehensive overview of the Scrumooth deployment arch
 
 Scrumooth uses Docker multi-stage builds to produce optimized, secure, and minimal production images for both the frontend and backend services.
 
+Each deployable app owns its Dockerfiles (`apps/api/Dockerfile*`, `apps/web/Dockerfile*`); there is no central `docker/` directory. The Dockerfiles build from the repository root as context so the pnpm workspace and shared packages are available, while the Compose files, `Caddyfile`, and `.dockerignore` remain at the repository root.
+
 ### Backend Docker Image
 
-The backend is built using a two-stage Dockerfile at `packages/backend/Dockerfile`:
+The backend is built using a two-stage Dockerfile at `apps/api/Dockerfile`:
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -62,7 +64,7 @@ The backend is built using a two-stage Dockerfile at `packages/backend/Dockerfil
 
 ### Frontend Docker Image
 
-The frontend is built using a two-stage Dockerfile at `packages/frontend/Dockerfile`:
+The frontend is built using a two-stage Dockerfile at `apps/web/Dockerfile`:
 
 ```
 ┌──────────────────────────────────────────────────┐
@@ -102,7 +104,7 @@ The frontend is built using a two-stage Dockerfile at `packages/frontend/Dockerf
 
 ### Development Docker Images
 
-Development images at `packages/backend/Dockerfile.dev` and `packages/frontend/Dockerfile.dev` use a single-stage design with hot reload support:
+Development images at `apps/api/Dockerfile.dev` and `apps/web/Dockerfile.dev` use a single-stage design with hot reload support:
 
 - **Backend dev**: Mounts `src/` and `prisma/` as volumes for hot reload; exposes port 5000.
 - **Frontend dev**: Mounts `src/` and `public/` as volumes; exposes Vite dev server on port 5173.
@@ -164,24 +166,24 @@ The Caddyfile configures:
 
 #### 2. Backend (Express API)
 
-| Attribute       | Value                                                               |
-| --------------- | ------------------------------------------------------------------- |
-| Build Context   | Root directory, `packages/backend/Dockerfile`, target: `production` |
-| Expose          | 5000                                                                |
-| Health Check    | HTTP GET `localhost:5000/health` returning 200                      |
-| Dependencies    | PostgreSQL (healthy)                                                |
-| Resource Limits | 1.0 CPU / 512 MB memory                                             |
-| Env File        | `./packages/backend/.env.production`                                |
+| Attribute       | Value                                                       |
+| --------------- | ----------------------------------------------------------- |
+| Build Context   | Root directory, `apps/api/Dockerfile`, target: `production` |
+| Expose          | 5000                                                        |
+| Health Check    | HTTP GET `localhost:5000/health` returning 200              |
+| Dependencies    | PostgreSQL (healthy)                                        |
+| Resource Limits | 1.0 CPU / 512 MB memory                                     |
+| Env File        | `./apps/api/.env.production`                                |
 
 #### 3. Frontend (nginx + React SPA)
 
-| Attribute       | Value                                                                |
-| --------------- | -------------------------------------------------------------------- |
-| Build Context   | Root directory, `packages/frontend/Dockerfile`, target: `production` |
-| Expose          | 80                                                                   |
-| Health Check    | `wget --spider http://127.0.0.1/`                                    |
-| Dependencies    | Backend (healthy)                                                    |
-| Resource Limits | 0.5 CPU / 128 MB memory                                              |
+| Attribute       | Value                                                       |
+| --------------- | ----------------------------------------------------------- |
+| Build Context   | Root directory, `apps/web/Dockerfile`, target: `production` |
+| Expose          | 80                                                          |
+| Health Check    | `wget --spider http://127.0.0.1/`                           |
+| Dependencies    | Backend (healthy)                                           |
+| Resource Limits | 0.5 CPU / 128 MB memory                                     |
 
 #### 4. PostgreSQL (Database)
 
@@ -397,19 +399,29 @@ Scrumooth uses GitHub Actions for continuous integration and delivery. Two prima
 
 ### Configuration File Hierarchy
 
+Environment configuration is app-owned and intentionally not merged into a single root `.env`:
+
 ```
-packages/backend/
+apps/api/
 ├── .env.example             # Development template (port 5001, test mode on)
-├── .env                     # Local development (gitignored)
+├── .env                     # Local development fallback (gitignored)
+├── .env.development         # Optional development overrides (gitignored)
+├── .env.test                # Test-only overrides (gitignored)
 ├── .env.production.example  # Production template with security guidance
 └── .env.production          # Production values (gitignored, used by docker-compose)
 
-packages/frontend/
+apps/web/
 ├── .env.example             # Development template (localhost:5001)
 ├── .env                     # Local development (gitignored)
-├── .env.production.example  # Production template
+├── .env.demo                # Committed public flags for demo/mock builds
+├── .env.production.example  # Production template (gitignored)
 └── .env.production          # Production values (gitignored)
 ```
+
+These files remain separate for two reasons:
+
+- **Different trust boundaries.** `apps/web/.env*` contains only public `VITE_*` values that Vite embeds in the browser bundle. `apps/api/.env*` contains runtime secrets such as `DATABASE_URL`, `JWT_SECRET`, and SMTP credentials. Merging them into a root `.env` would put secrets in the web build context.
+- **Different lifecycles and tool contracts.** Web values are resolved at build/dev time by Vite from the web app root (including the committed `.env.demo` mode flags); API values are loaded at runtime by dotenv or injected through Compose `env_file`. A root `.env` is only Compose's optional interpolation file for `${...}` variables (for example `VITE_BASE_PATH` or `DB_*`) and is never a merged application config file.
 
 ### Backend Environment Variables by Category
 
@@ -507,12 +519,12 @@ packages/frontend/
 Mock mode is an explicit opt-in and a production-mode build refuses it: `vite.config.ts`
 fails the build when `VITE_USE_MOCK_API=true` and `mode === 'production'`. A build with
 mocks enabled — a **demo build** — is produced only through `--mode demo`, backed by
-the committed `packages/frontend/.env.demo`. See
+the committed `apps/web/.env.demo`. See
 [Frontend Mock Architecture](./frontend-mock-architecture.md).
 
 ### Production Deployment Checklist
 
-Before deploying to production, the following must be configured in `packages/backend/.env.production`:
+Before deploying to production, the following must be configured in `apps/api/.env.production`:
 
 1. `NODE_ENV=production`
 2. `DATABASE_URL` with a strong password (min 32 characters)
@@ -770,28 +782,29 @@ Logging:  ./backups/volumes/volume-backup.log
 
 ### Comparison Matrix
 
-| Aspect                 | Development                                    | Production                                  |
-| ---------------------- | ---------------------------------------------- | ------------------------------------------- |
-| **Compose file**       | `docker-compose.dev.yml`                       | `docker-compose.yml`                        |
-| **Backend image**      | `Dockerfile.dev` (single-stage, hot reload)    | `Dockerfile` (multi-stage, optimized)       |
-| **Frontend image**     | `Dockerfile.dev` (Vite dev server, hot reload) | `Dockerfile` (nginx static serving)         |
-| **Reverse proxy**      | None (direct port access)                      | Caddy (TLS termination, security headers)   |
-| **PgBouncer**          | Not used                                       | Enabled (connection pooling)                |
-| **Backup services**    | Not used                                       | SQL daily + volume weekly                   |
-| **PostgreSQL**         | `scrumooth_dev` database                       | `scrumooth` database                        |
-| **PostgreSQL ports**   | 5432 exposed to host                           | 5432 internal only                          |
-| **Backend ports**      | 5000 exposed to host                           | 5000 internal only                          |
-| **Frontend ports**     | 5173 exposed to host                           | 80 internal only                            |
-| **Volumes**            | `scrumooth_postgres_dev_data`                  | Production data + caddy_data + caddy_config |
-| **Env file**           | `packages/backend/.env`                        | `packages/backend/.env.production`          |
-| **NODE_ENV**           | `development`                                  | `production`                                |
-| **Email test mode**    | `true` (emails saved to files)                 | `false` (emails actually sent)              |
-| **Log level**          | `debug`                                        | `info` or `warn`                            |
-| **CORS origin**        | `http://localhost:5173,5174,5175`              | Production HTTPS domain(s)                  |
-| **Rate limiting**      | Enabled (standard limits)                      | Enabled (stricter auth limits)              |
-| **Source volumes**     | Mounted for hot reload                         | Not mounted (built-in assets only)          |
-| **PostgreSQL logging** | Minimal                                        | Full (connections, statements, checkpoints) |
-| **Resource limits**    | Not enforced                                   | CPU/Memory limits per service               |
+| Aspect                   | Development                                    | Production                                  |
+| ------------------------ | ---------------------------------------------- | ------------------------------------------- |
+| **Compose file**         | `docker-compose.dev.yml`                       | `docker-compose.yml`                        |
+| **Backend image**        | `Dockerfile.dev` (single-stage, hot reload)    | `Dockerfile` (multi-stage, optimized)       |
+| **Frontend image**       | `Dockerfile.dev` (Vite dev server, hot reload) | `Dockerfile` (nginx static serving)         |
+| **Reverse proxy**        | None (direct port access)                      | Caddy (TLS termination, security headers)   |
+| **PgBouncer**            | Not used                                       | Enabled (connection pooling)                |
+| **Backup services**      | Not used                                       | SQL daily + volume weekly                   |
+| **PostgreSQL**           | `scrumooth_dev` database                       | `scrumooth` database                        |
+| **PostgreSQL ports**     | 5432 exposed to host                           | 5432 internal only                          |
+| **Backend ports**        | 5000 exposed to host                           | 5000 internal only                          |
+| **Frontend ports**       | 5173 exposed to host                           | 80 internal only                            |
+| **Volumes**              | `scrumooth_postgres_dev_data`                  | Production data + caddy_data + caddy_config |
+| **Env file**             | `apps/api/.env`                                | `apps/api/.env.production`                  |
+| **Web env / build args** | `apps/web/.env`                                | Compose build args (interpolation)          |
+| **NODE_ENV**             | `development`                                  | `production`                                |
+| **Email test mode**      | `true` (emails saved to files)                 | `false` (emails actually sent)              |
+| **Log level**            | `debug`                                        | `info` or `warn`                            |
+| **CORS origin**          | `http://localhost:5173,5174,5175`              | Production HTTPS domain(s)                  |
+| **Rate limiting**        | Enabled (standard limits)                      | Enabled (stricter auth limits)              |
+| **Source volumes**       | Mounted for hot reload                         | Not mounted (built-in assets only)          |
+| **PostgreSQL logging**   | Minimal                                        | Full (connections, statements, checkpoints) |
+| **Resource limits**      | Not enforced                                   | CPU/Memory limits per service               |
 
 ### Development Workflow
 
@@ -826,7 +839,7 @@ git clone --depth 1 --branch v1.0.0 https://github.com/orbivort/scrumooth.git
 cd scrumooth
 
 # 2. Configure environment
-cp packages/backend/.env.production.example packages/backend/.env.production
+cp apps/api/.env.production.example apps/api/.env.production
 # Edit .env.production with your settings (see checklist above)
 
 # 3. Start all services

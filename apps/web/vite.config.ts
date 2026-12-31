@@ -165,7 +165,6 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': path.resolve(import.meta.dirname, './src'),
-        '@scrumooth/shared': path.resolve(import.meta.dirname, '../shared/dist'),
       },
     },
     server: {

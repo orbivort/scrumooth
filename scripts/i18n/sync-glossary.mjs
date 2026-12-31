@@ -22,8 +22,8 @@ const __dirname = dirname(__filename);
 
 const GLOSSARY_PATH = join(process.cwd(), 'packages/shared/i18n/glossary.json');
 const LOCALES_DIRS = [
-  join(process.cwd(), 'packages/frontend/public/locales'),
-  join(process.cwd(), 'packages/backend/src/locales'),
+  join(process.cwd(), 'apps/web/public/locales'),
+  join(process.cwd(), 'apps/api/src/locales'),
 ];
 
 const BASE_LOCALE = 'en';

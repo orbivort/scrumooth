@@ -1,5 +1,5 @@
 # =============================================================================
-# Scrumooth Frontend - Development Dockerfile
+# Scrumooth Backend - Development Dockerfile
 # =============================================================================
 # Optimized for development with hot reload and debugging support
 # Following Docker and OCI best practices
@@ -9,7 +9,7 @@
 # If you are in a region with slow access to registry.npmjs.org, you can pass
 # the NPM_REGISTRY build-arg to point at a faster mirror, for example:
 #
-#   docker build -t scrumooth-frontend:dev -f packages/frontend/Dockerfile.dev \
+#   docker build -t scrumooth-backend:dev -f apps/api/Dockerfile.dev \
 #     --build-arg NPM_REGISTRY=your_mirror_url .
 #
 # Without the build-arg, the build falls back to the official registry.
@@ -72,8 +72,8 @@ ARG PNPM_VERSION
 ARG DEBIAN_VARIANT
 
 # OCI Image Labels
-LABEL org.opencontainers.image.title="Scrumooth Frontend Development" \
-      org.opencontainers.image.description="Development environment for Scrumooth Frontend" \
+LABEL org.opencontainers.image.title="Scrumooth Backend Development" \
+      org.opencontainers.image.description="Development environment for Scrumooth Backend API" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
@@ -84,9 +84,9 @@ LABEL org.opencontainers.image.title="Scrumooth Frontend Development" \
 WORKDIR /app
 
 # Install build dependencies and Node.js
-# Only dumb-init is needed beyond what the node image provides.
-# No apt cache mounts: cache-mounting apt's state dirs causes recurring build
-# failures from persisted apt lock files (see production Dockerfile notes).
+# Only dumb-init and openssl are needed beyond what the node image provides.
+# openssl lets Prisma detect the correct libssl version instead of falling back
+# to "openssl-1.1.x" (which can cause runtime failures connecting to PostgreSQL).
 # If APT_MIRROR is set, rewrite sources.list so apt uses the faster mirror.
 RUN set -eu; \
     if [ -n "${APT_MIRROR}" ]; then \
@@ -95,6 +95,7 @@ RUN set -eu; \
     fi; \
     apt-get update && apt-get install -y --no-install-recommends \
     dumb-init \
+    openssl \
     && rm -rf /var/lib/apt/lists/*
 
 # Add Node.js to PATH
@@ -117,21 +118,22 @@ RUN groupadd --system --gid 1001 nodejs && \
     useradd --system --uid 1001 --gid nodejs --home-dir /home/scrumooth --create-home scrumooth
 
 # Copy package files first for better layer caching
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.base.json tsconfig.build.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.build.json ./
+COPY packages/config-typescript ./packages/config-typescript/
 COPY packages/shared/package.json packages/shared/tsconfig.json ./packages/shared/
-COPY packages/frontend/package.json packages/frontend/tsconfig.json ./packages/frontend/
+COPY apps/api/package.json apps/api/tsconfig.json ./apps/api/
 
 # Extract app version from package.json (avoids hardcoding)
-RUN node -e "console.log(require('./packages/frontend/package.json').version)" > /tmp/app_version
+RUN node -e "console.log(require('./apps/api/package.json').version)" > /tmp/app_version
 
-# Write project .npmrc so BOTH pnpm and npm-based postinstall scripts honor
-# the mirror. npm/pnpm may strip some env vars during postinstall, but they
-# always read the project-level .npmrc.
-# Also export npm_config_registry so npm operations honor the mirror.
-# verify-deps-before-run=false stops `pnpm run dev:frontend` from triggering a
-# `pnpm install` at container startup. That install would need to write temp
-# files to the root-owned /app dir (EACCES for the non-root scrumooth user);
-# node_modules is already installed in the image and must not be mutated.
+# Write project .npmrc so BOTH pnpm and npm-based postinstall scripts (e.g.
+# Prisma engine downloads) honor the mirror. npm/pnpm may strip some env vars
+# during postinstall, but they always read the project-level .npmrc.
+# Also export npm_config_registry so npm/Prisma operations honor the mirror.
+# verify-deps-before-run=false stops `pnpm run` from triggering a `pnpm install`
+# at container startup. That install would need to write temp files to the
+# root-owned /app dir (EACCES for the non-root scrumooth user); node_modules is
+# already installed in the image and must not be mutated.
 RUN printf 'registry=%s\n' "$(cat /tmp/npm_registry)" > .npmrc && \
     printf 'verify-deps-before-run=false\n' >> .npmrc && \
     export npm_config_registry="$(cat /tmp/npm_registry)"
@@ -143,9 +145,9 @@ RUN printf 'registry=%s\n' "$(cat /tmp/npm_registry)" > .npmrc && \
 # fresh store on every build is slower but deterministic and reliable.
 # caches are cleaned in the SAME layer as the install. If they were removed
 # in a later RUN, the cache bytes would still be present in the intermediate layer
-# and count toward the final image size. Cleaning here removes the ~380MB pnpm
-# store and the ~520MB node-gyp/npm caches that postinstall scripts (esbuild,
-# @swc) write to /root/.cache.
+# and count toward the final image size. Cleaning here removes the ~600MB pnpm
+# store and the ~500MB node-gyp/npm caches that postinstall scripts (bcrypt,
+# esbuild, @swc, Prisma engines) write to /root/.cache.
 RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
     pnpm install --shamefully-hoist --registry="$(cat /tmp/npm_registry)"; \
     pnpm store prune; \
@@ -153,9 +155,9 @@ RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
 
 # Copy source code
 COPY packages/shared ./packages/shared
-COPY packages/frontend ./packages/frontend
+COPY apps/api ./apps/api
 
-# Build shared package (dependency for frontend).
+# Build shared package (dependency for backend).
 # The shared package is a composite (project-reference) build, so it MUST be
 # compiled with `tsc --build` (tsc -b). Plain `tsc` on a composite project does
 # not reliably emit the .d.ts declaration files. `--force` guarantees all .d.ts
@@ -163,50 +165,63 @@ COPY packages/frontend ./packages/frontend
 # TypeScript's incremental build into skipping .d.ts emission).
 #
 # We invoke the hoisted tsc binary DIRECTLY (/app/node_modules/.bin/tsc) rather
-# than `pnpm exec tsc`. `pnpm exec` re-resolves the workspace and RE-INSTALLS
-# all deps into a new layer (~414MB), duplicating node_modules. Direct tsc uses
-# the already-installed tsc and does not trigger a reinstall.
-# Cache cleanup runs in the SAME layer: the install-layer cleanup already
-# removed the caches, and direct tsc does not re-populate them.
+# than `pnpm exec tsc`, and the prisma CLI directly
+# (/app/apps/api/node_modules/.bin/prisma) rather than
+# `pnpm exec prisma`. `pnpm exec` re-resolves the workspace and RE-INSTALLS all
+# deps into a new layer (~640MB), duplicating node_modules. Direct binaries use
+# the already-installed tools and do not trigger a reinstall.
+# Generate Prisma client + cleanup all caches in ONE layer.
+#
+# IMPORTANT: prisma generate re-downloads the query engine into
+# /root/.cache/pnpm (and /root/.cache/prisma) AFTER the install-layer cleanup.
+# The cache cleanup MUST therefore run in this same layer — removing them in a
+# later RUN would leave the bytes in this intermediate layer and NOT shrink the
+# final image.
+ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
 RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
     export COREPACK_NPM_REGISTRY="$(cat /tmp/npm_registry)"; \
     /app/node_modules/.bin/tsc -b packages/shared --force && \
+    cd /app/apps/api && ./node_modules/.bin/prisma generate --schema=prisma/schema.prisma && \
     pnpm store prune && \
     rm -rf /root/.cache /root/.npm /root/.local/share/pnpm/store /tmp/*.log'
 
-# Ownership note: node_modules is already installed (root-owned, world-readable)
-# and is never written at runtime, so we deliberately do NOT run
-# `chown -R /app` (that would duplicate ~460MB into a new layer and bloat the
-# image). However, the Vite dev server DOES need write access to the frontend
-# package directory at runtime: it writes a temporary bundled copy of
-# vite.config.ts (vite.config.ts.timestamp-*.mjs) next to the config file, and
-# (with the VITE_CACHE_DIR override below) its dependency cache. So we chown
-# ONLY /app/packages/frontend (which excludes the node_modules volume) to the
-# runtime user. The bind-mounted host source dirs (src/public) are host-owned
-# and already writable by the container user via the mount.
-RUN chown -R scrumooth:nodejs /app/packages/frontend
+# Create required directories with proper permissions.
+# NOTE: only /app/logs needs to be writable by the runtime user. The entrypoint
+# script (below) is copied with --chown. We deliberately do NOT run
+# `chown -R /app`: node_modules is already installed (root-owned, world-readable)
+# and is never written at runtime, so chowning it would duplicate ~700MB into a
+# new layer and bloat the image.
+RUN mkdir -p /app/logs/emails && \
+    chown -R scrumooth:nodejs /app/logs
+
+# Copy entrypoint script
+COPY --chown=scrumooth:nodejs apps/api/scripts/docker-entrypoint.dev.sh ./docker-entrypoint.sh
+RUN chmod +x ./docker-entrypoint.sh
 
 # Set development environment
-# VITE_CACHE_DIR relocates Vite's dependency cache out of the root-owned
-# /app/node_modules/.vite into the writable frontend package directory, avoiding
-# an EACCES failure when the non-root user starts the dev server.
+# LOG_DIR and EMAIL_TEST_OUTPUT_DIR are ABSOLUTE paths pointing at the writable
+# /app/logs directory created and chowned to the runtime user above. The backend
+# dev server runs from apps/api (CWD), so relative paths (defaults
+# 'logs' / 'logs/emails') would try to create folders inside the root-owned
+# package dir and fail with EACCES.
 ENV NODE_ENV=development \
-    PORT=5173 \
-    CI=true \
-    VITE_CACHE_DIR=/app/packages/frontend/.vite
+    PORT=5001 \
+    LOG_DIR=/app/logs \
+    EMAIL_TEST_OUTPUT_DIR=/app/logs/emails \
+    CI=true
 
 # Switch to non-root user
 USER scrumooth
 
-# Expose Vite dev server port
-EXPOSE 5173
+# Expose application port
+EXPOSE 5001
 
-# Health check for development (uses Node to avoid a curl dependency)
+# Health check for development
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:5173/', (r) => {process.exit(r.statusCode < 500 ? 0 : 1)}).on('error', () => process.exit(1))"
+  CMD node -e "require('http').get('http://localhost:5001/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})" || exit 1
 
 # Use dumb-init as PID 1 for proper signal handling
 ENTRYPOINT ["dumb-init", "--"]
 
-# Start development server with hot reload
-CMD ["pnpm", "run", "dev:frontend"]
+# Start development server with database migrations
+CMD ["./docker-entrypoint.sh"]

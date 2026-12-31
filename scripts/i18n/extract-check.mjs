@@ -16,7 +16,7 @@ import { join } from 'path';
 import { execSync } from 'child_process';
 
 const ROOT_DIR = process.cwd();
-const FRONTEND_DIR = join(ROOT_DIR, 'packages/frontend');
+const FRONTEND_DIR = join(ROOT_DIR, 'apps/web');
 const EXTRACTED_DIR = join(FRONTEND_DIR, 'temp/i18n-extracted/en');
 const CHECKED_IN_DIR = join(FRONTEND_DIR, 'public/locales/en');
 

@@ -1989,7 +1989,7 @@ docker run --rm -v scrumooth_postgres_data:/data -v $(pwd)/backups:/backup alpin
 
 ```bash
 # Check .env.production.example for new required variables
-curl -s https://raw.githubusercontent.com/orbivort/scrumooth/v2.0.0/packages/backend/.env.production.example > .env.production.example.new
+curl -s https://raw.githubusercontent.com/orbivort/scrumooth/main/apps/api/.env.production.example > .env.production.example.new
 
 # Compare and merge changes
 diff .env.production.example .env.production.example.new

@@ -9,7 +9,7 @@
 # If you are in a region with slow access to registry.npmjs.org, you can pass
 # the NPM_REGISTRY build-arg to point at a faster mirror, for example:
 #
-#   docker build -t scrumooth-backend:latest -f packages/backend/Dockerfile \
+#   docker build -t scrumooth-backend:latest -f apps/api/Dockerfile \
 #     --build-arg NPM_REGISTRY=your_mirror_url .
 #
 # Without the build-arg, the build falls back to the official registry.
@@ -140,12 +140,13 @@ RUN set -eu; \
 
 # Copy package files first for better layer caching
 # Order: least frequently changed to most frequently changed
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.base.json tsconfig.build.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.build.json ./
+COPY packages/config-typescript ./packages/config-typescript/
 COPY packages/shared/package.json packages/shared/tsconfig.json ./packages/shared/
-COPY packages/backend/package.json packages/backend/tsconfig.json ./packages/backend/
+COPY apps/api/package.json apps/api/tsconfig.json ./apps/api/
 
 # Extract app version from package.json (avoids hardcoding)
-RUN node -e "console.log(require('./packages/backend/package.json').version)" > /tmp/app_version
+RUN node -e "console.log(require('./apps/api/package.json').version)" > /tmp/app_version
 
 # Write project .npmrc so BOTH pnpm and npm-based postinstall scripts (e.g.
 # Prisma engine downloads) honor the mirror. Also export npm_config_registry so
@@ -158,16 +159,16 @@ RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
     pnpm install --frozen-lockfile --registry="$(cat /tmp/npm_registry)"'
 
 # Copy Prisma schema first (needed for client generation)
-COPY packages/backend/prisma ./packages/backend/prisma
+COPY apps/api/prisma ./apps/api/prisma
 
 # Generate Prisma client first (needed for TypeScript types)
 # Use a dummy database URL for build-time generation
 ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
-RUN cd packages/backend && pnpm exec prisma generate --schema=prisma/schema.prisma
+RUN cd apps/api && pnpm exec prisma generate --schema=prisma/schema.prisma
 
 # Copy source code (most frequently changed)
 COPY packages/shared ./packages/shared
-COPY packages/backend ./packages/backend
+COPY apps/api ./apps/api
 
 # Build shared package first (dependency for backend).
 # The shared package is a composite (project-reference) build, so it MUST be
@@ -182,14 +183,14 @@ COPY packages/backend ./packages/backend
 RUN cd packages/shared && pnpm exec tsc --build --force
 
 # Build backend
-RUN cd packages/backend && pnpm exec tsc
+RUN cd apps/api && pnpm exec tsc
 
 # Compile scripts folder (validate-config.ts)
-RUN cd packages/backend && pnpm exec tsc scripts/validate-config.ts --outDir dist/scripts --esModuleInterop --moduleResolution nodenext --target ES2023 --module NodeNext --types node --ignoreConfig
+RUN cd apps/api && pnpm exec tsc scripts/validate-config.ts --outDir dist/scripts --esModuleInterop --moduleResolution nodenext --target ES2023 --module NodeNext --types node --ignoreConfig
 
 # Fix import extensions for ESM compatibility
 COPY scripts/utility/add-import-extensions.js /tmp/add-import-extensions.js
-RUN cd packages/backend/dist && node /tmp/add-import-extensions.js
+RUN cd apps/api/dist && node /tmp/add-import-extensions.js
 
 # =============================================================================
 # Stage 2: Production
@@ -247,11 +248,11 @@ RUN mkdir -p /app/logs/emails && \
 COPY --from=builder /tmp/app_version /tmp/app_version
 
 # Copy built artifacts from builder
-COPY --from=builder --chown=node:node /app/packages/backend/dist ./dist
-COPY --from=builder --chown=node:node /app/packages/backend/prisma ./prisma
-COPY --from=builder --chown=node:node /app/packages/backend/src/generated ./dist/generated
-COPY --from=builder --chown=node:node /app/packages/backend/prisma.config.ts ./prisma.config.ts
-COPY --from=builder --chown=node:node /app/packages/backend/package.json ./package.json
+COPY --from=builder --chown=node:node /app/apps/api/dist ./dist
+COPY --from=builder --chown=node:node /app/apps/api/prisma ./prisma
+COPY --from=builder --chown=node:node /app/apps/api/src/generated ./dist/generated
+COPY --from=builder --chown=node:node /app/apps/api/prisma.config.ts ./prisma.config.ts
+COPY --from=builder --chown=node:node /app/apps/api/package.json ./package.json
 
 # Resolve the effective registry into /tmp/npm_registry for use by npm/Prisma
 # in this stage (the terminal notice was already printed in the builder stage).
@@ -318,7 +319,7 @@ ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
 RUN npx prisma generate && rm -rf /app/src/generated && rm -rf /root/.npm /home/node/.npm
 
 # Copy entrypoint script
-COPY --chown=node:node packages/backend/scripts/docker-entrypoint.sh ./docker-entrypoint.sh
+COPY --chown=node:node apps/api/scripts/docker-entrypoint.sh ./docker-entrypoint.sh
 RUN chmod +x ./docker-entrypoint.sh
 
 # Set production environment variables

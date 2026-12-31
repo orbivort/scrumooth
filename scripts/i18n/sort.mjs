@@ -13,8 +13,8 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'fs';
 import { join, extname } from 'path';
 
 const LOCALES_DIRS = [
-  join(process.cwd(), 'packages/frontend/public/locales'),
-  join(process.cwd(), 'packages/backend/src/locales'),
+  join(process.cwd(), 'apps/web/public/locales'),
+  join(process.cwd(), 'apps/api/src/locales'),
 ];
 
 /**

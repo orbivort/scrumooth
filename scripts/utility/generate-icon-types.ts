@@ -3,7 +3,7 @@
  * Icon Type Generation Script
  *
  * This script generates TypeScript types for icon names based on the
- * icon components in packages/frontend/src/components/common/Icons/
+ * icon components in apps/web/src/components/common/Icons/
  *
  * Usage:
  *   npx tsx scripts/generate-icon-types.ts

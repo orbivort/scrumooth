@@ -1,0 +1,21 @@
+{
+  "extends": "@scrumooth/config-typescript/react.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "composite": true,
+    "incremental": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "references": [{ "path": "../../packages/shared" }],
+  "include": ["src", "i18next.config.ts"],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/__tests__/**",
+    "src/setupTests.ts"
+  ]
+}

@@ -1,4 +1,5 @@
 packages:
+  - 'apps/*'
   - 'packages/*'
 
 # pnpm v11 configuration
@@ -42,7 +43,7 @@ allowBuilds:
   unrs-resolver: true
   '@swc/core': true
   # MSW's postinstall is inert unless `msw.workerDirectory` is set in package.json.
-  # packages/frontend sets it, so this only re-runs `msw init` to keep
+  # apps/web sets it, so this only re-runs `msw init` to keep
   # public/mockServiceWorker.js in sync with the installed MSW version.
   msw: true
   # cloudflare/wrangler-action@v4 installs `wrangler@4` with `pnpm add` at deploy

@@ -3,5 +3,5 @@
 # `wrangler pages deploy`
 # to this project in the dashboard.
 name = "scrumooth"
-pages_build_output_dir = "./packages/frontend/dist"
+pages_build_output_dir = "./apps/web/dist"
 compatibility_date = "2026-12-22"

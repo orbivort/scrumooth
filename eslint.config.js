@@ -34,10 +34,10 @@ export default tseslint.config(
       '**/coverage/**',
       '**/*.min.js',
       '**/prisma/generated/**',
-      'packages/backend/src/generated/prisma/**',
-      'packages/frontend/e2e/**',
-      'packages/frontend/playwright.config.ts',
-      'packages/frontend/temp/**',
+      'apps/api/src/generated/prisma/**',
+      'apps/web/e2e/**',
+      'apps/web/playwright.config.ts',
+      'apps/web/temp/**',
       'temp/**',
       '**/scripts/**',
       'k6/**',
@@ -89,7 +89,12 @@ export default tseslint.config(
   },
   // Type-aware rules for source files only (excludes tests and config files)
   {
-    files: ['packages/*/src/**/*.ts', 'packages/*/src/**/*.tsx'],
+    files: [
+      'apps/*/src/**/*.ts',
+      'apps/*/src/**/*.tsx',
+      'packages/*/src/**/*.ts',
+      'packages/*/src/**/*.tsx',
+    ],
     ignores: ['**/*.test.ts', '**/*.test.tsx', '**/__tests__/**', '**/setupTests.ts'],
     plugins: {
       'import-x': importX,
@@ -124,6 +129,15 @@ export default tseslint.config(
       'import-x/no-cycle': 'error',
       'import-x/no-self-import': 'error',
       'import-x/no-duplicates': 'error',
+      'import-x/no-relative-packages': [
+        'error',
+        {
+          // The generated Prisma client is a local, generated sub-package inside
+          // the API app; relative imports into it are intentional and not a
+          // workspace-package boundary violation.
+          ignore: ['^\\.\\.?/.*generated/prisma(?:/|$)'],
+        },
+      ],
     },
   },
   {
@@ -141,7 +155,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['packages/backend/**/*.ts'],
+    files: ['apps/api/**/*.ts'],
     plugins: {
       unicorn,
     },
@@ -161,7 +175,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['packages/frontend/**/*.{ts,tsx}'],
+    files: ['apps/web/**/*.{ts,tsx}'],
     ignores: [
       '**/*.test.ts',
       '**/*.test.tsx',
@@ -240,19 +254,19 @@ export default tseslint.config(
     },
   },
   // Barrel (facade) index files are excluded from coverage (see the coverage.exclude globs in
-  // packages/frontend/vitest.config.ts). That exemption is only safe as long as these files stay
+  // apps/web/vitest.config.ts). That exemption is only safe as long as these files stay
   // pure re-export facades, so this guard fails lint as soon as one of them gains runtime code —
   // which would mean silently losing coverage of real logic.
-  // The globs must stay in sync with packages/frontend/vitest.config.ts and .github/codecov.yml.
+  // The globs must stay in sync with apps/web/vitest.config.ts and .github/codecov.yml.
   // Note: no-restricted-syntax is redefined here, so the frontend selectors above are repeated.
   {
     files: [
-      'packages/frontend/src/components/**/index.ts',
-      'packages/frontend/src/pages/**/index.ts',
-      'packages/frontend/src/config/index.ts',
-      'packages/frontend/src/hooks/index.ts',
-      'packages/frontend/src/services/index.ts',
-      'packages/frontend/src/styles/index.ts',
+      'apps/web/src/components/**/index.ts',
+      'apps/web/src/pages/**/index.ts',
+      'apps/web/src/config/index.ts',
+      'apps/web/src/hooks/index.ts',
+      'apps/web/src/services/index.ts',
+      'apps/web/src/styles/index.ts',
     ],
     rules: {
       'no-restricted-syntax': [

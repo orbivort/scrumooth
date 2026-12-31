@@ -212,13 +212,13 @@ The following runtime engines, build tools, and infrastructure components are us
 
 ## Font Assets
 
-The following font assets are bundled with the frontend application. These are self-hosted locally (in `packages/frontend/src/assets/fonts/`) to remove the external Google Fonts dependency and enable fully offline/air-gapped operation.
+The following font assets are bundled with the frontend application. These are self-hosted locally (in `apps/web/src/assets/fonts/`) to remove the external Google Fonts dependency and enable fully offline/air-gapped operation.
 
 | Asset                  | Version | License Type | Copyright Holder          | Source/Repository URL         |
 | ---------------------- | ------- | ------------ | ------------------------- | ----------------------------- |
 | Inter (variable woff2) | 4.1     | OFL-1.1      | The Inter Project Authors | https://github.com/rsms/inter |
 
-> **Note:** The Inter variable font is distributed under the SIL Open Font License 1.1. The full license text is provided in `packages/frontend/src/assets/fonts/OFL.txt` and reproduced in the [License Texts](#license-texts) section below. OFL-1.1 permits bundling and redistribution with software, provided the license notice is retained and the fonts are not sold on their own. This is compatible with the Apache-2.0 license under which Scrumooth is distributed.
+> **Note:** The Inter variable font is distributed under the SIL Open Font License 1.1. The full license text is provided in `apps/web/src/assets/fonts/OFL.txt` and reproduced in the [License Texts](#license-texts) section below. OFL-1.1 permits bundling and redistribution with software, provided the license notice is retained and the fonts are not sold on their own. This is compatible with the Apache-2.0 license under which Scrumooth is distributed.
 
 ---
 

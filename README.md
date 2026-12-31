@@ -286,8 +286,8 @@ Everything needed to run the Sprint — the Guide's five events, three artifacts
 
 ```
 scrumooth/
-├── packages/
-│   ├── backend/              # Express.js REST API
+├── apps/
+│   ├── api/                  # Express.js REST API
 │   │   ├── src/
 │   │   │   ├── controllers/  # API route handlers
 │   │   │   ├── services/     # Business logic layer
@@ -298,17 +298,19 @@ scrumooth/
 │   │   ├── prisma/           # Database schema and migrations
 │   │   ├── Dockerfile        # Production image
 │   │   └── Dockerfile.dev    # Development image
-│   ├── frontend/             # React + Vite frontend
-│   │   ├── src/
-│   │   │   ├── components/   # React components
-│   │   │   ├── pages/        # Route-level pages
-│   │   │   ├── hooks/        # Custom React hooks
-│   │   │   ├── services/     # API client services
-│   │   │   ├── stores/       # Zustand stores
-│   │   │   └── styles/       # CSS and design tokens
-│   │   ├── e2e/              # Playwright end-to-end tests
-│   │   ├── Dockerfile        # Production image
-│   │   └── Dockerfile.dev    # Development image
+│   └── web/                  # React + Vite frontend
+│       ├── src/
+│       │   ├── components/   # React components
+│       │   ├── pages/        # Route-level pages
+│       │   ├── hooks/        # Custom React hooks
+│       │   ├── services/     # API client services
+│       │   ├── stores/       # Zustand stores
+│       │   └── styles/       # CSS and design tokens
+│       ├── e2e/              # Playwright end-to-end tests
+│       ├── Dockerfile        # Production image
+│       └── Dockerfile.dev    # Development image
+├── packages/
+│   ├── config-typescript/    # Shared TypeScript presets
 │   └── shared/               # Shared types, constants, utilities
 ├── docs/
 │   ├── api/                  # REST API reference
@@ -337,13 +339,13 @@ The fastest way to run a local instance is with Docker Compose:
 ```bash
 git clone https://github.com/orbivort/scrumooth.git
 cd scrumooth
-cp packages/backend/.env.production.example packages/backend/.env.production
+cp apps/api/.env.production.example apps/api/.env.production
 docker compose up -d
 ```
 
 This starts the Caddy reverse proxy, backend, frontend, and PostgreSQL. Once running, open <http://localhost> (HTTPS is enabled by default on port 443). For a full manual setup (without Docker), see [Installation](#installation).
 
-> **Note:** The production compose stack requires `packages/backend/.env.production`. If you prefer a fully pre-configured, hot-reloading development environment, use `docker compose -f docker-compose.dev.yml up` instead.
+> **Note:** The production compose stack requires `apps/api/.env.production`. If you prefer a fully pre-configured, hot-reloading development environment, use `docker compose -f docker-compose.dev.yml up` instead.
 
 <a id="prerequisites"></a>
 
@@ -379,11 +381,13 @@ Copy the example environment files and configure your settings:
 
 ```bash
 # Backend configuration
-cp packages/backend/.env.example packages/backend/.env
+cp apps/api/.env.example apps/api/.env
 
 # Frontend configuration
-cp packages/frontend/.env.example packages/frontend/.env
+cp apps/web/.env.example apps/web/.env
 ```
+
+These files are intentionally kept separate: `apps/web/.env*` holds only public `VITE_*` build-time values, while `apps/api/.env*` holds runtime secrets such as `DATABASE_URL` and `JWT_SECRET`. Do not merge them into a single root `.env`; see the [deployment architecture](./docs/architecture/deployment-architecture.md#environment-configuration) for details.
 
 Both example files are documented in full by their own comments. A local backend run needs only three values:
 
@@ -394,11 +398,11 @@ Both example files are documented in full by their own comments. A local backend
 | `CORS_ORIGIN`  | The frontend origin, e.g. `http://localhost:5173`            |
 
 The frontend needs no configuration for local development: `VITE_API_URL` resolves to the dev proxy.
-To develop without a backend at all, set `VITE_USE_MOCK_API=true` and run `pnpm run dev:frontend` —
+To develop without a backend at all, set `VITE_USE_MOCK_API=true` and run `pnpm run dev:web` —
 see [Developing without a backend](./CONTRIBUTING.md#developing-without-a-backend) and the
 [mock architecture](./docs/architecture/frontend-mock-architecture.md). Every remaining variable is
-listed in [`packages/backend/.env.example`](packages/backend/.env.example) and
-[`packages/frontend/.env.example`](packages/frontend/.env.example).
+listed in [`apps/api/.env.example`](apps/api/.env.example) and
+[`apps/web/.env.example`](apps/web/.env.example).
 
 ### 4. Database Setup
 
@@ -426,8 +430,8 @@ pnpm run dev
 This will start both the backend and frontend servers concurrently. To run them independently:
 
 ```bash
-pnpm run dev:backend    # Backend only (http://localhost:5001)
-pnpm run dev:frontend   # Frontend only (http://localhost:5173)
+pnpm run dev:api    # Backend only (http://localhost:5001)
+pnpm run dev:web   # Frontend only (http://localhost:5173)
 ```
 
 <a id="development-commands"></a>
@@ -438,12 +442,12 @@ For developers, the closest analogy is a linter for your Scrum process — with 
 
 The most common commands for everyday development:
 
-| Task                     | Command                 |
-| ------------------------ | ----------------------- |
-| Start backend + frontend | `pnpm run dev`          |
-| Start backend only       | `pnpm run dev:backend`  |
-| Start frontend only      | `pnpm run dev:frontend` |
-| Build all packages       | `pnpm run build`        |
+| Task                     | Command            |
+| ------------------------ | ------------------ |
+| Start backend + frontend | `pnpm run dev`     |
+| Start backend only       | `pnpm run dev:api` |
+| Start frontend only      | `pnpm run dev:web` |
+| Build all packages       | `pnpm run build`   |
 
 <a id="testing"></a>
 
@@ -523,16 +527,16 @@ docker compose down
 
 ### Build Docker Images Manually
 
-> **Note:** All Dockerfiles reference repository-root-relative paths (monorepo workspace files such as `package.json`, `pnpm-lock.yaml`, and `packages/shared/`). You must build them from the **repository root** and use `-f` to point at the Dockerfile — passing the package directory as the build context will fail.
+> **Note:** All Dockerfiles reference repository-root-relative paths (monorepo workspace files such as `package.json`, `pnpm-lock.yaml`, `packages/shared/`, and `packages/config-typescript/`). Each app keeps its own Dockerfiles (`apps/api/Dockerfile*`, `apps/web/Dockerfile*`); there is no central `docker/` directory. You must build them from the **repository root** and use `-f` to point at the Dockerfile — passing the package directory as the build context will fail.
 
 ```bash
 # Development images (with dev dependencies and watch mode)
-docker build -t scrumooth-backend:dev -f packages/backend/Dockerfile.dev .
-docker build -t scrumooth-frontend:dev -f packages/frontend/Dockerfile.dev .
+docker build -t scrumooth-backend:dev -f apps/api/Dockerfile.dev .
+docker build -t scrumooth-frontend:dev -f apps/web/Dockerfile.dev .
 
 # Production images (build from the repo root)
-docker build -t scrumooth-backend -f packages/backend/Dockerfile .
-docker build -t scrumooth-frontend -f packages/frontend/Dockerfile .
+docker build -t scrumooth-backend -f apps/api/Dockerfile .
+docker build -t scrumooth-frontend -f apps/web/Dockerfile .
 ```
 
 <details>
@@ -603,22 +607,22 @@ npm install -g pnpm@11.21.0
 
 ### Database connection errors on startup
 
-Verify your `DATABASE_URL` in `packages/backend/.env` points to a running PostgreSQL 18+ instance, and that the database exists. Run `pnpm run db:validate` to validate the Prisma schema against the connection.
+Verify your `DATABASE_URL` in `apps/api/.env` points to a running PostgreSQL 18+ instance, and that the database exists. Run `pnpm run db:validate` to validate the Prisma schema against the connection.
 
 ### Port already in use (5001 or 5173)
 
 Default ports can be overridden via environment variables:
 
-- Backend: `PORT` in `packages/backend/.env`
-- Frontend: `VITE_DEV_PORT` in `packages/frontend/.env`
+- Backend: `PORT` in `apps/api/.env`
+- Frontend: `VITE_DEV_PORT` in `apps/web/.env`
 
 ### Frontend cannot reach the backend
 
-Check that `VITE_API_URL` in `packages/frontend/.env` matches the actual backend address and that `CORS_ORIGIN` in `packages/backend/.env` allows the frontend origin.
+Check that `VITE_API_URL` in `apps/web/.env` matches the actual backend address and that `CORS_ORIGIN` in `apps/api/.env` allows the frontend origin.
 
 ### Want to develop without a backend?
 
-Set `VITE_USE_MOCK_API=true` in `packages/frontend/.env` to use the same mock API that powers the live demo.
+Set `VITE_USE_MOCK_API=true` in `apps/web/.env` to use the same mock API that powers the live demo.
 
 <a id="roadmap"></a>
 

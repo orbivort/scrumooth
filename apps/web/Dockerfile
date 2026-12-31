@@ -9,7 +9,7 @@
 # If you are in a region with slow access to registry.npmjs.org, you can pass
 # the NPM_REGISTRY build-arg to point at a faster mirror, for example:
 #
-#   docker build -t scrumooth-frontend:latest -f packages/frontend/Dockerfile \
+#   docker build -t scrumooth-frontend:latest -f apps/web/Dockerfile \
 #     --build-arg NPM_REGISTRY=your_mirror_url .
 #
 # Without the build-arg, the build falls back to the official registry.
@@ -98,12 +98,13 @@ ENV CI=true
 
 # Copy package files first for better layer caching
 # Order: least frequently changed to most frequently changed
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.base.json tsconfig.build.json ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json tsconfig.build.json ./
+COPY packages/config-typescript ./packages/config-typescript/
 COPY packages/shared/package.json packages/shared/tsconfig.json ./packages/shared/
-COPY packages/frontend/package.json packages/frontend/tsconfig.json ./packages/frontend/
+COPY apps/web/package.json apps/web/tsconfig.json ./apps/web/
 
 # Extract app version from package.json (avoids hardcoding)
-RUN node -e "console.log(require('./packages/frontend/package.json').version)" > /tmp/app_version
+RUN node -e "console.log(require('./apps/web/package.json').version)" > /tmp/app_version
 
 # Write project .npmrc so BOTH pnpm and npm-based postinstall scripts honor
 # the mirror. Also export npm_config_registry so npm operations honor it.
@@ -117,16 +118,16 @@ RUN sh -c 'export npm_config_registry="$(cat /tmp/npm_registry)"; \
 
 # Copy source code (most frequently changed)
 COPY packages/shared ./packages/shared
-COPY packages/frontend ./packages/frontend
+COPY apps/web ./apps/web
 
 # Create .env.production file from build arguments
 # This ensures only non-sensitive variables are embedded in the build
-RUN echo "VITE_BASE_PATH=${VITE_BASE_PATH}" > packages/frontend/.env.production && \
-    echo "VITE_API_URL=${VITE_API_URL}" >> packages/frontend/.env.production && \
-    echo "VITE_USE_MOCK_API=${VITE_USE_MOCK_API}" >> packages/frontend/.env.production && \
-    echo "VITE_BACKLOG_ITEM_LIMIT=${VITE_BACKLOG_ITEM_LIMIT}" >> packages/frontend/.env.production && \
-    echo "VITE_BACKLOG_MAX_ITEMS_PER_GOAL=${VITE_BACKLOG_MAX_ITEMS_PER_GOAL}" >> packages/frontend/.env.production && \
-    echo "VITE_LOG_LEVEL=${VITE_LOG_LEVEL}" >> packages/frontend/.env.production
+RUN echo "VITE_BASE_PATH=${VITE_BASE_PATH}" > apps/web/.env.production && \
+    echo "VITE_API_URL=${VITE_API_URL}" >> apps/web/.env.production && \
+    echo "VITE_USE_MOCK_API=${VITE_USE_MOCK_API}" >> apps/web/.env.production && \
+    echo "VITE_BACKLOG_ITEM_LIMIT=${VITE_BACKLOG_ITEM_LIMIT}" >> apps/web/.env.production && \
+    echo "VITE_BACKLOG_MAX_ITEMS_PER_GOAL=${VITE_BACKLOG_MAX_ITEMS_PER_GOAL}" >> apps/web/.env.production && \
+    echo "VITE_LOG_LEVEL=${VITE_LOG_LEVEL}" >> apps/web/.env.production
 
 # Build shared package first (dependency for frontend).
 # The shared package is a composite (project-reference) build, so it MUST be
@@ -138,10 +139,10 @@ RUN echo "VITE_BASE_PATH=${VITE_BASE_PATH}" > packages/frontend/.env.production 
 RUN cd packages/shared && pnpm exec tsc --build --force
 
 # Run TypeScript strict checks before Vite build
-RUN cd packages/frontend && pnpm exec tsc --noEmit
+RUN cd apps/web && pnpm exec tsc --noEmit
 
 # Build frontend with Vite
-RUN cd packages/frontend && pnpm exec vite build
+RUN cd apps/web && pnpm exec vite build
 
 # =============================================================================
 # Stage 2: Production
@@ -169,13 +170,13 @@ LABEL org.opencontainers.image.title="Scrumooth Frontend" \
 WORKDIR /usr/share/nginx/html
 
 # Copy built frontend with proper ownership
-COPY --from=builder --chown=nginx:nginx /app/packages/frontend/dist .
+COPY --from=builder --chown=nginx:nginx /app/apps/web/dist .
 
 # Copy app version extracted from package.json
 COPY --from=builder /tmp/app_version /tmp/app_version
 
 # Copy nginx configuration
-COPY packages/frontend/nginx.conf /etc/nginx/nginx.conf
+COPY apps/web/nginx.conf /etc/nginx/nginx.conf
 
 # Create required directories and set permissions in a single layer
 # This ensures nginx can write logs and cache

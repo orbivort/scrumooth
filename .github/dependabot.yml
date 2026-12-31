@@ -73,7 +73,7 @@
 #                    specifiers through pnpm-workspace.yaml, and Dependabot only
 #                    performs that workspace-aware step when the update starts
 #                    at the root. A per-directory npm entry (e.g.
-#                    /packages/frontend) resolves the subpackage in isolation,
+#                    /apps/web) resolves the subpackage in isolation,
 #                    fails before it can write the lockfile, and still opens a
 #                    manifest-only PR — which CI rejects under
 #                    `pnpm install --frozen-lockfile` with
@@ -153,7 +153,7 @@ updates:
           - version-update:semver-patch
 
   - package-ecosystem: docker
-    directory: '/packages/backend'
+    directory: '/apps/api'
     schedule:
       interval: weekly
       day: monday
@@ -185,7 +185,7 @@ updates:
           - version-update:semver-patch
 
   - package-ecosystem: docker
-    directory: '/packages/frontend'
+    directory: '/apps/web'
     schedule:
       interval: weekly
       day: monday

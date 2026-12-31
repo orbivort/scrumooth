@@ -225,7 +225,7 @@ function checkTestUsers() {
                     log('    pnpm run loadtest:generate-data', 'yellow');
                     log('    # Or with custom options:', 'yellow');
                     log(
-                      '    cd packages/backend && pnpm run loadtest:data -- --teams 5 --users 10',
+                      '    cd apps/api && pnpm run loadtest:data -- --teams 5 --users 10',
                       'yellow'
                     );
                     resolve(false);

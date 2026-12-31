@@ -243,8 +243,8 @@ jobs:
           VERSION_NO_V: ${{ steps.validate.outputs.version_no_v }}
         run: |
           CURRENT_ROOT=$(node -p "require('./package.json').version")
-          CURRENT_BACKEND=$(node -p "require('./packages/backend/package.json').version")
-          CURRENT_FRONTEND=$(node -p "require('./packages/frontend/package.json').version")
+          CURRENT_BACKEND=$(node -p "require('./apps/api/package.json').version")
+          CURRENT_FRONTEND=$(node -p "require('./apps/web/package.json').version")
           CURRENT_SHARED=$(node -p "require('./packages/shared/package.json').version")
           
           if [[ "${CURRENT_ROOT}" == "${VERSION_NO_V}" && \
@@ -268,8 +268,8 @@ jobs:
             const v = process.env.VERSION_NO_V;
             const files = [
               'package.json',
-              'packages/backend/package.json',
-              'packages/frontend/package.json',
+              'apps/api/package.json',
+              'apps/web/package.json',
               'packages/shared/package.json',
             ];
             for (const f of files) {
@@ -282,7 +282,7 @@ jobs:
       - name: Commit changes
         id: commit
         run: |
-          git add package.json packages/backend/package.json packages/frontend/package.json packages/shared/package.json CHANGELOG.md
+          git add package.json apps/api/package.json apps/web/package.json packages/shared/package.json CHANGELOG.md
           
           if git diff --cached --quiet; then
             echo "No changes to commit"

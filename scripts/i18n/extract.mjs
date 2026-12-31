@@ -11,8 +11,8 @@ import { readFileSync, readdirSync, statSync } from 'fs';
 import { join, extname, relative } from 'path';
 
 const SCAN_DIRS = [
-  join(process.cwd(), 'packages/frontend/src'),
-  join(process.cwd(), 'packages/backend/src'),
+  join(process.cwd(), 'apps/web/src'),
+  join(process.cwd(), 'apps/api/src'),
 ];
 
 const EXCLUDE_PATTERNS = /(?:\/locales\/|\/__tests__\/|\/__mocks__\/|\.test\.|\.spec\.|\/e2e\/)/;

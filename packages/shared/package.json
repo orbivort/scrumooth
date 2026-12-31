@@ -68,6 +68,7 @@
   },
   "devDependencies": {
     "@eslint/js": "catalog:",
+    "@scrumooth/config-typescript": "workspace:*",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "eslint": "catalog:",
