@@ -5,6 +5,91 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Breaking Changes
+
+- **Repository layout and package names changed**: the backend now lives in `apps/api`
+  (`@scrumooth/api`, previously `packages/backend` / `@scrumooth/backend`) and the frontend in
+  `apps/web` (`@scrumooth/web`, previously `packages/frontend` / `@scrumooth/frontend`). Shared code
+  remains in `packages/shared`, joined by a new `packages/config-typescript` preset package.
+  - Root scripts renamed to match: `dev:backend`/`dev:frontend` → `dev:api`/`dev:web`,
+    `dev:watch:backend`/`dev:watch:frontend` → `dev:watch:api`/`dev:watch:web`, and
+    `test:e2e:backend`/`test:e2e:frontend` → `test:e2e:api`/`test:e2e:web`
+  - Environment files moved to `apps/api/.env*` and `apps/web/.env*`; the root `.env` (from the new
+    `.env.example`) only supplies Compose interpolation values (`DB_USER`, `DB_PASSWORD`, `DB_NAME`,
+    `DB_PORT`, `DOMAIN`)
+- **Node.js 24.24.0 required**: the minimum runtime rises from 24.19.0 to `>=24.24.0 <25` across the
+  workspace packages, Docker images, and CI; TypeScript sources now use explicit `.js` import
+  extensions under ESM
+- **Production Compose requires explicit database credentials**: `docker-compose.yml` no longer
+  falls back to hardcoded PostgreSQL credentials; `DB_USER`, `DB_PASSWORD`, and `DB_NAME` must be
+  set in the root `.env` (Compose fails fast when missing). `DOMAIN` now defaults to
+  `http://localhost` instead of `app.local`, and the backend `NODE_ENV` is forced to `production`
+- **Published frontend image base path**: the release workflow now builds the frontend image with
+  `VITE_BASE_PATH=/` (root) instead of `/scrumooth/`; nginx is rendered from that value and
+  redirects `/` to the configured base path when a sub-path is used
+
+### Added
+
+- **Image vulnerability gate in releases**: the release workflow scans the built backend, frontend,
+  and backup images with Trivy before pushing. A CRITICAL finding blocks publication, HIGH findings
+  are reported as warnings with a table in the workflow summary, and scan reports are uploaded as
+  artifacts. `SECURITY.md` documents the image pinning and re-scan policy
+- **Local HTTP deployments in production mode**: set `ALLOW_LOCALHOST_ORIGINS=true` to permit
+  `localhost`/`127.0.0.1` entries in `CORS_ORIGIN` when `NODE_ENV=production` (for example Compose
+  with `DOMAIN=http://localhost`). Without it the previous startup error remains, and config
+  validation reports a warning instead of an error when enabled
+- **Automatic test database provisioning**: integration, E2E, and coverage runs now set
+  `TEST_DB_AUTO_PROVISION=true`, which ensures the test database exists and is reachable (reusing
+  an existing server or starting a dedicated `postgres:18-alpine` container) before Vitest runs
+- **Dockerized development workflow**: copy `.env.example` to `.env` plus the two app-owned env
+  examples and run `docker compose -f docker-compose.dev.yml up` to start PostgreSQL, the API (with
+  Prisma migrations on startup), and the Vite dev server together; or start only `postgres` and run
+  the backend/frontend on the host
+
+### Changed
+
+- **Build and test tooling modernized**: Vite and Vitest configs resolve the app directory and only
+  `VITE_*` variables, validate `VITE_DEV_PORT` and normalize `VITE_BASE_PATH`, and bind the dev
+  server to `127.0.0.1` by default (`VITE_DEV_HOST=0.0.0.0` in the dev container). The frontend
+  bundle declares vendor chunks through Rolldown `codeSplitting.groups`, and API/web test scripts
+  rely on Vitest's `NODE_ENV=test` configuration instead of `cross-env`
+- **Formatter and linter configs simplified**: Prettier now keeps only `singleQuote`,
+  `trailingComma: "all"`, and `printWidth: 100`; ESLint uses flat `defineConfig` with refreshed
+  import/unicorn rules; `.prettierignore` and `.editorconfig` updated to match
+- **Docker images and entrypoints updated**: backend and frontend Dockerfiles updated for the new
+  app paths with pinned `node:24.24.0-trixie-slim` bases, nginx 1.31 with a templated base path and
+  security headers, and a revised `Caddyfile` (single `DOMAIN` site, `Permissions-Policy`, CSP, and
+  a Caddy healthcheck that probes through the proxy). The PostgreSQL 18 volume now mounts
+  `/var/lib/postgresql`, and `scripts/deployment/deploy.sh` passes `.env.production` via
+  `--env-file` to every Compose command
+- **Dependency updates**: `i18next-cli` 1.100.1, `globals` 17.15.1, `rimraf` 6.1.7, `stylelint`
+  18.3.0, `typescript-eslint` 8.79.0, `eslint-plugin-import-x` 4.20.5, plus refreshed third-party
+  notices; the unused `@types/node-cron` dependency was removed
+- **CI change detection and test env simplified**: path filters now track `apps/api`, `apps/web`,
+  `packages/config-typescript`, and Docker/deployment files; backend CI jobs set `NODE_ENV: test` at
+  the job level, and test scripts no longer wrap each run in `cross-env`
+
+### Removed
+
+- **Git hooks and commit tooling**: Husky hooks, `commitlint`, and `lint-staged` were removed from
+  the repository and root dependencies; Conventional Commits remain the documented convention and
+  are still parsed for release notes
+- **Package-manager guard script**: `scripts/utility/check-package-manager.js` and its `pre*` hook
+  invocations were removed; pnpm is still enforced by the `preinstall` `only-allow pnpm` check
+- **Import-extension helper script**: `scripts/utility/add-import-extensions.js` removed now that
+  explicit `.js` import extensions are the convention
+
+### Fixed
+
+- **Lazy workflow initialization**: workflow state and transition lookups now forward the
+  authenticated user id, so a default workflow that has not been seeded yet can be created and
+  attributed to the requesting user instead of failing with a missing user id
+- **Frontend null handling**: the sprint board task edit form now normalizes a missing `pbiId` to
+  an empty string, the sprint goal modal handles an unset initial goal, and team member cards no
+  longer render `undefined` when a first or last name is missing
+
 ## [3.1.7] - 2026-12-31
 
 ### Security
