@@ -66,7 +66,6 @@ This document contains the license information for third-party packages used in 
 | @types/express         | 5.0.6   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/jsonwebtoken    | 9.0.10  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/node            | 24.19.5 | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/node-cron       | 3.0.11  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/sanitize-html   | 2.16.2  | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/supertest       | 7.2.1   | MIT           | DefinitelyTyped       | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @vitest/coverage-v8    | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
@@ -894,17 +893,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 | License Type       | Package Count | Percentage |
 | ------------------ | ------------- | ---------- |
-| MIT                | 108           | 83.1%      |
-| Apache-2.0         | 9             | 6.9%       |
+| MIT                | 107           | 82.9%      |
+| Apache-2.0         | 9             | 7.0%       |
 | BlueOak-1.0.0      | 4             | 3.1%       |
 | ISC                | 3             | 2.3%       |
-| BSD-2-Clause       | 2             | 1.5%       |
+| BSD-2-Clause       | 2             | 1.6%       |
 | MPL-2.0            | 1             | 0.8%       |
 | MIT-0              | 1             | 0.8%       |
 | OFL-1.1            | 1             | 0.8%       |
 | PostgreSQL License | 1             | 0.8%       |
 
-**Counts:** The package counts above cover all direct npm dependencies listed in the dependency tables (124) plus the pinned runtime/toolchain engines (5) and the bundled font asset (1), for a total of 130 listed third-party components. Counts reflect the number of distinct entries in each table; duplicate package names across workspace tables are counted per occurrence. Percentage shares are rounded to one decimal place, so they may not sum to exactly 100%. `rimraf` is listed four times (backend, frontend, root, and shared workspaces) and accounts for all four `BlueOak-1.0.0` entries; `@axe-core/playwright` is the single `MPL-2.0` entry.
+**Counts:** The package counts above cover all direct npm dependencies listed in the dependency tables (123) plus the pinned runtime/toolchain engines (5) and the bundled font asset (1), for a total of 129 listed third-party components. Counts reflect the number of distinct entries in each table; duplicate package names across workspace tables are counted per occurrence. Percentage shares are rounded to one decimal place, so they may not sum to exactly 100%. `rimraf` is listed four times (backend, frontend, root, and shared workspaces) and accounts for all four `BlueOak-1.0.0` entries; `@axe-core/playwright` is the single `MPL-2.0` entry.
 
 ---
 
