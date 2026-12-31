@@ -9,7 +9,7 @@ on:
         type: string
 
 env:
-  NODE_VERSION: '24.19.0'
+  NODE_VERSION: '24.24.0'
   PNPM_VERSION: '11.21.0'
 
 concurrency:
@@ -41,12 +41,12 @@ jobs:
         id: validate
         run: |
           VERSION="${{ inputs.version }}"
-          
+
           if [[ ! "${VERSION}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
             echo "::error::Invalid version format: ${VERSION}. Expected format: vMAJOR.MINOR.PATCH (e.g., v1.2.0)"
             exit 1
           fi
-          
+
           VERSION_NO_V="${VERSION#v}"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "version_no_v=${VERSION_NO_V}" >> "$GITHUB_OUTPUT"
@@ -67,7 +67,7 @@ jobs:
             --head "release/${{ steps.validate.outputs.version }}" \
             --state open \
             --json number 2>/dev/null || echo "[]")
-          
+
           if [[ "${EXISTING_PR}" != "[]" ]]; then
             echo "::error::A release PR for ${{ steps.validate.outputs.version }} already exists."
             exit 1
@@ -107,7 +107,7 @@ jobs:
           VERSION_NO_V: ${{ steps.validate.outputs.version_no_v }}
         run: |
           PREV_TAG=$(git describe --tags --abbrev=0 HEAD^ 2>/dev/null || echo "")
-          
+
           if [[ -n "${PREV_TAG}" ]]; then
             echo "Generating changelog from ${PREV_TAG} to HEAD"
             COMMIT_RANGE="${PREV_TAG}..HEAD"
@@ -115,16 +115,16 @@ jobs:
             echo "No previous tag found. Generating changelog from all commits."
             COMMIT_RANGE="HEAD"
           fi
-          
+
           echo "prev_tag=${PREV_TAG}" >> "$GITHUB_OUTPUT"
-          
+
           if grep -q "^## \[${VERSION_NO_V}\]" CHANGELOG.md 2>/dev/null; then
             echo "changelog_exists=true" >> "$GITHUB_OUTPUT"
             echo "from_unreleased=false" >> "$GITHUB_OUTPUT"
             echo "Changelog section for [${VERSION_NO_V}] already exists. Skipping generation."
             exit 0
           fi
-          
+
           # Prefer a curated [Unreleased] section when present: promote it to the release version
           # instead of generating entries from the commit history.
           FROM_UNRELEASED=false
@@ -138,10 +138,10 @@ jobs:
             echo "from_unreleased=false" >> "$GITHUB_OUTPUT"
           fi
           export FROM_UNRELEASED
-          
+
           export COMMITS=$(git log ${COMMIT_RANGE} --format='%s' --no-merges)
           export VERSION_NO_V="${{ steps.validate.outputs.version_no_v }}"
-          
+
           node << 'SCRIPT'
           const fs = require('fs');
           const version = process.env.VERSION_NO_V;
@@ -168,7 +168,7 @@ jobs:
 
           // Fallback path: generate a release section from conventional commits.
           const commits = process.env.COMMITS.split('\n').filter(Boolean);
-          
+
           const sections = {
             added: [],
             changed: [],
@@ -177,7 +177,7 @@ jobs:
             fixed: [],
             security: []
           };
-          
+
           const typeMap = {
             feat: 'added',
             fix: 'fixed',
@@ -192,7 +192,7 @@ jobs:
             chore: null,
             deps: null
           };
-          
+
           for (const commit of commits) {
             const match = commit.match(/^(feat|fix|refactor|perf|improve|docs|style|test|build|ci|chore|deps)(\(([^)]+)\))?(!)?:\s*(.+)$/);
             if (match) {
@@ -208,9 +208,9 @@ jobs:
               sections.added.push(`- ${commit}`);
             }
           }
-          
+
           let entry = `## [${version}] - ${today}\n`;
-          
+
           const sectionNames = {
             added: 'Added',
             changed: 'Changed',
@@ -219,17 +219,17 @@ jobs:
             fixed: 'Fixed',
             security: 'Security'
           };
-          
+
           for (const [key, name] of Object.entries(sectionNames)) {
             if (sections[key].length > 0) {
               entry += `\n### ${name}\n\n${sections[key].join('\n')}\n`;
             }
           }
-          
+
           const lines = changelog.split('\n');
           const header = lines.slice(0, 6).join('\n');
           const body = lines.slice(6).join('\n');
-          
+
           fs.writeFileSync('CHANGELOG.md', header + '\n\n' + entry + body);
           console.log('Changelog entry generated for [' + version + ']');
           SCRIPT
@@ -243,10 +243,10 @@ jobs:
           VERSION_NO_V: ${{ steps.validate.outputs.version_no_v }}
         run: |
           CURRENT_ROOT=$(node -p "require('./package.json').version")
-          CURRENT_BACKEND=$(node -p "require('./packages/backend/package.json').version")
-          CURRENT_FRONTEND=$(node -p "require('./packages/frontend/package.json').version")
+          CURRENT_BACKEND=$(node -p "require('./apps/api/package.json').version")
+          CURRENT_FRONTEND=$(node -p "require('./apps/web/package.json').version")
           CURRENT_SHARED=$(node -p "require('./packages/shared/package.json').version")
-          
+
           if [[ "${CURRENT_ROOT}" == "${VERSION_NO_V}" && \
                 "${CURRENT_BACKEND}" == "${VERSION_NO_V}" && \
                 "${CURRENT_FRONTEND}" == "${VERSION_NO_V}" && \
@@ -255,21 +255,21 @@ jobs:
             echo "needs_bump=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          
+
           echo "needs_bump=true" >> "$GITHUB_OUTPUT"
           echo "Bumping versions:"
           echo "  Root:     ${CURRENT_ROOT} → ${VERSION_NO_V}"
           echo "  Backend:  ${CURRENT_BACKEND} → ${VERSION_NO_V}"
           echo "  Frontend: ${CURRENT_FRONTEND} → ${VERSION_NO_V}"
           echo "  Shared:   ${CURRENT_SHARED} → ${VERSION_NO_V}"
-          
+
           node -e "
             const fs = require('fs');
             const v = process.env.VERSION_NO_V;
             const files = [
               'package.json',
-              'packages/backend/package.json',
-              'packages/frontend/package.json',
+              'apps/api/package.json',
+              'apps/web/package.json',
               'packages/shared/package.json',
             ];
             for (const f of files) {
@@ -282,8 +282,8 @@ jobs:
       - name: Commit changes
         id: commit
         run: |
-          git add package.json packages/backend/package.json packages/frontend/package.json packages/shared/package.json CHANGELOG.md
-          
+          git add package.json apps/api/package.json apps/web/package.json packages/shared/package.json CHANGELOG.md
+
           if git diff --cached --quiet; then
             echo "No changes to commit"
             echo "has_changes=false" >> "$GITHUB_OUTPUT"
@@ -309,7 +309,7 @@ jobs:
           PREV_TAG="${{ steps.changelog.outputs.prev_tag }}"
           CHANGELOG_EXISTS="${{ steps.changelog.outputs.changelog_exists }}"
           FROM_UNRELEASED="${{ steps.changelog.outputs.from_unreleased }}"
-          
+
           BODY=$(cat << EOF
           ## Release Preparation
 
@@ -341,14 +341,14 @@ jobs:
           **Target version**: ${VERSION}
           EOF
           )
-          
+
           PR_URL=$(gh pr create \
             --title "Release ${VERSION}" \
             --body "${BODY}" \
             --head "release/${VERSION}" \
             --base main \
             --label "release")
-          
+
           PR_NUMBER=$(echo "$PR_URL" | grep -oE '[0-9]+$')
           echo "pr_number=${PR_NUMBER}" >> "$GITHUB_OUTPUT"
           echo "Created PR: ${PR_URL}"

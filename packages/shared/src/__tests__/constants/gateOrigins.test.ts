@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import { GATE_CODE_LIST, GATE_CODES, GATE_DEFINITIONS } from '../../constants/gateCodes.js';
 import { GATE_ORIGINS, GATE_ORIGIN_LIST, getGateOrigin } from '../../constants/gateOrigins.js';
 

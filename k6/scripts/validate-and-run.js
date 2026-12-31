@@ -127,7 +127,7 @@ function checkBackendRunning() {
           logStep('Backend Server', `Health check returned ${res.statusCode}`, 'warning');
           resolve(true);
         }
-      }
+      },
     );
 
     req.on('error', () => {
@@ -225,8 +225,8 @@ function checkTestUsers() {
                     log('    pnpm run loadtest:generate-data', 'yellow');
                     log('    # Or with custom options:', 'yellow');
                     log(
-                      '    cd packages/backend && pnpm run loadtest:data -- --teams 5 --users 10',
-                      'yellow'
+                      '    cd apps/api && pnpm run loadtest:data -- --teams 5 --users 10',
+                      'yellow',
                     );
                     resolve(false);
                   } else if (loginRes.statusCode === 429) {
@@ -234,7 +234,7 @@ function checkTestUsers() {
                     logStep(
                       '  Note',
                       'Test users likely exist, but rate limiting is active',
-                      'info'
+                      'info',
                     );
                     resolve(true);
                   } else if (loginRes.statusCode === 403) {
@@ -246,7 +246,7 @@ function checkTestUsers() {
                     resolve(true);
                   }
                 });
-              }
+              },
             );
 
             loginReq.on('error', () => {
@@ -273,7 +273,7 @@ function checkTestUsers() {
             resolve(false);
           }
         });
-      }
+      },
     );
 
     csrfReq.on('error', () => {

@@ -56,7 +56,7 @@ Notifications are categorized by type. The following types are supported:
 
 This list is the Prisma `NotificationType` enum. `NOTIFICATION_TYPES` in
 `packages/shared` and the client's `NotificationType` enum are kept in step with it,
-and `packages/frontend/src/types/notification.types.test.ts` fails when they drift.
+and `apps/web/src/types/notification.types.test.ts` fails when they drift.
 
 ### Localized notifications
 
@@ -504,7 +504,7 @@ curl -X DELETE https://api.example.com/api/v1/notifications/550e8400-e29b-41d4-a
 | `VALIDATION_ERROR`    | 422         | Request validation failed, with `error.details` |
 | `RATE_LIMIT_EXCEEDED` | 429         | Notification rate limit exceeded (200/15min)    |
 
-The codes are the ones `AppError` subclasses in `packages/backend/src/utils/errors.ts`
+The codes are the ones `AppError` subclasses in `apps/api/src/utils/errors.ts`
 carry; the interface branches on `error.code`, so a code that does not match is a
 failure it cannot present.
 

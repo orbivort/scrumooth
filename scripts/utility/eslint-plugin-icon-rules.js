@@ -20,7 +20,7 @@ const plugin = {
           description: 'Disallow inline SVG elements in favor of shared icon components',
           category: 'Best Practices',
           recommended: true,
-          url: 'https://github.com/orbivort/scrumooth/tree/main/packages/frontend/src/components/common/Icons',
+          url: 'https://github.com/orbivort/scrumooth/tree/main/apps/web/src/components/common/Icons',
         },
         fixable: null,
         schema: [
@@ -56,7 +56,7 @@ const plugin = {
 
         // Check if the current file is in an allowed path
         const isAllowedFile = allowedPaths.some((allowedPath) =>
-          normalizedFilename.includes(allowedPath)
+          normalizedFilename.includes(allowedPath),
         );
 
         // Skip checking in allowed files (like the Icons folder itself)

@@ -135,7 +135,7 @@ const groupedTasks = tasks.reduce(
     acc[column].push(task);
     return acc;
   },
-  {} as Record<TaskStatus, Task[]>
+  {} as Record<TaskStatus, Task[]>,
 );
 ```
 
@@ -873,7 +873,7 @@ async function handleTaskDrop(taskId: string, newStatus: TaskStatus) {
   // 1. Optimistically update the UI
   queryClient.setQueryData(['sprint', sprintId, 'tasks'], (old: TasksData) => {
     const tasks = old.data.tasks.map((task) =>
-      task.id === taskId ? { ...task, status: newStatus } : task
+      task.id === taskId ? { ...task, status: newStatus } : task,
     );
     return { ...old, data: { ...old.data, tasks } };
   });

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import { escapeHtml } from '../../utils/escapeHtml.js';
 
 describe('escapeHtml', () => {
@@ -53,7 +54,7 @@ describe('escapeHtml', () => {
 
   it('should handle a typical XSS vector in a name', () => {
     expect(escapeHtml('<script>alert("xss")</script>')).toBe(
-      '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;'
+      '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;',
     );
   });
 

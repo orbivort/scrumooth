@@ -244,7 +244,7 @@ router.post(
   authenticate, // Must be logged in
   authorize('Product Owner'), // Must be PO or higher
   validate(sprintSchema), // Validate request body
-  sprintController.create
+  sprintController.create,
 );
 ```
 
@@ -404,7 +404,7 @@ app.use(
   cors({
     origin: config.cors.origin, // Explicit allowlist (no wildcard)
     credentials: true, // Allow cookies with cross-origin requests
-  })
+  }),
 );
 ```
 

@@ -122,7 +122,7 @@ App
 
 ### Common Components
 
-Common components are reusable UI primitives located in `packages/frontend/src/components/common/`. They have no domain-specific logic and accept configuration through props.
+Common components are reusable UI primitives located in `apps/web/src/components/common/`. They have no domain-specific logic and accept configuration through props.
 
 ```
 components/common/
@@ -188,7 +188,7 @@ Inline SVGs are prohibited outside the Icons directory. The ESLint rule `icon-ru
 
 ### Feature Components
 
-Feature components are domain-specific and located in `packages/frontend/src/components/` (cross-cutting features) and `packages/frontend/src/pages/` (page-scoped features). Each page directory contains its own sub-components, hooks, modals, and utilities.
+Feature components are domain-specific and located in `apps/web/src/components/` (cross-cutting features) and `apps/web/src/pages/` (page-scoped features). Each page directory contains its own sub-components, hooks, modals, and utilities.
 
 ```
 components/                          # Cross-cutting feature components
@@ -328,7 +328,7 @@ Extending it is additive content, with no code change.
 
 ### Layout Components
 
-Layout components define the application shell and are located in `packages/frontend/src/components/Layout/`.
+Layout components define the application shell and are located in `apps/web/src/components/Layout/`.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
@@ -470,7 +470,7 @@ export const useCreateTeam = () => {
 
 ### Client State (Zustand)
 
-Zustand manages client-side UI state that does not originate from the server. The store is located in `packages/frontend/src/store/index.ts`.
+Zustand manages client-side UI state that does not originate from the server. The store is located in `apps/web/src/store/index.ts`.
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -745,7 +745,7 @@ All page components are lazy-loaded using React's `lazy()` function with a consi
 export const LazyDashboard = lazy(() =>
   import('../pages/Dashboard/Dashboard').then((module) => ({
     default: module.default,
-  }))
+  })),
 );
 ```
 
@@ -868,7 +868,7 @@ CSS files are validated with Stylelint. The configuration in `.stylelintrc.json`
 
 ## Custom Hooks Architecture
 
-Custom hooks encapsulate reusable logic and serve as the bridge between API services and React components. They are located in `packages/frontend/src/hooks/`.
+Custom hooks encapsulate reusable logic and serve as the bridge between API services and React components. They are located in `apps/web/src/hooks/`.
 
 ### Hook Categories
 

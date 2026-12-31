@@ -44,7 +44,7 @@ export interface AdHocTaskDraft {
  */
 export const generateAdHocTaskDrafts = (
   pbiTitle: string,
-  storyPoints: number | null | undefined
+  storyPoints: number | null | undefined,
 ): AdHocTaskDraft[] => {
   const config =
     (typeof storyPoints === 'number' ? STORY_POINTS_TO_TASKS[storyPoints] : undefined) ??

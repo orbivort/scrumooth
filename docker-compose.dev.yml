@@ -13,37 +13,37 @@ services:
   backend:
     build:
       context: .
-      dockerfile: packages/backend/Dockerfile.dev
+      dockerfile: apps/api/Dockerfile.dev
       args:
-        BUILD_DATE: "${BUILD_DATE:-}"
-        VCS_REF: "${VCS_REF:-}"
-        NPM_REGISTRY: "${NPM_REGISTRY:-__default__}"
-        APT_MIRROR: "${APT_MIRROR:-}"
+        BUILD_DATE: '${BUILD_DATE:-}'
+        VCS_REF: '${VCS_REF:-}'
+        NPM_REGISTRY: '${NPM_REGISTRY:-__default__}'
+        APT_MIRROR: '${APT_MIRROR:-}'
     image: scrumooth-backend-dev:${VERSION:-latest}
     container_name: scrumooth-backend-dev
     ports:
-      - "5001:5001"
+      - '5001:5001'
     env_file:
-      - ./packages/backend/.env
+      - ./apps/api/.env
     environment:
       - NODE_ENV=development
       - PORT=5001
-      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/scrumooth_dev
-      # Override relative LOG_DIR/EMAIL_TEST_OUTPUT_DIR from packages/backend/.env
+      - DATABASE_URL=postgresql://${DB_USER:?DB_USER must be set in .env}:${DB_PASSWORD:?DB_PASSWORD must be set in .env}@postgres:5432/${DB_NAME:?DB_NAME must be set in .env}
+      # Override relative LOG_DIR/EMAIL_TEST_OUTPUT_DIR from apps/api/.env
       # (env_file) with absolute paths under the writable /app/logs directory. The
-      # backend runs as the non-root 'scrumooth' user with CWD /app/packages/backend,
+      # backend runs as the non-root 'scrumooth' user with CWD /app/apps/api,
       # so relative paths resolve inside the root-owned package dir and fail with EACCES.
       - EMAIL_TEST_MODE=true
       - LOG_DIR=/app/logs
       - EMAIL_TEST_OUTPUT_DIR=/app/logs/emails
     volumes:
       # Mount source code for hot reload
-      - ./packages/backend/src:/app/packages/backend/src
-      - ./packages/backend/prisma:/app/packages/backend/prisma
+      - ./apps/api/src:/app/apps/api/src
+      - ./apps/api/prisma:/app/apps/api/prisma
       - ./packages/shared/src:/app/packages/shared/src
       # Exclude node_modules to use container's installed dependencies
       - /app/node_modules
-      - /app/packages/backend/node_modules
+      - /app/apps/api/node_modules
       - /app/packages/shared/node_modules
     depends_on:
       postgres:
@@ -54,16 +54,22 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5001/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "require('http').get('http://localhost:5001/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 30s
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "3"
+        max-size: '10m'
+        max-file: '3'
     deploy:
       resources:
         limits:
@@ -79,30 +85,29 @@ services:
   frontend:
     build:
       context: .
-      dockerfile: packages/frontend/Dockerfile.dev
+      dockerfile: apps/web/Dockerfile.dev
       args:
-        BUILD_DATE: "${BUILD_DATE:-}"
-        VCS_REF: "${VCS_REF:-}"
-        NPM_REGISTRY: "${NPM_REGISTRY:-__default__}"
-        APT_MIRROR: "${APT_MIRROR:-}"
+        BUILD_DATE: '${BUILD_DATE:-}'
+        VCS_REF: '${VCS_REF:-}'
+        NPM_REGISTRY: '${NPM_REGISTRY:-__default__}'
+        APT_MIRROR: '${APT_MIRROR:-}'
     image: scrumooth-frontend-dev:${VERSION:-latest}
     container_name: scrumooth-frontend-dev
     ports:
-      - "5173:5173"
+      - '5173:5173'
     env_file:
-      - ./packages/frontend/.env
+      - ./apps/web/.env
     environment:
       - NODE_ENV=development
       - VITE_API_URL=http://localhost:5001/api/v1
     volumes:
       # Mount source code for hot reload
-      - ./packages/frontend/src:/app/packages/frontend/src
-      - ./packages/frontend/public:/app/packages/frontend/public
+      - ./apps/web/src:/app/apps/web/src
+      - ./apps/web/public:/app/apps/web/public
       - ./packages/shared/src:/app/packages/shared/src
-      - ./packages/shared/dist:/app/packages/shared/dist
       # Exclude node_modules to use container's installed dependencies
       - /app/node_modules
-      - /app/packages/frontend/node_modules
+      - /app/apps/web/node_modules
       - /app/packages/shared/node_modules
     depends_on:
       backend:
@@ -113,16 +118,22 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://localhost:5173/', (r) => {process.exit(r.statusCode < 500 ? 0 : 1)}).on('error', () => process.exit(1))"]
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "require('http').get('http://localhost:5173/', (r) => {process.exit(r.statusCode < 500 ? 0 : 1)}).on('error', () => process.exit(1))",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 20s
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "3"
+        max-size: '10m'
+        max-file: '3'
     deploy:
       resources:
         limits:
@@ -139,30 +150,34 @@ services:
     image: postgres:18-alpine
     container_name: scrumooth-postgres-dev
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=scrumooth_dev
+      - POSTGRES_USER=${DB_USER:?DB_USER must be set in .env}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+      - POSTGRES_DB=${DB_NAME:?DB_NAME must be set in .env}
       - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --locale=en_US.UTF-8
     volumes:
       - scrumooth_postgres_dev_data:/var/lib/postgresql
     ports:
-      - "5432:5432"
+      - '${DB_PORT:-5432}:5432'
     networks:
       - scrumooth-dev-network
     # Security options
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d scrumooth_dev"]
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${DB_USER:?DB_USER must be set in .env} -d ${DB_NAME:?DB_NAME must be set in .env}',
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 30s
     logging:
-      driver: "json-file"
+      driver: 'json-file'
       options:
-        max-size: "10m"
-        max-file: "3"
+        max-size: '10m'
+        max-file: '3'
     deploy:
       resources:
         limits:
@@ -185,7 +200,3 @@ volumes:
 networks:
   scrumooth-dev-network:
     driver: bridge
-    ipam:
-      driver: default
-      config:
-        - subnet: 172.29.0.0/16

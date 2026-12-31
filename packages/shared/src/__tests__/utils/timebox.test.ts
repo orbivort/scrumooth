@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import { TIMBOX_MAX_SECONDS, TIMBOX_WARNING_FRACTION, timeboxFor } from '../../utils/timebox.js';
 
 describe('timeboxFor', () => {

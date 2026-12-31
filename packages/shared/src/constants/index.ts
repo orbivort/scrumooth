@@ -28,7 +28,7 @@ export const WORKFLOW_STATES = {
 
 /**
  * Notification types persisted on `notifications.type` — the Prisma `NotificationType`
- * enum. Kept in lockstep with `packages/backend/prisma/schema.prisma`: a value that is
+ * enum. Kept in lockstep with `apps/api/prisma/schema.prisma`: a value that is
  * absent from the database enum cannot be stored, so new types are added here and in the
  * schema (with a migration) in the same change set.
  */

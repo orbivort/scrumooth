@@ -110,7 +110,7 @@ const ISO_DATE_ONLY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
  * Returns `null` when no calendar day can be resolved, including for `null`/`undefined`.
  */
 export const toLocalCalendarDay = (
-  value: Date | string | number | null | undefined
+  value: Date | string | number | null | undefined,
 ): string | null => {
   if (value === null || value === undefined) {
     return null;
@@ -148,7 +148,7 @@ export const toLocalCalendarDay = (
  */
 export const hasSprintEnded = (
   endDate: Date | string | number | null | undefined,
-  now: Date | string | number = new Date()
+  now: Date | string | number = new Date(),
 ): boolean => {
   const endDay = toLocalCalendarDay(endDate);
   const today = toLocalCalendarDay(now);
@@ -177,7 +177,7 @@ export const SPRINT_CONCLUDED_STATUSES: readonly string[] = ['CANCELLED', 'COMPL
  */
 export const mayCompleteSprintEvents = (
   sprint?: { status?: string | null; endDate?: Date | string | number | null } | null,
-  now: Date | string | number = new Date()
+  now: Date | string | number = new Date(),
 ): boolean =>
   SPRINT_CONCLUDED_STATUSES.includes((sprint?.status ?? '').toUpperCase()) ||
   hasSprintEnded(sprint?.endDate, now);
@@ -227,7 +227,7 @@ export const rangesOverlap = (a: DayRange, b: DayRange): boolean => {
  */
 export const contiguityGapDays = (
   previousEnd: Date | string,
-  nextStart: Date | string
+  nextStart: Date | string,
 ): number | null => {
   const endDay = toUtcDay(previousEnd);
   const startDay = toUtcDay(nextStart);

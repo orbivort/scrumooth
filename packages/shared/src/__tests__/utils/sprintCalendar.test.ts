@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import {
   SPRINT_CONTIGUITY_MAX_GAP_DAYS,
   SPRINT_GOAL_IMPACTS,
@@ -72,8 +73,8 @@ describe('rangesOverlap', () => {
     expect(
       rangesOverlap(
         { start: day('2026-01-05'), end: day('2026-01-30') },
-        { start: day('2026-01-12'), end: day('2026-01-16') }
-      )
+        { start: day('2026-01-12'), end: day('2026-01-16') },
+      ),
     ).toBe(true);
   });
 
@@ -81,8 +82,8 @@ describe('rangesOverlap', () => {
     expect(
       rangesOverlap(
         { start: day('2026-01-05'), end: day('2026-01-16') },
-        { start: day('2026-01-16'), end: day('2026-01-30') }
-      )
+        { start: day('2026-01-16'), end: day('2026-01-30') },
+      ),
     ).toBe(true);
   });
 
@@ -90,8 +91,8 @@ describe('rangesOverlap', () => {
     expect(
       rangesOverlap(
         { start: day('2026-01-05'), end: day('2026-01-16') },
-        { start: day('2026-01-16'), end: day('2026-01-16') }
-      )
+        { start: day('2026-01-16'), end: day('2026-01-16') },
+      ),
     ).toBe(true);
   });
 
@@ -99,8 +100,8 @@ describe('rangesOverlap', () => {
     expect(
       rangesOverlap(
         { start: day('2026-01-05'), end: day('2026-01-16') },
-        { start: day('2026-01-17'), end: day('2026-01-30') }
-      )
+        { start: day('2026-01-17'), end: day('2026-01-30') },
+      ),
     ).toBe(false);
   });
 
@@ -108,8 +109,8 @@ describe('rangesOverlap', () => {
     expect(
       rangesOverlap(
         { start: day('2026-01-05'), end: day('2026-01-16') },
-        { start: day('2026-03-02'), end: day('2026-03-13') }
-      )
+        { start: day('2026-03-02'), end: day('2026-03-13') },
+      ),
     ).toBe(false);
   });
 
@@ -117,8 +118,8 @@ describe('rangesOverlap', () => {
     expect(
       rangesOverlap(
         { start: 'nope', end: day('2026-01-16') },
-        { start: day('2026-01-05'), end: day('2026-01-06') }
-      )
+        { start: day('2026-01-05'), end: day('2026-01-06') },
+      ),
     ).toBe(false);
   });
 });
@@ -233,13 +234,13 @@ describe('mayCompleteSprintEvents', () => {
 
   it('refuses the closing events of a running Sprint before its end day', () => {
     expect(mayCompleteSprintEvents({ status: 'ACTIVE', endDate: endOfSprint }, beforeEnd)).toBe(
-      false
+      false,
     );
   });
 
   it('allows them once the Sprint has reached its end day', () => {
     expect(mayCompleteSprintEvents({ status: 'ACTIVE', endDate: endOfSprint }, endOfSprint)).toBe(
-      true
+      true,
     );
   });
 
@@ -247,23 +248,23 @@ describe('mayCompleteSprintEvents', () => {
     // A cancelled or completed Sprint ended when it ended, so its Review and Retrospective are not
     // held back to a date that no longer describes a running container.
     expect(mayCompleteSprintEvents({ status: 'CANCELLED', endDate: endOfSprint }, beforeEnd)).toBe(
-      true
+      true,
     );
     expect(mayCompleteSprintEvents({ status: 'COMPLETED', endDate: endOfSprint }, beforeEnd)).toBe(
-      true
+      true,
     );
   });
 
   it('reads the status case-insensitively, so both spellings of the enum agree', () => {
     // The API holds the Prisma enum in upper case and the interface its own enum in lower case.
     expect(mayCompleteSprintEvents({ status: 'cancelled', endDate: endOfSprint }, beforeEnd)).toBe(
-      true
+      true,
     );
     expect(mayCompleteSprintEvents({ status: 'completed', endDate: endOfSprint }, beforeEnd)).toBe(
-      true
+      true,
     );
     expect(mayCompleteSprintEvents({ status: 'active', endDate: endOfSprint }, beforeEnd)).toBe(
-      false
+      false,
     );
   });
 

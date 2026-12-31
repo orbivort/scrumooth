@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import {
   GATE_CODE_LIST,
   GATE_CODE_PREFIX,
@@ -56,7 +57,7 @@ describe('gateCodes', () => {
   it('should refuse participation and capacity gates with HTTP 400', () => {
     expect(GATE_DEFINITIONS[GATE_CODES.PLANNING_PARTICIPATION_REQUIRED].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.PLANNING_PARTICIPATION_REQUIRED].i18nKey).toBe(
-      'planningParticipationRequired'
+      'planningParticipationRequired',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.CAPACITY_EXCEEDED].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.CAPACITY_EXCEEDED].i18nKey).toBe('capacityExceeded');
@@ -66,7 +67,7 @@ describe('gateCodes', () => {
     expect(isGateCode(GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED)).toBe(true);
     expect(GATE_DEFINITIONS[GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.DAILY_SCRUM_ADAPTATION_REQUIRED].i18nKey).toBe(
-      'dailyScrumAdaptationRequired'
+      'dailyScrumAdaptationRequired',
     );
   });
 
@@ -89,17 +90,17 @@ describe('gateCodes', () => {
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_NOT_CONTIGUOUS].i18nKey).toBe('sprintNotContiguous');
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_TEAM_MEMBERS_ONLY].i18nKey).toBe(
-      'sprintTeamMembersOnly'
+      'sprintTeamMembersOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_GOAL_LOCKED].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_GOAL_LOCKED].i18nKey).toBe('sprintGoalLocked');
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_SCOPE_CHANGE_NEEDS_PO].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_SCOPE_CHANGE_NEEDS_PO].i18nKey).toBe(
-      'sprintScopeChangeNeedsPo'
+      'sprintScopeChangeNeedsPo',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_SCOPE_CHANGE_ALREADY_PENDING].httpStatus).toBe(409);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_SCOPE_CHANGE_ALREADY_PENDING].i18nKey).toBe(
-      'sprintScopeChangeAlreadyPending'
+      'sprintScopeChangeAlreadyPending',
     );
   });
 
@@ -140,23 +141,23 @@ describe('gateCodes', () => {
   it('should refuse Increment membership with 403 and the evidence gates with 400', () => {
     expect(GATE_DEFINITIONS[GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.INCREMENT_TEAM_MEMBERS_ONLY].i18nKey).toBe(
-      'incrementTeamMembersOnly'
+      'incrementTeamMembersOnly',
     );
     expect(
-      GATE_DEFINITIONS[GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED].httpStatus
+      GATE_DEFINITIONS[GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED].httpStatus,
     ).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.INCREMENT_INTEGRATION_VERIFICATION_REQUIRED].i18nKey).toBe(
-      'incrementIntegrationVerificationRequired'
+      'incrementIntegrationVerificationRequired',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED].httpStatus).toBe(
-      400
+      400,
     );
     expect(GATE_DEFINITIONS[GATE_CODES.INCREMENT_USABILITY_ATTESTATION_REQUIRED].i18nKey).toBe(
-      'incrementUsabilityAttestationRequired'
+      'incrementUsabilityAttestationRequired',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.INCREMENT_DELIVERY_METHOD_REQUIRED].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.INCREMENT_DELIVERY_METHOD_REQUIRED].i18nKey).toBe(
-      'incrementDeliveryMethodRequired'
+      'incrementDeliveryMethodRequired',
     );
   });
 
@@ -170,19 +171,19 @@ describe('gateCodes', () => {
   it('should refuse the Review ownership and notes gates with 403 and the ordering gates with 400', () => {
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_REVIEW_TEAM_MEMBERS_ONLY].i18nKey).toBe(
-      'sprintReviewTeamMembersOnly'
+      'sprintReviewTeamMembersOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_REVIEW_SM_NOTES_SM_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_REVIEW_SM_NOTES_SM_ONLY].i18nKey).toBe(
-      'sprintReviewSmNotesSmOnly'
+      'sprintReviewSmNotesSmOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_RETROSPECTIVE_REQUIRES_REVIEW].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_RETROSPECTIVE_REQUIRES_REVIEW].i18nKey).toBe(
-      'sprintRetrospectiveRequiresReview'
+      'sprintRetrospectiveRequiresReview',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_EVENT_BEFORE_END_DATE].i18nKey).toBe(
-      'sprintEventBeforeEndDate'
+      'sprintEventBeforeEndDate',
     );
   });
 
@@ -196,22 +197,22 @@ describe('gateCodes', () => {
   it('should refuse the Retrospective ownership and notes gates with 403', () => {
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_TEAM_MEMBERS_ONLY].i18nKey).toBe(
-      'retrospectiveTeamMembersOnly'
+      'retrospectiveTeamMembersOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_SM_NOTES_SM_ONLY].i18nKey).toBe(
-      'retrospectiveSmNotesSmOnly'
+      'retrospectiveSmNotesSmOnly',
     );
   });
 
   it('should refuse a relinked Retrospective action item with 409 and an empty reflection with 400', () => {
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED].httpStatus).toBe(409);
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_ACTION_ITEM_LINKED].i18nKey).toBe(
-      'retrospectiveActionItemLinked'
+      'retrospectiveActionItemLinked',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_DOD_CHANGES_MISSING].httpStatus).toBe(400);
     expect(GATE_DEFINITIONS[GATE_CODES.RETROSPECTIVE_DOD_CHANGES_MISSING].i18nKey).toBe(
-      'retrospectiveDodChangesMissing'
+      'retrospectiveDodChangesMissing',
     );
   });
 
@@ -232,53 +233,53 @@ describe('gateCodes', () => {
   it('should refuse Scrum Master only surfaces with 403 and unevidenced closures with 400', () => {
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_SM_NOTES_SM_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.SPRINT_SM_NOTES_SM_ONLY].i18nKey).toBe(
-      'sprintSmNotesSmOnly'
+      'sprintSmNotesSmOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.HEALTH_CHECK_TEAM_MEMBERS_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.HEALTH_CHECK_TEAM_MEMBERS_ONLY].i18nKey).toBe(
-      'healthCheckTeamMembersOnly'
+      'healthCheckTeamMembersOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.HEALTH_CHECK_RESULTS_SM_OF_TEAM_ONLY].i18nKey).toBe(
-      'healthCheckResultsSmOfTeamOnly'
+      'healthCheckResultsSmOfTeamOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY].httpStatus).toBe(
-      403
+      403,
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_TEAM_MEMBERS_ONLY].i18nKey).toBe(
-      'organizationalBarrierTeamMembersOnly'
+      'organizationalBarrierTeamMembersOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_SM_ONLY].i18nKey).toBe(
-      'organizationalBarrierSmOnly'
+      'organizationalBarrierSmOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_RESOLUTION_REQUIRED].httpStatus).toBe(
-      400
+      400,
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_RESOLUTION_REQUIRED].i18nKey).toBe(
-      'organizationalBarrierResolutionRequired'
+      'organizationalBarrierResolutionRequired',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED].httpStatus).toBe(
-      409
+      409,
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_ALREADY_ESCALATED].i18nKey).toBe(
-      'organizationalBarrierAlreadyEscalated'
+      'organizationalBarrierAlreadyEscalated',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_SOURCE_NOT_OF_TEAM].httpStatus).toBe(
-      403
+      403,
     );
     expect(GATE_DEFINITIONS[GATE_CODES.ORGANIZATIONAL_BARRIER_SOURCE_NOT_OF_TEAM].i18nKey).toBe(
-      'organizationalBarrierSourceNotOfTeam'
+      'organizationalBarrierSourceNotOfTeam',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.COACHING_SM_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.COACHING_SM_ONLY].i18nKey).toBe('coachingSmOnly');
     expect(GATE_DEFINITIONS[GATE_CODES.CROSS_FUNCTIONALITY_SM_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.CROSS_FUNCTIONALITY_SM_ONLY].i18nKey).toBe(
-      'crossFunctionalitySmOnly'
+      'crossFunctionalitySmOnly',
     );
     expect(GATE_DEFINITIONS[GATE_CODES.FACILITATION_TEAM_MEMBERS_ONLY].httpStatus).toBe(403);
     expect(GATE_DEFINITIONS[GATE_CODES.FACILITATION_TEAM_MEMBERS_ONLY].i18nKey).toBe(
-      'facilitationTeamMembersOnly'
+      'facilitationTeamMembersOnly',
     );
   });
 
@@ -291,7 +292,7 @@ describe('gateCodes', () => {
 
   it('should resolve a definition for a known gate code', () => {
     expect(getGateDefinition(GATE_CODES.INCREMENT_LOCKED)).toEqual(
-      GATE_DEFINITIONS[GATE_CODES.INCREMENT_LOCKED]
+      GATE_DEFINITIONS[GATE_CODES.INCREMENT_LOCKED],
     );
   });
 

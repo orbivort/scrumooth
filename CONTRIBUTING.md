@@ -56,7 +56,7 @@ You can contribute in many ways:
 
 ### Prerequisites
 
-- **Node.js** `24.19.0` or higher (see the `engines` field in [`package.json`](./package.json))
+- **Node.js** `24.24.0` or higher (see the `engines` field in [`package.json`](./package.json))
 - **pnpm** `11.21.0` or higher — the project enforces pnpm via a `preinstall` script; `npm`/`yarn` will fail
 - **PostgreSQL** `18` or higher (required for backend integration and E2E tests)
 
@@ -71,20 +71,53 @@ cd scrumooth
 pnpm install
 
 # 3. Configure the backend environment
-cp packages/backend/.env.example packages/backend/.env
+cp apps/api/.env.example apps/api/.env
+# Edit DATABASE_URL if you use a host PostgreSQL; if you use the Dockerized
+# database below, match the root .env DB_USER/DB_PASSWORD/DB_NAME and DB_PORT.
 
 # 4. Configure the frontend environment
-cp packages/frontend/.env.example packages/frontend/.env
+cp apps/web/.env.example apps/web/.env
 
-# 5. Generate the Prisma client and create the database schema
+# 5. (Recommended) Start PostgreSQL in Docker and point the backend at it
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (and DB_PORT if 5432 is taken)
+docker compose -f docker-compose.dev.yml up -d postgres
+# Set DATABASE_URL in apps/api/.env to:
+# postgresql://<DB_USER>:<DB_PASSWORD>@localhost:<DB_PORT>/<DB_NAME>
+
+# 6. Generate the Prisma client and create the database schema
 pnpm run db:generate
 pnpm run db:migrate
 
-# 6. Start the development servers (backend + frontend)
+# 7. Start the development servers (backend + frontend)
 pnpm run dev
 ```
 
-> **Tip:** To run the frontend without a backend, set `VITE_USE_MOCK_API=true` in `packages/frontend/.env`, then `pnpm run dev:frontend`. See [Developing without a backend](#developing-without-a-backend) below.
+Keep the two env files separate: `apps/web/.env*` contains public build-time `VITE_*` flags, while `apps/api/.env*` contains runtime secrets. A root `.env` is only Compose's optional interpolation file and should not replace these app-owned files.
+
+> **Tip:** To run the frontend without a backend, set `VITE_USE_MOCK_API=true` in `apps/web/.env`, then `pnpm run dev:web`. See [Developing without a backend](#developing-without-a-backend) below.
+
+#### Docker Development
+
+For a fully containerized development environment where PostgreSQL, the API, and the
+Vite dev server start together, prepare the gitignored env files first:
+
+```bash
+cp .env.example .env
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+docker compose -f docker-compose.dev.yml up
+```
+
+This starts PostgreSQL, runs Prisma migrations in the API entrypoint, and serves the
+frontend on <http://localhost:5173>. The dev containers rebuild `packages/shared` on
+change alongside the API and Vite dev servers. The root `.env` supplies Compose
+interpolation values (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_PORT`, `DOMAIN`); the
+app-owned env files remain separate.
+
+To start only the database in Docker while running the backend/frontend on the host,
+use `docker compose -f docker-compose.dev.yml up -d postgres` and set `DATABASE_URL` in
+`apps/api/.env` to `postgresql://<DB_USER>:<DB_PASSWORD>@localhost:<DB_PORT>/<DB_NAME>`.
 
 ---
 
@@ -100,10 +133,10 @@ app bundle.
 
 ```bash
 # The committed .env already enables it; start only the frontend
-pnpm run dev:frontend
+pnpm run dev:web
 
 # Or, without touching your .env
-VITE_USE_MOCK_API=true pnpm --filter=@scrumooth/frontend run dev
+VITE_USE_MOCK_API=true pnpm --filter=@scrumooth/web run dev
 ```
 
 On the login page you can then pick one of the persona cards and sign in with one
@@ -133,9 +166,9 @@ enabled in a production-mode build (see the guard in `vite.config.ts`). A build 
 mocks enabled is a **demo build**, produced only through `--mode demo` and the
 committed `.env.demo`.
 
-- Working guide: [`packages/frontend/src/mocks/README.md`](./packages/frontend/src/mocks/README.md)
+- Working guide: [`apps/web/src/mocks/README.md`](./apps/web/src/mocks/README.md)
 - Architecture: [`docs/architecture/frontend-mock-architecture.md`](./docs/architecture/frontend-mock-architecture.md)
-- Contract tests: `packages/frontend/src/__tests__/msw-contract.test.ts` — the suite
+- Contract tests: `apps/web/src/__tests__/msw-contract.test.ts` — the suite
   that proves the handlers answer the shapes the application parses.
 
 ### Branches
@@ -145,7 +178,7 @@ committed `.env.demo`.
 
 ### Commit Messages
 
-This project uses [Conventional Commits](https://www.conventionalcommits.org/) and enforces them with `commitlint`:
+This project uses [Conventional Commits](https://www.conventionalcommits.org/). Commit subjects are also parsed when generating release changelog entries, so keep them in conventional form:
 
 ```
 <type>(<scope>): <subject>
@@ -213,8 +246,8 @@ pnpm run test:coverage     # With coverage
 
 Scrumooth supports five locales: **English, German, Spanish, French, and Italian**. All user-facing strings must use translation keys — never hardcode text.
 
-- Backend translations live in `packages/backend/src/locales/`.
-- Frontend translations live in `packages/frontend/public/locales/`.
+- Backend translations live in `apps/api/src/locales/`.
+- Frontend translations live in `apps/web/public/locales/`.
 - When you add or change a string, update **all five locales**.
 
 Before submitting, run:

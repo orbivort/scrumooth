@@ -71,7 +71,7 @@ describe('parseGateCodes', () => {
   it('ignores a definition whose code is not declared', () => {
     const orphan = DEFINITIONS_FIXTURE.replace(
       'GATE_CODES.DEVELOPER_ONLY_SIZING',
-      'GATE_CODES.TEAM_SIZE_LIMIT'
+      'GATE_CODES.TEAM_SIZE_LIMIT',
     ).replace('developerOnlySizing', 'teamSizeLimit');
     const { definitions } = parseGateCodes(`${CODES_FIXTURE}\n${orphan}`);
     expect(definitions.has('GATE_TEAM_SIZE_LIMIT')).toBe(false);
@@ -102,7 +102,7 @@ describe('parseGateOrigins', () => {
   it('ignores a classification of a gate the contract does not declare', () => {
     const fixture = ORIGINS_FIXTURE.replace(
       '[GATE_CODES.DEVELOPER_ONLY_SIZING]',
-      '[GATE_CODES.TEAM_SIZE_LIMIT]'
+      '[GATE_CODES.TEAM_SIZE_LIMIT]',
     );
     expect(parseGateOrigins(fixture, codes).has('GATE_TEAM_SIZE_LIMIT')).toBe(false);
   });
@@ -148,7 +148,7 @@ describe('parseReadmeTotals', () => {
 describe('collectGateLiterals', () => {
   it('collects codes and wildcard families, and ignores the bare prefix', () => {
     const literals = collectGateLiterals(
-      'The `GATE_*` value, the `GATE_DOR_*` rows, and `GATE_TEAM_SIZE_LIMIT` itself.'
+      'The `GATE_*` value, the `GATE_DOR_*` rows, and `GATE_TEAM_SIZE_LIMIT` itself.',
     );
     expect(literals).toEqual(['GATE_*', 'GATE_DOR_*', 'GATE_TEAM_SIZE_LIMIT']);
   });

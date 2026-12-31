@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+
 import {
   DEFAULT_WORKING_DAYS,
   addDays,
@@ -128,7 +129,7 @@ describe('normalizeCalendar', () => {
 
   it('preserves a fully specified calendar', () => {
     expect(
-      normalizeCalendar({ workingDays: [1, 2, 3, 4, 5, 6], nonWorkingDays: ['2026-12-25'] })
+      normalizeCalendar({ workingDays: [1, 2, 3, 4, 5, 6], nonWorkingDays: ['2026-12-25'] }),
     ).toEqual({
       workingDays: [1, 2, 3, 4, 5, 6],
       nonWorkingDays: ['2026-12-25'],
@@ -260,10 +261,10 @@ describe('sprintWorkingDayProgress', () => {
 
   it('clamps before the start and after the end', () => {
     expect(sprintWorkingDayProgress(sprintStart, sprintEnd, '2026-09-04', monToFri).dayNumber).toBe(
-      0
+      0,
     );
     expect(sprintWorkingDayProgress(sprintStart, sprintEnd, '2026-09-21', monToFri).dayNumber).toBe(
-      10
+      10,
     );
   });
 

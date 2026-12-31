@@ -129,7 +129,7 @@ const advanced = (before: string | null, after: string | null): boolean => {
  */
 export const evaluateAdaptationReflection = (
   snapshot: AdaptationAdjustmentSnapshot,
-  current: AdaptationCurrentState
+  current: AdaptationCurrentState,
 ): AdaptationReflectionVerdict => {
   if (snapshot.actionType === 'REMOVED') {
     return current.itemPresentInSprintBacklog

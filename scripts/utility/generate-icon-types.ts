@@ -3,16 +3,16 @@
  * Icon Type Generation Script
  *
  * This script generates TypeScript types for icon names based on the
- * icon components in packages/frontend/src/components/common/Icons/
+ * icon components in apps/web/src/components/common/Icons/
  *
  * Usage:
  *   npx tsx scripts/generate-icon-types.ts
  *   npx tsx scripts/generate-icon-types.ts --watch
  */
 
-import { readdir, writeFile } from 'fs/promises';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { readdir, writeFile } from 'node:fs/promises';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -25,7 +25,7 @@ const ICONS_DIR = join(
   'src',
   'components',
   'common',
-  'Icons'
+  'Icons',
 );
 const OUTPUT_FILE = join(ICONS_DIR, 'types.ts');
 
@@ -102,7 +102,7 @@ async function generateTypes(): Promise<void> {
  * Watch mode - regenerate types when icon files change
  */
 async function watchMode(): Promise<void> {
-  const { watch } = await import('fs');
+  const { watch } = await import('node:fs');
 
   console.log('👀 Watching for changes in:', ICONS_DIR);
   console.log('Press Ctrl+C to stop\n');

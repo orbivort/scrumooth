@@ -23,7 +23,7 @@ on:
     - cron: '0 3 * * 1'
 
 env:
-  NODE_VERSION: '24.19.0'
+  NODE_VERSION: '24.24.0'
   PNPM_VERSION: '11.21.0'
 
 concurrency:
@@ -43,6 +43,7 @@ jobs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
       shared: ${{ steps.filter.outputs.shared }}
+      docker: ${{ steps.filter.outputs.docker }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -58,18 +59,35 @@ jobs:
         with:
           filters: |
             backend:
-              - 'packages/backend/**'
+              - 'apps/api/**'
             frontend:
-              - 'packages/frontend/**'
+              - 'apps/web/**'
             shared:
               - 'packages/shared/**'
               - 'pnpm-lock.yaml'
               - 'package.json'
               - 'pnpm-workspace.yaml'
               - 'tsconfig.json'
-              - 'tsconfig.base.json'
               - 'tsconfig.build.json'
+              - 'packages/config-typescript/**'
               - 'eslint.config.js'
+            docker:
+              - 'docker-compose*.yml'
+              - '.dockerignore'
+              - 'Caddyfile'
+              - '.env.example'
+              - 'apps/*/Dockerfile*'
+              - 'apps/*/nginx.conf'
+              - 'apps/*/.env*.example'
+              - 'apps/api/scripts/docker-entrypoint*.sh'
+              - 'apps/api/**'
+              - 'apps/web/**'
+              - 'packages/**'
+              - 'scripts/maintenance/database/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'tsconfig*.json'
 
   validate-branch-name:
     name: Validate Branch Name
@@ -137,7 +155,7 @@ jobs:
           echo "### Locale JSON Sizes" >> $GITHUB_STEP_SUMMARY
           echo '| File | Size |' >> $GITHUB_STEP_SUMMARY
           echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
-          find packages/frontend/public/locales packages/backend/src/locales -name '*.json' -exec sh -c 'size=$(wc -c < "$1"); echo "| $1 | ${size} bytes |" >> $GITHUB_STEP_SUMMARY; if [ "$size" -gt 51200 ]; then echo "::warning::$1 exceeds 50KB (${size} bytes)"; fi' _ {} \;
+          find apps/web/public/locales apps/api/src/locales -name '*.json' -exec sh -c 'size=$(wc -c < "$1"); echo "| $1 | ${size} bytes |" >> $GITHUB_STEP_SUMMARY; if [ "$size" -gt 51200 ]; then echo "::warning::$1 exceeds 50KB (${size} bytes)"; fi' _ {} \;
 
   dependency-review:
     name: Dependency Review
@@ -182,7 +200,7 @@ jobs:
           build-shared: 'true'
 
       - name: Run frontend tests
-        run: pnpm --filter=@scrumooth/frontend run test
+        run: pnpm --filter=@scrumooth/web run test
 
   test-frontend-e2e:
     name: Frontend E2E Tests
@@ -197,7 +215,7 @@ jobs:
       matrix:
         shard: [1/2, 2/2]
     # The dev server the specs drive is configured by `webServer.env` in
-    # packages/frontend/playwright.config.ts, so mock mode and the same-origin API
+    # apps/web/playwright.config.ts, so mock mode and the same-origin API
     # base are set there rather than here: one place, no value that can disagree
     # with what the config already says.
     env:
@@ -219,20 +237,20 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('packages/frontend/package.json', 'pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('apps/web/package.json', 'pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-playwright-
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter=@scrumooth/frontend exec playwright install --with-deps chromium firefox webkit
+        run: pnpm --filter=@scrumooth/web exec playwright install --with-deps chromium firefox webkit
 
       - name: Install Playwright browser dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter=@scrumooth/frontend exec playwright install-deps chromium firefox webkit
+        run: pnpm --filter=@scrumooth/web exec playwright install-deps chromium firefox webkit
 
       - name: Run frontend E2E tests (Shard ${{ matrix.shard }})
-        run: pnpm --filter=@scrumooth/frontend exec playwright test --shard=${{ matrix.shard }}
+        run: pnpm --filter=@scrumooth/web exec playwright test --shard=${{ matrix.shard }}
 
       - name: Upload Playwright report
         uses: actions/upload-artifact@v6
@@ -240,8 +258,8 @@ jobs:
         with:
           name: frontend-e2e-report-${{ strategy.job-index }}
           path: |
-            packages/frontend/playwright-report
-            packages/frontend/test-results
+            apps/web/playwright-report
+            apps/web/test-results
           retention-days: 7
 
   test-frontend-e2e-smoke:
@@ -272,20 +290,20 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('packages/frontend/package.json', 'pnpm-lock.yaml') }}
+          key: ${{ runner.os }}-playwright-${{ hashFiles('apps/web/package.json', 'pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-playwright-
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: pnpm --filter=@scrumooth/frontend exec playwright install --with-deps chromium
+        run: pnpm --filter=@scrumooth/web exec playwright install --with-deps chromium
 
       - name: Install Playwright browser dependencies
         if: steps.playwright-cache.outputs.cache-hit == 'true'
-        run: pnpm --filter=@scrumooth/frontend exec playwright install-deps chromium
+        run: pnpm --filter=@scrumooth/web exec playwright install-deps chromium
 
       - name: Run frontend E2E smoke tests
-        run: pnpm --filter=@scrumooth/frontend exec playwright test --grep=@smoke
+        run: pnpm --filter=@scrumooth/web exec playwright test --grep=@smoke
 
       - name: Upload Playwright report
         uses: actions/upload-artifact@v6
@@ -293,8 +311,8 @@ jobs:
         with:
           name: frontend-e2e-smoke-report
           path: |
-            packages/frontend/playwright-report
-            packages/frontend/test-results
+            apps/web/playwright-report
+            apps/web/test-results
           retention-days: 7
 
   test-frontend-coverage:
@@ -315,13 +333,13 @@ jobs:
           build-shared: 'true'
 
       - name: Run frontend tests with coverage
-        run: pnpm --filter=@scrumooth/frontend run test:coverage
+        run: pnpm --filter=@scrumooth/web run test:coverage
 
       - name: Upload frontend coverage to Codecov
         uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          directory: packages/frontend/coverage
+          directory: apps/web/coverage
           flags: frontend
           name: frontend-coverage
           fail_ci_if_error: false
@@ -332,7 +350,7 @@ jobs:
         if: always()
         with:
           name: frontend-coverage
-          path: packages/frontend/coverage
+          path: apps/web/coverage
           retention-days: 7
 
   test-backend:
@@ -341,6 +359,8 @@ jobs:
     timeout-minutes: 15
     needs: [lint-and-typecheck, detect-changes]
     if: needs.detect-changes.outputs.backend == 'true' || needs.detect-changes.outputs.shared == 'true'
+    env:
+      NODE_ENV: test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -356,7 +376,7 @@ jobs:
         uses: ./.github/actions/setup-prisma
 
       - name: Run backend unit tests
-        run: pnpm --filter=@scrumooth/backend run test:unit
+        run: pnpm --filter=@scrumooth/api run test:unit
 
   test-backend-integration:
     name: Backend Integration Tests
@@ -396,10 +416,10 @@ jobs:
         uses: ./.github/actions/setup-prisma
 
       - name: Run database migrations
-        run: pnpm --filter=@scrumooth/backend exec prisma migrate deploy
+        run: pnpm --filter=@scrumooth/api exec prisma migrate deploy
 
       - name: Run integration tests
-        run: pnpm --filter=@scrumooth/backend run test:integration
+        run: pnpm --filter=@scrumooth/api run test:integration
 
   test-backend-e2e:
     name: Backend E2E Tests
@@ -427,10 +447,10 @@ jobs:
         uses: ./.github/actions/setup-prisma
 
       - name: Run database migrations
-        run: pnpm --filter=@scrumooth/backend exec prisma migrate deploy
+        run: pnpm --filter=@scrumooth/api exec prisma migrate deploy
 
       - name: Run E2E tests
-        run: pnpm --filter=@scrumooth/backend run test:e2e
+        run: pnpm --filter=@scrumooth/api run test:e2e
 
   test-backend-coverage:
     name: Backend Coverage Report
@@ -458,16 +478,16 @@ jobs:
         uses: ./.github/actions/setup-prisma
 
       - name: Run database migrations
-        run: pnpm --filter=@scrumooth/backend exec prisma migrate deploy
+        run: pnpm --filter=@scrumooth/api exec prisma migrate deploy
 
       - name: Run all backend tests with coverage
-        run: pnpm --filter=@scrumooth/backend run test:coverage
+        run: pnpm --filter=@scrumooth/api run test:coverage
 
       - name: Upload backend coverage to Codecov
         uses: codecov/codecov-action@v6
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          directory: packages/backend/coverage
+          directory: apps/api/coverage
           flags: backend
           name: backend-coverage
           fail_ci_if_error: false
@@ -478,7 +498,7 @@ jobs:
         if: always()
         with:
           name: backend-coverage
-          path: packages/backend/coverage
+          path: apps/api/coverage
           retention-days: 7
 
   build:
@@ -515,8 +535,10 @@ jobs:
         uses: actions/cache@v5
         with:
           path: |
+            apps/*/dist
+            apps/*/*.tsbuildinfo
             packages/*/dist
-            packages/*/.tsbuildinfo
+            packages/*/*.tsbuildinfo
           key: ${{ runner.os }}-ts-build-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-ts-build-
@@ -532,9 +554,36 @@ jobs:
         with:
           name: build-artifacts
           path: |
-            packages/backend/dist
-            packages/frontend/dist
+            apps/api/dist
+            apps/web/dist
           retention-days: 7
+
+  docker-validation:
+    name: Docker Config Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [detect-changes]
+    if: needs.detect-changes.outputs.docker == 'true'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Validate Compose configurations
+        run: |
+          cp .env.example .env
+          cp apps/api/.env.production.example apps/api/.env.production
+          cp apps/api/.env.example apps/api/.env
+          cp apps/web/.env.example apps/web/.env
+          docker compose -f docker-compose.yml config > /dev/null
+          docker compose -f docker-compose.dev.yml config > /dev/null
+
+      - name: Check Dockerfiles
+        run: |
+          docker build --check -f apps/api/Dockerfile .
+          docker build --check -f apps/api/Dockerfile.dev .
+          docker build --check -f apps/web/Dockerfile .
+          docker build --check -f apps/web/Dockerfile.dev .
+          docker build --check -f scripts/maintenance/database/Dockerfile scripts/maintenance/database
 
   security-audit:
     name: Security Audit
@@ -612,7 +661,7 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:
-          category: "/language:${{ matrix.language }}"
+          category: '/language:${{ matrix.language }}'
 
   bundle-size:
     name: Bundle Size Analysis
@@ -644,7 +693,7 @@ jobs:
           echo "| Package | Size | Gzipped |" >> $GITHUB_STEP_SUMMARY
           echo "|---------|------|---------|" >> $GITHUB_STEP_SUMMARY
 
-          cd packages/frontend/dist
+          cd apps/web/dist
           for file in $(find . -name "*.js" -o -name "*.css" | head -20); do
             SIZE=$(stat -c%s "$file" 2>/dev/null || stat -f%z "$file" 2>/dev/null)
             SIZE_KB=$(echo "scale=2; $SIZE / 1024" | bc)
@@ -662,7 +711,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: bundle-stats
-          path: packages/frontend/dist/stats.html
+          path: apps/web/dist/stats.html
           retention-days: 7
         continue-on-error: true
 
@@ -692,7 +741,7 @@ jobs:
         uses: ./.github/actions/setup-prisma
 
       - name: Run performance benchmarks
-        run: pnpm --filter=@scrumooth/backend run test -- --run --benchmark
+        run: pnpm --filter=@scrumooth/api run test -- --run --benchmark
         env:
           NODE_ENV: test
         continue-on-error: true
@@ -711,6 +760,6 @@ jobs:
         if: always()
         with:
           name: benchmark-results
-          path: packages/backend/benchmark-results
+          path: apps/api/benchmark-results
           retention-days: 7
         continue-on-error: true

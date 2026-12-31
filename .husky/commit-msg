@@ -1,6 +1,0 @@
-#!/usr/bin/env sh
-set -e
-
-echo "📝 Validating git commit message..."
-
-npx --no -- commitlint --config .husky/commitlint.config.ts --edit "$1"

@@ -89,7 +89,7 @@ Three guarantees keep mock mode out of a real deployment:
    real production mode, so a mistyped flag is a build error rather than a demo
    served to users.
 3. **A dedicated demo mode.** `--mode demo`, backed by the committed
-   `packages/frontend/.env.demo`, is the only supported way to ship a build with
+   `apps/web/.env.demo`, is the only supported way to ship a build with
    mocks enabled. The Pages workflow uses it.
 
 ## Identity: the session, not a singleton

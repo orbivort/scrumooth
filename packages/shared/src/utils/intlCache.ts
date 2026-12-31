@@ -47,8 +47,7 @@ function makeCacheKey(
     | Intl.DateTimeFormatOptions
     | Intl.RelativeTimeFormatOptions
     | Intl.ListFormatOptions
-    | Intl.CollatorOptions
-    | undefined
+    | Intl.CollatorOptions,
 ): string {
   return `${locale}:${JSON.stringify(options ?? {})}`;
 }
@@ -61,7 +60,7 @@ const collatorCache = new LRUMap<string, Intl.Collator>();
 
 export function getCachedNumberFormat(
   locale: string,
-  options?: Intl.NumberFormatOptions
+  options?: Intl.NumberFormatOptions,
 ): Intl.NumberFormat {
   const key = makeCacheKey(locale, options);
   let fmt = numberFormatCache.get(key);
@@ -74,7 +73,7 @@ export function getCachedNumberFormat(
 
 export function getCachedDateTimeFormat(
   locale: string,
-  options?: Intl.DateTimeFormatOptions
+  options?: Intl.DateTimeFormatOptions,
 ): Intl.DateTimeFormat {
   const key = makeCacheKey(locale, options);
   let fmt = dateTimeFormatCache.get(key);
@@ -87,7 +86,7 @@ export function getCachedDateTimeFormat(
 
 export function getCachedRelativeTimeFormat(
   locale: string,
-  options?: Intl.RelativeTimeFormatOptions
+  options?: Intl.RelativeTimeFormatOptions,
 ): Intl.RelativeTimeFormat {
   const key = makeCacheKey(locale, options);
   let fmt = relativeTimeFormatCache.get(key);
@@ -100,7 +99,7 @@ export function getCachedRelativeTimeFormat(
 
 export function getCachedListFormat(
   locale: string,
-  options?: Intl.ListFormatOptions
+  options?: Intl.ListFormatOptions,
 ): Intl.ListFormat {
   const key = makeCacheKey(locale, options);
   let fmt = listFormatCache.get(key);

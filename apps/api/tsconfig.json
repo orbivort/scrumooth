@@ -1,0 +1,15 @@
+{
+  "extends": "@scrumooth/config-typescript/node.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "paths": {
+      "@utils/*": ["./src/utils/*.js"],
+      "@e2e-helpers": ["./src/__tests__/e2e/helpers/index.js"]
+    }
+  },
+  "references": [{ "path": "../../packages/shared" }],
+  "include": ["src/**/*", "src/**/*.json"],
+  "exclude": ["node_modules", "dist", "coverage", "vitest.config.ts"]
+}

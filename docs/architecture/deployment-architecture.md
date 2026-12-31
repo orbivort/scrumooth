@@ -17,63 +17,65 @@ This document provides a comprehensive overview of the Scrumooth deployment arch
 
 Scrumooth uses Docker multi-stage builds to produce optimized, secure, and minimal production images for both the frontend and backend services.
 
+Each deployable app owns its Dockerfiles (`apps/api/Dockerfile*`, `apps/web/Dockerfile*`); there is no central `docker/` directory. The Dockerfiles build from the repository root as context so the pnpm workspace and shared packages are available, while the Compose files, `Caddyfile`, and `.dockerignore` remain at the repository root.
+
 ### Backend Docker Image
 
-The backend is built using a two-stage Dockerfile at `packages/backend/Dockerfile`:
+The backend is built using a two-stage Dockerfile at `apps/api/Dockerfile`:
 
 ```
 ┌──────────────────────────────────────────────────┐
 │                  BUILD STAGE                     │
-│  Base: node:24-alpine                            │
+│  Base: node:24.24.0-trixie-slim                  │
 │                                                  │
 │  1. Install pnpm via corepack                    │
 │  2. Copy workspace config + package.json files   │
 │  3. pnpm install --frozen-lockfile               │
-│  4. Install TypeScript & Prisma globally         │
-│  5. Copy shared + backend source                 │
-│  6. Generate Prisma client                       │
-│  7. Build shared (tsc), then backend (tsc)       │
-│  8. Fix ESM import extensions                    │
+│  4. Copy shared + backend source                 │
+│  5. Generate Prisma client                       │
+│  6. Build shared (tsc), then backend (tsc)       │
+│  7. Fix ESM import extensions                    │
 └──────────────────────────────────────────────────┘
                         │
                         ▼
 ┌──────────────────────────────────────────────────┐
 │                PRODUCTION STAGE                  │
-│  Base: node:24-alpine                            │
+│  Base: node:24.24.0-trixie-slim                  │
 │                                                  │
-│  1. Create non-root user (scrumooth:nodejs)      │
-│  2. Create /app/logs directory                   │
-│  3. Copy dist/, prisma/, node_modules/           │
-│  4. Copy shared package to node_modules          │
-│  5. Generate Prisma client at runtime            │
-│  6. Switch to non-root user                      │
-│  7. EXPOSE 5000 + HEALTHCHECK                    │
-│  8. CMD: node dist/index.js                      │
+│  1. Create /app/logs directory                   │
+│  2. Copy dist/, prisma/, prisma.config.ts,       │
+│     package.json and shared build output         │
+│  3. Install production deps incl. pinned         │
+│     Prisma CLI; generate Prisma client           │
+│  4. Switch to the non-root `node` user           │
+│  5. EXPOSE 5010 + HEALTHCHECK                    │
+│  6. ENTRYPOINT dumb-init -> docker-entrypoint.sh │
+│     (validates env, runs migrations, starts API) │
 └──────────────────────────────────────────────────┘
 ```
 
 **Key design decisions:**
 
-- **Non-root user**: The container runs as the `scrumooth` user (UID 1001), not root, following the principle of least privilege.
-- **Frozen lockfile**: `pnpm install --frozen-lockfile` ensures reproducible builds across environments.
-- **Prisma generation at runtime**: Allows the Prisma client to be generated against the actual production database schema after deployment.
+- **Non-root user**: The production container runs as the `node` user (the base image's built-in user), not root, following the principle of least privilege.
+- **Frozen lockfile**: `pnpm install --frozen-lockfile` ensures reproducible builds across environments for the builder stage.
+- **Pinned Prisma CLI**: `prisma` is a runtime dependency of `@scrumooth/api`, so the production stage installs a pinned CLI and never downloads Prisma at build or container startup.
 - **Shared package co-location**: The shared package is placed inside `node_modules/@scrumooth/shared/` so Node.js module resolution works correctly.
 - **Import extension fixing**: A post-build script adds `.js` extensions to ESM imports since TypeScript does not emit them automatically.
 
 ### Frontend Docker Image
 
-The frontend is built using a two-stage Dockerfile at `packages/frontend/Dockerfile`:
+The frontend is built using a two-stage Dockerfile at `apps/web/Dockerfile`:
 
 ```
 ┌──────────────────────────────────────────────────┐
 │                  BUILD STAGE                     │
-│  Base: node:24-alpine                            │
+│  Base: node:24.24.0-trixie-slim                  │
 │                                                  │
 │  1. Install pnpm via corepack                    │
 │  2. Copy workspace config + package.json files   │
 │  3. pnpm install --frozen-lockfile               │
-│  4. Install TypeScript globally                  │
-│  5. Copy shared + frontend source                │
+│  4. Copy shared + frontend source                │
+│  5. Write .env.production from build args        │
 │  6. Build shared (tsc)                           │
 │  7. Type-check frontend (tsc --noEmit)           │
 │  8. Build frontend (vite build)                  │
@@ -82,13 +84,13 @@ The frontend is built using a two-stage Dockerfile at `packages/frontend/Dockerf
                         ▼
 ┌──────────────────────────────────────────────────┐
 │                PRODUCTION STAGE                  │
-│  Base: nginx:alpine                              │
+│  Base: nginx:1.30-alpine                         │
 │                                                  │
 │  1. Copy built assets to /usr/share/nginx/html   │
 │  2. Copy nginx.conf                              │
 │  3. Set permissions for nginx user               │
 │  4. Switch to nginx user (non-root)              │
-│  5. EXPOSE 80 + HEALTHCHECK                      │
+│  5. EXPOSE 80 + HEALTHCHECK (127.0.0.1)          │
 └──────────────────────────────────────────────────┘
 ```
 
@@ -102,27 +104,27 @@ The frontend is built using a two-stage Dockerfile at `packages/frontend/Dockerf
 
 ### Development Docker Images
 
-Development images at `packages/backend/Dockerfile.dev` and `packages/frontend/Dockerfile.dev` use a single-stage design with hot reload support:
+Development images at `apps/api/Dockerfile.dev` and `apps/web/Dockerfile.dev` use a single-stage design with hot reload support:
 
-- **Backend dev**: Mounts `src/` and `prisma/` as volumes for hot reload; exposes port 5000.
-- **Frontend dev**: Mounts `src/` and `public/` as volumes; exposes Vite dev server on port 5173.
-- Both use `node:24-alpine` base and install dependencies with `npm install` for simplicity.
+- **Backend dev**: Mounts `src/`, `prisma/`, and `packages/shared/src` as volumes; exposes port 5001; runs Prisma migrations plus shared and API watchers in the entrypoint.
+- **Frontend dev**: Mounts `src/`, `public/`, and `packages/shared/src` as volumes; exposes Vite dev server on port 5173; runs the shared watcher alongside Vite.
+- Both use `node:24.24.0-trixie-slim` base and install workspace dependencies with `pnpm install`; both chown `/app/packages/shared` so the shared watcher can rewrite `dist/` as the non-root `scrumooth` user.
 
 ## Docker Compose Services
 
-The production deployment is orchestrated via `docker-compose.yml` with six services:
+The production deployment is orchestrated via `docker-compose.yml` with six active services (Caddy, backend, frontend, PostgreSQL, SQL backup, and volume backup; PgBouncer is defined but commented out):
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                    SCRUMOOTH DOCKER COMPOSE                     │
 │                                                                 │
-│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐   │
-│  │  Caddy   │◄──►│ Frontend │◄──►│ Backend  │◄──►│PgBouncer │   │
-│  │  :80/443 │    │   :80    │    │  :5000   │    │  :6432   │   │
-│  └──────────┘    └──────────┘    └──────────┘    └────┬─────┘   │
-│       │                                                │        │
-│       │                  ┌──────────┐                  │        │
-│       │                  │PostgreSQL│◄─────────────────┘        │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐                   │
+│  │  Caddy   │◄──►│ Frontend │◄──►│ Backend  │                   │
+│  │  :80/443 │    │   :80    │    │  :5010   │                   │
+│  └──────────┘    └──────────┘    └──────────┘                   │
+│       │                                │                        │
+│       │                  ┌──────────┐  │                        │
+│       │                  │PostgreSQL│◄─┘                        │
 │       │                  │  :5432   │                           │
 │       │                  └────┬─────┘                           │
 │       │                       │                                 │
@@ -164,53 +166,45 @@ The Caddyfile configures:
 
 #### 2. Backend (Express API)
 
-| Attribute       | Value                                                               |
-| --------------- | ------------------------------------------------------------------- |
-| Build Context   | Root directory, `packages/backend/Dockerfile`, target: `production` |
-| Expose          | 5000                                                                |
-| Health Check    | HTTP GET `localhost:5000/health` returning 200                      |
-| Dependencies    | PostgreSQL (healthy)                                                |
-| Resource Limits | 1.0 CPU / 512 MB memory                                             |
-| Env File        | `./packages/backend/.env.production`                                |
+| Attribute       | Value                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| Build Context   | Root directory, `apps/api/Dockerfile`, target: `production`                              |
+| Expose          | 5010                                                                                     |
+| Health Check    | HTTP GET `localhost:5010/health` returning 200                                           |
+| Dependencies    | PostgreSQL (healthy)                                                                     |
+| Resource Limits | 1.0 CPU / 512 MB memory                                                                  |
+| Env File        | `./apps/api/.env.production` (Compose also derives `DATABASE_URL` from root `.env` DB_*) |
 
 #### 3. Frontend (nginx + React SPA)
 
-| Attribute       | Value                                                                |
-| --------------- | -------------------------------------------------------------------- |
-| Build Context   | Root directory, `packages/frontend/Dockerfile`, target: `production` |
-| Expose          | 80                                                                   |
-| Health Check    | `wget --spider http://127.0.0.1/`                                    |
-| Dependencies    | Backend (healthy)                                                    |
-| Resource Limits | 0.5 CPU / 128 MB memory                                              |
+| Attribute       | Value                                                       |
+| --------------- | ----------------------------------------------------------- |
+| Build Context   | Root directory, `apps/web/Dockerfile`, target: `production` |
+| Expose          | 80                                                          |
+| Health Check    | `wget --spider http://127.0.0.1/`                           |
+| Dependencies    | Backend (healthy)                                           |
+| Resource Limits | 0.5 CPU / 128 MB memory                                     |
 
 #### 4. PostgreSQL (Database)
 
-| Attribute       | Value                                                             |
-| --------------- | ----------------------------------------------------------------- |
-| Image           | `postgres:18-alpine`                                              |
-| Environment     | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` from env file |
-| Volume          | `scrumooth_postgres_data:/var/lib/postgresql/data`                |
-| Health Check    | `pg_isready -U postgres -d scrumooth`                             |
-| Resource Limits | 1.0 CPU / 512 MB memory                                           |
+| Attribute       | Value                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Image           | `postgres:18-alpine`                                                                                                    |
+| Environment     | `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` interpolated from root `.env` (`DB_USER`, `DB_PASSWORD`, `DB_NAME`) |
+| Volume          | `scrumooth_postgres_data:/var/lib/postgresql`                                                                           |
+| Health Check    | `pg_isready -U ${DB_USER} -d ${DB_NAME}`                                                                                |
+| Resource Limits | 1.0 CPU / 512 MB memory                                                                                                 |
 
-PostgreSQL is configured with comprehensive query logging:
+PostgreSQL writes logs to stderr, which Docker captures as container logs. File-based
+`logging_collector` is intentionally not enabled because the official image runs as a
+non-root user and `/var/log/postgresql` is root-owned. Use `docker compose logs postgres`
+to view database logs.
 
-- `log_statement=mod` (log all DDL and data-modifying statements)
-- `log_connections=on`, `log_disconnections=on`
-- `log_checkpoints=on`, `log_lock_waits=on`
-- `log_min_duration_statement=1000` (log queries taking over 1 second)
-- Log output written to `/var/log/postgresql/` on a mounted volume.
+#### 5. PgBouncer (Connection Pooling, optional)
 
-#### 5. PgBouncer (Connection Pooling)
-
-| Attribute       | Value                                                                    |
-| --------------- | ------------------------------------------------------------------------ |
-| Image           | `pgbouncer/pgbouncer:1.22.1`                                             |
-| Port            | 6432                                                                     |
-| Pool Mode       | `transaction` (connections released after each transaction)              |
-| Pool Config     | 20 default pool, 5 min, 5 reserve, 100 max client, 50 max DB connections |
-| TLS             | Client TLS with cert/key from `./certs/pgbouncer/`                       |
-| Resource Limits | 0.5 CPU / 128 MB memory                                                  |
+The `pgbouncer` service in `docker-compose.yml` is intentionally commented out due to
+Docker mirror availability issues. The documented pool settings apply only when it is
+re-enabled; the default stack connects the backend directly to PostgreSQL.
 
 #### 6. Backup Services
 
@@ -228,7 +222,7 @@ PostgreSQL is configured with comprehensive query logging:
 
 ### Network Architecture
 
-All services communicate over a single Docker bridge network (`scrumooth-network`). The backend port (5000) and frontend port (80) are only exposed internally; only Caddy's ports (80/443) and PgBouncer's port (6432) are published to the host, ensuring that all external traffic passes through the reverse proxy.
+All services communicate over a single Docker bridge network (`scrumooth-network`). The backend port (5010) and frontend port (80) are only exposed internally; only Caddy's ports (80/443) are published to the host, ensuring that all external traffic passes through the reverse proxy.
 
 ## CI/CD Pipeline
 
@@ -307,7 +301,7 @@ Scrumooth uses GitHub Actions for continuous integration and delivery. Two prima
 | `bundle-size`              | ubuntu  | After build, on frontend/shared changes                            |
 | `performance`              | ubuntu  | After build, on backend/shared changes                             |
 
-**Environment**: Node.js 24.19.0, pnpm 11.21.0. E2E tests use Playwright across Chromium, Firefox, and WebKit (full suite) or Chromium-only (smoke tests).
+**Environment**: Node.js 24.24.0, pnpm 11.21.0. E2E tests use Playwright across Chromium, Firefox, and WebKit (full suite) or Chromium-only (smoke tests).
 
 ### Release Workflow (`release.yml`)
 
@@ -397,19 +391,32 @@ Scrumooth uses GitHub Actions for continuous integration and delivery. Two prima
 
 ### Configuration File Hierarchy
 
-```
-packages/backend/
+Application environment configuration remains app-owned in `apps/api` and `apps/web` and is not merged into a single root `.env`. The root `.env` (copied from `.env.example` and gitignored) exists only for Compose interpolation:
+
+```text
+.env.example                  # Root Compose interpolation template (DB_*, DOMAIN)
+.env                          # Root Compose interpolation values (gitignored, required by Compose)
+
+apps/api/
 ├── .env.example             # Development template (port 5001, test mode on)
-├── .env                     # Local development (gitignored)
-├── .env.production.example  # Production template with security guidance
+├── .env                     # Local development fallback (gitignored)
+├── .env.development         # Optional development overrides (gitignored)
+├── .env.test                # Test-only overrides (gitignored)
+├── .env.production.example  # Production template with security guidance (tracked)
 └── .env.production          # Production values (gitignored, used by docker-compose)
 
-packages/frontend/
+apps/web/
 ├── .env.example             # Development template (localhost:5001)
 ├── .env                     # Local development (gitignored)
-├── .env.production.example  # Production template
+├── .env.demo                # Committed public flags for demo/mock builds
+├── .env.production.example  # Production template (tracked)
 └── .env.production          # Production values (gitignored)
 ```
+
+These files remain separate for two reasons:
+
+- **Different trust boundaries.** `apps/web/.env*` contains only public `VITE_*` values that Vite embeds in the browser bundle. `apps/api/.env*` contains runtime secrets such as `DATABASE_URL`, `JWT_SECRET`, and SMTP credentials. Merging them into a root `.env` would put secrets in the web build context.
+- **Different lifecycles and tool contracts.** Web values are resolved at build/dev time by Vite from the web app root (including the committed `.env.demo` mode flags); API values are loaded at runtime by dotenv or injected through Compose `env_file`. The root `.env` is Compose's interpolation file for `${...}` variables (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DOMAIN`, build args) and is never a merged application config file. Compose derives the backend `DATABASE_URL` and PostgreSQL credentials from the root `.env` values so they stay in sync.
 
 ### Backend Environment Variables by Category
 
@@ -417,7 +424,7 @@ packages/frontend/
 
 | Variable     | Type    | Default (dev) | Default (prod) | Description         |
 | ------------ | ------- | ------------- | -------------- | ------------------- |
-| `PORT`       | integer | 5001          | 5000           | HTTP listen port    |
+| `PORT`       | integer | 5001          | 5010           | HTTP listen port    |
 | `NODE_ENV`   | string  | development   | production     | Node.js environment |
 | `API_PREFIX` | string  | `/api`        | `/api`         | API route prefix    |
 
@@ -507,12 +514,12 @@ packages/frontend/
 Mock mode is an explicit opt-in and a production-mode build refuses it: `vite.config.ts`
 fails the build when `VITE_USE_MOCK_API=true` and `mode === 'production'`. A build with
 mocks enabled — a **demo build** — is produced only through `--mode demo`, backed by
-the committed `packages/frontend/.env.demo`. See
+the committed `apps/web/.env.demo`. See
 [Frontend Mock Architecture](./frontend-mock-architecture.md).
 
 ### Production Deployment Checklist
 
-Before deploying to production, the following must be configured in `packages/backend/.env.production`:
+Before deploying to production, the following must be configured in `apps/api/.env.production`:
 
 1. `NODE_ENV=production`
 2. `DATABASE_URL` with a strong password (min 32 characters)
@@ -564,9 +571,12 @@ The backend is designed to scale horizontally:
 - **Stateless service layer**: Business logic has no reliance on local instance state.
 - **Externalized logging**: Winston writes to files on mounted volumes, not buffered in memory.
 
-### Connection Pooling with PgBouncer
+### Connection Pooling with PgBouncer (optional)
 
-PgBouncer sits between the backend and PostgreSQL to manage database connections efficiently:
+When enabled, PgBouncer sits between the backend and PostgreSQL to manage database
+connections efficiently. The bundled `docker-compose.yml` keeps the PgBouncer service
+commented out because of Docker mirror availability issues; the settings below apply
+only if you re-enable it.
 
 | Setting                | Value       | Rationale                                    |
 | ---------------------- | ----------- | -------------------------------------------- |
@@ -647,7 +657,7 @@ Response:
     "min": 3
   },
   "version": "1.0.0",
-  "nodeVersion": "v24.19.0"
+  "nodeVersion": "v24.24.0"
 }
 ```
 
@@ -756,13 +766,13 @@ Logging:  ./backups/volumes/volume-backup.log
 │                                                     │
 │  4. Run migrations (if schema drift)                │
 │     docker compose exec backend \                   │
-│       npx prisma migrate deploy                     │
+│       ./node_modules/.bin/prisma migrate deploy     │
 │                                                     │
 │  5. Start application services                      │
 │     docker compose up -d backend frontend           │
 │                                                     │
 │  6. Verify with health checks                       │
-│     curl http://localhost:5000/health               │
+│     curl http://localhost/health                    │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -770,42 +780,49 @@ Logging:  ./backups/volumes/volume-backup.log
 
 ### Comparison Matrix
 
-| Aspect                 | Development                                    | Production                                  |
-| ---------------------- | ---------------------------------------------- | ------------------------------------------- |
-| **Compose file**       | `docker-compose.dev.yml`                       | `docker-compose.yml`                        |
-| **Backend image**      | `Dockerfile.dev` (single-stage, hot reload)    | `Dockerfile` (multi-stage, optimized)       |
-| **Frontend image**     | `Dockerfile.dev` (Vite dev server, hot reload) | `Dockerfile` (nginx static serving)         |
-| **Reverse proxy**      | None (direct port access)                      | Caddy (TLS termination, security headers)   |
-| **PgBouncer**          | Not used                                       | Enabled (connection pooling)                |
-| **Backup services**    | Not used                                       | SQL daily + volume weekly                   |
-| **PostgreSQL**         | `scrumooth_dev` database                       | `scrumooth` database                        |
-| **PostgreSQL ports**   | 5432 exposed to host                           | 5432 internal only                          |
-| **Backend ports**      | 5000 exposed to host                           | 5000 internal only                          |
-| **Frontend ports**     | 5173 exposed to host                           | 80 internal only                            |
-| **Volumes**            | `scrumooth_postgres_dev_data`                  | Production data + caddy_data + caddy_config |
-| **Env file**           | `packages/backend/.env`                        | `packages/backend/.env.production`          |
-| **NODE_ENV**           | `development`                                  | `production`                                |
-| **Email test mode**    | `true` (emails saved to files)                 | `false` (emails actually sent)              |
-| **Log level**          | `debug`                                        | `info` or `warn`                            |
-| **CORS origin**        | `http://localhost:5173,5174,5175`              | Production HTTPS domain(s)                  |
-| **Rate limiting**      | Enabled (standard limits)                      | Enabled (stricter auth limits)              |
-| **Source volumes**     | Mounted for hot reload                         | Not mounted (built-in assets only)          |
-| **PostgreSQL logging** | Minimal                                        | Full (connections, statements, checkpoints) |
-| **Resource limits**    | Not enforced                                   | CPU/Memory limits per service               |
+| Aspect                   | Development                                    | Production                                   |
+| ------------------------ | ---------------------------------------------- | -------------------------------------------- |
+| **Compose file**         | `docker-compose.dev.yml`                       | `docker-compose.yml`                         |
+| **Backend image**        | `Dockerfile.dev` (single-stage, hot reload)    | `Dockerfile` (multi-stage, optimized)        |
+| **Frontend image**       | `Dockerfile.dev` (Vite dev server, hot reload) | `Dockerfile` (nginx static serving)          |
+| **Reverse proxy**        | None (direct port access)                      | Caddy (TLS termination, security headers)    |
+| **PgBouncer**            | Not used                                       | Commented out (optional)                     |
+| **Backup services**      | Not used                                       | SQL daily + volume weekly                    |
+| **PostgreSQL**           | `DB_NAME` from root `.env`                     | `DB_NAME` from root `.env`                   |
+| **PostgreSQL ports**     | 5432 exposed to host                           | 5432 internal only                           |
+| **Backend ports**        | 5001 exposed to host                           | 5010 internal only                           |
+| **Frontend ports**       | 5173 exposed to host                           | 80 internal only                             |
+| **Volumes**              | `scrumooth_postgres_dev_data`                  | Production data + caddy_data + caddy_config  |
+| **Env file**             | `apps/api/.env` + root `.env`                  | `apps/api/.env.production` + root `.env`     |
+| **Web env / build args** | `apps/web/.env`                                | Compose build args (interpolation)           |
+| **NODE_ENV**             | `development`                                  | `production`                                 |
+| **Email test mode**      | `true` (emails saved to files)                 | `false` (emails actually sent)               |
+| **Log level**            | `debug`                                        | `info` or `warn`                             |
+| **CORS origin**          | `http://localhost:5173,5174,5175`              | Production HTTPS domain(s)                   |
+| **Rate limiting**        | Enabled (standard limits)                      | Enabled (stricter auth limits)               |
+| **Source volumes**       | Mounted for hot reload                         | Not mounted (built-in assets only)           |
+| **PostgreSQL logging**   | Minimal                                        | Container stderr (no file logging_collector) |
+| **Resource limits**      | Not enforced                                   | CPU/Memory limits per service                |
 
 ### Development Workflow
 
 **Starting development environment:**
 
 ```bash
+# 1. Prepare the gitignored env files (root .env is required for DB_*/DOMAIN)
+cp .env.example .env
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+
+# 2. Start the development stack
 docker compose -f docker-compose.dev.yml up -d
 ```
 
 This launches three services:
 
-1. **postgres** (`scrumooth-postgres-dev`): PostgreSQL 18 on port 5432 with `scrumooth_dev` database.
-2. **backend** (`scrumooth-backend-dev`): Express with hot reload, port 5000, mounts `src/`, `prisma/`, and `shared/src/`.
-3. **frontend** (`scrumooth-frontend-dev`): Vite dev server with HMR, port 5173, mounts `src/`, `public/`, and `shared/src/`.
+1. **postgres** (`scrumooth-postgres-dev`): PostgreSQL 18 on port 5432 with the database name from root `.env` (`DB_NAME`).
+2. **backend** (`scrumooth-backend-dev`): Express with hot reload, port 5001, mounts `src/`, `prisma/`, and `shared/src/`; rebuilds shared output on change.
+3. **frontend** (`scrumooth-frontend-dev`): Vite dev server with HMR, port 5173, mounts `src/`, `public/`, and `shared/src/`; rebuilds shared output on change.
 
 Source code changes on the host are immediately reflected inside the containers via bind mounts, enabling rapid iteration without rebuilding images.
 
@@ -825,15 +842,17 @@ Source code changes on the host are immediately reflected inside the containers 
 git clone --depth 1 --branch v1.0.0 https://github.com/orbivort/scrumooth.git
 cd scrumooth
 
-# 2. Configure environment
-cp packages/backend/.env.production.example packages/backend/.env.production
-# Edit .env.production with your settings (see checklist above)
+# 2. Configure environment (root .env for Compose interpolation + app secrets)
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (strong URL-safe password)
+cp apps/api/.env.production.example apps/api/.env.production
+# Edit apps/api/.env.production with your settings (see checklist above)
 
 # 3. Start all services
 docker compose up -d
 
 # 4. Verify deployment
-curl http://localhost:5000/health
+curl http://localhost/health
 ```
 
 **Updating to a new version:**
@@ -846,7 +865,7 @@ docker compose pull
 docker compose up -d --remove-orphans
 
 # 3. Run migrations (if needed)
-docker compose exec backend npx prisma migrate deploy
+docker compose exec backend ./node_modules/.bin/prisma migrate deploy
 ```
 
 ---

@@ -42,12 +42,12 @@ jobs:
           else
             VERSION="${{ github.ref_name }}"
           fi
-          
+
           if [[ ! "${VERSION}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
             echo "::error::Invalid version format: ${VERSION}. Expected format: vMAJOR.MINOR.PATCH (e.g., v1.2.0)"
             exit 1
           fi
-          
+
           VERSION_NO_V="${VERSION#v}"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "version_no_v=${VERSION_NO_V}" >> "$GITHUB_OUTPUT"
@@ -57,10 +57,10 @@ jobs:
         run: |
           TAG_VERSION="${{ steps.version.outputs.version_no_v }}"
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
-          
+
           echo "Tag version: ${TAG_VERSION}"
           echo "package.json version: ${PACKAGE_VERSION}"
-          
+
           if [[ "${PACKAGE_VERSION}" != "${TAG_VERSION}" ]]; then
             echo ""
             echo "::error::Version mismatch detected!"
@@ -75,7 +75,7 @@ jobs:
             echo "  3. Review and merge the created PR"
             exit 1
           fi
-          
+
           echo "✅ Version verified: package.json version matches tag version"
 
       - name: Verify CI passed on this commit
@@ -99,7 +99,7 @@ jobs:
         include:
           - image: backend
             context: .
-            file: packages/backend/Dockerfile
+            file: apps/api/Dockerfile
             target: production
             extra-build-args: ''
           - image: backup
@@ -109,10 +109,10 @@ jobs:
             extra-build-args: ''
           - image: frontend
             context: .
-            file: packages/frontend/Dockerfile
+            file: apps/web/Dockerfile
             target: production
             extra-build-args: |
-              VITE_BASE_PATH=/scrumooth/
+              VITE_BASE_PATH=/
               VITE_API_URL=/api/v1
               VITE_USE_MOCK_API=false
               VITE_BACKLOG_ITEM_LIMIT=100
@@ -143,13 +143,14 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
-      - name: Build and push ${{ matrix.image }} image
+      - name: Build ${{ matrix.image }} image
         uses: docker/build-push-action@v7
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
           target: ${{ matrix.target }}
-          push: true
+          load: true
+          push: false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
@@ -161,14 +162,112 @@ jobs:
             VCS_REF=${{ github.sha }}
             ${{ matrix.extra-build-args }}
 
+      - name: Resolve image reference for scanning
+        id: image-ref
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          PRIMARY_TAG=$(printf '%s\n' "${IMAGE_TAGS}" | head -n 1)
+          if [[ -z "${PRIMARY_TAG}" ]]; then
+            echo "::error::Could not resolve image reference from metadata"
+            exit 1
+          fi
+          echo "primary_tag=${PRIMARY_TAG}" >> "$GITHUB_OUTPUT"
+          echo "Scanning image: ${PRIMARY_TAG}"
+
+      - name: Scan ${{ matrix.image }} image for vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          version: v0.77.0
+          scan-type: image
+          image-ref: ${{ steps.image-ref.outputs.primary_tag }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          format: json
+          output: trivy-${{ matrix.image }}.json
+          exit-code: '0'
+
+      - name: Evaluate vulnerability scan
+        env:
+          REPORT: trivy-${{ matrix.image }}.json
+          IMAGE_NAME: ${{ matrix.image }}
+          PRIMARY_TAG: ${{ steps.image-ref.outputs.primary_tag }}
+        run: |
+          if [[ ! -f "${REPORT}" ]]; then
+            echo "::error::Trivy report ${REPORT} was not generated"
+            exit 1
+          fi
+
+          CRITICAL=$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "CRITICAL")] | length' "${REPORT}")
+          HIGH=$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH")] | length' "${REPORT}")
+          TOTAL=$((CRITICAL + HIGH))
+
+          {
+            echo "### ${{ matrix.image }} Image Vulnerability Scan"
+            echo ""
+            echo "Image: \`${PRIMARY_TAG}\`"
+            echo ""
+            echo "| Severity | Count |"
+            echo "|----------|-------|"
+            echo "| Critical | ${CRITICAL} |"
+            echo "| High | ${HIGH} |"
+            echo "| Total | ${TOTAL} |"
+            echo ""
+            if [[ "${TOTAL}" -gt 0 ]]; then
+              echo "| Package | Vulnerability | Severity | Installed | Fixed |"
+              echo "|---------|---------------|----------|-----------|-------|"
+              jq -r '
+                .Results[]? as $result
+                | $result.Vulnerabilities[]?
+                | select(.Severity == "CRITICAL" or .Severity == "HIGH")
+                | "| \($result.Target // "unknown") / \(.PkgName) | \(.VulnerabilityID) | \(.Severity) | \(.InstalledVersion) | \(.FixedVersion // "N/A") |"
+              ' "${REPORT}" | sort -u | head -n 50
+              echo ""
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [[ "${CRITICAL}" -gt 0 ]]; then
+            echo "::error::${IMAGE_NAME} image has ${CRITICAL} critical vulnerabilities. Publishing blocked."
+            echo "See the workflow summary and the trivy-${IMAGE_NAME} artifact for details."
+            exit 1
+          fi
+
+          if [[ "${HIGH}" -gt 0 ]]; then
+            echo "::warning::${IMAGE_NAME} image has ${HIGH} high-severity vulnerabilities (report only)."
+          fi
+
+          echo "${IMAGE_NAME} image scan passed (critical: ${CRITICAL}, high: ${HIGH})."
+
+      - name: Upload vulnerability scan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-${{ matrix.image }}-${{ needs.validate.outputs.version_no_v }}
+          path: trivy-${{ matrix.image }}.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Push ${{ matrix.image }} image
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          while IFS= read -r tag; do
+            [[ -z "${tag}" ]] && continue
+            echo "Pushing ${tag}"
+            docker push "${tag}"
+          done <<< "${IMAGE_TAGS}"
+
       - name: Write build summary
+        env:
+          IMAGE_TAGS: ${{ steps.meta.outputs.tags }}
         run: |
           echo "### ${{ matrix.image }} Image Published" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Tag |" >> $GITHUB_STEP_SUMMARY
           echo "|-----|" >> $GITHUB_STEP_SUMMARY
-          for tag in $(echo "${{ steps.meta.outputs.tags }}" | tr ',' '\n'); do
-            echo "| \`${tag}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "${IMAGE_TAGS}" | while IFS= read -r tag; do
+            [[ -z "${tag}" ]] && continue
+            echo "| \`${tag}\` |" >> "$GITHUB_STEP_SUMMARY"
           done
 
   smoke-test:
@@ -191,7 +290,7 @@ jobs:
         run: |
           BACKEND_IMAGE=$(echo "$BACKEND_IMAGE" | tr '[:upper:]' '[:lower:]')
           FRONTEND_IMAGE=$(echo "$FRONTEND_IMAGE" | tr '[:upper:]' '[:lower:]')
-          
+
           cat > /tmp/smoke-test.yml << EOF
           services:
             postgres:
@@ -270,7 +369,7 @@ jobs:
         run: |
           echo "Waiting for backend to start..."
           sleep 5
-          
+
           for i in $(seq 1 30); do
             STATUS=$(docker compose -f /tmp/smoke-test.yml ps backend --format json 2>/dev/null | jq -r '.[0].State' 2>/dev/null || echo "unknown")
             echo "Backend status: ${STATUS} (attempt ${i}/30)"
@@ -290,7 +389,7 @@ jobs:
             
             sleep 2
           done
-          
+
           echo "::error::Backend did not become healthy within 60s"
           echo "=== Backend Logs ==="
           docker compose -f /tmp/smoke-test.yml logs backend 2>&1 || true
@@ -370,14 +469,14 @@ jobs:
         id: changelog
         run: |
           VERSION_NO_V="${{ needs.validate.outputs.version_no_v }}"
-          
+
           if [[ ! -f "CHANGELOG.md" ]]; then
             echo "Release ${{ needs.validate.outputs.version }}. See CHANGELOG.md for details." > /tmp/changelog.md
             exit 0
           fi
-          
+
           sed -n "/^## \[${VERSION_NO_V}\]/,/^## \[/p" CHANGELOG.md | head -n -1 > /tmp/changelog.md
-          
+
           if [[ ! -s /tmp/changelog.md ]]; then
             echo "Release ${{ needs.validate.outputs.version }}. See [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) for details." > /tmp/changelog.md
           fi
@@ -405,8 +504,10 @@ jobs:
             echo '```bash'
             echo "git clone --depth 1 --branch v${VERSION_NO_V} https://github.com/${REPO}.git"
             echo "cd scrumooth"
-            echo "cp packages/backend/.env.example packages/backend/.env.production"
-            echo "# Edit .env.production with your settings"
+            echo "cp .env.example .env"
+            echo "# Edit .env with DB_USER, DB_PASSWORD, DB_NAME (use a strong URL-safe DB_PASSWORD)"
+            echo "cp apps/api/.env.production.example apps/api/.env.production"
+            echo "# Edit apps/api/.env.production with your settings"
             echo "docker compose up -d"
             echo '```'
             echo ""
@@ -414,7 +515,7 @@ jobs:
             echo ""
             cat /tmp/changelog.md
           } > /tmp/release-body.md
-          
+
           if [[ -n "${PREV_TAG}" ]]; then
             echo "" >> /tmp/release-body.md
             echo "---" >> /tmp/release-body.md

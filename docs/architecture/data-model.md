@@ -758,7 +758,7 @@ A database that predates the consolidation already applied those migrations indi
 not execute the consolidated file. Record it as applied instead:
 
 ```bash
-pnpm --filter=@scrumooth/backend exec prisma migrate resolve \
+pnpm --filter=@scrumooth/api exec prisma migrate resolve \
   --applied 20260926000000_consolidate_incremental_migrations
 ```
 

@@ -79,7 +79,7 @@ export default function dailyScrumRush() {
   const createRes = http.post(
     `${config.baseUrl}/api/v1/daily-scrums/${sprintId}`,
     JSON.stringify(scrumData),
-    { headers, jar, tags: { operation: 'createDailyScrum' } }
+    { headers, jar, tags: { operation: 'createDailyScrum' } },
   );
 
   check(createRes, {
@@ -119,7 +119,7 @@ export default function dailyScrumRush() {
     const participateRes = http.post(
       `${config.baseUrl}/api/v1/daily-scrums/record/${scrumId}/participate`,
       null,
-      { headers, jar, tags: { operation: 'participateDailyScrum' } }
+      { headers, jar, tags: { operation: 'participateDailyScrum' } },
     );
     check(participateRes, {
       'participation recorded': (r) => r.status === 201 || r.status === 200,

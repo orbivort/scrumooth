@@ -48,29 +48,29 @@ ignore:
   - '**/test-results/**'
   # The mock backend is a development and test fixture, not product code: it ships in no
   # production bundle, and its fidelity is asserted by its own contract tests.
-  - 'packages/frontend/src/mocks/**'
+  - 'apps/web/src/mocks/**'
   # Barrel (facade) index files: re-exports and type-only declarations, no runtime code.
-  # Mirrors the coverage.exclude globs in packages/frontend/vitest.config.ts.
-  # Deliberately NOT '**/index.ts': packages/frontend/src/store/index.ts and
-  # packages/frontend/src/types/index.ts contain runtime logic (Zustand stores,
+  # Mirrors the coverage.exclude globs in apps/web/vitest.config.ts.
+  # Deliberately NOT '**/index.ts': apps/web/src/store/index.ts and
+  # apps/web/src/types/index.ts contain runtime logic (Zustand stores,
   # enums and `as const` constants).
-  - 'packages/frontend/src/components/**/index.ts'
-  - 'packages/frontend/src/pages/**/index.ts'
-  - 'packages/frontend/src/config/index.ts'
-  - 'packages/frontend/src/hooks/index.ts'
-  - 'packages/frontend/src/services/index.ts'
-  - 'packages/frontend/src/styles/index.ts'
+  - 'apps/web/src/components/**/index.ts'
+  - 'apps/web/src/pages/**/index.ts'
+  - 'apps/web/src/config/index.ts'
+  - 'apps/web/src/hooks/index.ts'
+  - 'apps/web/src/services/index.ts'
+  - 'apps/web/src/styles/index.ts'
 
 component_management:
   individual_components:
     - component_id: frontend
       name: Frontend
       paths:
-        - packages/frontend/src/**
+        - apps/web/src/**
     - component_id: backend
       name: Backend
       paths:
-        - packages/backend/src/**
+        - apps/api/src/**
     - component_id: shared
       name: Shared
       paths:

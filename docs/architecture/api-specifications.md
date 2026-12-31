@@ -114,7 +114,7 @@ own deployment; Scrumooth is self-hosted, so there is no public API endpoint.
 ### Version Configuration
 
 ```typescript
-// Defined in packages/backend/src/config/versions.ts
+// Defined in apps/api/src/config/versions.ts
 export const API_VERSIONS = {
   CURRENT: 1,
   MINIMUM_SUPPORTED: 1,
@@ -331,7 +331,7 @@ interface MetaObject {
 ### TypeScript Type Definitions
 
 ```typescript
-// Defined in packages/backend/src/utils/errors.ts
+// Defined in apps/api/src/utils/errors.ts
 
 interface ErrorResponse {
   success: false;
@@ -363,7 +363,7 @@ export const createSuccessResponse = <T>(data: T): SuccessResponse<T> => ({
 export const createErrorResponse = (
   code: string,
   message: string,
-  details?: Array<{ field: string; message: string }>
+  details?: Array<{ field: string; message: string }>,
 ): ErrorResponse => ({
   success: false,
   error: { code, message, details },
@@ -570,7 +570,7 @@ router.patch(
   authenticate,
   requireTeamContext,
   requireTeamRoles('PRODUCT_OWNER', 'SCRUM_MASTER'),
-  teamController.updateSettings
+  teamController.updateSettings,
 );
 ```
 
@@ -673,7 +673,7 @@ All errors follow the consistent envelope structure:
 
 ### Error Handler Middleware
 
-The centralized `errorHandler` middleware (defined in [error.middleware.ts](../../packages/backend/src/middleware/error.middleware.ts)) processes errors in the following order:
+The centralized `errorHandler` middleware (defined in [error.middleware.ts](../../apps/api/src/middleware/error.middleware.ts)) processes errors in the following order:
 
 ```
 Error enters middleware
@@ -750,7 +750,7 @@ Rate limiting protects the API from abuse and ensures fair resource allocation a
 
 ### Rate Limit Types
 
-The application defines four distinct rate limiters (defined in [rateLimit.middleware.ts](../../packages/backend/src/middleware/rateLimit.middleware.ts)):
+The application defines four distinct rate limiters (defined in [rateLimit.middleware.ts](../../apps/api/src/middleware/rateLimit.middleware.ts)):
 
 | Limiter         | Limit | Window | Scope       | Applied To               |
 | --------------- | ----- | ------ | ----------- | ------------------------ |

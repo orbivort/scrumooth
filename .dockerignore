@@ -53,6 +53,10 @@ tsconfig.tsbuildinfo
 .env
 .env.*
 !.env.example
+apps/*/.env
+apps/*/.env.*
+!apps/*/.env.example
+!apps/web/.env.demo
 packages/*/.env
 packages/*/.env.*
 !packages/*/.env.example
@@ -294,13 +298,12 @@ helm/
 # Scripts
 # -----------------------------------------------------------------------------
 scripts/
-!scripts/utility/add-import-extensions.js
 # NOTE: scripts/maintenance and scripts/deployment are intentionally excluded.
 # The backup service builds from its own subdirectory context
 # (scripts/maintenance/database), which has its own .dockerignore.
 !scripts/deployment/*
 # Allow backend scripts for configuration validation
-!packages/backend/scripts/*
+!apps/api/scripts/*
 
 # -----------------------------------------------------------------------------
 # Large Binary Files (should be downloaded or built)

@@ -269,12 +269,12 @@ We will notify users of security incidents via:
 Container images are scanned as part of the release pipeline. The production
 base images are pinned for reproducibility:
 
-- **Backend (Node.js)**: `node:24.19.0-trixie-slim` — Node.js 24.x LTS on Debian 13
+- **Backend (Node.js)**: `node:24.24.0-trixie-slim` — Node.js 24.x LTS on Debian 13
   (trixie). The Debian variant is pinned via the `DEBIAN_VARIANT` build arg in
-  `packages/backend/Dockerfile` and `packages/backend/Dockerfile.dev` rather than
+  `apps/api/Dockerfile` and `apps/api/Dockerfile.dev` rather than
   using the floating `-slim` tag, which resolves to the aging bookworm (Debian 12)
   package set and accumulates CVEs.
-- **Frontend builder (Node.js)**: `node:24.19.0-trixie-slim` (same policy).
+- **Frontend builder (Node.js)**: `node:24.24.0-trixie-slim` (same policy).
 - **Frontend runtime (nginx)**: `nginx:${NGINX_VERSION}-alpine` — pinned to the
   latest stable nginx series via the `NGINX_VERSION` build arg.
 
@@ -301,7 +301,7 @@ scanner) and verify these findings are cleared after each of:
 - A **Debian trixie point release** (clears `deb/perl` CVEs)
 
 Refer to the inline comment block "KNOWN UPSTREAM CVEs" in
-`packages/backend/Dockerfile` for the authoritative current list.
+`apps/api/Dockerfile` for the authoritative current list.
 
 ## Policy Updates
 

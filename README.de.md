@@ -278,7 +278,6 @@ Alles, was zum Durchführen des Sprints nötig ist — die fünf Ereignisse, dre
 - **Lasttests:** k6 (10 vorgefertigte Szenarien)
 - **Linting:** ESLint + Stylelint
 - **Formatierung:** Prettier
-- **Git Hooks:** Husky + lint-staged
 
 <a id="project-structure"></a>
 
@@ -286,8 +285,8 @@ Alles, was zum Durchführen des Sprints nötig ist — die fünf Ereignisse, dre
 
 ```
 scrumooth/
-├── packages/
-│   ├── backend/              # Express.js REST-API
+├── apps/
+│   ├── api/                  # Express.js REST-API
 │   │   ├── src/
 │   │   │   ├── controllers/  # API-Routen-Handler
 │   │   │   ├── services/     # Geschäftslogikschicht
@@ -298,17 +297,19 @@ scrumooth/
 │   │   ├── prisma/           # Datenbankschema und Migrationen
 │   │   ├── Dockerfile        # Produktions-Image
 │   │   └── Dockerfile.dev    # Entwicklungs-Image
-│   ├── frontend/             # React + Vite Frontend
-│   │   ├── src/
-│   │   │   ├── components/   # React-Komponenten
-│   │   │   ├── pages/        # Seiten auf Routenebene
-│   │   │   ├── hooks/        # Eigene React Hooks
-│   │   │   ├── services/     # API-Client-Dienste
-│   │   │   ├── stores/       # Zustand-Stores
-│   │   │   └── styles/       # CSS und Design Tokens
-│   │   ├── e2e/              # Playwright-End-to-End-Tests
-│   │   ├── Dockerfile        # Produktions-Image
-│   │   └── Dockerfile.dev    # Entwicklungs-Image
+│   └── web/                  # React + Vite Frontend
+│       ├── src/
+│       │   ├── components/   # React-Komponenten
+│       │   ├── pages/        # Seiten auf Routenebene
+│       │   ├── hooks/        # Eigene React Hooks
+│       │   ├── services/     # API-Client-Dienste
+│       │   ├── stores/       # Zustand-Stores
+│       │   └── styles/       # CSS und Design Tokens
+│       ├── e2e/              # Playwright-End-to-End-Tests
+│       ├── Dockerfile        # Produktions-Image
+│       └── Dockerfile.dev    # Entwicklungs-Image
+├── packages/
+│   ├── config-typescript/    # Gemeinsame TypeScript-Presets
 │   └── shared/               # Gemeinsame Typen, Konstanten, Hilfsfunktionen
 ├── docs/
 │   ├── api/                  # REST-API-Referenz
@@ -337,19 +338,22 @@ Der schnellste Weg, eine lokale Instanz zu betreiben, ist Docker Compose:
 ```bash
 git clone https://github.com/orbivort/scrumooth.git
 cd scrumooth
-cp packages/backend/.env.production.example packages/backend/.env.production
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (strong URL-safe DB_PASSWORD)
+cp apps/api/.env.production.example apps/api/.env.production
+# Edit apps/api/.env.production with your production settings
 docker compose up -d
 ```
 
 Dies startet den Caddy-Reverse-Proxy, das Backend, das Frontend und PostgreSQL. Sobald alles läuft, öffnen Sie <http://localhost> (HTTPS ist standardmäßig auf Port 443 aktiviert). Für ein vollständiges manuelles Setup (ohne Docker) siehe [Installation](#installation).
 
-> **Hinweis:** Der Produktions-Compose-Stack erfordert `packages/backend/.env.production`. Wenn Sie eine vollständig vorkonfigurierte Entwicklungsumgebung mit Hot Reload bevorzugen, verwenden Sie stattdessen `docker compose -f docker-compose.dev.yml up`.
+> **Hinweis:** Der Produktions-Compose-Stack erfordert eine Root-`.env` (aus `.env.example`, für die Datenbank-Interpolation) und `apps/api/.env.production`. Für Docker-Entwicklung mit Hot Reload kopieren Sie zuerst `.env.example` nach `.env`, `apps/api/.env.example` nach `apps/api/.env` und `apps/web/.env.example` nach `apps/web/.env` und starten dann `docker compose -f docker-compose.dev.yml up`.
 
 <a id="prerequisites"></a>
 
 ## 📋 Voraussetzungen
 
-- **Node.js** v24.19.0 oder höher
+- **Node.js** v24.24.0 oder höher
 - **pnpm** v11.21.0 oder höher
 - **PostgreSQL** v18 oder höher
 - **Docker** & **Docker Compose** (optional, für den Schnellstart)
@@ -379,10 +383,10 @@ Kopieren Sie die Beispiel-Umgebungsdateien und konfigurieren Sie Ihre Einstellun
 
 ```bash
 # Backend configuration
-cp packages/backend/.env.example packages/backend/.env
+cp apps/api/.env.example apps/api/.env
 
 # Frontend configuration
-cp packages/frontend/.env.example packages/frontend/.env
+cp apps/web/.env.example apps/web/.env
 ```
 
 Beide Beispieldateien sind durch ihre eigenen Kommentare vollständig dokumentiert. Ein lokaler Backend-Lauf benötigt nur drei Werte:
@@ -394,11 +398,11 @@ Beide Beispieldateien sind durch ihre eigenen Kommentare vollständig dokumentie
 | `CORS_ORIGIN`  | Der Ursprung des Frontends, z. B. `http://localhost:5173`         |
 
 Das Frontend benötigt für die lokale Entwicklung keine Konfiguration: `VITE_API_URL` löst zum Dev-Proxy auf.
-Um ganz ohne Backend zu entwickeln, setzen Sie `VITE_USE_MOCK_API=true` und führen Sie `pnpm run dev:frontend` aus —
+Um ganz ohne Backend zu entwickeln, setzen Sie `VITE_USE_MOCK_API=true` und führen Sie `pnpm run dev:web` aus —
 siehe [Entwicklung ohne Backend](./CONTRIBUTING.md#developing-without-a-backend) und die
 [Mock-Architektur](./docs/architecture/frontend-mock-architecture.md). Jede weitere Variable ist in
-[`packages/backend/.env.example`](packages/backend/.env.example) und
-[`packages/frontend/.env.example`](packages/frontend/.env.example) aufgeführt.
+[`apps/api/.env.example`](apps/api/.env.example) und
+[`apps/web/.env.example`](apps/web/.env.example) aufgeführt.
 
 ### 4. Datenbank einrichten
 
@@ -426,8 +430,8 @@ pnpm run dev
 Dies startet Backend- und Frontend-Server gleichzeitig. Um sie unabhängig voneinander auszuführen:
 
 ```bash
-pnpm run dev:backend    # Backend only (http://localhost:5001)
-pnpm run dev:frontend   # Frontend only (http://localhost:5173)
+pnpm run dev:api    # Backend only (http://localhost:5001)
+pnpm run dev:web   # Frontend only (http://localhost:5173)
 ```
 
 <a id="development-commands"></a>
@@ -438,12 +442,12 @@ Für Entwickler ist die nächstliegende Analogie ein Linter für Ihren Scrum-Pro
 
 Die gängigsten Befehle für die tägliche Entwicklung:
 
-| Aufgabe                    | Befehl                  |
-| -------------------------- | ----------------------- |
-| Backend + Frontend starten | `pnpm run dev`          |
-| Nur Backend starten        | `pnpm run dev:backend`  |
-| Nur Frontend starten       | `pnpm run dev:frontend` |
-| Alle Pakete bauen          | `pnpm run build`        |
+| Aufgabe                    | Befehl             |
+| -------------------------- | ------------------ |
+| Backend + Frontend starten | `pnpm run dev`     |
+| Nur Backend starten        | `pnpm run dev:api` |
+| Nur Frontend starten       | `pnpm run dev:web` |
+| Alle Pakete bauen          | `pnpm run build`   |
 
 <a id="testing"></a>
 
@@ -510,8 +514,17 @@ Das Projekt enthält Docker-Konfiguration für Entwicklungs- und Produktions-Dep
 
 ### Docker Compose verwenden
 
+Prepare the env files first (runtime `.env` files are gitignored):
+
 ```bash
-# Development environment (with hot reload)
+cp .env.example .env
+cp apps/api/.env.production.example apps/api/.env.production
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
+```
+
+```bash
+# Development environment (with hot reload; rebuilds packages/shared on change)
 docker compose -f docker-compose.dev.yml up
 
 # Production environment (detached)
@@ -527,12 +540,12 @@ docker compose down
 
 ```bash
 # Development images (with dev dependencies and watch mode)
-docker build -t scrumooth-backend:dev -f packages/backend/Dockerfile.dev .
-docker build -t scrumooth-frontend:dev -f packages/frontend/Dockerfile.dev .
+docker build -t scrumooth-backend:dev -f apps/api/Dockerfile.dev .
+docker build -t scrumooth-frontend:dev -f apps/web/Dockerfile.dev .
 
 # Production images (build from the repo root)
-docker build -t scrumooth-backend -f packages/backend/Dockerfile .
-docker build -t scrumooth-frontend -f packages/frontend/Dockerfile .
+docker build -t scrumooth-backend -f apps/api/Dockerfile .
+docker build -t scrumooth-frontend -f apps/web/Dockerfile .
 ```
 
 <details>
@@ -603,22 +616,22 @@ npm install -g pnpm@11.21.0
 
 ### Datenbankverbindungsfehler beim Start
 
-Überprüfen Sie, ob Ihre `DATABASE_URL` in `packages/backend/.env` auf eine laufende PostgreSQL-18+-Instanz zeigt und die Datenbank existiert. Führen Sie `pnpm run db:validate` aus, um das Prisma-Schema gegen die Verbindung zu validieren.
+Überprüfen Sie, ob Ihre `DATABASE_URL` in `apps/api/.env` auf eine laufende PostgreSQL-18+-Instanz zeigt und die Datenbank existiert. Führen Sie `pnpm run db:validate` aus, um das Prisma-Schema gegen die Verbindung zu validieren.
 
 ### Port bereits belegt (5001 oder 5173)
 
 Standard-Ports können über Umgebungsvariablen überschrieben werden:
 
-- Backend: `PORT` in `packages/backend/.env`
-- Frontend: `VITE_DEV_PORT` in `packages/frontend/.env`
+- Backend: `PORT` in `apps/api/.env`
+- Frontend: `VITE_DEV_PORT` in `apps/web/.env`
 
 ### Frontend erreicht das Backend nicht
 
-Prüfen Sie, ob `VITE_API_URL` in `packages/frontend/.env` mit der tatsächlichen Backend-Adresse übereinstimmt und `CORS_ORIGIN` in `packages/backend/.env` die Frontend-Origin erlaubt.
+Prüfen Sie, ob `VITE_API_URL` in `apps/web/.env` mit der tatsächlichen Backend-Adresse übereinstimmt und `CORS_ORIGIN` in `apps/api/.env` die Frontend-Origin erlaubt.
 
 ### Möchten Sie ohne Backend entwickeln?
 
-Setzen Sie `VITE_USE_MOCK_API=true` in `packages/frontend/.env`, um dieselbe Mock-API zu verwenden, die auch die Live-Demo antreibt.
+Setzen Sie `VITE_USE_MOCK_API=true` in `apps/web/.env`, um dieselbe Mock-API zu verwenden, die auch die Live-Demo antreibt.
 
 <a id="roadmap"></a>
 

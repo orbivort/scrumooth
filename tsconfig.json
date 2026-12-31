@@ -1,12 +1,14 @@
 {
-  "extends": "./tsconfig.base.json",
   "files": [],
   "references": [
     {
       "path": "./packages/shared"
     },
     {
-      "path": "./packages/frontend"
+      "path": "./apps/api"
+    },
+    {
+      "path": "./apps/web"
     }
   ]
 }
