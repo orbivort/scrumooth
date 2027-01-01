@@ -44,6 +44,7 @@
     "test:coverage": "pnpm run -r test:coverage",
     "test:unit": "pnpm --filter=@scrumooth/api run test:unit && pnpm --filter=@scrumooth/web run test",
     "test:integration": "pnpm --filter=@scrumooth/api run test:integration",
+    "test:integration:keycloak": "pnpm --filter=@scrumooth/api run test:integration:keycloak",
     "test:e2e": "pnpm --filter=@scrumooth/api run test:e2e && pnpm --filter=@scrumooth/web run test:e2e",
     "test:e2e:api": "pnpm --filter=@scrumooth/api run test:e2e",
     "test:e2e:web": "pnpm --filter=@scrumooth/web run test:e2e",

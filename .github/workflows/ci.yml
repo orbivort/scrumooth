@@ -44,6 +44,7 @@ jobs:
       frontend: ${{ steps.filter.outputs.frontend }}
       shared: ${{ steps.filter.outputs.shared }}
       docker: ${{ steps.filter.outputs.docker }}
+      sso: ${{ steps.filter.outputs.sso }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -88,6 +89,27 @@ jobs:
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
               - 'tsconfig*.json'
+            sso:
+              - 'apps/api/src/services/sso/**'
+              - 'apps/api/src/services/auth.service.ts'
+              - 'apps/api/src/controllers/sso.controller.ts'
+              - 'apps/api/src/controllers/auth.controller.ts'
+              - 'apps/api/src/routes/sso.routes.ts'
+              - 'apps/api/src/routes/auth.routes.ts'
+              - 'apps/api/src/middleware/**'
+              - 'apps/api/src/config/**'
+              - 'apps/api/src/app.ts'
+              - 'apps/api/src/index.ts'
+              - 'apps/api/prisma/**'
+              - 'apps/api/src/__tests__/integration-keycloak/**'
+              - 'apps/api/src/__tests__/helpers/**'
+              - 'apps/api/src/__tests__/fixtures/keycloak/**'
+              - 'apps/api/src/__tests__/setup/**'
+              - 'apps/api/vitest*.ts'
+              - 'apps/api/package.json'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - '.github/workflows/ci.yml'
 
   validate-branch-name:
     name: Validate Branch Name
@@ -420,6 +442,52 @@ jobs:
 
       - name: Run integration tests
         run: pnpm --filter=@scrumooth/api run test:integration
+
+  test-backend-sso-keycloak:
+    name: Backend SSO Keycloak Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: [lint-and-typecheck, detect-changes]
+    if: needs.detect-changes.outputs.sso == 'true' || github.event_name == 'workflow_dispatch'
+    services:
+      postgres: *postgres-service
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/scrumooth_test
+      NODE_ENV: test
+      KEYCLOAK_TEST_IMAGE: quay.io/keycloak/keycloak:26.8.2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm + Node + install
+        uses: ./.github/actions/setup-node-pnpm
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          pnpm-version: ${{ env.PNPM_VERSION }}
+          build-shared: 'true'
+
+      - name: Setup Prisma Client
+        uses: ./.github/actions/setup-prisma
+
+      - name: Pull Keycloak image
+        run: docker pull "$KEYCLOAK_TEST_IMAGE"
+
+      - name: Run database migrations
+        run: pnpm --filter=@scrumooth/api exec prisma migrate deploy
+
+      - name: Run SSO Keycloak integration tests
+        shell: bash
+        run: |
+          set -o pipefail
+          pnpm --filter=@scrumooth/api run test:integration:keycloak 2>&1 | tee "$RUNNER_TEMP/sso-keycloak-test.log"
+
+      - name: Upload SSO test log
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: sso-keycloak-test-log
+          path: ${{ runner.temp }}/sso-keycloak-test.log
+          retention-days: 7
 
   test-backend-e2e:
     name: Backend E2E Tests

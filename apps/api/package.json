@@ -44,6 +44,7 @@
     "test:unit": "vitest run src/__tests__/unit",
     "test:unit:coverage": "vitest run src/__tests__/unit --coverage",
     "test:integration": "cross-env TEST_DB_AUTO_PROVISION=true vitest run src/__tests__/integration",
+    "test:integration:keycloak": "cross-env TEST_DB_AUTO_PROVISION=true SSO_KEYCLOAK_REQUIRED=true SSO_KEYCLOAK_SWEEP=true vitest run --config vitest.keycloak.config.ts",
     "test:integration:coverage": "cross-env TEST_DB_AUTO_PROVISION=true vitest run src/__tests__/integration --coverage",
     "test:e2e": "cross-env TEST_DB_AUTO_PROVISION=true vitest run src/__tests__/e2e",
     "test:e2e:coverage": "cross-env TEST_DB_AUTO_PROVISION=true vitest run src/__tests__/e2e --coverage",
