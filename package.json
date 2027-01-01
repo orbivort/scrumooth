@@ -90,7 +90,8 @@
     "loadtest:daily-scrum": "dotenv -e k6/.env.k6 -- node k6/scripts/validate-and-run.js k6/scripts/scenarios/daily-scrum-rush.js",
     "loadtest:auth": "dotenv -e k6/.env.k6 -- node k6/scripts/validate-and-run.js k6/scripts/scenarios/auth-flood.js",
     "loadtest:db": "dotenv -e k6/.env.k6 -- node k6/scripts/validate-and-run.js k6/scripts/scenarios/database-stress.js",
-    "loadtest:generate-data": "cd apps/api && pnpm run loadtest:data"
+    "loadtest:generate-data": "cd apps/api && pnpm run loadtest:data",
+    "test:e2e:keycloak": "pnpm --filter=@scrumooth/web run test:e2e:keycloak"
   },
   "devDependencies": {
     "@eslint/js": "catalog:",

@@ -107,6 +107,16 @@ jobs:
               - 'apps/api/src/__tests__/setup/**'
               - 'apps/api/vitest*.ts'
               - 'apps/api/package.json'
+              - 'apps/web/e2e/keycloak/**'
+              - 'apps/web/playwright.keycloak.config.ts'
+              - 'apps/web/playwright.config.ts'
+              - 'apps/web/vite.config.ts'
+              - 'apps/web/src/pages/Auth/**'
+              - 'apps/web/src/services/domain/auth.service.ts'
+              - 'apps/web/src/services/core/api.core.ts'
+              - 'apps/web/src/store/**'
+              - 'apps/web/src/App.tsx'
+              - 'apps/web/package.json'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - '.github/workflows/ci.yml'
@@ -488,6 +498,74 @@ jobs:
           name: sso-keycloak-test-log
           path: ${{ runner.temp }}/sso-keycloak-test.log
           retention-days: 7
+
+  test-frontend-e2e-keycloak:
+    name: Frontend SSO Keycloak E2E Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: [lint-and-typecheck, detect-changes]
+    if: needs.detect-changes.outputs.sso == 'true' || github.event_name == 'workflow_dispatch'
+    services:
+      postgres: *postgres-service
+    env:
+      CI: true
+      E2E_BROWSERS: chromium
+      DATABASE_URL: postgresql://test:test@localhost:5432/scrumooth_test
+      KEYCLOAK_E2E_DATABASE_URL: postgresql://test:test@localhost:5432/scrumooth_test
+      NODE_ENV: test
+      KEYCLOAK_TEST_IMAGE: quay.io/keycloak/keycloak:26.8.2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm + Node + install
+        uses: ./.github/actions/setup-node-pnpm
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          pnpm-version: ${{ env.PNPM_VERSION }}
+          build-shared: 'true'
+
+      - name: Setup Prisma Client
+        uses: ./.github/actions/setup-prisma
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('apps/web/package.json', 'pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright browser
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: pnpm --filter=@scrumooth/web exec playwright install --with-deps chromium
+
+      - name: Install Playwright browser dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: pnpm --filter=@scrumooth/web exec playwright install-deps chromium
+
+      - name: Pull Keycloak image
+        run: docker pull "$KEYCLOAK_TEST_IMAGE"
+
+      - name: Run frontend SSO Keycloak E2E tests
+        shell: bash
+        run: |
+          set -o pipefail
+          pnpm --filter=@scrumooth/web run test:e2e:keycloak 2>&1 | tee "$RUNNER_TEMP/keycloak-e2e.log"
+
+      - name: Upload Keycloak E2E diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: keycloak-e2e-diagnostics
+          path: |
+            ${{ runner.temp }}/keycloak-e2e.log
+            apps/web/temp/keycloak-e2e/stack.log
+            apps/web/playwright-report/keycloak
+            apps/web/test-results/keycloak
+          retention-days: 7
+          if-no-files-found: ignore
 
   test-backend-e2e:
     name: Backend E2E Tests

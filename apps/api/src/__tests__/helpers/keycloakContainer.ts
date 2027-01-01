@@ -142,9 +142,16 @@ export interface KeycloakContainer {
 export interface StartKeycloakOptions {
   /**
    * API ports that host the Scrumooth callback endpoint. The first entry is the
-   * primary API used for post-logout redirects and back-channel logout delivery.
+   * primary API used for post-logout redirects and back-channel logout delivery
+   * unless explicit URIs are provided.
    */
   apiPorts: number[];
+  /** Explicit registered redirect URIs; defaults to the callback URIs for `apiPorts`. */
+  redirectUris?: string[];
+  /** Explicit post-logout redirect URIs; defaults to the primary API's `/login`. */
+  postLogoutRedirectUris?: string[];
+  /** Explicit back-channel logout URL; defaults to the primary API's endpoint. */
+  backchannelLogoutUrl?: string;
   adminPassword: string;
   clientSecret: string;
   userPassword: string;
@@ -162,6 +169,9 @@ async function readRealmTemplate(): Promise<string> {
 
 async function writeRealmImport(options: {
   apiPorts: number[];
+  redirectUris?: string[];
+  postLogoutRedirectUris?: string[];
+  backchannelLogoutUrl?: string;
   clientSecret: string;
   userPassword: string;
 }): Promise<string> {
@@ -169,13 +179,21 @@ async function writeRealmImport(options: {
   if (primaryApiPort === undefined) {
     throw new Error('At least one API port is required to render the Keycloak realm template');
   }
-  const redirectUris = options.apiPorts.map(
-    (port) => `http://127.0.0.1:${port}/api/v1/auth/sso/keycloak/callback`,
-  );
+  const redirectUris =
+    options.redirectUris ??
+    options.apiPorts.map((port) => `http://127.0.0.1:${port}/api/v1/auth/sso/keycloak/callback`);
+  const postLogoutUris = options.postLogoutRedirectUris ?? [
+    `http://127.0.0.1:${primaryApiPort}/login`,
+  ];
+  const backchannelLogoutUrl =
+    options.backchannelLogoutUrl ??
+    `http://host.docker.internal:${primaryApiPort}/api/v1/auth/sso/keycloak/backchannel-logout`;
+
   const template = await readRealmTemplate();
   const rendered = template
     .replaceAll('"__REDIRECT_URIS__"', JSON.stringify(redirectUris))
-    .replaceAll('__API_PORT__', String(primaryApiPort))
+    .replaceAll('"__POST_LOGOUT_URIS__"', JSON.stringify(postLogoutUris.join(' ')))
+    .replaceAll('"__BACKCHANNEL_LOGOUT_URL__"', JSON.stringify(backchannelLogoutUrl))
     .replaceAll('__CLIENT_SECRET__', options.clientSecret)
     .replaceAll('__USER_PASSWORD__', options.userPassword);
 

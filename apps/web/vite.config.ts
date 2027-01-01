@@ -117,7 +117,17 @@ export default defineConfig(({ mode }) => {
   // A same-origin API URL (`/api/v1`) is how mock mode is served: the service
   // worker answers the traffic so the proxy is never used, but the real-backend
   // case still needs a target, so fall back to the default dev server.
-  const proxyTarget = apiUrl.replace(/\/api\/v1\/?$/, '') || 'http://localhost:5001';
+  // `API_PROXY_TARGET` lets an isolated dev/test harness point the proxy at an
+  // API on an allocated port while the browser keeps a single origin.
+  const explicitProxyTarget = process.env.API_PROXY_TARGET?.trim();
+  if (explicitProxyTarget) {
+    const parsedTarget = new URL(explicitProxyTarget);
+    if (parsedTarget.protocol !== 'http:' && parsedTarget.protocol !== 'https:') {
+      throw new Error('API_PROXY_TARGET must be an http(s) URL');
+    }
+  }
+  const proxyTarget =
+    explicitProxyTarget || apiUrl.replace(/\/api\/v1\/?$/, '') || 'http://localhost:5001';
 
   // Mock mode: the MSW worker answers every `/api` request inside the page, so a
   // request that reaches the server anyway has escaped interception (e.g. a poll

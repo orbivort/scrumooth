@@ -55,6 +55,8 @@ function getProjects() {
 
 export default defineConfig({
   testDir: './e2e',
+  // The Keycloak suite runs against a real backend and has its own config.
+  testIgnore: ['**/keycloak/**'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

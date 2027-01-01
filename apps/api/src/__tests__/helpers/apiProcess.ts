@@ -21,6 +21,12 @@ export interface ApiProcessOptions {
   profile: ApiProfile;
   /** Pre-allocated port; the Keycloak realm registers redirect URIs per API port. */
   port?: number;
+  /**
+   * Public application origin used for APP_PUBLIC_URL and SSO_REDIRECT_URI.
+   * Defaults to the API process origin; set it when a web dev server proxies
+   * `/api` to this process so the browser only sees the web origin.
+   */
+  publicUrl?: string;
   databaseUrl: string;
   kcPort: number;
   clientId: string;
@@ -68,6 +74,7 @@ function buildApiEnv(options: ApiProcessOptions, port: number): NodeJS.ProcessEn
   }
 
   const baseUrl = `http://127.0.0.1:${port}`;
+  const publicUrl = (options.publicUrl ?? baseUrl).replace(/\/+$/, '');
   const ssoEnabled = options.profile !== 'ssoDisabled';
   const clientSecret =
     options.profile === 'badSecret' ? `${options.clientSecret}-mismatch` : options.clientSecret;
@@ -87,12 +94,12 @@ function buildApiEnv(options: ApiProcessOptions, port: number): NodeJS.ProcessEn
     BCRYPT_SALT_ROUNDS: '4',
     RATE_LIMIT_WINDOW_MS: '900000',
     RATE_LIMIT_MAX_REQUESTS: '100000',
-    CORS_ORIGIN: 'http://localhost:5173',
+    CORS_ORIGIN: publicUrl === baseUrl ? 'http://localhost:5173' : publicUrl,
     LOG_LEVEL: 'info',
     NOTIFICATION_POLLING_INTERVAL_SECONDS: '5',
     NOTIFICATION_RETENTION_DAYS: '30',
     NOTIFICATION_MAX_PAGE_SIZE: '50',
-    APP_PUBLIC_URL: baseUrl,
+    APP_PUBLIC_URL: publicUrl,
     APP_BASE_PATH: '/',
     SSO_ENABLED: ssoEnabled ? 'true' : 'false',
     SSO_PROVIDER_ID: 'keycloak',
@@ -100,7 +107,7 @@ function buildApiEnv(options: ApiProcessOptions, port: number): NodeJS.ProcessEn
     SSO_ISSUER_URL: `http://127.0.0.1:${options.kcPort}/realms/scrumooth-test`,
     SSO_CLIENT_ID: options.clientId,
     SSO_CLIENT_SECRET: clientSecret,
-    SSO_REDIRECT_URI: `${baseUrl}/api/v1/auth/sso/keycloak/callback`,
+    SSO_REDIRECT_URI: `${publicUrl}/api/v1/auth/sso/keycloak/callback`,
     SSO_SCOPES: 'openid,profile,email',
     SSO_ALLOWED_EMAIL_DOMAINS: 'example.com',
     SSO_AUTO_PROVISION: 'true',
