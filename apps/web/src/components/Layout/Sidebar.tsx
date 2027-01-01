@@ -521,16 +521,18 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                     <EditIcon size={16} />
                     {t('userMenu.editProfile')}
                   </button>
-                  <button
-                    className={styles['user-dropdown-item']}
-                    onClick={() => {
-                      setChangePasswordModalOpen(true);
-                      setUserMenuOpen(false);
-                    }}
-                  >
-                    <LockIcon size={16} />
-                    {t('userMenu.changePassword')}
-                  </button>
+                  {user?.hasPassword !== false && (
+                    <button
+                      className={styles['user-dropdown-item']}
+                      onClick={() => {
+                        setChangePasswordModalOpen(true);
+                        setUserMenuOpen(false);
+                      }}
+                    >
+                      <LockIcon size={16} />
+                      {t('userMenu.changePassword')}
+                    </button>
+                  )}
                   <div className={styles['user-dropdown-language']}>
                     <GlobeIcon size={16} />
                     <LanguageSwitcher />

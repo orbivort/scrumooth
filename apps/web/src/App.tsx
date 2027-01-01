@@ -1,7 +1,7 @@
 ﻿// Main Application Component
 
 import type React from 'react';
-import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
@@ -111,6 +111,7 @@ const AuthInitializer: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const [initTimeout, setInitTimeout] = useState(false);
   const { isAuthenticated, setUser, logout } = useAuthStore();
   const { initializeSession } = useSessionStore();
+  const hasBootstrapped = useRef(false);
 
   // Prevent infinite initializing - timeout after 5 seconds
   useEffect(() => {
@@ -125,38 +126,44 @@ const AuthInitializer: React.FC<{ children: React.ReactNode }> = ({ children }) 
   }, [isInitialized]);
 
   useEffect(() => {
-    const checkAuth = async () => {
-      // With cookie-based auth, just check if user is authenticated
-      // Tokens are managed via httpOnly cookies, not localStorage
-      if (isAuthenticated) {
-        try {
-          const response = await apiService.getCurrentUser();
-          if (response.success && response.data) {
-            setUser(response.data);
+    if (hasBootstrapped.current) return;
+    hasBootstrapped.current = true;
 
-            const storedSessionConfig = localStorage.getItem('sessionConfig');
-            if (storedSessionConfig) {
-              try {
-                const parsedConfig = JSON.parse(storedSessionConfig);
-                initializeSession({
-                  expiresAt: new Date(parsedConfig.expiresAt),
-                  idleTimeoutMs: parsedConfig.idleTimeoutMs,
-                  absoluteTimeoutMs: parsedConfig.absoluteTimeoutMs,
-                  warningThresholdMs: parsedConfig.warningThresholdMs,
-                });
-              } catch (e) {
-                logger.warn('Failed to parse stored session config', undefined, { error: e });
-              }
+    const checkAuth = async () => {
+      // With cookie-based auth, the server is the source of truth. This also
+      // picks up a session established by the SSO callback redirect, which
+      // arrives with no persisted client auth state.
+      try {
+        const response = await apiService.getCurrentUser();
+        if (response.success && response.data) {
+          setUser(response.data);
+
+          const storedSessionConfig = localStorage.getItem('sessionConfig');
+          if (storedSessionConfig) {
+            try {
+              const parsedConfig = JSON.parse(storedSessionConfig);
+              initializeSession({
+                expiresAt: new Date(parsedConfig.expiresAt),
+                idleTimeoutMs: parsedConfig.idleTimeoutMs,
+                absoluteTimeoutMs: parsedConfig.absoluteTimeoutMs,
+                warningThresholdMs: parsedConfig.warningThresholdMs,
+              });
+            } catch (e) {
+              logger.warn('Failed to parse stored session config', undefined, { error: e });
             }
           }
-        } catch (error) {
-          if (wasRefused(error)) {
+        } else if (isAuthenticated) {
+          void logout();
+        }
+      } catch (error) {
+        if (wasRefused(error)) {
+          if (isAuthenticated) {
             void logout();
-          } else {
-            // The read failed without an answer, so the session stands: the interface reports what
-            // it cannot load, and the next read settles whether the session is still real.
-            logger.debug('Session not confirmed, leaving it as it stands', undefined, { error });
           }
+        } else {
+          // The read failed without an answer, so the session stands: the interface reports what
+          // it cannot load, and the next read settles whether the session is still real.
+          logger.debug('Session not confirmed, leaving it as it stands', undefined, { error });
         }
       }
 

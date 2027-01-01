@@ -3,18 +3,25 @@ import crypto from 'node:crypto';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import type * as Bcrypt from 'bcrypt';
 
-vi.mock('../../../utils/prisma', () => ({
-  default: {
-    user: {
-      findUnique: vi.fn(),
+vi.mock('../../../utils/prisma', () => {
+  const refreshToken = {
+    findUnique: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+    updateMany: vi.fn().mockResolvedValue({ count: 1 }),
+  };
+  return {
+    default: {
+      user: {
+        findUnique: vi.fn(),
+      },
+      refreshToken,
+      $transaction: vi.fn(async (callback: (tx: unknown) => Promise<unknown>) =>
+        callback({ refreshToken }),
+      ),
     },
-    refreshToken: {
-      findUnique: vi.fn(),
-      create: vi.fn(),
-      update: vi.fn(),
-    },
-  },
-}));
+  };
+});
 
 vi.mock('bcrypt', async (importOriginal) => {
   const actual = await importOriginal<typeof Bcrypt>();

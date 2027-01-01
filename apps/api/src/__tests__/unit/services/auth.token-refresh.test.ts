@@ -59,6 +59,13 @@ vi.mock('../../../utils/prisma', () => ({
     retroItemVote: {
       deleteMany: vi.fn(),
     },
+    ssoSession: {
+      updateMany: vi.fn(),
+      deleteMany: vi.fn(),
+    },
+    ssoLoginState: {
+      deleteMany: vi.fn(),
+    },
     $transaction: vi.fn(),
   },
 }));
@@ -132,6 +139,11 @@ describe('AuthService - Token Refresh', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     authService.stopCleanupJob();
+    (prisma.$transaction as any).mockImplementation(async (callback: any) => callback(prisma));
+    vi.mocked(prisma.refreshToken.updateMany).mockResolvedValue({ count: 1 } as any);
+    vi.mocked(prisma.ssoLoginState.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.updateMany).mockResolvedValue({ count: 0 } as any);
   });
 
   afterEach(() => {

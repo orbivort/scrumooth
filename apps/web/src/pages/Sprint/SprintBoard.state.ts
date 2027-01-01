@@ -96,7 +96,7 @@ export function formReducer(state: FormState, action: FormAction): FormState {
         formData: {
           title: task.title,
           description: task.description ?? '',
-          pbiId: task.pbiId ?? '',
+          pbiId: task.pbiId,
           assigneeId: task.assigneeId ?? '',
           status: task.status,
           estimatedHours: task.estimatedHours ?? 0,

@@ -125,14 +125,32 @@ The password is never stored in plaintext or logged. All password comparisons us
 
 ### Authentication Endpoints
 
-| Endpoint                       | Method | Rate Limit | Purpose                         |
-| ------------------------------ | ------ | ---------- | ------------------------------- |
-| `/api/v1/auth/register`        | POST   | 5/15min    | Create new user account         |
-| `/api/v1/auth/login`           | POST   | 10/15min   | Authenticate and receive tokens |
-| `/api/v1/auth/refresh`         | POST   | Standard   | Rotate access + refresh tokens  |
-| `/api/v1/auth/logout`          | POST   | Standard   | Invalidate current session      |
-| `/api/v1/auth/forgot-password` | POST   | 3/15min    | Request password reset email    |
-| `/api/v1/auth/reset-password`  | POST   | 5/15min    | Execute password reset          |
+| Endpoint                                        | Method | Rate Limit | Purpose                          |
+| ----------------------------------------------- | ------ | ---------- | -------------------------------- |
+| `/api/v1/auth/register`                         | POST   | 5/15min    | Create new user account          |
+| `/api/v1/auth/login`                            | POST   | 10/15min   | Authenticate and receive tokens  |
+| `/api/v1/auth/refresh`                          | POST   | Standard   | Rotate access + refresh tokens   |
+| `/api/v1/auth/logout`                           | POST   | Standard   | Invalidate current session       |
+| `/api/v1/auth/forgot-password`                  | POST   | 3/15min    | Request password reset email     |
+| `/api/v1/auth/reset-password`                   | POST   | 5/15min    | Execute password reset           |
+| `/api/v1/auth/providers`                        | GET    | Standard   | List configured SSO providers    |
+| `/api/v1/auth/sso/:provider/start`              | GET    | 30/15min   | Begin OIDC authorization flow    |
+| `/api/v1/auth/sso/:provider/callback`           | GET    | 60/15min   | Complete OIDC code exchange      |
+| `/api/v1/auth/sso/:provider/backchannel-logout` | POST   | 120/15min  | IdP-initiated session revocation |
+
+### Single Sign-On (OIDC) Security Model
+
+SSO is optional and disabled by default (`SSO_ENABLED=false`). When enabled, Scrumooth uses the OpenID Connect Authorization Code flow with PKCE (`S256`) as a confidential backend client (BFF pattern):
+
+- **No IdP tokens reach the browser.** The API exchanges the authorization code server-side, validates the ID token, and issues the same Scrumooth HTTP-only cookies as local login. IdP access/refresh/ID tokens are never stored or sent to the SPA.
+- **State and nonce binding.** Each login creates a random `state` and `nonce`. The server stores only the SHA-256 hash of `state` plus an AES-256-GCM encrypted payload (nonce, PKCE verifier, validated redirect path) bound via AAD to the state hash and provider. Consumption is atomic and single-use. The raw state is also set in a browser-bound cookie (`__Host-sso_state` with `Secure` in production; `sso_state` only for explicit local HTTP development) and compared in constant time.
+- **Redirect safety.** The post-login `redirect` parameter is validated as a same-origin internal path. External URLs, protocol-relative paths, traversal, CR/LF/NUL, and API paths are rejected; failures fall back to `/dashboard` or return a fixed error code.
+- **ID token validation.** Tokens must use an allowlisted algorithm (`RS256`, `ES256`, `PS256`); `none` and HMAC algorithms are rejected. Headers with embedded key material (`jwk`, `jku`, `x5u`, `x5c`) or `crit` are rejected. Signing keys come only from the discovery document's `jwks_uri` on the issuer origin, must match the token algorithm family and JWK `use`/`key_ops`/`alg`/`kty`, and are cached with bounded refresh-on-unknown-`kid` cooldown. `iss`, `aud`/`azp`, `exp`/`iat`/`nbf`, `nonce`, RFC 9207 `iss`, `sub`, and verified `email` are all enforced.
+- **SSRF hardening.** All IdP HTTP calls go through one helper that requires HTTPS (except explicit development HTTP), same-origin discovery endpoints, no redirects, bounded response size and timeouts, DNS resolution with private/loopback/link-local/metadata IP blocking, and IP pinning via a dedicated dispatcher. TLS verification is always on; private CAs use `NODE_EXTRA_CA_CERTS`.
+- **Account linking and provisioning.** Linking an existing local account requires a verified email. JIT-provisioned SSO users are created without a local password. `SSO_DISABLE_LOCAL_PASSWORD_ON_LINK=true` clears the local password, revokes password-reset tokens, and revokes existing `LOCAL` sessions at link time.
+- **Session revocation.** Refresh tokens issued via SSO are linked to an `SsoSession` row (`sid`). Refresh fails closed if that session is missing or revoked. Back-channel logout tokens (`typ=logout+jwt`, back-channel event, no `nonce`, `jti`, `iat`, `sid`/`sub` owner agreement) revoke the matching sessions and refresh tokens.
+- **Back-channel endpoint isolation.** `POST /api/v1/auth/sso/:provider/backchannel-logout` is exempt from CSRF only for that exact method + path, requires `application/x-www-form-urlencoded`, and enforces a 64 KB body cap and 16 KB token cap before the global body parsers.
+- **Logout.** RP-initiated logout returns an IdP `end_session_endpoint` URL with `client_id` and `post_logout_redirect_uri` (no `id_token_hint` is persisted). `logout-all` revokes all local sessions and `SsoSession` rows but does not terminate the IdP session.
 
 ## Authorization Model
 
@@ -375,6 +393,7 @@ Scrumooth implements a **double-submit cookie pattern** with HMAC-signed tokens:
 - Tokens are HMAC-signed to prevent token injection.
 - The `ensureCsrfToken` middleware runs before CSRF validation to guarantee a token cookie is always present.
 - The frontend automatically attaches the CSRF header to all state-changing API requests.
+- The only state-changing exemption is the exact SSO back-channel logout method + path (`POST /api/v1/auth/sso/:provider/backchannel-logout`), which authenticates the IdP request via a signed `logout_token` instead of cookies. The match is literal, not prefix- or pattern-based, so other routes under the same prefix remain CSRF-protected.
 
 ## Network Security
 
@@ -555,6 +574,9 @@ On logout:
 2. The session record is marked as invalidated.
 3. Both `accessToken` and `refreshToken` cookies are cleared from the browser.
 4. All subsequent API requests fail with 401 until re-login.
+5. For SSO sessions, the linked `SsoSession` is revoked and the API returns an IdP `end_session_endpoint` URL (`redirectUrl`) when RP-initiated logout is enabled. The SPA performs a full-page navigation to it. Access tokens already issued remain valid until their short TTL; refresh is immediately blocked.
+
+`POST /api/v1/auth/logout-all` revokes all refresh tokens and all `SsoSession` rows transactionally, but does not terminate the IdP session (v1 limitation).
 
 ## Audit Logging and Monitoring
 
@@ -623,6 +645,9 @@ The following security-relevant events are specifically monitored and logged:
 4. **Permission denied (403) spikes** -- potential privilege escalation attempts.
 5. **Rate limit hits** -- potential DoS or brute force.
 6. **Account deletion requests** -- GDPR compliance audit trail.
+7. **SSO login failures** (`sso.login.failure`) -- potential token forgery, misconfiguration, or IdP issues. Alert on spikes, dimensioned by provider and error code without PII.
+8. **Back-channel logout rejections** (`sso.backchannel.rejected`) -- potential forged logout tokens or misconfigured IdP. Alert on spikes.
+9. **IdP unavailability** (`SSO_IDP_UNAVAILABLE`) -- IdP outage or discovery/JWKS/TLS failure.
 
 ### Request Tracing
 

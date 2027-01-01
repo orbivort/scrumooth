@@ -38,6 +38,7 @@ import { localeResolver } from './middleware/locale.middleware.js';
 import { contextMiddleware } from './middleware/context.middleware.js';
 import { csrfProtectionMiddleware, ensureCsrfToken } from './middleware/csrf.middleware.js';
 import { versionMiddleware } from './middleware/version.middleware.js';
+import { backchannelLogoutBodyGuard } from './middleware/ssoBackchannel.middleware.js';
 import { eventLoopMonitor } from './utils/eventLoopMonitor.js';
 import { checkHealth } from './utils/prisma.js';
 import { i18nInstance } from './i18n/config.js';
@@ -59,9 +60,6 @@ app.use(
     credentials: true,
   }),
 );
-
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Cookie parser for httpOnly cookies
 app.use(cookieParser());
@@ -100,6 +98,17 @@ if (process.env.NODE_ENV !== 'test') {
   app.use('/api/', limiter);
 }
 
+// Request logging
+app.use(requestLogger);
+
+// OIDC back-channel logout has a strict 64 KB body cap and must be parsed
+// before the global 10 MB JSON/form parsers run, while still passing through
+// the global API rate limiter and request logging above.
+app.use(backchannelLogoutBodyGuard);
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
 // Security: CSRF middleware applied after rate limiting for performance optimization.
 // Rate limiting rejects abusive requests early before expensive HMAC operations
 // used in CSRF token validation, reducing computational overhead.
@@ -109,9 +118,6 @@ app.use(ensureCsrfToken);
 // Enforce CSRF protection for state-changing requests (POST, PUT, DELETE, PATCH)
 // This must come after cookie parser and before routes
 app.use(csrfProtectionMiddleware);
-
-// Request logging
-app.use(requestLogger);
 
 // Locale resolution (must be after contextMiddleware and authenticate)
 app.use(localeResolver);

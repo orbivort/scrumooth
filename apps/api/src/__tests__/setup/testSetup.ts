@@ -561,6 +561,8 @@ export function createTestRefreshToken(overrides: Record<string, unknown> = {}) 
     lastActivityAt: new Date(),
     userAgent: 'test-agent',
     ipAddress: '127.0.0.1',
+    authMethod: 'LOCAL' as const,
+    ssoSessionId: null,
     ...overrides,
   };
 }

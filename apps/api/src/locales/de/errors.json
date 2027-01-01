@@ -138,6 +138,24 @@
     "smNotesSmOnly": "Die Notizen des Scrum Masters sind Coaching-Beobachtungen zur Sprint Review. Nur der Scrum Master des Teams kann sie schreiben.",
     "teamMembersOnly": "Die Sprint Review ist die eigene Veranstaltung ihres Scrum Teams: Nur ein Mitglied dieses Teams kann Anwesenheit erfassen, Feedback hinterlassen, das Product Backlog anpassen oder sie abschließen."
   },
+  "sso": {
+    "accountConflict": "Dieses Konto kann nicht verknüpft werden. Bitte wenden Sie sich an Ihre Administratorin oder Ihren Administrator.",
+    "accountNotProvisioned": "Für diese Single-Sign-On-Identität existiert kein Scrumooth-Konto.",
+    "domainNotAllowed": "Ihre E-Mail-Domain ist nicht für die Anmeldung zugelassen.",
+    "emailUnverified": "Ihre Single-Sign-On-E-Mail-Adresse ist nicht bestätigt.",
+    "exchangeFailed": "Single Sign-On ist vorübergehend nicht verfügbar.",
+    "idpError": "Single Sign-On wurde nicht abgeschlossen.",
+    "idpUnavailable": "Single Sign-On ist vorübergehend nicht verfügbar.",
+    "logoutTokenInvalid": "Ungültige Abmeldeanfrage.",
+    "missingEmail": "Ihrem Single-Sign-On-Profil fehlen erforderliche Informationen.",
+    "passwordNotSet": "Dieses Konto verwendet Single Sign-On; es ist kein lokales Passwort gesetzt.",
+    "providerUnknown": "Single Sign-On ist nicht verfügbar.",
+    "provisioningFailed": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "stateExpired": "Ihre Anmeldesitzung ist abgelaufen. Bitte versuchen Sie es erneut.",
+    "stateInvalid": "Ihre Anmeldesitzung ist ungültig. Bitte versuchen Sie es erneut.",
+    "stateMissing": "Ihre Anmeldesitzung fehlt. Bitte versuchen Sie es erneut.",
+    "tokenInvalid": "Single Sign-On konnte nicht verifiziert werden."
+  },
   "task": {
     "assigneeMustBeDeveloper": "Nur Entwickler im Team können zugewiesen werden. Product Owner und Scrum Master können keine Aufgaben zuweisen.",
     "creationRequiresDeveloper": "Nur Entwickler können Aufgaben erstellen und zerlegen, da die Entwickler, die die Arbeit ausführen, die Aufgabenzerlegung verantworten."

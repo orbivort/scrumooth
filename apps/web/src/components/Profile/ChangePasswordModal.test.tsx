@@ -129,6 +129,7 @@ interface SetupOptions {
   isOpen?: boolean;
   isChangingPassword?: boolean;
   passwordChangeError?: string | null;
+  hasPassword?: boolean;
   onClose?: ReturnType<typeof vi.fn>;
   onDirtyChange?: ReturnType<typeof vi.fn>;
 }
@@ -138,6 +139,7 @@ const setup = (options: SetupOptions = {}) => {
     isOpen = true,
     isChangingPassword = false,
     passwordChangeError = null,
+    hasPassword = true,
     onClose = vi.fn(),
     onDirtyChange = vi.fn(),
   } = options;
@@ -150,6 +152,7 @@ const setup = (options: SetupOptions = {}) => {
     isChangingPassword,
     passwordChangeError,
     clearProfileErrors: mockClearProfileErrors,
+    user: { hasPassword },
   });
 
   const mockSuccess = vi.fn();
@@ -201,6 +204,12 @@ describe('ChangePasswordModal', () => {
 
     it('should not render when isOpen is false', () => {
       setup({ isOpen: false });
+
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it('should not render when the user has no local password', () => {
+      setup({ hasPassword: false });
 
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });

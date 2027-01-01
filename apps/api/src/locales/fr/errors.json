@@ -138,6 +138,24 @@
     "smNotesSmOnly": "Les notes du Scrum Master sont des observations de coaching sur la Sprint Review : seul le Scrum Master de l'équipe peut les écrire.",
     "teamMembersOnly": "La Sprint Review est l'événement propre à sa Scrum Team : seul un membre de cette équipe peut enregistrer les présences, laisser des retours, ajuster le Product Backlog ou la terminer."
   },
+  "sso": {
+    "accountConflict": "Ce compte ne peut pas être associé. Veuillez contacter votre administrateur.",
+    "accountNotProvisioned": "Aucun compte Scrumooth n'existe pour cette identité d'authentification unique.",
+    "domainNotAllowed": "Votre domaine de messagerie n'est pas autorisé à se connecter.",
+    "emailUnverified": "Votre adresse e-mail d'authentification unique n'est pas vérifiée.",
+    "exchangeFailed": "L'authentification unique est temporairement indisponible.",
+    "idpError": "L'authentification unique n'a pas été terminée.",
+    "idpUnavailable": "L'authentification unique est temporairement indisponible.",
+    "logoutTokenInvalid": "Demande de déconnexion invalide.",
+    "missingEmail": "Des informations obligatoires manquent dans votre profil d'authentification unique.",
+    "passwordNotSet": "Ce compte utilise l'authentification unique ; aucun mot de passe local n'est défini.",
+    "providerUnknown": "L'authentification unique n'est pas disponible.",
+    "provisioningFailed": "La connexion a échoué. Veuillez réessayer plus tard.",
+    "stateExpired": "Votre session de connexion a expiré. Veuillez réessayer.",
+    "stateInvalid": "Votre session de connexion n'est pas valide. Veuillez réessayer.",
+    "stateMissing": "Votre session de connexion est manquante. Veuillez réessayer.",
+    "tokenInvalid": "L'authentification unique n'a pas pu être vérifiée."
+  },
   "task": {
     "assigneeMustBeDeveloper": "Seuls les développeurs de l'équipe peuvent être assignés. Les Product Owners et Scrum Masters ne peuvent pas assigner de tâches.",
     "creationRequiresDeveloper": "Seuls les développeurs peuvent créer et décomposer des tâches, car les développeurs qui effectuent le travail sont responsables de la décomposition des tâches."

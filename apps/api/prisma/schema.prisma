@@ -10,7 +10,7 @@ datasource db {
 model User {
   id                     String                     @id @db.Uuid
   email                  String                     @unique
-  password               String
+  password               String?
   firstName              String
   lastName               String
   avatarUrl              String?
@@ -40,6 +40,8 @@ model User {
   createdGoals           ProductGoal[]              @relation("GoalCreator")
   passwordResetTokens    PasswordResetToken[]
   refreshTokens          RefreshToken[]
+  ssoIdentities          SsoIdentity[]
+  ssoSessions            SsoSession[]
   actionItems            RetroActionItem[]          @relation("ActionItemOwner")
   integrationTests       IncrementIntegrationTest[]
   healthCheckResponses   TeamHealthCheckResponse[]
@@ -1387,25 +1389,78 @@ model SystemParameter {
 }
 
 model RefreshToken {
-  id             String    @id @db.Uuid
-  token          String    @unique
+  id             String     @id @db.Uuid
+  token          String     @unique
   tokenHash      String?
-  userId         String    @db.Uuid
-  expiresAt      DateTime  @db.Timestamptz(3)
-  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
-  createdBy      String?   @db.Uuid
-  updatedAt      DateTime  @updatedAt @db.Timestamptz(3)
-  updatedBy      String?   @db.Uuid
-  revokedAt      DateTime? @db.Timestamptz(3)
-  lastActivityAt DateTime  @default(now()) @db.Timestamptz(3)
+  userId         String     @db.Uuid
+  expiresAt      DateTime   @db.Timestamptz(3)
+  createdAt      DateTime   @default(now()) @db.Timestamptz(3)
+  createdBy      String?    @db.Uuid
+  updatedAt      DateTime   @updatedAt @db.Timestamptz(3)
+  updatedBy      String?    @db.Uuid
+  revokedAt      DateTime?  @db.Timestamptz(3)
+  lastActivityAt DateTime   @default(now()) @db.Timestamptz(3)
   userAgent      String?
   ipAddress      String?
-  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  authMethod     AuthMethod @default(LOCAL)
+  ssoSessionId   String?    @db.Uuid
+  user           User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ssoSession     SsoSession? @relation(fields: [ssoSessionId], references: [id], onDelete: SetNull)
 
   @@index([userId])
   @@index([lastActivityAt])
   @@index([expiresAt])
+  @@index([authMethod])
+  @@index([ssoSessionId])
   @@map("refresh_tokens")
+}
+
+model SsoIdentity {
+  id          String   @id @db.Uuid
+  provider    String   @db.VarChar(32)
+  subject     String   @db.VarChar(255)
+  userId      String   @db.Uuid
+  emailAtLink String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@unique([userId, provider])
+  @@index([userId])
+  @@map("sso_identities")
+}
+
+model SsoLoginState {
+  stateHash     String   @id @db.Char(64)
+  provider      String   @db.VarChar(32)
+  payloadIv     String   @db.VarChar(32)
+  payloadTag    String   @db.VarChar(32)
+  payloadCipher String
+  expiresAt     DateTime @db.Timestamptz(3)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([expiresAt])
+  @@map("sso_login_states")
+}
+
+model SsoSession {
+  id            String        @id @db.Uuid
+  provider      String        @db.VarChar(32)
+  sid           String        @db.VarChar(255)
+  userId        String        @db.Uuid
+  revokedAt     DateTime?     @db.Timestamptz(3)
+  expiresAt     DateTime      @db.Timestamptz(3)
+  createdAt     DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@unique([provider, sid])
+  @@index([userId])
+  @@index([revokedAt])
+  @@index([expiresAt])
+  @@map("sso_sessions")
 }
 
 model ScheduledDeletion {
@@ -1763,6 +1818,11 @@ enum UserRole {
   PRODUCT_OWNER
   SCRUM_MASTER
   DEVELOPERS
+}
+
+enum AuthMethod {
+  LOCAL
+  SSO
 }
 
 enum ItemStatus {

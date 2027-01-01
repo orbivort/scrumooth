@@ -326,6 +326,7 @@ describe('authService - Password Reset', () => {
           email: true,
           firstName: true,
           locale: true,
+          password: true,
         },
       });
     });

@@ -85,6 +85,10 @@ vi.mock('../../services/auth.service', () => ({
   authService: { initialize: vi.fn() },
 }));
 
+vi.mock('../../services/sso/sso.service', () => ({
+  validateSsoTeamRoleMappingTeams: vi.fn().mockResolvedValue(undefined),
+}));
+
 vi.mock('../../utils/eventLoopMonitor', () => ({
   eventLoopMonitor: {
     start: vi.fn(),

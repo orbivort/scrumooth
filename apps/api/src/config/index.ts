@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 import dotenv from 'dotenv';
 
+import { decodeSsoStateKey } from '../utils/ssoKey.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -121,11 +123,81 @@ const buildAllowedEmailDomains = (): string[] => {
   return unique;
 };
 
+const parseBooleanEnv = (value: string | undefined, defaultValue: boolean): boolean => {
+  if (value === undefined) return defaultValue;
+  return value === 'true';
+};
+
+const parseIntegerEnv = (value: string | undefined, defaultValue: number): number => {
+  if (value === undefined || value.trim() === '') return defaultValue;
+  return parseInt(value, 10);
+};
+
+const parseCsvEnv = (value: string | undefined, defaultValue: string[]): string[] => {
+  if (value === undefined || value.trim() === '') return defaultValue;
+  return [
+    ...new Set(
+      value
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean),
+    ),
+  ];
+};
+
+const normalizeBasePath = (value: string | undefined): string => {
+  const trimmed = (value ?? '/').trim() || '/';
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+};
+
+const buildSsoAllowedEmailDomains = (registrationDomains: string[]): string[] => {
+  const raw = process.env.SSO_ALLOWED_EMAIL_DOMAINS;
+  if (raw === undefined || raw.trim() === '') return registrationDomains;
+
+  return [
+    ...new Set(
+      raw
+        .split(',')
+        .map((d) => d.trim().toLowerCase())
+        .filter(Boolean),
+    ),
+  ];
+};
+
+const registrationAllowedEmailDomains = buildAllowedEmailDomains();
+const appPublicUrl = (process.env.APP_PUBLIC_URL ?? '').trim().replace(/\/+$/, '');
+const appBasePath = normalizeBasePath(process.env.APP_BASE_PATH);
+const ssoProviderId = process.env.SSO_PROVIDER_ID ?? 'keycloak';
+const resolveSsoRedirectUri = (): string => {
+  const configured = process.env.SSO_REDIRECT_URI?.trim();
+  if (configured) return configured;
+  return appPublicUrl ? `${appPublicUrl}/api/v1/auth/sso/${ssoProviderId}/callback` : '';
+};
+const ssoRedirectUri = resolveSsoRedirectUri();
+
+const SSO_WEAK_CLIENT_SECRETS = [
+  'changeme',
+  'change-me',
+  'your-client-secret',
+  'client-secret',
+  'placeholder',
+  'replace-me',
+  'example-secret',
+  'secret',
+];
+
 export const config = {
   // Server
   nodeEnv: process.env.NODE_ENV ?? 'development',
   port: parseInt(process.env.PORT ?? '5000', 10),
   apiPrefix: process.env.API_PREFIX ?? '/api',
+
+  // Public application origin and SPA base path (used for SSO redirects)
+  app: {
+    publicUrl: appPublicUrl,
+    basePath: appBasePath,
+  },
 
   // Database
   databaseUrl: process.env.DATABASE_URL ?? '',
@@ -232,9 +304,48 @@ export const config = {
   registration: {
     // Comma-separated list of allowed email domains, e.g. "acme.com,acme.eu".
     // Empty string or unset => restriction disabled (open registration).
-    allowedEmailDomains: buildAllowedEmailDomains(),
+    allowedEmailDomains: registrationAllowedEmailDomains,
     // Derived convenience flag: true when the restriction is active.
-    isRestricted: buildAllowedEmailDomains().length > 0,
+    isRestricted: registrationAllowedEmailDomains.length > 0,
+  },
+
+  // Single Sign-On (OpenID Connect) configuration. Disabled by default.
+  sso: {
+    enabled: parseBooleanEnv(process.env.SSO_ENABLED, false),
+    providerId: ssoProviderId,
+    displayName: process.env.SSO_DISPLAY_NAME ?? 'Single Sign-On',
+    issuerUrl: (process.env.SSO_ISSUER_URL ?? '').trim().replace(/\/+$/, ''),
+    clientId: process.env.SSO_CLIENT_ID ?? '',
+    clientSecret: process.env.SSO_CLIENT_SECRET ?? '',
+    redirectUri: ssoRedirectUri,
+    scopes: parseCsvEnv(process.env.SSO_SCOPES, ['openid', 'profile', 'email']),
+    allowedEmailDomains: buildSsoAllowedEmailDomains(registrationAllowedEmailDomains),
+    autoProvision: parseBooleanEnv(process.env.SSO_AUTO_PROVISION, true),
+    requireVerifiedEmail: parseBooleanEnv(process.env.SSO_REQUIRE_VERIFIED_EMAIL, true),
+    linkExistingAccounts: parseBooleanEnv(process.env.SSO_LINK_EXISTING_ACCOUNTS, true),
+    disableLocalPasswordOnLink: parseBooleanEnv(
+      process.env.SSO_DISABLE_LOCAL_PASSWORD_ON_LINK,
+      false,
+    ),
+    allowInsecureHttp: parseBooleanEnv(process.env.SSO_ALLOW_INSECURE_HTTP, false),
+    allowPrivateNetwork: parseBooleanEnv(process.env.SSO_ALLOW_PRIVATE_NETWORK, false),
+    stateKey: process.env.SSO_STATE_KEY ?? '',
+    stateTtlSeconds: parseIntegerEnv(process.env.SSO_STATE_TTL_SECONDS, 600),
+    sessionTtlSeconds: parseIntegerEnv(process.env.SSO_SESSION_TTL_SECONDS, 86400),
+    httpTimeoutMs: parseIntegerEnv(process.env.SSO_HTTP_TIMEOUT_MS, 5000),
+    jwksCacheSeconds: parseIntegerEnv(process.env.SSO_JWKS_CACHE_SECONDS, 3600),
+    clockSkewSeconds: parseIntegerEnv(process.env.SSO_CLOCK_SKEW_SECONDS, 60),
+    rpInitiatedLogout: parseBooleanEnv(process.env.SSO_RP_INITIATED_LOGOUT, true),
+    backchannelLogoutEnabled: parseBooleanEnv(process.env.SSO_BACKCHANNEL_LOGOUT_ENABLED, true),
+    groupsClaim: process.env.SSO_GROUPS_CLAIM ?? 'groups',
+    teamRoleMappingEnabled: parseBooleanEnv(process.env.SSO_TEAM_ROLE_MAPPING_ENABLED, false),
+    teamRoleMappingRaw: process.env.SSO_TEAM_ROLE_MAPPING ?? '{}',
+    jitTermsMode: process.env.SSO_JIT_TERMS_MODE ?? 'implicit',
+    rateLimits: {
+      startMax: parseIntegerEnv(process.env.SSO_START_RATE_LIMIT_MAX, 30),
+      callbackMax: parseIntegerEnv(process.env.SSO_CALLBACK_RATE_LIMIT_MAX, 60),
+      backchannelMax: parseIntegerEnv(process.env.SSO_BACKCHANNEL_RATE_LIMIT_MAX, 120),
+    },
   },
 
   // Team Configuration (Scrum Guide compliance)
@@ -360,6 +471,256 @@ export const config = {
 } as const;
 
 // Validate required environment variables
+export interface SsoValidationInput {
+  nodeEnv: string;
+  appPublicUrl: string;
+  appBasePath: string;
+  sso: {
+    enabled: boolean;
+    providerId: string;
+    displayName: string;
+    issuerUrl: string;
+    clientId: string;
+    clientSecret: string;
+    redirectUri: string;
+    scopes: readonly string[];
+    allowedEmailDomains: readonly string[];
+    requireVerifiedEmail: boolean;
+    linkExistingAccounts: boolean;
+    allowInsecureHttp: boolean;
+    allowPrivateNetwork: boolean;
+    stateKey: string;
+    stateTtlSeconds: number;
+    sessionTtlSeconds: number;
+    httpTimeoutMs: number;
+    jwksCacheSeconds: number;
+    clockSkewSeconds: number;
+    groupsClaim: string;
+    teamRoleMappingEnabled: boolean;
+    teamRoleMappingRaw: string;
+    jitTermsMode: string;
+    rateLimits: {
+      startMax: number;
+      callbackMax: number;
+      backchannelMax: number;
+    };
+  };
+}
+
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+const assertIntegerInRange = (value: number, name: string, min: number, max: number): void => {
+  if (!Number.isInteger(value) || value < min || value > max) {
+    throw new Error(`${name} must be an integer between ${min} and ${max}`);
+  }
+};
+
+const parseSsoUrl = (value: string, name: string, allowHttp: boolean): URL => {
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`${name} must be a valid absolute URL`);
+  }
+
+  if (url.protocol !== 'https:' && !(allowHttp && url.protocol === 'http:')) {
+    throw new Error(`${name} must use HTTPS`);
+  }
+  if (url.username || url.password) {
+    throw new Error(`${name} must not contain credentials`);
+  }
+  if (url.search || url.hash) {
+    throw new Error(`${name} must not contain a query string or fragment`);
+  }
+
+  return url;
+};
+
+const isLocalhostHostname = (hostname: string): boolean =>
+  hostname === 'localhost' ||
+  hostname === '127.0.0.1' ||
+  hostname === '::1' ||
+  hostname.endsWith('.localhost');
+
+/**
+ * Validates the SSO configuration. Kept pure so unit tests can exercise the
+ * fail-fast rules without booting the application or loading secrets.
+ */
+export const validateSsoConfig = (input: SsoValidationInput): void => {
+  const { sso } = input;
+  if (!sso.enabled) return;
+
+  const production = input.nodeEnv === 'production';
+
+  if (production && sso.allowInsecureHttp) {
+    throw new Error('SSO_ALLOW_INSECURE_HTTP cannot be enabled in production');
+  }
+
+  if (!/^[a-z0-9][a-z0-9-]{0,31}$/.test(sso.providerId)) {
+    throw new Error(
+      'SSO_PROVIDER_ID must be a lowercase slug (letters, digits, hyphens) of at most 32 characters',
+    );
+  }
+
+  const displayName = sso.displayName.trim();
+  if (
+    displayName.length === 0 ||
+    displayName.length > 80 ||
+    /[<>]/.test(displayName) ||
+    // eslint-disable-next-line no-control-regex -- reject control characters in IdP display names
+    /[\u0000-\u001f\u007f]/.test(displayName)
+  ) {
+    throw new Error(
+      'SSO_DISPLAY_NAME must be 1-80 characters without markup or control characters',
+    );
+  }
+
+  if (!input.appPublicUrl) {
+    throw new Error('APP_PUBLIC_URL must be set when SSO is enabled');
+  }
+
+  const allowHttp = !production && sso.allowInsecureHttp;
+  const publicUrl = parseSsoUrl(input.appPublicUrl, 'APP_PUBLIC_URL', allowHttp);
+  if (publicUrl.pathname !== '/' && publicUrl.pathname !== '') {
+    throw new Error('APP_PUBLIC_URL must be an origin without a path');
+  }
+  if (production && isLocalhostHostname(publicUrl.hostname)) {
+    throw new Error('APP_PUBLIC_URL must not use localhost in production');
+  }
+
+  if (
+    !input.appBasePath.startsWith('/') ||
+    !input.appBasePath.endsWith('/') ||
+    !/^\/(?:[A-Za-z0-9._~-]+\/)*$/.test(input.appBasePath) ||
+    input.appBasePath.split('/').some((segment) => segment === '..' || segment === '.')
+  ) {
+    throw new Error('APP_BASE_PATH must be a safe absolute SPA base path such as / or /scrumooth/');
+  }
+
+  if (!sso.issuerUrl) {
+    throw new Error('SSO_ISSUER_URL must be set when SSO is enabled');
+  }
+  const issuerUrl = parseSsoUrl(sso.issuerUrl, 'SSO_ISSUER_URL', allowHttp);
+  if (production && isLocalhostHostname(issuerUrl.hostname)) {
+    throw new Error('SSO_ISSUER_URL must not use localhost in production');
+  }
+
+  if (!sso.clientId.trim()) {
+    throw new Error('SSO_CLIENT_ID must be set when SSO is enabled');
+  }
+
+  const secret = sso.clientSecret;
+  if (
+    !secret ||
+    secret.trim().length < 32 ||
+    secret !== secret.trim() ||
+    WEAK_SECRETS.includes(secret) ||
+    SSO_WEAK_CLIENT_SECRETS.includes(secret.toLowerCase())
+  ) {
+    throw new Error(
+      'SSO_CLIENT_SECRET must be set to a strong value of at least 32 characters (placeholder values are rejected)',
+    );
+  }
+
+  if (!sso.redirectUri) {
+    throw new Error('SSO_REDIRECT_URI (or APP_PUBLIC_URL) must be set when SSO is enabled');
+  }
+  const redirectUrl = parseSsoUrl(sso.redirectUri, 'SSO_REDIRECT_URI', allowHttp);
+  const expectedCallbackPath = `/api/v1/auth/sso/${sso.providerId}/callback`;
+  if (redirectUrl.origin !== publicUrl.origin || redirectUrl.pathname !== expectedCallbackPath) {
+    throw new Error(
+      `SSO_REDIRECT_URI must use the APP_PUBLIC_URL origin and the path ${expectedCallbackPath}`,
+    );
+  }
+
+  if (!sso.scopes.includes('openid')) {
+    throw new Error('SSO_SCOPES must include "openid"');
+  }
+  if (sso.scopes.includes('offline_access')) {
+    throw new Error('SSO_SCOPES must not include "offline_access"');
+  }
+
+  for (const domain of sso.allowedEmailDomains) {
+    if (!EMAIL_DOMAIN_PATTERN.test(domain)) {
+      throw new Error('SSO_ALLOWED_EMAIL_DOMAINS contains an invalid domain');
+    }
+  }
+
+  if (sso.linkExistingAccounts && !sso.requireVerifiedEmail) {
+    throw new Error(
+      'SSO_LINK_EXISTING_ACCOUNTS requires SSO_REQUIRE_VERIFIED_EMAIL=true to prevent account takeover',
+    );
+  }
+
+  if (sso.stateKey && !decodeSsoStateKey(sso.stateKey)) {
+    throw new Error('SSO_STATE_KEY must encode at least 32 bytes (for example 64 hex characters)');
+  }
+
+  assertIntegerInRange(sso.stateTtlSeconds, 'SSO_STATE_TTL_SECONDS', 120, 900);
+  assertIntegerInRange(sso.sessionTtlSeconds, 'SSO_SESSION_TTL_SECONDS', 3600, 604800);
+  assertIntegerInRange(sso.httpTimeoutMs, 'SSO_HTTP_TIMEOUT_MS', 1000, 15000);
+  assertIntegerInRange(sso.jwksCacheSeconds, 'SSO_JWKS_CACHE_SECONDS', 60, 86400);
+  assertIntegerInRange(sso.clockSkewSeconds, 'SSO_CLOCK_SKEW_SECONDS', 0, 300);
+  assertIntegerInRange(sso.rateLimits.startMax, 'SSO_START_RATE_LIMIT_MAX', 1, 1_000_000);
+  assertIntegerInRange(sso.rateLimits.callbackMax, 'SSO_CALLBACK_RATE_LIMIT_MAX', 1, 1_000_000);
+  assertIntegerInRange(
+    sso.rateLimits.backchannelMax,
+    'SSO_BACKCHANNEL_RATE_LIMIT_MAX',
+    1,
+    1_000_000,
+  );
+
+  if (!/^[A-Za-z0-9_.[\]-]{1,128}$/.test(sso.groupsClaim)) {
+    throw new Error('SSO_GROUPS_CLAIM must be a simple claim path (letters, digits, _ . [ ] -)');
+  }
+
+  if (sso.jitTermsMode !== 'implicit') {
+    throw new Error('SSO_JIT_TERMS_MODE only supports "implicit" in this release');
+  }
+
+  if (sso.teamRoleMappingEnabled) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(sso.teamRoleMappingRaw);
+    } catch {
+      throw new Error('SSO_TEAM_ROLE_MAPPING must be valid JSON when team role mapping is enabled');
+    }
+    if (!Array.isArray(parsed)) {
+      throw new Error('SSO_TEAM_ROLE_MAPPING must be an array of { groupId, teamId, role }');
+    }
+    for (const entry of parsed) {
+      if (!entry || typeof entry !== 'object') {
+        throw new Error('SSO_TEAM_ROLE_MAPPING contains an invalid entry');
+      }
+      const mapping = entry as Record<string, unknown>;
+      if (
+        typeof mapping.groupId !== 'string' ||
+        mapping.groupId.trim().length === 0 ||
+        mapping.groupId.length > 255
+      ) {
+        throw new Error('SSO_TEAM_ROLE_MAPPING entries require a valid groupId');
+      }
+      if (typeof mapping.teamId !== 'string' || !UUID_PATTERN.test(mapping.teamId)) {
+        throw new Error('SSO_TEAM_ROLE_MAPPING entries require a valid team UUID');
+      }
+      if (
+        mapping.role !== 'PRODUCT_OWNER' &&
+        mapping.role !== 'SCRUM_MASTER' &&
+        mapping.role !== 'DEVELOPERS'
+      ) {
+        throw new Error('SSO_TEAM_ROLE_MAPPING entries require a valid team role');
+      }
+    }
+  }
+
+  if (sso.allowPrivateNetwork) {
+    logDeferred(
+      'warn',
+      'SSO_ALLOW_PRIVATE_NETWORK is enabled. Private/loopback IdP addresses are allowed; link-local and cloud metadata ranges remain blocked.',
+    );
+  }
+};
+
 export const validateConfig = (): void => {
   const required = ['DATABASE_URL', 'JWT_SECRET'];
   const missing = required.filter((key) => !process.env[key]);
@@ -377,6 +738,13 @@ export const validateConfig = (): void => {
       );
     }
   }
+
+  validateSsoConfig({
+    nodeEnv: config.nodeEnv,
+    appPublicUrl: config.app.publicUrl,
+    appBasePath: config.app.basePath,
+    sso: config.sso,
+  });
 
   if (config.nodeEnv === 'production') {
     if (WEAK_SECRETS.includes(config.jwt.secret)) {

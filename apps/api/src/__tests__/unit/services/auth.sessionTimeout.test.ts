@@ -26,6 +26,14 @@ vi.mock('../../../utils/prisma', () => ({
       updateMany: vi.fn(),
       deleteMany: vi.fn(),
     },
+    ssoSession: {
+      updateMany: vi.fn(),
+      deleteMany: vi.fn(),
+    },
+    ssoLoginState: {
+      deleteMany: vi.fn(),
+    },
+    $transaction: vi.fn(),
   },
 }));
 
@@ -78,11 +86,18 @@ describe('AuthService - Session Timeout', () => {
     revokedAt: null as Date | null,
     userAgent: 'test-agent',
     ipAddress: '127.0.0.1',
+    authMethod: 'LOCAL' as const,
+    ssoSessionId: null,
     ...overrides,
   });
 
   beforeEach(() => {
     vi.clearAllMocks();
+    (prisma.$transaction as any).mockImplementation(async (callback: any) => callback(prisma));
+    vi.mocked(prisma.refreshToken.updateMany).mockResolvedValue({ count: 1 } as any);
+    vi.mocked(prisma.ssoLoginState.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.updateMany).mockResolvedValue({ count: 0 } as any);
   });
 
   afterEach(() => {
@@ -235,11 +250,18 @@ describe('AuthService - Refresh token error mapping', () => {
     revokedAt: null as Date | null,
     userAgent: 'test-agent',
     ipAddress: '127.0.0.1',
+    authMethod: 'LOCAL' as const,
+    ssoSessionId: null,
     ...overrides,
   });
 
   beforeEach(() => {
     vi.clearAllMocks();
+    (prisma.$transaction as any).mockImplementation(async (callback: any) => callback(prisma));
+    vi.mocked(prisma.refreshToken.updateMany).mockResolvedValue({ count: 1 } as any);
+    vi.mocked(prisma.ssoLoginState.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.updateMany).mockResolvedValue({ count: 0 } as any);
   });
 
   afterEach(() => {
@@ -307,6 +329,11 @@ describe('AuthService - Refresh token error mapping', () => {
 describe('AuthService - Activity update failures', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    (prisma.$transaction as any).mockImplementation(async (callback: any) => callback(prisma));
+    vi.mocked(prisma.refreshToken.updateMany).mockResolvedValue({ count: 1 } as any);
+    vi.mocked(prisma.ssoLoginState.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.deleteMany).mockResolvedValue({ count: 0 } as any);
+    vi.mocked(prisma.ssoSession.updateMany).mockResolvedValue({ count: 0 } as any);
   });
 
   it('logs and swallows an Error thrown while updating activity', async () => {

@@ -47,6 +47,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   examples and run `docker compose -f docker-compose.dev.yml up` to start PostgreSQL, the API (with
   Prisma migrations on startup), and the Vite dev server together; or start only `postgres` and run
   the backend/frontend on the host
+- **Optional Single Sign-On (OIDC)**: disabled-by-default OpenID Connect Authorization Code login
+  with PKCE (`S256`). The API acts as a confidential backend-for-frontend client: it exchanges
+  authorization codes server-side, validates ID tokens, and issues the same Scrumooth cookies as
+  local login so IdP tokens never reach the browser. Includes provider discovery and a
+  "Continue with {provider}" login button, JIT account provisioning or verified-email account
+  linking (with optional local-password and local-session revocation on link), passwordless-account
+  guards, RP-initiated logout, back-channel logout with refresh-time session revocation, and
+  optional IdP-group to team-role mapping behind `SSO_TEAM_ROLE_MAPPING_ENABLED`. New SSO error
+  codes are localized in all five locales and documented alongside a Keycloak setup guide
+  (`docs/deployment/KEYCLOAK_SSO.md`)
 
 ### Changed
 
@@ -70,6 +80,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CI change detection and test env simplified**: path filters now track `apps/api`, `apps/web`,
   `packages/config-typescript`, and Docker/deployment files; backend CI jobs set `NODE_ENV: test` at
   the job level, and test scripts no longer wrap each run in `cross-env`
+- **Auth API additions for SSO**: `GET /auth/providers` exposes the configured provider when SSO is
+  enabled, `GET /auth/me` now includes `hasPassword` and `authMethods`, active sessions include
+  `authMethod`, and SSO logouts return a `redirectUrl` for the IdP end-session endpoint. Local
+  password login, registration, and existing sessions remain unchanged; passwordless SSO accounts
+  receive localized `SSO_PASSWORD_NOT_SET` errors and enumeration-safe password-reset responses
+- **SSO client dependencies**: added `jose` for JWT/JWK validation and `undici` for the hardened
+  OIDC HTTP client; environment examples document every `SSO_*` variable with safe placeholders
+  and no real secrets
 
 ### Removed
 
@@ -89,6 +107,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Frontend null handling**: the sprint board task edit form now normalizes a missing `pbiId` to
   an empty string, the sprint goal modal handles an unset initial goal, and team member cards no
   longer render `undefined` when a first or last name is missing
+
+### Security
+
+- **SSO flow and endpoint hardening**: single-use login state is encrypted with AES-256-GCM
+  (AAD-bound to the state hash and provider), compared in constant time against a browser-bound
+  `__Host-sso_state` cookie in secure deployments, and consumed atomically to prevent replay.
+  Redirect targets are strictly validated to prevent open redirects, and SSO configuration fails
+  fast in production with a weak client secret, insecure HTTP, or unrestricted account linking
+  without verified email. The OIDC client enforces HTTPS/same-origin endpoints, blocks private,
+  link-local, and metadata IPs unless explicitly allowed, pins DNS-resolved addresses, disables
+  redirects, caps response sizes, and never disables TLS verification. Back-channel logout has an
+  exact-path CSRF exemption, a 64 KB body/16 KB token cap before global parsers, dedicated rate
+  limits, and structured logging that redacts `code`, `state`, `logout_token`, `id_token`, `nonce`,
+  `stateHash`, `sso_state`, and `client_secret`; raw IdP errors and tokens are never logged
 
 ## [3.1.7] - 2026-12-31
 

@@ -223,7 +223,10 @@ describe('Auth Controller', () => {
       mockReq.cookies = { refreshToken: 'valid-refresh-token' };
       mockReq.userId = 'user-id';
 
-      (authService.logout as any).mockResolvedValue(undefined);
+      (authService.logout as any).mockResolvedValue({
+        authMethod: 'LOCAL',
+        ssoSessionId: null,
+      });
 
       logout(mockReq as any, mockRes as any, mockNext);
       await new Promise((resolve) => setTimeout(resolve, 0));

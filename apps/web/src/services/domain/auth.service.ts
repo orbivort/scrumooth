@@ -8,6 +8,7 @@ import type {
   ApiResponse,
   RegistrationPolicy,
   DeletionEligibilityResult,
+  AuthProvider,
 } from '../../types';
 import { coreApiService, setAuthCallbacks } from '../core/api.core';
 import { logger } from '../../utils/logger';
@@ -52,7 +53,12 @@ class AuthService {
     return data;
   }
 
-  async logout(): Promise<ApiResponse<never>> {
+  async getAuthProviders(): Promise<ApiResponse<{ providers: AuthProvider[] }>> {
+    const { data } = await this.api.get('/auth/providers');
+    return data;
+  }
+
+  async logout(): Promise<ApiResponse<{ message: string; redirectUrl?: string }>> {
     try {
       const { data } = await this.api.post('/auth/logout');
       return data;

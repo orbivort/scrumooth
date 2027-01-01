@@ -147,6 +147,8 @@ export interface User {
   termsAcceptedAt?: string;
   createdAt: string;
   updatedAt: string;
+  hasPassword?: boolean;
+  authMethods?: Array<'LOCAL' | 'SSO'>;
 }
 
 export interface TeamMember {
@@ -1033,6 +1035,12 @@ export interface RegisterData {
 export interface RegistrationPolicy {
   restricted: boolean;
   allowedDomains: string[];
+}
+
+export interface AuthProvider {
+  id: string;
+  displayName: string;
+  loginUrl: string;
 }
 
 export interface AuthTokens {

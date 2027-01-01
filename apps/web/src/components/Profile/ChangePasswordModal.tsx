@@ -35,7 +35,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
   onClose,
   onDirtyChange,
 }) => {
-  const { changePassword, isChangingPassword, passwordChangeError, clearProfileErrors } =
+  const { changePassword, isChangingPassword, passwordChangeError, clearProfileErrors, user } =
     useAuthStore();
   const { t } = useTranslation('common');
   const success = useToastStore((state) => state.success);
@@ -152,7 +152,7 @@ export const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({
     formData.newPassword &&
     formData.confirmPassword;
 
-  if (!isOpen) return null;
+  if (!isOpen || user?.hasPassword === false) return null;
 
   return (
     <div className={styles.overlay} onClick={onClose}>

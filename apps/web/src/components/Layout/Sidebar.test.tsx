@@ -696,6 +696,25 @@ describe('Layout Component', () => {
       expect(screen.getByTestId('change-password-modal')).toBeInTheDocument();
     });
 
+    it('hides change password when the user has no local password', async () => {
+      renderWithProviders(<Layout>Content</Layout>, {
+        authStore: createMockAuthStore({
+          user: {
+            id: 'user-1',
+            email: 'test@example.com',
+            firstName: 'John',
+            lastName: 'Doe',
+            hasPassword: false,
+          },
+        }),
+      });
+
+      await userEvent.click(screen.getByText('John Doe'));
+
+      expect(screen.getByText(i18nT('userMenu.editProfile'))).toBeInTheDocument();
+      expect(screen.queryByText(i18nT('userMenu.changePassword'))).not.toBeInTheDocument();
+    });
+
     it('calls logout when logout button is clicked', async () => {
       const logout = vi.fn();
       renderWithProviders(<Layout>Content</Layout>, {

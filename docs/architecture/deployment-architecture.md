@@ -459,14 +459,62 @@ These files remain separate for two reasons:
 
 #### Rate Limiting
 
-| Variable                         | Type    | Default      | Description                    |
-| -------------------------------- | ------- | ------------ | ------------------------------ |
-| `RATE_LIMIT_WINDOW_MS`           | integer | 900000 (15m) | General rate limit window      |
-| `RATE_LIMIT_MAX_REQUESTS`        | integer | 100          | Max requests per window        |
-| `AUTH_RATE_LIMIT_MAX`            | integer | 5            | Auth endpoint limit            |
-| `LOGIN_RATE_LIMIT_MAX`           | integer | 10           | Login endpoint limit           |
-| `FORGOT_PASSWORD_RATE_LIMIT_MAX` | integer | 3            | Password reset request limit   |
-| `RESET_PASSWORD_RATE_LIMIT_MAX`  | integer | 5            | Password reset execution limit |
+| Variable                         | Type    | Default      | Description                     |
+| -------------------------------- | ------- | ------------ | ------------------------------- |
+| `RATE_LIMIT_WINDOW_MS`           | integer | 900000 (15m) | General rate limit window       |
+| `RATE_LIMIT_MAX_REQUESTS`        | integer | 100          | Max requests per window         |
+| `AUTH_RATE_LIMIT_MAX`            | integer | 5            | Auth endpoint limit             |
+| `LOGIN_RATE_LIMIT_MAX`           | integer | 10           | Login endpoint limit            |
+| `FORGOT_PASSWORD_RATE_LIMIT_MAX` | integer | 3            | Password reset request limit    |
+| `RESET_PASSWORD_RATE_LIMIT_MAX`  | integer | 5            | Password reset execution limit  |
+| `SSO_START_RATE_LIMIT_MAX`       | integer | 30           | SSO start limit (per 15 min)    |
+| `SSO_CALLBACK_RATE_LIMIT_MAX`    | integer | 60           | SSO callback limit (per 15 min) |
+| `SSO_BACKCHANNEL_RATE_LIMIT_MAX` | integer | 120          | Back-channel logout limit       |
+
+#### Single Sign-On (OIDC) Configuration
+
+SSO is disabled unless `SSO_ENABLED=true`. All values are validated at API startup; invalid or weak configuration fails fast without echoing secret values. See the [Keycloak SSO Setup Guide](../deployment/KEYCLOAK_SSO.md) for a step-by-step IdP walkthrough.
+
+| Variable                             | Type    | Default                                                         | Notes                                                                        |
+| ------------------------------------ | ------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `SSO_ENABLED`                        | boolean | `false`                                                         | Feature gate for all SSO behavior                                            |
+| `SSO_PROVIDER_ID`                    | string  | `keycloak`                                                      | Slug `^[a-z0-9][a-z0-9-]{0,31}$`                                             |
+| `SSO_DISPLAY_NAME`                   | string  | `Single Sign-On`                                                | Login button label, max 80 chars                                             |
+| `SSO_ISSUER_URL`                     | url     | —                                                               | Required when enabled; exact issuer, HTTPS in production                     |
+| `SSO_CLIENT_ID`                      | string  | —                                                               | Required when enabled                                                        |
+| `SSO_CLIENT_SECRET`                  | secret  | —                                                               | Required when enabled; min 32 chars, placeholders rejected                   |
+| `SSO_REDIRECT_URI`                   | url     | `${APP_PUBLIC_URL}/api/v1/auth/sso/${SSO_PROVIDER_ID}/callback` | Same origin as `APP_PUBLIC_URL`, exact IdP match                             |
+| `APP_PUBLIC_URL`                     | url     | —                                                               | Required when enabled; external origin for callback/post-logout redirects    |
+| `APP_BASE_PATH`                      | string  | `/`                                                             | SPA base path (matches `VITE_BASE_PATH`)                                     |
+| `SSO_SCOPES`                         | csv     | `openid,profile,email`                                          | Must include `openid`; `offline_access` rejected                             |
+| `SSO_ALLOWED_EMAIL_DOMAINS`          | csv     | inherits `REGISTRATION_ALLOWED_EMAIL_DOMAINS`                   | Lowercased domain allowlist for JIT/linking                                  |
+| `SSO_AUTO_PROVISION`                 | boolean | `true`                                                          | JIT account creation                                                         |
+| `SSO_REQUIRE_VERIFIED_EMAIL`         | boolean | `true`                                                          | Reject unverified IdP emails                                                 |
+| `SSO_LINK_EXISTING_ACCOUNTS`         | boolean | `true`                                                          | Link by verified email; incompatible with `SSO_REQUIRE_VERIFIED_EMAIL=false` |
+| `SSO_DISABLE_LOCAL_PASSWORD_ON_LINK` | boolean | `false`                                                         | Clear local password/reset tokens/local sessions when linking                |
+| `SSO_ALLOW_INSECURE_HTTP`            | boolean | `false`                                                         | Development only; rejected in production                                     |
+| `SSO_ALLOW_PRIVATE_NETWORK`          | boolean | `false`                                                         | Allow private/loopback IdP addresses (link-local/metadata always blocked)    |
+| `SSO_STATE_KEY`                      | secret  | HKDF-derived from `JWT_SECRET`                                  | Optional dedicated AES-256-GCM key (≥ 32 bytes entropy)                      |
+| `SSO_STATE_TTL_SECONDS`              | integer | `600`                                                           | 120–900                                                                      |
+| `SSO_SESSION_TTL_SECONDS`            | integer | `86400`                                                         | 3600–604800                                                                  |
+| `SSO_HTTP_TIMEOUT_MS`                | integer | `5000`                                                          | 1000–15000                                                                   |
+| `SSO_JWKS_CACHE_SECONDS`             | integer | `3600`                                                          | 60–86400                                                                     |
+| `SSO_CLOCK_SKEW_SECONDS`             | integer | `60`                                                            | 0–300                                                                        |
+| `SSO_RP_INITIATED_LOGOUT`            | boolean | `true`                                                          | Return IdP end-session URL on logout                                         |
+| `SSO_BACKCHANNEL_LOGOUT_ENABLED`     | boolean | `true`                                                          | Enable back-channel logout handling                                          |
+| `SSO_GROUPS_CLAIM`                   | string  | `groups`                                                        | Claim path for optional team role mapping                                    |
+| `SSO_TEAM_ROLE_MAPPING_ENABLED`      | boolean | `false`                                                         | Enable IdP group → team role mapping                                         |
+| `SSO_TEAM_ROLE_MAPPING`              | JSON    | `{}`                                                            | `{ "groupId", "teamId", "role" }` mappings                                   |
+| `SSO_JIT_TERMS_MODE`                 | enum    | `implicit`                                                      | Only `implicit` supported in v1                                              |
+
+Operational notes:
+
+- TLS verification is always enabled for IdP calls. For an internal Keycloak with a private CA, mount the CA and set `NODE_EXTRA_CA_CERTS`; never set `NODE_TLS_REJECT_UNAUTHORIZED=0`.
+- Caddy must remain the sole ingress and overwrite `X-Forwarded-For`, since SSO rate limiting relies on the existing `trust proxy` configuration.
+- NTP/clock synchronization is required between Keycloak and Scrumooth to stay within `SSO_CLOCK_SKEW_SECONDS`.
+- Local login remains enabled; keep at least one local administrator account as a break-glass path.
+- Alert on spikes in `sso.login.failure`, `sso.backchannel.rejected`, and `SSO_IDP_UNAVAILABLE` (provider/error-code dimensions only, no PII).
+- `logout-all` revokes local SSO sessions but does not end the IdP session; document this for users.
 
 #### CORS Configuration
 
@@ -529,6 +577,7 @@ Before deploying to production, the following must be configured in `apps/api/.e
 6. `FRONTEND_URL` set to the production frontend URL (HTTPS)
 7. Valid SMTP/SendGrid/SES email credentials
 8. `LOG_LEVEL` set to `info` or `warn`
+9. If SSO is enabled: `APP_PUBLIC_URL`, `SSO_ISSUER_URL`, `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET` (≥ 32 chars), exact `SSO_REDIRECT_URI`, and the IdP client's valid redirect/post-logout/back-channel URLs configured per the [Keycloak SSO Setup Guide](../deployment/KEYCLOAK_SSO.md)
 
 ## Scaling Strategy
 

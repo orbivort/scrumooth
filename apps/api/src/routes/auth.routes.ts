@@ -25,7 +25,11 @@ import {
   resetPasswordSchema,
 } from '../validations/auth.validation.js';
 
+import ssoRoutes from './sso.routes.js';
+
 const router: RouterType = Router();
+
+router.use(ssoRoutes);
 
 router.get('/csrf-token', generateCsrfTokenHandler);
 

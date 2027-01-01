@@ -5,7 +5,12 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import type { Locale } from '@scrumooth/shared';
 
-import type { User, RefreshToken } from '../generated/prisma/client.js';
+import {
+  AuthMethod,
+  type Prisma,
+  type User,
+  type RefreshToken,
+} from '../generated/prisma/client.js';
 import prisma from '../utils/prisma.js';
 import config from '../config/index.js';
 import {
@@ -76,7 +81,34 @@ export interface RegisterData {
 interface SessionValidationResult {
   isValid: boolean;
   reason?: 'expired' | 'revoked' | 'idle_timeout' | 'absolute_timeout';
-  token?: RefreshToken;
+  token?: RefreshTokenWithSso;
+}
+
+type RefreshTokenWithSso = {
+  id: string;
+  userId: string;
+  revokedAt: Date | null;
+  expiresAt: Date;
+  createdAt: Date;
+  lastActivityAt: Date;
+  ssoSessionId?: string | null;
+  ssoSession?: { userId?: string; revokedAt: Date | null; expiresAt: Date } | null;
+};
+
+interface TokenIssueOptions {
+  authMethod?: AuthMethod;
+  ssoSessionId?: string | null;
+  client?: Prisma.TransactionClient;
+}
+
+export interface LogoutResult {
+  authMethod: AuthMethod | null;
+  ssoSessionId: string | null;
+}
+
+export interface CurrentUser extends Omit<User, 'password'> {
+  hasPassword?: boolean;
+  authMethods?: Array<'LOCAL' | 'SSO'>;
 }
 
 /**
@@ -204,7 +236,7 @@ class AuthService {
       },
     });
 
-    if (!user) {
+    if (!user || user.password === null) {
       throw new UnauthorizedError('Invalid email or password');
     }
 
@@ -224,20 +256,58 @@ class AuthService {
     };
   }
 
-  async logout(refreshToken: string): Promise<void> {
-    if (refreshToken) {
-      const tokenIdentifier = this.generateTokenIdentifier(refreshToken);
-      await prisma.refreshToken.updateMany({
-        where: { token: tokenIdentifier },
-        data: { revokedAt: new Date() },
+  async logout(refreshToken: string): Promise<LogoutResult> {
+    if (!refreshToken) {
+      return { authMethod: null, ssoSessionId: null };
+    }
+
+    const tokenIdentifier = this.generateTokenIdentifier(refreshToken);
+    const token = await prisma.refreshToken.findUnique({
+      where: { token: tokenIdentifier },
+      select: { id: true, userId: true, authMethod: true, ssoSessionId: true },
+    });
+
+    if (!token) {
+      return { authMethod: null, ssoSessionId: null };
+    }
+
+    const now = new Date();
+    await prisma.$transaction(async (tx) => {
+      await tx.refreshToken.updateMany({
+        where: { token: tokenIdentifier, revokedAt: null },
+        data: { revokedAt: now },
+      });
+
+      if (token.ssoSessionId) {
+        await tx.ssoSession.updateMany({
+          where: { id: token.ssoSessionId, revokedAt: null },
+          data: { revokedAt: now },
+        });
+      }
+    });
+
+    if (token.authMethod === AuthMethod.SSO) {
+      logger.info('sso.logout.success', {
+        provider: config.sso.providerId,
+        userId: token.userId,
+        ssoSessionId: token.ssoSessionId,
       });
     }
+
+    return { authMethod: token.authMethod, ssoSessionId: token.ssoSessionId };
   }
 
   async logoutAllSessions(userId: string): Promise<void> {
-    await prisma.refreshToken.updateMany({
-      where: { userId, revokedAt: null },
-      data: { revokedAt: new Date() },
+    const now = new Date();
+    await prisma.$transaction(async (tx) => {
+      await tx.refreshToken.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: now },
+      });
+      await tx.ssoSession.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: now },
+      });
     });
     logger.info('All sessions revoked for user', { userId });
   }
@@ -253,6 +323,11 @@ class AuthService {
     const tokenIdentifier = this.generateTokenIdentifier(refreshToken);
     const storedToken = await prisma.refreshToken.findUnique({
       where: { token: tokenIdentifier },
+      include: {
+        ssoSession: {
+          select: { userId: true, revokedAt: true, expiresAt: true },
+        },
+      },
     });
 
     if (storedToken?.tokenHash) {
@@ -316,12 +391,22 @@ class AuthService {
       throw new UnauthorizedError('User not found');
     }
 
-    await prisma.refreshToken.update({
-      where: { id: storedToken.id },
-      data: { revokedAt: new Date() },
-    });
+    const tokens = await prisma.$transaction(async (tx) => {
+      const revoked = await tx.refreshToken.updateMany({
+        where: { id: storedToken.id, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
 
-    const tokens = await this.generateTokens(user.id, user.email, sessionInfo);
+      if (revoked.count === 0) {
+        throw new SessionRevokedError();
+      }
+
+      return this.generateTokens(user.id, user.email, sessionInfo, {
+        authMethod: storedToken.authMethod,
+        ssoSessionId: storedToken.ssoSessionId,
+        client: tx,
+      });
+    });
 
     return {
       ...tokens,
@@ -366,12 +451,13 @@ class AuthService {
     }
   }
 
-  async getCurrentUser(userId: string): Promise<Omit<User, 'password'>> {
+  async getCurrentUser(userId: string): Promise<CurrentUser> {
     const user = await prisma.user.findUnique({
       where: { id: userId },
       select: {
         id: true,
         email: true,
+        password: true,
         firstName: true,
         lastName: true,
         avatarUrl: true,
@@ -383,6 +469,9 @@ class AuthService {
         marketingOptIn: true,
         marketingOptInAt: true,
         termsAcceptedAt: true,
+        ssoIdentities: {
+          select: { id: true },
+        },
       },
     });
 
@@ -390,7 +479,16 @@ class AuthService {
       throw new UnauthorizedError('User not found');
     }
 
-    return this.sanitizeUser(user as User);
+    const { password, ssoIdentities, ...profile } = user;
+    const authMethods: Array<'LOCAL' | 'SSO'> = [];
+    if (password !== null) authMethods.push('LOCAL');
+    if (ssoIdentities.length > 0) authMethods.push('SSO');
+
+    return {
+      ...profile,
+      hasPassword: password !== null,
+      authMethods,
+    };
   }
 
   verifyAccessToken(token: string): TokenPayload {
@@ -798,6 +896,14 @@ class AuthService {
       throw new UnauthorizedError('User not found');
     }
 
+    if (user.password === null) {
+      throw new BadRequestError(
+        requestT('errors:sso.passwordNotSet'),
+        undefined,
+        'SSO_PASSWORD_NOT_SET',
+      );
+    }
+
     const isValidPassword = await this.comparePassword(currentPassword, user.password);
     if (!isValidPassword) {
       throw new UnauthorizedError('Current password is incorrect');
@@ -891,6 +997,7 @@ class AuthService {
       select: {
         id: true,
         email: true,
+        password: true,
         firstName: true,
         locale: true,
       },
@@ -900,8 +1007,8 @@ class AuthService {
     const successMessage =
       'If an account with that email exists, a password reset link has been sent.';
 
-    if (!user) {
-      // User not found, but return success message to prevent enumeration
+    if (!user || user.password === null) {
+      // User not found or SSO-only account: return success message to prevent enumeration
       return { message: successMessage };
     }
 
@@ -986,6 +1093,7 @@ class AuthService {
         user: {
           select: {
             email: true,
+            password: true,
           },
         },
       },
@@ -1001,6 +1109,14 @@ class AuthService {
     }
 
     if (resetToken.expiresAt < new Date()) {
+      return { valid: false };
+    }
+
+    if (resetToken.user.password === null) {
+      await prisma.passwordResetToken.update({
+        where: { id: resetToken.id },
+        data: { usedAt: new Date() },
+      });
       return { valid: false };
     }
 
@@ -1041,6 +1157,7 @@ class AuthService {
           select: {
             id: true,
             email: true,
+            password: true,
             firstName: true,
           },
         },
@@ -1052,6 +1169,14 @@ class AuthService {
     }
 
     const user = resetToken.user;
+
+    if (user.password === null) {
+      await prisma.passwordResetToken.update({
+        where: { id: resetToken.id },
+        data: { usedAt: new Date() },
+      });
+      throw new BadRequestError('Invalid or expired reset token');
+    }
 
     // Hash the new password
     const hashedPassword = await this.hashPassword(newPassword);
@@ -1151,13 +1276,26 @@ class AuthService {
     return { deleted: result.count };
   }
 
-  private async validateSession(token: RefreshToken | null): Promise<SessionValidationResult> {
+  private async validateSession(
+    token: RefreshTokenWithSso | null,
+  ): Promise<SessionValidationResult> {
     if (!token) {
       return { isValid: false, reason: 'expired' };
     }
 
     if (token.revokedAt) {
       return { isValid: false, reason: 'revoked' };
+    }
+
+    if (token.ssoSessionId) {
+      if (
+        !token.ssoSession ||
+        (token.ssoSession.userId !== undefined && token.ssoSession.userId !== token.userId) ||
+        token.ssoSession.revokedAt !== null ||
+        token.ssoSession.expiresAt < new Date()
+      ) {
+        return { isValid: false, reason: 'revoked' };
+      }
     }
 
     if (token.expiresAt < new Date()) {
@@ -1242,10 +1380,24 @@ class AuthService {
     }
   }
 
+  async issueSsoTokens(
+    userId: string,
+    email: string,
+    ssoSessionId: string | null,
+    sessionInfo?: SessionInfo,
+  ): Promise<{ accessToken: string; refreshToken: string }> {
+    await this.enforceMaxConcurrentSessions(userId);
+    return this.generateTokens(userId, email, sessionInfo, {
+      authMethod: AuthMethod.SSO,
+      ssoSessionId,
+    });
+  }
+
   private async generateTokens(
     userId: string,
     email: string,
     sessionInfo?: SessionInfo,
+    options?: TokenIssueOptions,
   ): Promise<{ accessToken: string; refreshToken: string }> {
     const accessToken = jwt.sign({ sub: userId, email }, config.jwt.secret, {
       expiresIn: config.jwt.expiresIn,
@@ -1257,8 +1409,9 @@ class AuthService {
     const tokenHash = this.hashToken(refreshToken);
     const expiresAt = new Date();
     expiresAt.setTime(expiresAt.getTime() + this.parseDuration(config.jwt.refreshExpiresIn));
+    const db = options?.client ?? prisma;
 
-    await prisma.refreshToken.create({
+    await db.refreshToken.create({
       data: {
         id: refreshTokenId,
         token: tokenIdentifier,
@@ -1269,6 +1422,8 @@ class AuthService {
         lastActivityAt: new Date(),
         userAgent: sessionInfo?.userAgent,
         ipAddress: sessionInfo?.ipAddress,
+        authMethod: options?.authMethod ?? AuthMethod.LOCAL,
+        ssoSessionId: options?.ssoSessionId ?? null,
       },
     });
 
@@ -1335,15 +1490,32 @@ class AuthService {
   }
 
   async cleanupExpiredSessions(): Promise<{ deleted: number }> {
-    const cutoffDate = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    const now = new Date();
+    const cutoffDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
     const result = await prisma.refreshToken.deleteMany({
       where: {
-        OR: [{ expiresAt: { lt: new Date() } }, { revokedAt: { lt: cutoffDate } }],
+        OR: [{ expiresAt: { lt: now } }, { revokedAt: { lt: cutoffDate } }],
       },
     });
 
-    logger.info('Session cleanup completed', { deletedCount: result.count });
+    const [deletedStates, deletedSessions] = await Promise.all([
+      prisma.ssoLoginState.deleteMany({
+        where: { expiresAt: { lt: now } },
+      }),
+      prisma.ssoSession.deleteMany({
+        where: {
+          expiresAt: { lt: now },
+          refreshTokens: { none: { expiresAt: { gt: now } } },
+        },
+      }),
+    ]);
+
+    logger.info('Session cleanup completed', {
+      deletedCount: result.count,
+      deletedSsoStates: deletedStates.count,
+      deletedSsoSessions: deletedSessions.count,
+    });
     return { deleted: result.count };
   }
 
