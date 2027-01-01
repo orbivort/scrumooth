@@ -271,7 +271,7 @@ export const getIncrement = (teamId: string, id: string) =>
       updatedAt: true,
       pbis: { select: { pbi: { select: pbiSummary } } },
       integrationTestsAsCurrent: {
-        select: { id: true, testName: true, result: true, testedAt: true },
+        select: { id: true, testResult: true, testedAt: true },
       },
     },
   });
@@ -355,7 +355,7 @@ export const getSprintReview = (teamId: string, id: string) =>
         select: { id: true, pbiId: true, action: true, description: true, reason: true },
       },
       attendees: { select: { id: true, name: true, role: true } },
-      stakeholderFeedbacks: {
+      feedback: {
         select: { id: true, authorName: true, content: true, category: true },
       },
     },
