@@ -9,6 +9,7 @@ import type {
   IntegrationTestResult,
   IntegrationVerificationBasis,
 } from '../generated/prisma/client.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import { assertIncrementTeamMember } from './incrementAccess.js';
 
@@ -318,7 +319,7 @@ export const incrementIntegrationService = {
     basis?: IntegrationVerificationBasis | null,
     priorCount = 0,
   ) {
-    await prisma.increment.update({
+    const updated = await prisma.increment.update({
       where: { id: incrementId },
       data: {
         integrationVerified: value,
@@ -328,6 +329,17 @@ export const incrementIntegrationService = {
         updatedAt: new Date(),
       },
     });
+
+    if (userId) {
+      await recordUserEvent({
+        teamId: updated.teamId,
+        type: value ? 'increment_verified' : 'increment_updated',
+        resourceType: 'increment',
+        resourceId: incrementId,
+        userId,
+        changedFields: ['integrationVerified'],
+      });
+    }
   },
 
   serializeTest(test: {

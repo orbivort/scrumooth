@@ -1,0 +1,153 @@
+{
+  "name": "W4 - CI failure to impediment",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ci-webhook",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "w4-webhook",
+      "name": "CI Build Event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-560, 0],
+      "webhookId": "ci-webhook"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "w4-failed",
+              "leftValue": "={{ $json.body.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "w4-if-failed",
+      "name": "Build Failed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-320, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://scrumooth.example.com/api/v1/integration/impediments",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'ci-failure-' + $json.body.buildId }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: 'CI failure: ' + $json.body.repository, description: 'Build ' + $json.body.buildId + ' failed: ' + ($json.body.url || '') }) }}",
+        "options": {}
+      },
+      "id": "w4-create",
+      "name": "Create Impediment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-80, -80],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_SCRUMOOTH_CREDENTIAL_ID",
+          "name": "Scrumooth Impediment Write Credential"
+        }
+      },
+      "notes": "Persist the returned impediment ID and ETag keyed by buildId before acknowledging CI."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://scrumooth.example.com/api/v1/integration/impediments",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'ci-recovery-' + $json.body.buildId }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: 'CI recovery: ' + $json.body.repository, description: 'Build ' + $json.body.buildId + ' recovered' }) }}",
+        "options": {}
+      },
+      "id": "w4-note-recovery",
+      "name": "Record Recovery Event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-80, 160],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_SCRUMOOTH_CREDENTIAL_ID",
+          "name": "Scrumooth Impediment Write Credential"
+        }
+      },
+      "notes": "For the mapped impediment, PATCH status RESOLVED with resolution evidence and If-Match from the last fetch. Re-fetch on 412."
+    }
+  ],
+  "connections": {
+    "CI Build Event": {
+      "main": [
+        [
+          {
+            "node": "Build Failed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Failed?": {
+      "main": [
+        [
+          {
+            "node": "Create Impediment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Recovery Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

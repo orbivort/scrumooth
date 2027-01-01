@@ -1,4 +1,5 @@
 import type { User, PrismaClient } from './generated/prisma/client.js';
+import type { IntegrationPrincipal } from './integration/types.js';
 
 declare global {
   namespace Express {
@@ -14,6 +15,9 @@ declare global {
       validatedParams?: Record<string, string>;
       validatedQuery?: Record<string, string>;
       apiVersion?: number;
+      integrationPrincipal?: IntegrationPrincipal;
+      integrationRawBody?: string;
+      integrationIdempotencyKey?: string;
     }
   }
 }

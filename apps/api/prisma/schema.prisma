@@ -88,6 +88,8 @@ model Team {
   increments          Increment[]
   productBacklog      ProductBacklogItem[]
   productGoals        ProductGoal[]
+  integrationCredentials IntegrationCredential[]
+  integrationSubscriptions IntegrationWebhookSubscription[]
   sprintConfiguration SprintConfiguration?
   nonWorkingDays      TeamNonWorkingDay[]
   retrospectives      SprintRetrospective[]
@@ -220,6 +222,7 @@ model ProductBacklogItem {
   status                ItemStatus              @default(NEW)
   labels                String[]                @default([])
   acceptanceCriteria    String?
+  version               Int                     @default(1)
   createdAt             DateTime                @default(now()) @db.Timestamptz(3)
   createdBy             String?                 @db.Uuid
   updatedAt             DateTime                @updatedAt @db.Timestamptz(3)
@@ -244,6 +247,7 @@ model ProductBacklogItem {
   @@index([teamId, status])
   @@index([teamId, status, priority])
   @@index([teamId, rank])
+  @@index([teamId, updatedAt, id])
   @@index([labels], type: Gin)
   @@map("product_backlog_items")
 }
@@ -259,6 +263,7 @@ model Sprint {
   status             SprintStatus             @default(PLANNED)
   cancellationReason String?
   smNotes            String?
+  version            Int                      @default(1)
   createdAt          DateTime                 @default(now()) @db.Timestamptz(3)
   createdBy          String?                  @db.Uuid
   updatedAt          DateTime                 @updatedAt @db.Timestamptz(3)
@@ -290,6 +295,7 @@ model Sprint {
   @@index([teamId, status])
   @@index([teamId, startDate])
   @@index([teamId, status, startDate])
+  @@index([teamId, updatedAt, id])
   @@map("sprints")
 }
 
@@ -410,6 +416,7 @@ model Task {
   status         TaskStatus         @default(TODO)
   estimatedHours Float?
   remainingHours Float?
+  version        Int                @default(1)
   createdAt      DateTime           @default(now()) @db.Timestamptz(3)
   createdBy      String?            @db.Uuid
   updatedAt      DateTime           @updatedAt @db.Timestamptz(3)
@@ -423,6 +430,7 @@ model Task {
   @@index([assigneeId])
   @@index([status])
   @@index([sprintId, status])
+  @@index([sprintId, updatedAt, id])
   @@map("tasks")
 }
 
@@ -540,7 +548,8 @@ model Impediment {
   sprintId        String?            @db.Uuid
   title           String
   description     String
-  reportedById    String             @db.Uuid
+  reportedById    String?            @db.Uuid
+  reportedByIntegrationId String?    @db.Uuid
   ownerId         String?            @db.Uuid
   status          ImpedimentStatus   @default(OPEN)
   priority        ImpedimentPriority @default(MEDIUM)
@@ -549,12 +558,14 @@ model Impediment {
   resolvedAt      DateTime?          @db.Timestamptz(3)
   escalatedAt     DateTime?          @db.Timestamptz(3)
   escalationCount Int                @default(0)
+  version         Int                @default(1)
   createdAt       DateTime           @default(now()) @db.Timestamptz(3)
   createdBy       String?            @db.Uuid
   updatedAt       DateTime           @updatedAt @db.Timestamptz(3)
   updatedBy       String?            @db.Uuid
   owner           User?              @relation("ImpedimentOwner", fields: [ownerId], references: [id], onDelete: SetNull)
-  reportedBy      User               @relation("ImpedimentReporter", fields: [reportedById], references: [id], onDelete: Restrict)
+  reportedBy      User?              @relation("ImpedimentReporter", fields: [reportedById], references: [id], onDelete: Restrict)
+  reportedByIntegration IntegrationCredential? @relation("ImpedimentIntegrationReporter", fields: [reportedByIntegrationId], references: [id], onDelete: Restrict)
   sprint          Sprint?            @relation(fields: [sprintId], references: [id], onDelete: SetNull)
   team            Team               @relation(fields: [teamId], references: [id], onDelete: Cascade)
   escalatedBarrier OrganizationalBarrier? @relation("BarrierSourceImpediment")
@@ -563,12 +574,14 @@ model Impediment {
   @@index([status])
   @@index([sprintId])
   @@index([reportedById])
+  @@index([reportedByIntegrationId])
   @@index([ownerId])
   @@index([teamId, status])
   @@index([teamId, status, createdAt])
   // Impact-first reads for a team (the SM dashboard and the Impediments page) and the
   // escalation job's scan of unresolved work both walk this index instead of sorting.
   @@index([teamId, priority, createdAt])
+  @@index([teamId, updatedAt, id])
   @@map("impediments")
 }
 
@@ -1812,6 +1825,221 @@ model CrossFunctionalitySkill {
 
   @@index([assessmentId])
   @@map("cross_functionality_skills")
+}
+
+model IntegrationCredential {
+  id              String                     @id @db.Uuid
+  teamId          String?                    @db.Uuid
+  name            String                     @db.VarChar(100)
+  keyId           String                     @unique @db.VarChar(64)
+  secretHash      String                     @db.Char(64)
+  scopes          IntegrationScope[]
+  createdBy       String                     @db.VarChar(200)
+  createdAt       DateTime                   @default(now()) @db.Timestamptz(3)
+  expiresAt       DateTime                   @db.Timestamptz(3)
+  revokedAt       DateTime?                  @db.Timestamptz(3)
+  disabledAt      DateTime?                  @db.Timestamptz(3)
+  lastUsedAt      DateTime?                  @db.Timestamptz(3)
+  team            Team?                      @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  subscriptions   IntegrationWebhookSubscription[]
+  idempotency     IntegrationIdempotencyRecord[]
+  rateWindows     IntegrationRateWindow[]
+  reportedImpediments Impediment[]           @relation("ImpedimentIntegrationReporter")
+
+  @@index([teamId])
+  @@index([expiresAt])
+  @@map("integration_credentials")
+}
+
+model IntegrationIdempotencyRecord {
+  id               String              @id @db.Uuid
+  credentialId     String              @db.Uuid
+  key              String              @db.VarChar(128)
+  requestHash      String              @db.Char(64)
+  responseStatus   Int
+  responseHeaders  Json
+  responseBody     Json?
+  createdAt        DateTime            @default(now()) @db.Timestamptz(3)
+  expiresAt        DateTime            @db.Timestamptz(3)
+  credential       IntegrationCredential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+
+  @@unique([credentialId, key])
+  @@index([expiresAt])
+  @@map("integration_idempotency_records")
+}
+
+model IntegrationAuditLog {
+  id               String              @id @db.Uuid
+  credentialId     String?             @db.Uuid
+  teamId           String?             @db.Uuid
+  operation        String              @db.VarChar(100)
+  resourceType     String?             @db.VarChar(64)
+  resourceId       String?             @db.Uuid
+  outcome          String              @db.VarChar(32)
+  statusCode       Int?
+  requestId        String?             @db.VarChar(100)
+  idempotencyKey   String?             @db.VarChar(128)
+  createdAt        DateTime            @default(now()) @db.Timestamptz(3)
+
+  @@index([teamId, createdAt])
+  @@index([credentialId, createdAt])
+  @@index([createdAt])
+  @@map("integration_audit_logs")
+}
+
+model IntegrationWebhookSubscription {
+  id                       String                 @id @db.Uuid
+  credentialId             String                 @db.Uuid
+  teamId                   String?                @db.Uuid
+  endpointUrl              String
+  eventTypes               IntegrationEventType[]
+  secretCiphertext         String                 @db.Text
+  previousSecretCiphertext String?                @db.Text
+  previousSecretExpiresAt  DateTime?              @db.Timestamptz(3)
+  disabledAt               DateTime?              @db.Timestamptz(3)
+  createdAt                DateTime               @default(now()) @db.Timestamptz(3)
+  updatedAt                DateTime               @updatedAt @db.Timestamptz(3)
+  credential               IntegrationCredential  @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+  team                     Team?                  @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  deliveries               IntegrationWebhookDelivery[]
+
+  @@index([credentialId])
+  @@index([teamId])
+  @@index([disabledAt])
+  @@map("integration_webhook_subscriptions")
+}
+
+model IntegrationOutboxEvent {
+  id               String                 @id @db.VarChar(40)
+  teamId           String                 @db.Uuid
+  type             IntegrationEventType
+  resourceType     String                 @db.VarChar(64)
+  resourceId       String                 @db.Uuid
+  resourceVersion  Int?
+  actorType        IntegrationActorType
+  actorId          String                 @db.Uuid
+  payload          Json                   @default("{}")
+  occurredAt       DateTime               @default(now()) @db.Timestamptz(3)
+  dispatchedAt     DateTime?              @db.Timestamptz(3)
+  deliveries       IntegrationWebhookDelivery[]
+
+  @@index([dispatchedAt, occurredAt])
+  @@index([teamId, occurredAt])
+  @@map("integration_outbox_events")
+}
+
+model IntegrationWebhookDelivery {
+  id              String                     @id @db.Uuid
+  eventId         String                     @db.VarChar(40)
+  subscriptionId  String                     @db.Uuid
+  status          IntegrationDeliveryStatus  @default(PENDING)
+  attemptCount    Int                        @default(0)
+  nextAttemptAt   DateTime                   @default(now()) @db.Timestamptz(3)
+  lockedUntil     DateTime?                  @db.Timestamptz(3)
+  lastAttemptAt   DateTime?                  @db.Timestamptz(3)
+  lastStatusCode  Int?
+  lastError       String?
+  deliveredAt     DateTime?                  @db.Timestamptz(3)
+  createdAt       DateTime                   @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime                   @updatedAt @db.Timestamptz(3)
+  event           IntegrationOutboxEvent     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  subscription    IntegrationWebhookSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, subscriptionId])
+  @@index([status, nextAttemptAt])
+  @@index([subscriptionId])
+  @@map("integration_webhook_deliveries")
+}
+
+model IntegrationRateWindow {
+  credentialId String               @db.Uuid
+  kind         IntegrationRateKind
+  windowStart  DateTime             @db.Timestamptz(3)
+  count        Int                  @default(0)
+  credential   IntegrationCredential @relation(fields: [credentialId], references: [id], onDelete: Cascade)
+
+  @@id([credentialId, kind, windowStart])
+  @@index([windowStart])
+  @@map("integration_rate_windows")
+}
+
+enum IntegrationScope {
+  backlog_read            @map("backlog:read")
+  backlog_write           @map("backlog:write")
+  backlog_sizing_write    @map("backlog:sizing:write")
+  backlog_priority_write  @map("backlog:priority:write")
+  sprints_read            @map("sprints:read")
+  sprints_write           @map("sprints:write")
+  sprint_backlog_write    @map("sprint_backlog:write")
+  tasks_write             @map("tasks:write")
+  impediments_read        @map("impediments:read")
+  impediments_write       @map("impediments:write")
+  increments_read         @map("increments:read")
+  goals_read              @map("goals:read")
+  outcomes_read           @map("outcomes:read")
+  team_read               @map("team:read")
+  team_email_read         @map("team:email:read")
+  reports_read            @map("reports:read")
+
+  @@map("IntegrationScope")
+}
+
+enum IntegrationEventType {
+  backlog_item_created                 @map("backlog.item.created")
+  backlog_item_updated                 @map("backlog.item.updated")
+  backlog_item_deleted                 @map("backlog.item.deleted")
+  sprint_created                       @map("sprint.created")
+  sprint_updated                       @map("sprint.updated")
+  sprint_started                       @map("sprint.started")
+  sprint_completed                     @map("sprint.completed")
+  sprint_cancelled                     @map("sprint.cancelled")
+  sprint_backlog_updated               @map("sprint.backlog.updated")
+  task_created                         @map("task.created")
+  task_updated                         @map("task.updated")
+  task_deleted                         @map("task.deleted")
+  impediment_created                   @map("impediment.created")
+  impediment_updated                   @map("impediment.updated")
+  impediment_resolved                  @map("impediment.resolved")
+  impediment_escalated                 @map("impediment.escalated")
+  increment_created                    @map("increment.created")
+  increment_updated                    @map("increment.updated")
+  increment_verified                   @map("increment.verified")
+  increment_delivered                  @map("increment.delivered")
+  increment_archived                   @map("increment.archived")
+  goal_created                         @map("goal.created")
+  goal_updated                         @map("goal.updated")
+  goal_status_changed                  @map("goal.status_changed")
+  sprint_review_created                @map("sprint_review.created")
+  sprint_review_updated                @map("sprint_review.updated")
+  retrospective_created                @map("retrospective.created")
+  retrospective_updated                @map("retrospective.updated")
+  retro_action_item_created            @map("retro.action_item.created")
+  retro_action_item_updated            @map("retro.action_item.updated")
+
+  @@map("IntegrationEventType")
+}
+
+enum IntegrationActorType {
+  USER         @map("user")
+  INTEGRATION  @map("integration")
+
+  @@map("IntegrationActorType")
+}
+
+enum IntegrationDeliveryStatus {
+  PENDING
+  DELIVERED
+  RETRY
+  DEAD_LETTER
+
+  @@map("IntegrationDeliveryStatus")
+}
+
+enum IntegrationRateKind {
+  READ
+  WRITE
+
+  @@map("IntegrationRateKind")
 }
 
 enum UserRole {

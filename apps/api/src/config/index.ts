@@ -348,6 +348,21 @@ export const config = {
     },
   },
 
+  // Integration API (n8n and other operator-managed automation).
+  integration: {
+    enabled: parseBooleanEnv(process.env.INTEGRATION_API_ENABLED, false),
+    encryptionKey: process.env.INTEGRATION_ENCRYPTION_KEY ?? '',
+    webhookAllowedHosts: parseCsvEnv(process.env.INTEGRATION_WEBHOOK_ALLOWED_HOSTS, []),
+    webhookTimeoutMs: parseIntegerEnv(process.env.INTEGRATION_WEBHOOK_TIMEOUT_MS, 10000),
+    webhookMaxAttempts: parseIntegerEnv(process.env.INTEGRATION_WEBHOOK_MAX_ATTEMPTS, 6),
+    rateLimitReadPerMin: parseIntegerEnv(process.env.INTEGRATION_RATE_LIMIT_READ_PER_MIN, 300),
+    rateLimitWritePerMin: parseIntegerEnv(process.env.INTEGRATION_RATE_LIMIT_WRITE_PER_MIN, 60),
+    idempotencyTtlHours: parseIntegerEnv(process.env.INTEGRATION_IDEMPOTENCY_TTL_HOURS, 24),
+    eventRetentionDays: parseIntegerEnv(process.env.INTEGRATION_EVENT_RETENTION_DAYS, 30),
+    auditRetentionDays: parseIntegerEnv(process.env.INTEGRATION_AUDIT_RETENTION_DAYS, 90),
+    maxCredentialTtlDays: parseIntegerEnv(process.env.INTEGRATION_MAX_CREDENTIAL_TTL_DAYS, 90),
+  },
+
   // Team Configuration (Scrum Guide compliance)
   team: {
     // Maximum number of members allowed per Scrum Team (Scrum Guide: "typically 10 or fewer").
@@ -745,6 +760,32 @@ export const validateConfig = (): void => {
     appBasePath: config.app.basePath,
     sso: config.sso,
   });
+
+  const integration = config.integration;
+  if (
+    integration.webhookMaxAttempts < 1 ||
+    integration.webhookMaxAttempts > 20 ||
+    integration.webhookTimeoutMs < 1000 ||
+    integration.rateLimitReadPerMin < 1 ||
+    integration.rateLimitWritePerMin < 1 ||
+    integration.idempotencyTtlHours < 1 ||
+    integration.eventRetentionDays < 1 ||
+    integration.auditRetentionDays < 1 ||
+    integration.maxCredentialTtlDays < 1 ||
+    integration.maxCredentialTtlDays > 365
+  ) {
+    throw new Error('Integration settings must be positive and within their documented ranges');
+  }
+  if (
+    integration.webhookAllowedHosts.some(
+      (entry) =>
+        entry.includes('*') || entry.includes('/') || entry.includes('@') || entry.includes('://'),
+    )
+  ) {
+    throw new Error(
+      'INTEGRATION_WEBHOOK_ALLOWED_HOSTS entries must be exact hostnames with an optional port',
+    );
+  }
 
   if (config.nodeEnv === 'production') {
     if (WEAK_SECRETS.includes(config.jwt.secret)) {

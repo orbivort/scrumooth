@@ -13,6 +13,7 @@ import {
 } from '../generated/prisma/client.js';
 import { ForbiddenError, NotFoundError, localizedError } from '../utils/errors.js';
 import { t as requestT } from '../i18n/requestT.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import { NotificationService } from './notification.service.js';
 
@@ -83,6 +84,12 @@ const IMPEDIMENT_RELATIONS = {
       firstName: true,
       lastName: true,
       email: true,
+    },
+  },
+  reportedByIntegration: {
+    select: {
+      id: true,
+      name: true,
     },
   },
   owner: {
@@ -254,6 +261,16 @@ class ImpedimentService {
 
     await this.notifyAssignedOwner(impediment, userId);
 
+    await recordUserEvent({
+      teamId: impediment.teamId,
+      type: 'impediment_created',
+      resourceType: 'impediment',
+      resourceId: impediment.id,
+      resourceVersion: impediment.version,
+      userId,
+      changedFields: ['created'],
+    });
+
     return impediment;
   }
 
@@ -332,11 +349,39 @@ class ImpedimentService {
 
     updateData.updatedBy = userId;
 
-    return await prisma.impediment.update({
+    const updated = await prisma.impediment.update({
       where: { id: existing.id },
       data: updateData,
       include: IMPEDIMENT_RELATIONS,
     });
+
+    await recordUserEvent({
+      teamId: updated.teamId,
+      type: 'impediment_updated',
+      resourceType: 'impediment',
+      resourceId: updated.id,
+      resourceVersion: updated.version,
+      userId,
+      changedFields: Object.keys(updates),
+    });
+
+    if (
+      updates.status !== undefined &&
+      updates.status !== existing.status &&
+      updates.status === ImpedimentStatus.RESOLVED
+    ) {
+      await recordUserEvent({
+        teamId: updated.teamId,
+        type: 'impediment_resolved',
+        resourceType: 'impediment',
+        resourceId: updated.id,
+        resourceVersion: updated.version,
+        userId,
+        changedFields: ['status', 'resolution'],
+      });
+    }
+
+    return updated;
   }
 
   /**
@@ -458,12 +503,22 @@ class ImpedimentService {
 
       // `updatedBy` is deliberately left untouched: a system escalation is recorded in
       // `escalatedAt` / `escalationCount`, not attributed to a person who did not act.
-      await prisma.impediment.update({
+      const updated = await prisma.impediment.update({
         where: { id: impediment.id },
         data: {
           escalatedAt: now,
           escalationCount: { increment: 1 },
         },
+      });
+
+      await recordUserEvent({
+        teamId: updated.teamId,
+        type: 'impediment_escalated',
+        resourceType: 'impediment',
+        resourceId: updated.id,
+        resourceVersion: updated.version,
+        userId: scrumMasterId,
+        changedFields: ['escalationCount'],
       });
 
       escalated += 1;

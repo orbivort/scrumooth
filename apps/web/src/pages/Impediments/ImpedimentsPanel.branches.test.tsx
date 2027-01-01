@@ -212,6 +212,36 @@ describe('ImpedimentsPanel branch coverage', () => {
     expect(screen.getByRole('button', { name: /^Delete$/i })).toBeEnabled();
   });
 
+  it('shows an integration reporter name and never grants it human delete rights', async () => {
+    seedViewer('developers', 'user-9');
+    getImpedimentsSpy.mockResolvedValue({
+      success: true,
+      data: [
+        impediment({
+          id: 'imp-int',
+          title: 'Pipeline blocker',
+          reportedById: null,
+          reportedBy: null,
+          reportedByIntegration: { id: 'cred-1', name: 'n8n CI pipeline' },
+        }),
+      ],
+    } as never);
+
+    renderPanel();
+    await screen.findByText('Pipeline blocker');
+    expect(screen.getByText('n8n CI pipeline')).toBeInTheDocument();
+
+    await openDetail('Pipeline blocker');
+
+    expect(screen.getAllByText('n8n CI pipeline').length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(
+        'Only the reporter, the owner, or the Scrum Master can delete this impediment.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Delete$/i })).toBeDisabled();
+  });
+
   it('renders the optional card sections together with their fallbacks', async () => {
     getImpedimentsSpy.mockResolvedValue({
       success: true,

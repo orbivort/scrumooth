@@ -1,0 +1,215 @@
+{
+  "name": "W1 - Issue tracker to Product Backlog",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "issue-created",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "w1-webhook",
+      "name": "Issue Created",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-520, 0],
+      "webhookId": "issue-created",
+      "notes": "Replace with your issue tracker trigger or use a Schedule Trigger."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "w1-base-url",
+              "name": "baseUrl",
+              "value": "https://scrumooth.example.com/api/v1/integration",
+              "type": "string"
+            },
+            {
+              "id": "w1-idempotency-key",
+              "name": "idempotencyKey",
+              "value": "={{ 'issue-' + $json.body.issueId + '-v' + ($json.body.version || 1) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "w1-config",
+      "name": "Map Issue Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [-300, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.baseUrl + '/backlog-items' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotencyKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: $('Issue Created').item.json.body.title, description: $('Issue Created').item.json.body.description }) }}",
+        "options": {}
+      },
+      "id": "w1-create-pbi",
+      "name": "Create PBI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-40, 0],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_SCRUMOOTH_CREDENTIAL_ID",
+          "name": "Scrumooth Neutral Sync Credential"
+        }
+      },
+      "notes": "Use a neutral credential without backlog:priority:write or backlog:sizing:write."
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "scrumooth-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "w1-event-webhook",
+      "name": "Scrumooth Backlog Event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-520, 240],
+      "webhookId": "scrumooth-events",
+      "notes": "Verify X-Scrumooth-Signature before processing, deduplicate X-Scrumooth-Event-Id, and ignore events whose actor.type is integration."
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://scrumooth.example.com/api/v1/integration/backlog-items/' + $json.body.resource.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "If-None-Match",
+              "value": "={{ $json.body.resource.version ? '\"v' + $json.body.resource.version + '\"' : '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "w1-fetch-pbi",
+      "name": "Fetch Current PBI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-260, 240],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_SCRUMOOTH_CREDENTIAL_ID",
+          "name": "Scrumooth Backlog Read Credential"
+        }
+      },
+      "notes": "Compare the returned ETag with the last synced ETag before updating the mapped issue."
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ 'https://scrumooth.example.com/api/v1/integration/backlog-items/' + $json.data.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ 'issue-update-' + $json.data.id + '-' + $now.toMillis() }}"
+            },
+            {
+              "name": "If-Match",
+              "value": "={{ '\"v' + $json.data.version + '\"' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: $('Fetch Current PBI').item.json.data.title }) }}",
+        "options": {},
+        "notes": "On 412 re-fetch and recompute the owned fields. Separate credentials handle priority (PO class) and storyPoints (Developer class)."
+      },
+      "id": "w1-update-pbi",
+      "name": "Update Mapped Fields",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-20, 380],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_SCRUMOOTH_CREDENTIAL_ID",
+          "name": "Scrumooth Neutral Sync Credential"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Issue Created": {
+      "main": [
+        [
+          {
+            "node": "Map Issue Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Issue Fields": {
+      "main": [
+        [
+          {
+            "node": "Create PBI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrumooth Backlog Event": {
+      "main": [
+        [
+          {
+            "node": "Fetch Current PBI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Current PBI": {
+      "main": [
+        [
+          {
+            "node": "Update Mapped Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

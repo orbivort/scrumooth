@@ -32,6 +32,7 @@
     "dev:test": "cross-env NODE_ENV=test tsx watch src/index.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
+    "integration:cli": "tsx src/cli/integration.ts",
     "clean": "rimraf dist coverage",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.node.json --noEmit",
     "lint": "eslint src",

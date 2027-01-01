@@ -12,6 +12,10 @@ import { authService } from './services/auth.service.js';
 import { validateSsoTeamRoleMappingTeams } from './services/sso/sso.service.js';
 import { eventLoopMonitor } from './utils/eventLoopMonitor.js';
 import { i18nInitPromise } from './i18n/config.js';
+import {
+  assertIntegrationWorkerConfig,
+  startIntegrationWorker,
+} from './integration/webhooks/worker.js';
 
 // Validate configuration
 validateConfig();
@@ -79,8 +83,12 @@ const startServer = async () => {
 
     try {
       await validateSsoTeamRoleMappingTeams();
+      if (config.integration.enabled) {
+        await assertIntegrationWorkerConfig();
+        stopIntegrationWorker = startIntegrationWorker();
+      }
     } catch (error) {
-      logger.error('Invalid SSO configuration', { error });
+      logger.error('Invalid integration configuration', { error });
       process.exit(1);
     }
 
@@ -93,6 +101,7 @@ const startServer = async () => {
 
 // Start server and store reference
 let server: ReturnType<typeof app.listen> | null = null;
+let stopIntegrationWorker: (() => void) | undefined;
 
 const serverPromise = startServer().then((s) => {
   server = s;
@@ -104,6 +113,7 @@ const gracefulShutdown = async (signal: string) => {
   logger.info(`Received ${signal}. Starting graceful shutdown...`);
 
   eventLoopMonitor.stop();
+  stopIntegrationWorker?.();
 
   if (server) {
     server.close(async () => {

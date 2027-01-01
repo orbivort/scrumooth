@@ -748,9 +748,10 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
                 <div className={styles['footer-item']}>
                   <span className={styles['footer-label']}>{t('card.reportedBy')}</span>
                   <span className={styles['footer-value']}>
-                    {impediment.reportedBy?.firstName && impediment.reportedBy.lastName
-                      ? `${impediment.reportedBy.firstName} ${impediment.reportedBy.lastName}`
-                      : (impediment.reportedBy?.email ?? t('card.unknown'))}
+                    {impediment.reportedByIntegration?.name ??
+                      (impediment.reportedBy?.firstName && impediment.reportedBy.lastName
+                        ? `${impediment.reportedBy.firstName} ${impediment.reportedBy.lastName}`
+                        : (impediment.reportedBy?.email ?? t('card.unknown')))}
                   </span>
                 </div>
                 {impediment.owner && (
@@ -1197,10 +1198,11 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
                   {t('detailModal.reportedByLabel')}
                 </label>
                 <p className={styles['detail-value']}>
-                  {effectiveSelectedImpediment.reportedBy?.firstName &&
-                  effectiveSelectedImpediment.reportedBy.lastName
-                    ? `${effectiveSelectedImpediment.reportedBy.firstName} ${effectiveSelectedImpediment.reportedBy.lastName}`
-                    : (effectiveSelectedImpediment.reportedBy?.email ?? t('card.unknown'))}
+                  {effectiveSelectedImpediment.reportedByIntegration?.name ??
+                    (effectiveSelectedImpediment.reportedBy?.firstName &&
+                    effectiveSelectedImpediment.reportedBy.lastName
+                      ? `${effectiveSelectedImpediment.reportedBy.firstName} ${effectiveSelectedImpediment.reportedBy.lastName}`
+                      : (effectiveSelectedImpediment.reportedBy?.email ?? t('card.unknown')))}
                 </p>
               </div>
               {effectiveSelectedImpediment.owner && (

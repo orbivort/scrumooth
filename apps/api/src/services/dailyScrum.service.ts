@@ -871,7 +871,7 @@ class DailyScrumService {
   ): Promise<{
     dailyScrum: DailyScrumWithRelations;
     impediment: Impediment & {
-      reportedBy: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'>;
+      reportedBy?: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'> | null;
       owner?: Pick<User, 'id' | 'firstName' | 'lastName' | 'email'> | null;
       sprint?: { id: string; name: string } | null;
     };

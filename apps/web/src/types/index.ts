@@ -362,7 +362,8 @@ export interface Impediment {
   sprintId?: string;
   title: string;
   description: string;
-  reportedById: string;
+  reportedById?: string | null;
+  reportedByIntegration?: { id: string; name: string } | null;
   ownerId?: string;
   status: ImpedimentStatus;
   /** Declared impact. `CRITICAL` first: the backend orders reads by this, then by age. */

@@ -473,6 +473,7 @@ Content-Type: application/json
 - [Sprint Board API](./sprint-board.md) - Kanban board operations
 - [Daily Scrum API](./daily-scrum.md) - Daily standup management
 - [Daily Scrum Schedule API](./daily-scrum-schedule.md) - The team's standing "same time and place every working day" commitment and its working-day calendar
+- [Integration API](./integration.md) - Team-scoped credential API and webhook events for n8n and other external automation
 - [Impediments API](./impediments.md) - Impediment tracking
 - [Organizational Barriers API](./organizational-barriers.md) - The register of barriers the team cannot remove alone, with the stakeholder actions taken against them
 - [Facilitation API](./facilitation.md) - The Scrum Master coaching log, the team working agreements, and the cross-functionality assessment

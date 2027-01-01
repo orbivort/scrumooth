@@ -11,6 +11,7 @@ Each document below owns a single concern. Start with the system overview, then 
 | [Data Model](./data-model.md)                                 | Entity relationships, database schema, data flows, migration strategy                                                       |
 | [API Specifications](./api-specifications.md)                 | REST design, versioning, envelopes and error handling (consumer reference: [docs/api](../api/README.md))                    |
 | [Security Architecture](./security-architecture.md)           | Authentication, authorization, data protection, threat model                                                                |
+| [Integration Architecture](./integration.md)                  | Scoped integration API, idempotency, version triggers, outbox, webhook delivery, and SSRF controls                          |
 | [Deployment Architecture](./deployment-architecture.md)       | Container topology, CI/CD, environment configuration, observability (runbook: [DEPLOYMENT.md](../deployment/DEPLOYMENT.md)) |
 | [i18n Architecture](./i18n-architecture.md)                   | i18next integration, locale detection, translation organisation, new-language onboarding                                    |
 | [Frontend Mock Architecture](./frontend-mock-architecture.md) | How the frontend runs without a backend, and why the mock sits at the HTTP boundary                                         |

@@ -18,6 +18,7 @@ import {
   AuditEventTypes,
   AuditResults,
 } from '../utils/auditLogger.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import { NotificationService } from './notification.service.js';
 import { productBacklogService } from './backlog.service.js';
@@ -585,6 +586,15 @@ export const sprintReviewService = {
       });
     }
 
+    await recordUserEvent({
+      teamId: data.teamId,
+      type: 'sprint_review_created',
+      resourceType: 'sprint_review',
+      resourceId: reviewId,
+      userId,
+      changedFields: ['created'],
+    });
+
     return {
       ...review,
       attendees: [],
@@ -991,6 +1001,18 @@ export const sprintReviewService = {
           noteLength: data.sprintGoalNote?.length ?? 0,
         });
       }
+    }
+
+    const reviewActor = userId ?? existing.createdBy;
+    if (reviewActor) {
+      await recordUserEvent({
+        teamId: existing.teamId,
+        type: 'sprint_review_updated',
+        resourceType: 'sprint_review',
+        resourceId: id,
+        userId: reviewActor,
+        changedFields: Object.keys(data),
+      });
     }
 
     const result = await this.getSprintReviewById(id);

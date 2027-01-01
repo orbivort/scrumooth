@@ -23,6 +23,7 @@ import {
   type RetroItemVote,
   type ActionItemStatus,
 } from '../generated/prisma/client.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import {
   isRetrospectiveScrumMaster,
@@ -365,6 +366,15 @@ class RetrospectiveService {
       },
     });
 
+    await recordUserEvent({
+      teamId,
+      type: 'retrospective_created',
+      resourceType: 'retrospective',
+      resourceId: retrospective.id,
+      userId: userId ?? facilitatorId,
+      changedFields: ['created'],
+    });
+
     return this.formatRetrospective(retrospective, membership);
   }
 
@@ -607,6 +617,21 @@ class RetrospectiveService {
       include: { productBacklogItem: LINKED_BACKLOG_ITEM_SELECT },
     });
 
+    const retroForAction = await prisma.sprintRetrospective.findUnique({
+      where: { id: retrospectiveId },
+      select: { teamId: true },
+    });
+    if (retroForAction) {
+      await recordUserEvent({
+        teamId: retroForAction.teamId,
+        type: 'retro_action_item_created',
+        resourceType: 'retro_action_item',
+        resourceId: newActionItem.id,
+        userId: userId ?? actionItem.ownerId,
+        changedFields: ['created'],
+      });
+    }
+
     return this.formatActionItem(newActionItem);
   }
 
@@ -676,6 +701,22 @@ class RetrospectiveService {
       data: updateData,
       include: { productBacklogItem: LINKED_BACKLOG_ITEM_SELECT },
     });
+
+    const retroForUpdatedAction = await prisma.sprintRetrospective.findUnique({
+      where: { id: retrospectiveId },
+      select: { teamId: true },
+    });
+    const actionActor = userId ?? actionItem.ownerId;
+    if (retroForUpdatedAction && actionActor) {
+      await recordUserEvent({
+        teamId: retroForUpdatedAction.teamId,
+        type: 'retro_action_item_updated',
+        resourceType: 'retro_action_item',
+        resourceId: updatedActionItem.id,
+        userId: actionActor,
+        changedFields: Object.keys(updates),
+      });
+    }
 
     return this.formatActionItem(updatedActionItem);
   }
@@ -1098,6 +1139,15 @@ class RetrospectiveService {
         },
         attendees: true,
       },
+    });
+
+    await recordUserEvent({
+      teamId: retrospective.teamId,
+      type: 'retrospective_updated',
+      resourceType: 'retrospective',
+      resourceId: updated.id,
+      userId: userId ?? retrospective.facilitatorId,
+      changedFields: Object.keys(data),
     });
 
     return this.formatRetrospective(updated, membership);
