@@ -6,6 +6,8 @@ import { ForbiddenError } from '../utils/errors.js';
 import { logger } from '../utils/logger.js';
 import config from '../config/index.js';
 
+import { isExactBackchannelLogoutRequest } from './ssoBackchannel.middleware.js';
+
 const CSRF_TOKEN_LENGTH = 32;
 const CSRF_COOKIE_NAME = 'csrfToken';
 const CSRF_HEADER_NAME = 'x-csrf-token';
@@ -76,6 +78,12 @@ export function csrfProtectionMiddleware(req: Request, _res: Response, next: Nex
     return next();
   }
 
+  // OIDC back-channel logout is authenticated by a signed logout token, not
+  // cookies. The exemption is an exact method + raw path match.
+  if (isExactBackchannelLogoutRequest(req)) {
+    return next();
+  }
+
   const csrfCookie = req.cookies[CSRF_COOKIE_NAME];
 
   if (!csrfCookie) {
@@ -131,6 +139,10 @@ export function csrfProtectionMiddleware(req: Request, _res: Response, next: Nex
 }
 
 export function ensureCsrfToken(req: Request, res: Response, next: NextFunction): void {
+  if (isExactBackchannelLogoutRequest(req)) {
+    return next();
+  }
+
   const csrfCookie = req.cookies[CSRF_COOKIE_NAME];
 
   if (!csrfCookie) {

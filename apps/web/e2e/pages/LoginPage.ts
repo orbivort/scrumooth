@@ -1,4 +1,4 @@
-import { type Page, type Locator } from '@playwright/test';
+import { expect, type Page, type Locator } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class LoginPage extends BasePage {
@@ -131,12 +131,33 @@ export class LoginPage extends BasePage {
     await this.passwordInput.fill(data.password);
 
     if (data.acceptTerms !== false) {
-      await this.termsCheckbox.check({ force: true });
+      await this.acceptTerms();
     }
 
     if (data.optInMarketing) {
       await this.marketingCheckbox.check({ force: true });
     }
+  }
+
+  /**
+   * Accepts the consent checkbox, retrying if a re-render resets or drops the click.
+   * The checkbox is controlled by React and the page may still be settling async
+   * data on first render, so a single check can be lost in Firefox under load.
+   */
+  async acceptTerms(): Promise<void> {
+    await this.dismissCookieBanner();
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        await this.termsCheckbox.check({ force: true, timeout: 5000 });
+      } catch {
+        // Verify the resulting state and retry if the click was dropped.
+      }
+      if (await this.termsCheckbox.isChecked()) {
+        return;
+      }
+      await this.page.waitForTimeout(200);
+    }
+    await expect(this.termsCheckbox).toBeChecked();
   }
 
   async submitForm(): Promise<void> {

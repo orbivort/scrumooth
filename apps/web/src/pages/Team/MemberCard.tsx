@@ -43,6 +43,7 @@ export const MemberCard: React.FC<MemberCardProps> = ({
   const [showMessageModal, setShowMessageModal] = useState(false);
 
   const user = member.user;
+  /* eslint-disable @typescript-eslint/no-unnecessary-condition -- runtime data may differ from User type */
   const displayName = user
     ? `${user.firstName ?? ''} ${user.lastName ?? ''}`.trim() ||
       user.email ||
@@ -50,7 +51,6 @@ export const MemberCard: React.FC<MemberCardProps> = ({
     : t('memberCard.unknownUser');
   const email = user?.email ?? '';
   const role = member.role;
-  /* eslint-disable @typescript-eslint/no-unnecessary-condition -- runtime data may differ from User type */
   const initials = user
     ? ((`${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase() ||
         user.email[0]?.toUpperCase()) ??

@@ -19,6 +19,7 @@ vi.mock('./domain/auth.service', () => ({
     login: vi.fn().mockResolvedValue({ data: { user: { id: '1' } } }),
     register: vi.fn().mockResolvedValue({ data: { user: { id: '1' } } }),
     getRegistrationPolicy: vi.fn().mockResolvedValue({ data: {} }),
+    getAuthProviders: vi.fn().mockResolvedValue({ data: { providers: [] } }),
     logout: vi.fn().mockResolvedValue({}),
     logoutAllSessions: vi.fn().mockResolvedValue({}),
     getCurrentUser: vi.fn().mockResolvedValue({ data: { user: { id: '1' } } }),

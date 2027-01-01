@@ -66,7 +66,8 @@
     "build:pages": "tsc -b && vite build --mode demo",
     "preview:pages": "vite preview --mode demo",
     "serve:pages": "vite preview --mode demo --host",
-    "i18n:extract:ast": "i18next-cli extract --config i18next.config.ts"
+    "i18n:extract:ast": "i18next-cli extract --config i18next.config.ts",
+    "test:e2e:keycloak": "cross-env E2E_BROWSERS=chromium playwright test --config=playwright.keycloak.config.ts"
   },
   "dependencies": {
     "@scrumooth/shared": "workspace:*",

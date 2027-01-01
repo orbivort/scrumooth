@@ -48,6 +48,7 @@ export default defineConfig(
       'apps/api/src/generated/prisma/**',
       'apps/web/e2e/**',
       'apps/web/playwright.config.ts',
+      'apps/web/playwright.keycloak.config.ts',
       'apps/web/temp/**',
       'temp/**',
       'k6/**',

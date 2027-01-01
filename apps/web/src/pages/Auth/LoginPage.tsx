@@ -20,7 +20,7 @@ import { apiService } from '@/services';
 import { useAuthStore, useSessionStore, useTeamStore } from '@/store';
 import { logger } from '@/utils/logger';
 import { getCurrentPath } from '@/utils/navigation';
-import type { LoginCredentials, RegistrationPolicy, User } from '@/types';
+import type { AuthProvider, LoginCredentials, RegistrationPolicy, User } from '@/types';
 import { getUserFriendlyErrorMessage, type ErrorDetails } from '@/utils/authErrors';
 import { syncLocaleFromUser, useI18nStore } from '@/i18n/useI18nStore';
 
@@ -66,6 +66,26 @@ const isDomainNotAllowedError = (backendMessage: string | undefined): boolean =>
   );
 };
 
+/** Maps fixed callback error codes to the `login.sso.errors` message keys. */
+const SSO_ERROR_MESSAGE_KEYS: Record<string, string> = {
+  SSO_PROVIDER_UNKNOWN: 'providerUnknown',
+  SSO_STATE_MISSING: 'stateMissing',
+  SSO_STATE_INVALID: 'stateInvalid',
+  SSO_STATE_EXPIRED: 'stateExpired',
+  SSO_IDP_ERROR: 'idpError',
+  SSO_EXCHANGE_FAILED: 'exchangeFailed',
+  SSO_TOKEN_INVALID: 'tokenInvalid',
+  SSO_MISSING_EMAIL: 'missingEmail',
+  SSO_EMAIL_UNVERIFIED: 'emailUnverified',
+  SSO_DOMAIN_NOT_ALLOWED: 'domainNotAllowed',
+  SSO_ACCOUNT_CONFLICT: 'accountConflict',
+  SSO_ACCOUNT_NOT_PROVISIONED: 'accountNotProvisioned',
+  SSO_PROVISIONING_FAILED: 'provisioningFailed',
+  SSO_IDP_UNAVAILABLE: 'idpUnavailable',
+  SSO_LOGOUT_TOKEN_INVALID: 'logoutTokenInvalid',
+  SSO_PASSWORD_NOT_SET: 'passwordNotSet',
+};
+
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const { t } = useTranslation('auth');
@@ -89,6 +109,7 @@ export const LoginPage: React.FC = () => {
     allowedDomains: [],
   });
   const [emailFieldError, setEmailFieldError] = useState<string | null>(null);
+  const [providers, setProviders] = useState<AuthProvider[]>([]);
 
   const passwordStrength = useMemo(
     () => (isRegisterMode ? getPasswordStrength(password) : null),
@@ -104,6 +125,44 @@ export const LoginPage: React.FC = () => {
       }
     }
   }, [isAuthenticated, navigate]);
+
+  // Surface a localized error from a failed SSO callback and strip the fixed
+  // code from the address bar so it is not replayed on refresh or shared.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const ssoError = params.get('sso_error');
+    if (!ssoError) return;
+
+    const messageKey = SSO_ERROR_MESSAGE_KEYS[ssoError] ?? 'generic';
+    setError(t(`login.sso.errors.${messageKey}` as never) as string);
+    setErrorType('error');
+
+    params.delete('sso_error');
+    const query = params.toString();
+    const cleanedUrl = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+    window.history.replaceState(window.history.state, '', cleanedUrl);
+  }, [t]);
+
+  // Discover configured SSO providers. An unavailable endpoint simply means no
+  // SSO button is shown, leaving local sign-in unchanged.
+  useEffect(() => {
+    let cancelled = false;
+    void apiService
+      .getAuthProviders()
+      .then((response) => {
+        if (!cancelled && response.success && response.data) {
+          setProviders(response.data.providers);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          logger.warn('Failed to fetch auth providers', undefined, { error: err });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   /**
    * Whether the demo persona panel is available.
@@ -425,6 +484,25 @@ export const LoginPage: React.FC = () => {
               type={errorType}
               onDismiss={clearError}
             />
+          </div>
+        )}
+
+        {/* SSO Providers (Login only) */}
+        {!isRegisterMode && providers.length > 0 && (
+          <div className={styles['sso-section']}>
+            {providers.map((provider) => (
+              <a
+                key={provider.id}
+                className={styles['sso-button']}
+                href={provider.loginUrl}
+                data-testid={`sso-login-${provider.id}`}
+              >
+                {t('login.sso.continueWith', { provider: provider.displayName })}
+              </a>
+            ))}
+            <div className={styles['sso-divider']}>
+              <span>{t('login.sso.or')}</span>
+            </div>
           </div>
         )}
 

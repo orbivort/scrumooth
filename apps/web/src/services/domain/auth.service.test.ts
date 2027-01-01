@@ -384,6 +384,99 @@ describe('AuthService', () => {
     });
   });
 
+  describe('getRegistrationPolicy', () => {
+    it('should get the registration policy', async () => {
+      const mockResponse = {
+        data: {
+          success: true,
+          data: { restricted: true, allowedDomains: ['example.com'] },
+        },
+      };
+      vi.mocked(mockApi.get).mockResolvedValue(mockResponse);
+
+      const result = await authService.getRegistrationPolicy();
+
+      expect(mockApi.get).toHaveBeenCalledWith('/auth/registration-policy');
+      expect(result.success).toBe(true);
+      expect(result.data?.restricted).toBe(true);
+    });
+  });
+
+  describe('getAuthProviders', () => {
+    it('should get configured SSO providers', async () => {
+      const mockResponse = {
+        data: {
+          success: true,
+          data: {
+            providers: [
+              {
+                id: 'keycloak',
+                displayName: 'Keycloak',
+                loginUrl: '/api/v1/auth/sso/keycloak/start',
+              },
+            ],
+          },
+        },
+      };
+      vi.mocked(mockApi.get).mockResolvedValue(mockResponse);
+
+      const result = await authService.getAuthProviders();
+
+      expect(mockApi.get).toHaveBeenCalledWith('/auth/providers');
+      expect(result.success).toBe(true);
+      expect(result.data?.providers).toHaveLength(1);
+    });
+  });
+
+  describe('forgotPassword', () => {
+    it('should request a password reset', async () => {
+      const mockResponse = {
+        data: { success: true, data: { message: 'Reset email sent' } },
+      };
+      vi.mocked(mockApi.post).mockResolvedValue(mockResponse);
+
+      const result = await authService.forgotPassword('test@example.com');
+
+      expect(mockApi.post).toHaveBeenCalledWith('/auth/forgot-password', {
+        email: 'test@example.com',
+      });
+      expect(result.success).toBe(true);
+    });
+  });
+
+  describe('validateResetToken', () => {
+    it('should validate a reset token', async () => {
+      const mockResponse = {
+        data: { success: true, data: { valid: true, email: 'test@example.com' } },
+      };
+      vi.mocked(mockApi.get).mockResolvedValue(mockResponse);
+
+      const result = await authService.validateResetToken('token-123');
+
+      expect(mockApi.get).toHaveBeenCalledWith('/auth/reset-password/token-123');
+      expect(result.success).toBe(true);
+      expect(result.data?.valid).toBe(true);
+    });
+  });
+
+  describe('resetPassword', () => {
+    it('should reset a password with a token', async () => {
+      const mockResponse = {
+        data: { success: true, data: { message: 'Password reset' } },
+      };
+      vi.mocked(mockApi.post).mockResolvedValue(mockResponse);
+
+      const result = await authService.resetPassword('token-123', 'newpass', 'newpass');
+
+      expect(mockApi.post).toHaveBeenCalledWith('/auth/reset-password', {
+        token: 'token-123',
+        newPassword: 'newpass',
+        confirmPassword: 'newpass',
+      });
+      expect(result.success).toBe(true);
+    });
+  });
+
   describe('changePassword', () => {
     it('should change password', async () => {
       const passwordData = { currentPassword: 'oldpass', newPassword: 'newpass' };

@@ -260,7 +260,7 @@ test.describe('Registration Validation', () => {
     await loginPage.goto();
     await loginPage.switchToRegisterMode();
 
-    await loginPage.termsCheckbox.check();
+    await loginPage.acceptTerms();
 
     await loginPage.submitForm();
 
@@ -335,5 +335,22 @@ test.describe('Password Strength Indicator', () => {
 
     const strength = await loginPage.getPasswordStrength();
     expect(['good', 'strong']).toContain(strength?.toLowerCase());
+  });
+});
+
+test.describe('Single Sign-On UI', () => {
+  test('shows no SSO button when no providers are configured', async ({ loginPage, page }) => {
+    await loginPage.goto();
+
+    await expect(page.locator('[data-testid^="sso-login-"]')).toHaveCount(0);
+  });
+
+  test('shows a localized SSO callback error and removes it from the URL', async ({ page }) => {
+    await page.goto('/login?sso_error=SSO_STATE_INVALID');
+
+    await expect(
+      page.getByText('Your sign-in session is invalid. Please try again.'),
+    ).toBeVisible();
+    await expect(page).not.toHaveURL(/sso_error/);
   });
 });

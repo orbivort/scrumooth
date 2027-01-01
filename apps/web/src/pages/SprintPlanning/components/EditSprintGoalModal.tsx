@@ -17,7 +17,7 @@ export interface EditSprintGoalModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSave: (goal: string) => void;
-  initialGoal: string;
+  initialGoal?: string;
   sprintName?: string;
   isSaving?: boolean;
 }

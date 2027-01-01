@@ -52,6 +52,7 @@ class ApiService {
   login = authService.login.bind(authService);
   register = authService.register.bind(authService);
   getRegistrationPolicy = authService.getRegistrationPolicy.bind(authService);
+  getAuthProviders = authService.getAuthProviders.bind(authService);
   logout = authService.logout.bind(authService);
   logoutAllSessions = authService.logoutAllSessions.bind(authService);
   getCurrentUser = authService.getCurrentUser.bind(authService);

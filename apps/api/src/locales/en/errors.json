@@ -138,6 +138,24 @@
     "smNotesSmOnly": "The Scrum Master's notes are coaching observations about the Sprint Review, so only the team's Scrum Master can write them.",
     "teamMembersOnly": "The Sprint Review is its Scrum Team's own event: only a member of that team can record attendance, leave feedback, adjust the Product Backlog, or complete it."
   },
+  "sso": {
+    "accountConflict": "This account cannot be linked. Please contact your administrator.",
+    "accountNotProvisioned": "No account exists for this SSO identity.",
+    "domainNotAllowed": "Your email domain is not allowed to sign in.",
+    "emailUnverified": "Your SSO email address is not verified.",
+    "exchangeFailed": "Single sign-on is temporarily unavailable.",
+    "idpError": "Single sign-on was not completed.",
+    "idpUnavailable": "Single sign-on is temporarily unavailable.",
+    "logoutTokenInvalid": "Invalid logout request.",
+    "missingEmail": "Your SSO profile is missing required information.",
+    "passwordNotSet": "This account uses single sign-on; no local password is set.",
+    "providerUnknown": "Single sign-on is not available.",
+    "provisioningFailed": "Sign-in failed. Please try again later.",
+    "stateExpired": "Your sign-in session has expired. Please try again.",
+    "stateInvalid": "Your sign-in session is invalid. Please try again.",
+    "stateMissing": "Your sign-in session is missing. Please try again.",
+    "tokenInvalid": "Single sign-on could not be verified."
+  },
   "task": {
     "assigneeMustBeDeveloper": "Only Developers on the team can be assigned. Product Owners and Scrum Masters cannot assign tasks.",
     "creationRequiresDeveloper": "Only Developers can create and decompose tasks, as the Developers who perform the work own task decomposition."

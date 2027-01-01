@@ -142,8 +142,10 @@ export const useAuthStore = create<AuthState>()(
       setError: (error) => set({ error }),
 
       logout: async () => {
+        let redirectUrl: string | undefined;
         try {
-          await apiService.logout();
+          const response = await apiService.logout();
+          redirectUrl = response.data?.redirectUrl;
         } catch (error) {
           logger.error('Logout error', undefined, { error });
         }
@@ -168,6 +170,11 @@ export const useAuthStore = create<AuthState>()(
 
         // Clear team context
         useTeamStore.getState().clearTeamContext();
+
+        // RP-initiated logout is a full-page navigation, not an XHR.
+        if (redirectUrl) {
+          window.location.assign(redirectUrl);
+        }
       },
 
       checkAuth: async () => {

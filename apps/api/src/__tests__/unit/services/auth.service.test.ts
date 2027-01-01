@@ -98,6 +98,13 @@ vi.mock('../../../utils/prisma', () => ({
       update: vi.fn(),
       deleteMany: vi.fn(),
     },
+    ssoSession: {
+      updateMany: vi.fn(),
+      deleteMany: vi.fn(),
+    },
+    ssoLoginState: {
+      deleteMany: vi.fn(),
+    },
     emailLog: {
       create: vi.fn(),
       update: vi.fn(),
@@ -202,6 +209,10 @@ describe('authService', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     setAllowedDomains([]);
+    (prisma.$transaction as any).mockImplementation(async (callback: any) => callback(prisma));
+    (prisma.ssoLoginState.deleteMany as any).mockResolvedValue({ count: 0 });
+    (prisma.ssoSession.deleteMany as any).mockResolvedValue({ count: 0 });
+    (prisma.ssoSession.updateMany as any).mockResolvedValue({ count: 0 });
   });
 
   describe('register', () => {
@@ -498,11 +509,34 @@ describe('authService', () => {
 
   describe('logout', () => {
     it('should logout user successfully', async () => {
+      (prisma.refreshToken.findUnique as any).mockResolvedValue({
+        id: 'token-1',
+        authMethod: 'LOCAL',
+        ssoSessionId: null,
+      });
       (prisma.refreshToken.updateMany as any).mockResolvedValue({ count: 1 });
 
       await authService.logout('refresh-token');
 
       expect(prisma.refreshToken.updateMany).toHaveBeenCalled();
+    });
+
+    it('should revoke the linked SSO session for an SSO logout', async () => {
+      (prisma.refreshToken.findUnique as any).mockResolvedValue({
+        id: 'token-1',
+        authMethod: 'SSO',
+        ssoSessionId: 'sso-session-1',
+      });
+      (prisma.refreshToken.updateMany as any).mockResolvedValue({ count: 1 });
+      (prisma.ssoSession.updateMany as any).mockResolvedValue({ count: 1 });
+
+      const result = await authService.logout('refresh-token');
+
+      expect(result).toEqual({ authMethod: 'SSO', ssoSessionId: 'sso-session-1' });
+      expect(prisma.ssoSession.updateMany).toHaveBeenCalledWith({
+        where: { id: 'sso-session-1', revokedAt: null },
+        data: { revokedAt: expect.any(Date) },
+      });
     });
 
     it('should handle logout with empty token gracefully', async () => {
@@ -530,6 +564,7 @@ describe('authService', () => {
       const mockUser = {
         id: 'user-1',
         email: 'test@example.com',
+        password: 'hashed-password',
         firstName: 'Test',
         lastName: 'User',
         avatarUrl: null,
@@ -538,6 +573,7 @@ describe('authService', () => {
         marketingOptIn: false,
         marketingOptInAt: null,
         termsAcceptedAt: new Date(),
+        ssoIdentities: [],
       };
 
       (prisma.user.findUnique as any).mockResolvedValue(mockUser);
@@ -546,6 +582,8 @@ describe('authService', () => {
 
       expect(result).toBeDefined();
       expect(result.id).toBe('user-1');
+      expect(result.hasPassword).toBe(true);
+      expect(result.authMethods).toEqual(['LOCAL']);
     });
 
     it('should throw UnauthorizedError when user not found', async () => {

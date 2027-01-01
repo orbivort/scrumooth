@@ -138,6 +138,24 @@
     "smNotesSmOnly": "Las notas del Scrum Master son observaciones de coaching sobre la Sprint Review, por lo que solo el Scrum Master del equipo puede escribirlas.",
     "teamMembersOnly": "La Sprint Review es el evento propio de su Scrum Team: solo un miembro de ese equipo puede registrar asistencia, dejar comentarios, ajustar el Product Backlog o completarla."
   },
+  "sso": {
+    "accountConflict": "No se puede vincular esta cuenta. Contacte con su administrador.",
+    "accountNotProvisioned": "No existe ninguna cuenta de Scrumooth para esta identidad de inicio de sesión único.",
+    "domainNotAllowed": "No se permite iniciar sesión con su dominio de correo electrónico.",
+    "emailUnverified": "Su dirección de correo electrónico de inicio de sesión único no está verificada.",
+    "exchangeFailed": "El inicio de sesión único no está disponible temporalmente.",
+    "idpError": "No se completó el inicio de sesión único.",
+    "idpUnavailable": "El inicio de sesión único no está disponible temporalmente.",
+    "logoutTokenInvalid": "Solicitud de cierre de sesión no válida.",
+    "missingEmail": "A su perfil de inicio de sesión único le falta información obligatoria.",
+    "passwordNotSet": "Esta cuenta utiliza inicio de sesión único; no hay contraseña local establecida.",
+    "providerUnknown": "El inicio de sesión único no está disponible.",
+    "provisioningFailed": "Error al iniciar sesión. Inténtelo de nuevo más tarde.",
+    "stateExpired": "Su sesión de inicio ha caducado. Inténtelo de nuevo.",
+    "stateInvalid": "Su sesión de inicio no es válida. Inténtelo de nuevo.",
+    "stateMissing": "Falta su sesión de inicio. Inténtelo de nuevo.",
+    "tokenInvalid": "No se pudo verificar el inicio de sesión único."
+  },
   "task": {
     "assigneeMustBeDeveloper": "Solo los desarrolladores del equipo pueden ser asignados. Los Product Owners y Scrum Masters no pueden asignar tareas.",
     "creationRequiresDeveloper": "Solo los desarrolladores pueden crear y descomponer tareas, ya que los desarrolladores que realizan el trabajo son responsables de la descomposición de tareas."

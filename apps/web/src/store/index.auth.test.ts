@@ -94,6 +94,32 @@ describe('useAuthStore - Async Actions', () => {
       expect(useAuthStore.getState().user).toBeNull();
     });
 
+    it('should navigate to the SSO logout URL when the API returns one', async () => {
+      const mockQueryClient = { clear: vi.fn() };
+      setQueryClient(mockQueryClient as unknown as QueryClient);
+      const assign = vi.fn();
+      vi.stubGlobal('location', { ...window.location, assign });
+
+      vi.mocked(apiService.logout).mockResolvedValue({
+        success: true,
+        data: { redirectUrl: 'https://idp.example.com/logout' },
+      });
+
+      act(() => {
+        useAuthStore.setState({
+          user: createMockUser('1', 'test@example.com'),
+          isAuthenticated: true,
+        });
+      });
+
+      await act(async () => {
+        await useAuthStore.getState().logout();
+      });
+
+      expect(assign).toHaveBeenCalledWith('https://idp.example.com/logout');
+      vi.unstubAllGlobals();
+    });
+
     it('should handle logout error gracefully', async () => {
       const mockQueryClient = { clear: vi.fn() };
       setQueryClient(mockQueryClient as unknown as QueryClient);

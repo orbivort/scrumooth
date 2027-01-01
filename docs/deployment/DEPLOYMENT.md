@@ -14,6 +14,7 @@ This document provides a comprehensive guide for deploying Scrumooth using pre-b
   - [Method 2: Individual Container Deployment](#method-2-individual-container-deployment)
   - [Method 3: Kubernetes Deployment](#method-3-kubernetes-deployment)
 - [Environment Configuration](#environment-configuration)
+- [Single Sign-On (SSO)](#single-sign-on-sso)
 - [Port Mapping](#port-mapping)
 - [Volume Mounting](#volume-mounting)
 - [PgBouncer and Backup Services](#pgbouncer-and-backup-services)
@@ -791,6 +792,12 @@ spec:
 | `LOG_LEVEL`                  | `info`  | Logging level (`debug`, `info`, `warn`, `error`) |
 | `LOG_DIR`                    | `logs`  | Log output directory                             |
 | `BACKLOG_MAX_ITEMS_PER_GOAL` | `200`   | Max backlog items per product goal               |
+
+---
+
+## Single Sign-On (SSO)
+
+SSO through OpenID Connect is optional and disabled by default. To enable it, set `SSO_ENABLED=true` along with `APP_PUBLIC_URL`, `SSO_ISSUER_URL`, `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET`, and the exact `SSO_REDIRECT_URI`, then configure your IdP client accordingly. See the [Keycloak SSO Setup Guide](./KEYCLOAK_SSO.md) for the complete variable reference, Keycloak client settings, back-channel logout configuration, private CA handling (`NODE_EXTRA_CA_CERTS`), verification steps, and troubleshooting.
 
 ---
 

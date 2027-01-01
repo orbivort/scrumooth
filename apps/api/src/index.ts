@@ -9,6 +9,7 @@ import { startNotificationCleanup } from './jobs/notificationCleanup.js';
 import { startDeletionGracePeriodJob } from './jobs/deletionGracePeriodJob.js';
 import { startImpedimentEscalationJob } from './jobs/impedimentEscalationJob.js';
 import { authService } from './services/auth.service.js';
+import { validateSsoTeamRoleMappingTeams } from './services/sso/sso.service.js';
 import { eventLoopMonitor } from './utils/eventLoopMonitor.js';
 import { i18nInitPromise } from './i18n/config.js';
 
@@ -71,13 +72,20 @@ const startServer = async () => {
       // Test database connection
       await prisma.$connect();
       logger.info('Connected to database');
-
-      logger.info(`Server running in ${config.nodeEnv} mode on port ${config.port}`);
-      logger.info(`API available at http://localhost:${config.port}${config.apiPrefix}/v1`);
     } catch (error) {
       logger.error('Failed to connect to database', { error });
       process.exit(1);
     }
+
+    try {
+      await validateSsoTeamRoleMappingTeams();
+    } catch (error) {
+      logger.error('Invalid SSO configuration', { error });
+      process.exit(1);
+    }
+
+    logger.info(`Server running in ${config.nodeEnv} mode on port ${config.port}`);
+    logger.info(`API available at http://localhost:${config.port}${config.apiPrefix}/v1`);
   });
 
   return server;

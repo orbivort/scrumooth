@@ -318,6 +318,15 @@ export const authHandlers: RequestHandler[] = [
     return ok({ restricted: true, allowedDomains: [FICTIONAL_DOMAIN] });
   }),
 
+  http.get(apiUrl('/auth/providers'), async () => {
+    const scenario = await scenarioResponse();
+    if (scenario) {
+      return scenario;
+    }
+    // Mock mode has no SSO provider; the login page renders no SSO button.
+    return ok({ providers: [] });
+  }),
+
   // Ordered before `/auth/me` reads below so the specific paths win.
   http.get(apiUrl('/auth/me/deletion-check'), async () => {
     const scenario = await scenarioResponse();

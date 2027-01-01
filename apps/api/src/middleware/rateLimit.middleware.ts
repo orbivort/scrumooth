@@ -149,3 +149,35 @@ export const resetPasswordRateLimit = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
+
+const ssoRateLimitMessage = {
+  success: false,
+  error: {
+    code: 'RATE_LIMIT_EXCEEDED',
+    message: 'Too many SSO requests, please try again later.',
+  },
+};
+
+export const ssoStartRateLimit = rateLimit({
+  windowMs: DEFAULT_RATE_LIMIT_WINDOW_MS,
+  max: isTestEnvironment ? 1_000_000 : config.sso.rateLimits.startMax,
+  message: ssoRateLimitMessage,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+export const ssoCallbackRateLimit = rateLimit({
+  windowMs: DEFAULT_RATE_LIMIT_WINDOW_MS,
+  max: isTestEnvironment ? 1_000_000 : config.sso.rateLimits.callbackMax,
+  message: ssoRateLimitMessage,
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+export const ssoBackchannelRateLimit = rateLimit({
+  windowMs: DEFAULT_RATE_LIMIT_WINDOW_MS,
+  max: isTestEnvironment ? 1_000_000 : config.sso.rateLimits.backchannelMax,
+  message: ssoRateLimitMessage,
+  standardHeaders: true,
+  legacyHeaders: false,
+});

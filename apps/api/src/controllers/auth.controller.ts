@@ -3,6 +3,7 @@ import { type Request, type Response } from 'express';
 import { DEFAULT_LOCALE, isSupportedLocale } from '@scrumooth/shared';
 
 import { authService } from '../services/auth.service.js';
+import { buildSsoLogoutRedirect } from '../services/sso/sso.service.js';
 import {
   asyncHandler,
   createSuccessResponse,
@@ -167,7 +168,27 @@ export const logout = asyncHandler(async (req: Request, res: Response) => {
   const sessionInfo = extractSessionInfo(req);
 
   if (refreshToken) {
-    await authService.logout(refreshToken);
+    const logoutResult = await authService.logout(refreshToken);
+    const redirectUrl = await buildSsoLogoutRedirect(logoutResult.authMethod);
+
+    // Audit log: logout
+    auditAuthEvent('LOGOUT', 'SUCCESS', {
+      userId: req.userId,
+      ipAddress: sessionInfo.ipAddress,
+      userAgent: sessionInfo.userAgent,
+    });
+
+    // Clear httpOnly cookies
+    res.clearCookie(COOKIE_NAMES.ACCESS_TOKEN, getClearCookieOptions());
+    res.clearCookie(COOKIE_NAMES.REFRESH_TOKEN, getClearCookieOptions());
+
+    res.json(
+      createSuccessResponse({
+        message: 'Logged out successfully',
+        ...(redirectUrl ? { redirectUrl } : {}),
+      }),
+    );
+    return;
   }
 
   // Audit log: logout
@@ -271,6 +292,7 @@ export const getActiveSessions = asyncHandler(async (req: Request, res: Response
     expiresAt: session.expiresAt,
     userAgent: session.userAgent,
     ipAddress: session.ipAddress,
+    authMethod: session.authMethod,
   }));
 
   res.json(createSuccessResponse(sanitizedSessions));

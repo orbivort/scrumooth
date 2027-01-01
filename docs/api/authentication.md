@@ -19,6 +19,7 @@ Complete authentication API reference for user registration, login, logout, sess
   - [Get Active Sessions](#get-active-sessions)
   - [Revoke Session](#revoke-session)
   - [Account Deletion](#account-deletion)
+  - [Single Sign-On (OIDC)](#single-sign-on-oidc)
 - [Error Codes](#error-codes)
 
 ## Overview
@@ -30,6 +31,7 @@ The Authentication API provides secure user authentication using JWT tokens with
 - **Session Management**: Track and manage active sessions
 - **Rate Limiting**: Protection against brute force attacks
 - **Account Security**: Password hashing with bcrypt
+- **Single Sign-On**: Optional OpenID Connect (Authorization Code + PKCE) login with an external IdP, disabled by default
 
 ## Authentication Flow
 
@@ -298,10 +300,13 @@ Content-Type: application/json
 {
   "success": true,
   "data": {
-    "message": "Logged out successfully"
+    "message": "Logged out successfully",
+    "redirectUrl": "https://keycloak.example.com/realms/scrumooth/protocol/openid-connect/logout?client_id=scrumooth&post_logout_redirect_uri=https%3A%2F%2Fscrumooth.example.com%2Flogin"
   }
 }
 ```
+
+`redirectUrl` is present only when the session was authenticated through SSO and `SSO_RP_INITIATED_LOGOUT=true`. Clients should perform a full-page navigation to it so the IdP session is terminated as well. Local sessions omit the field.
 
 **Example Request**
 
@@ -475,18 +480,20 @@ Content-Type: application/json
 {
   "success": true,
   "data": {
-    "user": {
-      "id": "550e8400-e29b-41d4-a716-446655440000",
-      "email": "user@example.com",
-      "firstName": "John",
-      "lastName": "Doe",
-      "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=John",
-      "createdAt": "2026-04-29T12:00:00.000Z",
-      "updatedAt": "2026-04-29T12:00:00.000Z"
-    }
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "email": "user@example.com",
+    "firstName": "John",
+    "lastName": "Doe",
+    "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=John",
+    "hasPassword": true,
+    "authMethods": ["LOCAL", "SSO"],
+    "createdAt": "2026-04-29T12:00:00.000Z",
+    "updatedAt": "2026-04-29T12:00:00.000Z"
   }
 }
 ```
+
+`hasPassword` is `false` for SSO-only accounts provisioned without a local password. `authMethods` lists `LOCAL` when a password exists and `SSO` when at least one SSO identity is linked. Clients should hide local-password UI when `hasPassword` is `false`.
 
 **Example Request**
 
@@ -607,6 +614,20 @@ Content-Type: application/json
 }
 ```
 
+**400 Bad Request - Account Has No Local Password**
+
+SSO-only accounts (provisioned without a password) cannot change a local password:
+
+```json
+{
+  "success": false,
+  "error": {
+    "code": "SSO_PASSWORD_NOT_SET",
+    "message": "This account uses single sign-on; no local password is set."
+  }
+}
+```
+
 **Example Request**
 
 ```bash
@@ -652,7 +673,8 @@ Content-Type: application/json
         "createdAt": "2026-04-29T12:00:00.000Z",
         "lastActivityAt": "2026-04-29T12:30:00.000Z",
         "expiresAt": "2026-04-30T12:00:00.000Z",
-        "isCurrent": true
+        "isCurrent": true,
+        "authMethod": "LOCAL"
       },
       {
         "id": "550e8400-e29b-41d4-a716-446655440002",
@@ -661,7 +683,8 @@ Content-Type: application/json
         "createdAt": "2026-04-28T10:00:00.000Z",
         "lastActivityAt": "2026-04-28T18:00:00.000Z",
         "expiresAt": "2026-04-29T10:00:00.000Z",
-        "isCurrent": false
+        "isCurrent": false,
+        "authMethod": "SSO"
       }
     ],
     "total": 2
@@ -737,18 +760,140 @@ curl -X DELETE https://api.example.com/api/v1/auth/sessions/550e8400-e29b-41d4-a
 
 For account deletion endpoints, see [Account Management API](./account-management.md).
 
+---
+
+### Single Sign-On (OIDC)
+
+Optional OpenID Connect Authorization Code flow with PKCE (`S256`). The backend acts as a confidential client (BFF pattern): it exchanges the authorization code, validates the ID token, and issues the same Scrumooth access/refresh cookies as local login. The browser never receives IdP tokens. All routes are disabled unless `SSO_ENABLED=true`; when disabled, `/auth/providers` returns an empty list and the other endpoints return `404`.
+
+#### List Providers
+
+**Endpoint**
+
+```
+GET /api/v1/auth/providers
+```
+
+**Authentication**
+
+- None (public)
+
+**Success Response**
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "success": true,
+  "data": {
+    "providers": [
+      {
+        "id": "keycloak",
+        "displayName": "Company SSO",
+        "loginUrl": "/api/v1/auth/sso/keycloak/start"
+      }
+    ]
+  }
+}
+```
+
+When SSO is disabled, `providers` is `[]`.
+
+#### Start SSO Login
+
+**Endpoint**
+
+```
+GET /api/v1/auth/sso/:provider/start?redirect=/dashboard
+```
+
+**Authentication**
+
+- None (public, rate-limited by `SSO_START_RATE_LIMIT_MAX`)
+
+**Behavior**
+
+- Validates `redirect` as a same-origin internal path (defaults to `/dashboard`; external URLs, protocol-relative paths, traversal, and API paths are rejected).
+- Creates a single-use encrypted login state and sets a short-lived browser-bound state cookie (`__Host-sso_state` in secure deployments; `sso_state` only for explicit local HTTP development).
+- Responds with `302` to the IdP authorization endpoint including `state`, `nonce`, and PKCE `code_challenge` (`S256`).
+
+**Error Responses**
+
+- `404` `SSO_PROVIDER_UNKNOWN` — unknown provider or SSO disabled
+- `503` `SSO_IDP_UNAVAILABLE` — discovery/JWKS unreachable or invalid
+
+#### SSO Callback
+
+**Endpoint**
+
+```
+GET /api/v1/auth/sso/:provider/callback?code=...&state=...&iss=...
+```
+
+**Authentication**
+
+- None (browser-bound state cookie required; rate-limited by `SSO_CALLBACK_RATE_LIMIT_MAX`)
+
+**Behavior**
+
+- Consumes the state atomically (single-use), verifies the state cookie in constant time, and rejects missing, replayed, or expired states.
+- Exchanges the code server-side with PKCE and client authentication, validates the ID token (signature, `iss`, `aud`/`azp`, `exp`/`iat`/`nbf`, `nonce`, RFC 9207 `iss`, `sub`, verified `email`), then resolves the user:
+  - existing linked `SsoIdentity` → sign in;
+  - unlinked verified email with linking enabled → link to the existing account;
+  - unknown identity with JIT provisioning enabled → create the account (passwordless when created via SSO);
+  - otherwise → `SSO_ACCOUNT_NOT_PROVISIONED` / `SSO_ACCOUNT_CONFLICT`.
+- Creates/updates an `SsoSession` when the ID token contains `sid`, issues Scrumooth cookies, clears the state cookie, and redirects to the validated SPA path.
+- On failure, clears the state cookie and redirects to the SPA login page with a fixed `sso_error=<code>` query parameter. The SPA maps this to a localized message and removes it from the URL.
+
+**Logout token handling (back-channel)**
+
+```
+POST /api/v1/auth/sso/:provider/backchannel-logout
+Content-Type: application/x-www-form-urlencoded
+logout_token=<JWT>
+```
+
+- No cookies or CSRF token required; exempt from CSRF only for the exact method + path.
+- Accepts a single `logout_token` form field capped at 16 KB; request body capped at 64 KB. Oversized bodies return `413`.
+- Validates the logout token (`typ=logout+jwt`, back-channel event, no `nonce`, `jti`, `iat`, and at least one of `sid`/`sub`) and revokes matching `SsoSession` rows and linked refresh tokens.
+- Returns an empty `200` on success, `400` on invalid/missing tokens, and `404` when SSO is disabled or the provider is unknown.
+
+#### SSO Session Lifecycle
+
+- Refresh tokens issued through SSO store `authMethod=SSO` and a link to the `SsoSession`. Refresh fails closed if the linked session is missing or revoked.
+- Back-channel logout revokes the session and refresh tokens; already-issued access tokens remain valid until their normal short TTL.
+- `POST /auth/logout` returns `redirectUrl` for SSO sessions when RP-initiated logout is enabled. The client navigates to it to end the IdP session.
+- `POST /auth/logout-all` revokes all refresh tokens and all `SsoSession` rows for the user, but does not terminate the IdP session.
+
 ## Error Codes
 
-| Code                       | HTTP Status | Description                               |
-| -------------------------- | ----------- | ----------------------------------------- |
-| `VALIDATION_ERROR`         | 400         | Request validation failed                 |
-| `AUTHENTICATION_ERROR`     | 401         | Authentication failed                     |
-| `AUTHORIZATION_ERROR`      | 403         | Insufficient permissions                  |
-| `NOT_FOUND`                | 404         | Resource not found                        |
-| `CONFLICT`                 | 409         | Resource conflict (e.g., duplicate email) |
-| `RATE_LIMIT_EXCEEDED`      | 429         | Too many requests                         |
-| `SESSION_IDLE_TIMEOUT`     | 401         | Session expired due to inactivity         |
-| `SESSION_ABSOLUTE_TIMEOUT` | 401         | Session expired (max duration reached)    |
+| Code                          | HTTP Status | Description                               |
+| ----------------------------- | ----------- | ----------------------------------------- |
+| `VALIDATION_ERROR`            | 400         | Request validation failed                 |
+| `AUTHENTICATION_ERROR`        | 401         | Authentication failed                     |
+| `AUTHORIZATION_ERROR`         | 403         | Insufficient permissions                  |
+| `NOT_FOUND`                   | 404         | Resource not found                        |
+| `CONFLICT`                    | 409         | Resource conflict (e.g., duplicate email) |
+| `RATE_LIMIT_EXCEEDED`         | 429         | Too many requests                         |
+| `SESSION_IDLE_TIMEOUT`        | 401         | Session expired due to inactivity         |
+| `SESSION_ABSOLUTE_TIMEOUT`    | 401         | Session expired (max duration reached)    |
+| `SSO_PROVIDER_UNKNOWN`        | 404         | Unknown provider or SSO disabled          |
+| `SSO_STATE_MISSING`           | 400         | SSO login state missing                   |
+| `SSO_STATE_INVALID`           | 400         | SSO login state invalid                   |
+| `SSO_STATE_EXPIRED`           | 400         | SSO login state expired                   |
+| `SSO_IDP_ERROR`               | 400         | IdP returned an authorization error       |
+| `SSO_EXCHANGE_FAILED`         | 502         | Code exchange failed                      |
+| `SSO_TOKEN_INVALID`           | 401         | ID token validation failed                |
+| `SSO_MISSING_EMAIL`           | 400         | ID token has no usable email              |
+| `SSO_EMAIL_UNVERIFIED`        | 403         | Email not verified by the IdP             |
+| `SSO_DOMAIN_NOT_ALLOWED`      | 403         | Email domain not allowed                  |
+| `SSO_ACCOUNT_CONFLICT`        | 409         | Account cannot be linked safely           |
+| `SSO_ACCOUNT_NOT_PROVISIONED` | 403         | No local account and JIT is disabled      |
+| `SSO_PROVISIONING_FAILED`     | 500         | Account provisioning failed               |
+| `SSO_IDP_UNAVAILABLE`         | 503         | IdP discovery/JWKS/token unavailable      |
+| `SSO_LOGOUT_TOKEN_INVALID`    | 400         | Back-channel logout token invalid         |
+| `SSO_PASSWORD_NOT_SET`        | 400         | Account has no local password             |
 
 ## Best Practices
 

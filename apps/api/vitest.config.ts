@@ -27,7 +27,15 @@ export default defineConfig({
     globals: true,
     environment: 'node',
     include: ['src/__tests__/**/*.test.ts'],
-    exclude: [...configDefaults.exclude, 'dist/**', 'coverage/**', 'prisma/**', 'src/generated/**'],
+    exclude: [
+      ...configDefaults.exclude,
+      'dist/**',
+      'coverage/**',
+      'prisma/**',
+      'src/generated/**',
+      // Requires a Docker-hosted Keycloak; run explicitly via vitest.keycloak.config.ts
+      'src/__tests__/integration-keycloak/**',
+    ],
     setupFiles: ['./vitest-setup.ts'],
     globalSetup: [
       './src/__tests__/setup/globalSetup.ts',

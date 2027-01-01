@@ -43,12 +43,8 @@ test.describe('Dashboard Page', () => {
     });
 
     await test.step('Verify sprint card or dashboard content', async () => {
-      const sprintCard = page.locator('[class*="sprint-card"]').first();
-      const dashboardGrid = page.locator('[class*="dashboard-grid"]').first();
-      const hasSprintCard = await sprintCard.isVisible().catch(() => false);
-      const hasDashboardGrid = await dashboardGrid.isVisible().catch(() => false);
-      const hasContent = hasSprintCard || hasDashboardGrid;
-      expect(hasContent).toBe(true);
+      const content = page.locator('[class*="sprint-card"], [class*="dashboard-grid"]').first();
+      await expect(content).toBeVisible({ timeout: 10000 });
     });
   });
 
@@ -70,12 +66,8 @@ test.describe('Dashboard Page', () => {
     });
 
     await test.step('Verify burndown chart or dashboard content', async () => {
-      const chartSection = page.locator('[class*="chart-section"]').first();
-      const dashboardGrid = page.locator('[class*="dashboard-grid"]').first();
-      const hasChart = await chartSection.isVisible().catch(() => false);
-      const hasGrid = await dashboardGrid.isVisible().catch(() => false);
-      const hasContent = hasChart || hasGrid;
-      expect(hasContent).toBe(true);
+      const content = page.locator('[class*="chart-section"], [class*="dashboard-grid"]').first();
+      await expect(content).toBeVisible({ timeout: 10000 });
     });
   });
 
@@ -97,12 +89,8 @@ test.describe('Dashboard Page', () => {
     });
 
     await test.step('Verify task list or dashboard content', async () => {
-      const dashboardCard = page.locator('[class*="dashboard-card"]').first();
-      const dashboardGrid = page.locator('[class*="dashboard-grid"]').first();
-      const hasCard = await dashboardCard.isVisible().catch(() => false);
-      const hasGrid = await dashboardGrid.isVisible().catch(() => false);
-      const hasContent = hasCard || hasGrid;
-      expect(hasContent).toBe(true);
+      const content = page.locator('[class*="dashboard-card"], [class*="dashboard-grid"]').first();
+      await expect(content).toBeVisible({ timeout: 10000 });
     });
   });
 

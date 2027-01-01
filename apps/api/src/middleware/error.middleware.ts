@@ -30,6 +30,25 @@ const SENSITIVE_FIELDS = [
   'sessionId',
 ];
 
+// Short generic keys must match exactly so adding "code" does not redact
+// unrelated fields such as errorCode or statusCode.
+const SENSITIVE_EXACT_FIELDS = [
+  'code',
+  'state',
+  'nonce',
+  'logout_token',
+  'logoutToken',
+  'id_token',
+  'idToken',
+  'codeVerifier',
+  'code_verifier',
+  'stateHash',
+  'sso_state',
+  '__Host-sso_state',
+  'client_secret',
+  'clientSecret',
+];
+
 /**
  * Generate a unique fingerprint for an error to help with error grouping and tracking
  * Creates a SHA-256 hash from: error.name, error.message (first line), req.path, req.method
@@ -57,9 +76,11 @@ const sanitizeObject = <T extends Record<string, unknown>>(obj: T): Record<strin
 
   for (const [key, value] of Object.entries(obj)) {
     const lowerKey = key.toLowerCase();
-    const isSensitive = SENSITIVE_FIELDS.some(
-      (field) => lowerKey === field.toLowerCase() || lowerKey.includes(field.toLowerCase()),
-    );
+    const isSensitive =
+      SENSITIVE_EXACT_FIELDS.some((field) => lowerKey === field.toLowerCase()) ||
+      SENSITIVE_FIELDS.some(
+        (field) => lowerKey === field.toLowerCase() || lowerKey.includes(field.toLowerCase()),
+      );
 
     if (isSensitive) {
       sanitized[key] = sanitizeValue(value);
@@ -97,7 +118,7 @@ export const errorHandler = (
     method: req.method,
     path: req.path,
     body: sanitizeRequestBody(req.body),
-    query: req.query,
+    query: sanitizeRequestBody(req.query as Record<string, unknown>),
     params: req.params,
     userId: req.userId,
     fingerprint,
