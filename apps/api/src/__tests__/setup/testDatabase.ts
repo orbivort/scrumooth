@@ -265,6 +265,67 @@ async function createDatabaseOnExistingServer(target: ParsedDatabaseUrl): Promis
   }
 }
 
+// Resolves superuser credentials for an existing PostgreSQL server so the test
+// role can be bootstrapped when it is missing (e.g. the dev Compose database is
+// already listening on the same port). Prefers TEST_DB_ADMIN_URL, then falls
+// back to DB_USER/DB_PASSWORD from the repository root .env.
+function resolveAdminCredentials(target: ParsedDatabaseUrl): ParsedDatabaseUrl | null {
+  const adminUrlEnv = process.env.TEST_DB_ADMIN_URL;
+  if (adminUrlEnv) {
+    try {
+      return parseDatabaseUrl(adminUrlEnv);
+    } catch (error) {
+      throw new Error(
+        `TEST_DB_ADMIN_URL is invalid: ${error instanceof Error ? error.message : String(error)}`,
+        { cause: error },
+      );
+    }
+  }
+
+  const { DB_USER, DB_PASSWORD } = process.env;
+  if (DB_USER && DB_PASSWORD) {
+    const adminUrl =
+      `postgresql://${encodeURIComponent(DB_USER)}:${encodeURIComponent(DB_PASSWORD)}` +
+      `@${target.host}:${target.port}/postgres`;
+    return parseDatabaseUrl(adminUrl);
+  }
+
+  return null;
+}
+
+async function bootstrapTestRole(
+  admin: ParsedDatabaseUrl,
+  target: ParsedDatabaseUrl,
+): Promise<void> {
+  if (!IDENTIFIER_PATTERN.test(target.user)) {
+    throw new Error(
+      `Test database user "${target.user}" must be a plain SQL identifier ` +
+        '(letters, digits and underscores only)',
+    );
+  }
+
+  // Both values are escaped for inline SQL; the role name is additionally
+  // constrained by IDENTIFIER_PATTERN above.
+  const role = target.user.replaceAll('"', '""');
+  const password = target.password.replaceAll("'", "''");
+  const sql =
+    'DO $bootstrap$\n' +
+    'BEGIN\n' +
+    `  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN\n` +
+    `    CREATE ROLE "${role}" LOGIN PASSWORD '${password}' CREATEDB;\n` +
+    '  ELSE\n' +
+    `    ALTER ROLE "${role}" LOGIN PASSWORD '${password}' CREATEDB;\n` +
+    '  END IF;\n' +
+    'END\n' +
+    '$bootstrap$;';
+
+  await run(PRISMA_BIN, ['db', 'execute', '--stdin'], {
+    cwd: API_DIR,
+    env: prismaEnv(admin.adminUrl),
+    input: sql,
+  });
+}
+
 async function waitForDatabase(target: ParsedDatabaseUrl): Promise<void> {
   const deadline = Date.now() + READY_TIMEOUT_MS;
   while (Date.now() < deadline) {
@@ -411,11 +472,37 @@ export async function ensureTestDatabase(
     }
 
     if (probe === 'auth-failed') {
+      let bootstrapFailure = '';
+      const admin = resolveAdminCredentials(target);
+      if (admin) {
+        try {
+          await bootstrapTestRole(admin, target);
+          const recheck = await probeDatabase(target.rawUrl);
+          if (recheck === 'ready' || recheck === 'missing-database') {
+            if (recheck === 'missing-database') {
+              await createDatabaseOnExistingServer(target);
+            }
+            await runMigrations(target);
+            reportProvisioning(
+              'created',
+              target,
+              'bootstrapped test role on existing PostgreSQL server',
+            );
+            return;
+          }
+        } catch (error) {
+          bootstrapFailure = error instanceof Error ? error.message : String(error);
+        }
+      }
+
       throw new Error(
         `PostgreSQL is reachable at ${target.host}:${target.port} but rejected the test ` +
-          `credentials for user "${target.user}". Ensure the role exists with access to ` +
-          `database "${target.database}", or remove the conflicting server on port ${target.port} ` +
-          'so the test container can be started.',
+          `credentials for user "${target.user}". Either stop the conflicting server on port ` +
+          `${target.port} so the test container can be started, or provide admin credentials ` +
+          `via DB_USER/DB_PASSWORD (or TEST_DB_ADMIN_URL) so the test role can be bootstrapped.${ 
+          bootstrapFailure
+            ? ` Bootstrapping attempt failed: ${bootstrapFailure}`
+            : ' No admin credentials were available.'}`,
       );
     }
   }
