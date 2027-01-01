@@ -236,6 +236,9 @@ describe('parseTeamRoleMappings', () => {
       mutableConfig.sso.teamRoleMappingRaw = '{bad';
       expect(parseTeamRoleMappings()).toEqual([]);
 
+      mutableConfig.sso.teamRoleMappingRaw = JSON.stringify({ groupId: 'scrum-team' });
+      expect(parseTeamRoleMappings()).toEqual([]);
+
       mutableConfig.sso.teamRoleMappingRaw = JSON.stringify([
         { groupId: 'scrum-team', teamId, role: 'DEVELOPERS' },
         { groupId: 'admins', teamId, role: 'ADMIN' },

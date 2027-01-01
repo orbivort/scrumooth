@@ -9,6 +9,14 @@ import app from '../../app.js';
 import config from '../../config/index.js';
 import prisma from '../../utils/prisma.js';
 import { resetOidcCachesForTests } from '../../services/sso/oidcClient.js';
+import {
+  buildSsoLogoutRedirect,
+  completeSsoCallback,
+  getPostLogoutRedirectUri,
+  getSsoCallbackErrorRedirect,
+  handleBackchannelLogout,
+  validateSsoTeamRoleMappingTeams,
+} from '../../services/sso/sso.service.js';
 import { getCsrfToken } from '../helpers/test-helpers.js';
 
 interface MutableSsoConfig {
@@ -1019,6 +1027,353 @@ describe('SSO integration', () => {
         .type('form')
         .send({ logout_token: await signLogoutToken({ sub: `sub-${unique()}` }) });
       expect(response.status).toBe(404);
+    });
+  });
+
+  describe('account profile synchronization', () => {
+    it('provisions names and locale and updates them on existing identity logins', async () => {
+      const email = `sso-test-${unique()}@example.com`;
+      const sub = `sub-${unique()}`;
+
+      const first = await startLogin();
+      const firstResponse = await completeCallback({
+        state: first.state,
+        stateCookie: first.stateCookie,
+        code: 'code',
+        token: await signIdToken({
+          sub,
+          email,
+          nonce: first.nonce,
+          given_name: 'Ada',
+          family_name: 'Lovelace',
+          preferred_username: 'ada',
+          locale: 'de',
+        }),
+      });
+      expect(firstResponse.status).toBe(302);
+
+      let user = await prisma.user.findUniqueOrThrow({ where: { email } });
+      expect(user.firstName).toBe('Ada');
+      expect(user.lastName).toBe('Lovelace');
+      expect(user.locale).toBe('de');
+
+      const second = await startLogin();
+      await completeCallback({
+        state: second.state,
+        stateCookie: second.stateCookie,
+        code: 'code',
+        token: await signIdToken({
+          sub,
+          email,
+          nonce: second.nonce,
+          given_name: 'Grace',
+          family_name: 'Hopper',
+          locale: 'fr',
+        }),
+      });
+      user = await prisma.user.findUniqueOrThrow({ where: { email } });
+      expect(user.firstName).toBe('Grace');
+      expect(user.lastName).toBe('Hopper');
+      expect(user.locale).toBe('fr');
+
+      const third = await startLogin();
+      await completeCallback({
+        state: third.state,
+        stateCookie: third.stateCookie,
+        code: 'code',
+        token: await signIdToken({
+          sub,
+          email,
+          nonce: third.nonce,
+          preferred_username: 'g.hopper',
+          locale: 'zz',
+        }),
+      });
+      user = await prisma.user.findUniqueOrThrow({ where: { email } });
+      expect(user.firstName).toBe('g.hopper');
+      expect(user.lastName).toBe('g.hopper');
+      expect(user.locale).toBe('fr');
+
+      const fourth = await startLogin();
+      await completeCallback({
+        state: fourth.state,
+        stateCookie: fourth.stateCookie,
+        code: 'code',
+        token: await signIdToken({ sub, email, nonce: fourth.nonce }),
+      });
+      const unchanged = await prisma.user.findUniqueOrThrow({ where: { email } });
+      expect(unchanged.firstName).toBe('g.hopper');
+      expect(unchanged.lastName).toBe('g.hopper');
+      expect(unchanged.locale).toBe('fr');
+    });
+
+    it('falls back to English and the email local part when optional claims are unusable', async () => {
+      const email = `sso-test-${unique()}@example.com`;
+      const { state, stateCookie, nonce } = await startLogin();
+      const response = await completeCallback({
+        state,
+        stateCookie,
+        code: 'code',
+        token: await signIdToken({
+          sub: `sub-${unique()}`,
+          email,
+          nonce,
+          locale: 'zz',
+          preferred_username: '',
+        }),
+      });
+      expect(response.status).toBe(302);
+
+      const user = await prisma.user.findUniqueOrThrow({ where: { email } });
+      expect(user.locale).toBe('en');
+      expect(user.firstName).toBe(email.split('@')[0]);
+      expect(user.lastName).toBe('-');
+    });
+
+    it('uses null request metadata when provisioning directly without session info', async () => {
+      const email = `sso-test-${unique()}@example.com`;
+      const { state, nonce } = await startLogin();
+      currentIdToken = await signIdToken({
+        sub: `sub-${unique()}`,
+        email,
+        nonce,
+      });
+
+      const result = await completeSsoCallback({
+        providerId: PROVIDER_ID,
+        code: 'code',
+        state,
+        iss: undefined,
+        error: undefined,
+        cookieState: state,
+      });
+
+      expect(result.redirectPath).toBe('/dashboard');
+      const consent = await prisma.consentRecord.findFirstOrThrow({
+        where: { userId: result.userId, consentType: 'terms_of_service' },
+      });
+      expect(consent.ipAddress).toBeNull();
+      expect(consent.userAgent).toBeNull();
+    });
+  });
+
+  describe('additional account resolution paths', () => {
+    it('redirects with SSO_STATE_MISSING when the callback state is absent', async () => {
+      const response = await request(app)
+        .get(`/api/v1/auth/sso/${PROVIDER_ID}/callback`)
+        .query({ code: 'code' });
+      expect(errorCodeFromRedirect(response)).toBe('SSO_STATE_MISSING');
+    });
+
+    it('rejects provisioning when a local account with the email already exists', async () => {
+      const email = `sso-test-${unique()}@example.com`;
+      await prisma.user.create({
+        data: {
+          id: crypto.randomUUID(),
+          email,
+          password: 'existing-local-hash',
+          firstName: 'Local',
+          lastName: 'User',
+        },
+      });
+      runtimeConfig.sso.linkExistingAccounts = false;
+      runtimeConfig.sso.autoProvision = true;
+
+      const { state, stateCookie, nonce } = await startLogin();
+      const response = await completeCallback({
+        state,
+        stateCookie,
+        code: 'code',
+        token: await signIdToken({
+          sub: `sub-${unique()}`,
+          email,
+          nonce,
+        }),
+      });
+      expect(errorCodeFromRedirect(response)).toBe('SSO_ACCOUNT_CONFLICT');
+    });
+
+    it('rejects linking when the user already has a different SSO subject for the provider', async () => {
+      const email = `sso-test-${unique()}@example.com`;
+      const localUser = await prisma.user.create({
+        data: {
+          id: crypto.randomUUID(),
+          email,
+          password: 'existing-local-hash',
+          firstName: 'Local',
+          lastName: 'User',
+        },
+      });
+      await prisma.ssoIdentity.create({
+        data: {
+          id: crypto.randomUUID(),
+          provider: PROVIDER_ID,
+          subject: `existing-sub-${unique()}`,
+          userId: localUser.id,
+          emailAtLink: email,
+        },
+      });
+
+      const { state, stateCookie, nonce } = await startLogin();
+      const response = await completeCallback({
+        state,
+        stateCookie,
+        code: 'code',
+        token: await signIdToken({
+          sub: `new-sub-${unique()}`,
+          email,
+          nonce,
+        }),
+      });
+      expect(errorCodeFromRedirect(response)).toBe('SSO_ACCOUNT_CONFLICT');
+    });
+  });
+
+  describe('back-channel logout edge cases', () => {
+    it('accepts valid tokens for unknown sessions and subjects without revoking anything', async () => {
+      const unknownSid = await request(app)
+        .post(`/api/v1/auth/sso/${PROVIDER_ID}/backchannel-logout`)
+        .type('form')
+        .send({ logout_token: await signLogoutToken({ sid: `missing-sid-${unique()}` }) });
+      expect(unknownSid.status).toBe(200);
+
+      const unknownSub = await request(app)
+        .post(`/api/v1/auth/sso/${PROVIDER_ID}/backchannel-logout`)
+        .type('form')
+        .send({ logout_token: await signLogoutToken({ sub: `missing-sub-${unique()}` }) });
+      expect(unknownSub.status).toBe(200);
+    });
+
+    it('rejects when the service is invoked while back-channel logout is disabled', async () => {
+      runtimeConfig.sso.backchannelLogoutEnabled = false;
+      await expect(
+        handleBackchannelLogout({ providerId: PROVIDER_ID, logoutToken: 'token' }),
+      ).rejects.toMatchObject({ code: 'SSO_PROVIDER_UNKNOWN' });
+    });
+  });
+
+  describe('team role mapping edge cases', () => {
+    it('ignores mappings for unknown teams and full teams', async () => {
+      const email = `sso-test-${unique()}@example.com`;
+      const sub = `sub-${unique()}`;
+      runtimeConfig.sso.teamRoleMappingEnabled = true;
+      runtimeConfig.sso.teamRoleMappingRaw = JSON.stringify([
+        { groupId: 'scrum-team', teamId: crypto.randomUUID(), role: 'DEVELOPERS' },
+      ]);
+
+      const missingTeam = await startLogin();
+      const missingResponse = await completeCallback({
+        state: missingTeam.state,
+        stateCookie: missingTeam.stateCookie,
+        code: 'code',
+        token: await signIdToken({
+          sub,
+          email,
+          nonce: missingTeam.nonce,
+          groups: ['scrum-team'],
+        }),
+      });
+      expect(missingResponse.status).toBe(302);
+
+      const teamId = await createTestTeam();
+      const maxSizeConfig = config as unknown as { team: { maxSize: number } };
+      const originalMaxSize = maxSizeConfig.team.maxSize;
+      try {
+        maxSizeConfig.team.maxSize = 0;
+        runtimeConfig.sso.teamRoleMappingRaw = JSON.stringify([
+          { groupId: 'scrum-team', teamId, role: 'DEVELOPERS' },
+        ]);
+        const fullTeam = await startLogin();
+        const fullResponse = await completeCallback({
+          state: fullTeam.state,
+          stateCookie: fullTeam.stateCookie,
+          code: 'code',
+          token: await signIdToken({
+            sub,
+            email,
+            nonce: fullTeam.nonce,
+            groups: ['scrum-team'],
+          }),
+        });
+        expect(fullResponse.status).toBe(302);
+        const user = await prisma.user.findUniqueOrThrow({ where: { email } });
+        expect(await prisma.teamMember.count({ where: { teamId, userId: user.id } })).toBe(0);
+      } finally {
+        maxSizeConfig.team.maxSize = originalMaxSize;
+      }
+    });
+
+    it('validates configured mappings against existing teams', async () => {
+      runtimeConfig.sso.teamRoleMappingEnabled = true;
+      runtimeConfig.sso.teamRoleMappingRaw = JSON.stringify([
+        { groupId: 'scrum-team', teamId: crypto.randomUUID(), role: 'DEVELOPERS' },
+      ]);
+      await expect(validateSsoTeamRoleMappingTeams()).rejects.toThrow(/unknown team IDs/);
+
+      const teamId = await createTestTeam();
+      runtimeConfig.sso.teamRoleMappingRaw = JSON.stringify([
+        { groupId: 'scrum-team', teamId, role: 'DEVELOPERS' },
+      ]);
+      await expect(validateSsoTeamRoleMappingTeams()).resolves.toBeUndefined();
+
+      runtimeConfig.sso.teamRoleMappingEnabled = false;
+      await expect(validateSsoTeamRoleMappingTeams()).resolves.toBeUndefined();
+    });
+  });
+
+  describe('logout redirect helpers', () => {
+    it('builds or omits the post-logout redirect based on configuration', async () => {
+      const originalPublicUrl = runtimeConfig.app.publicUrl;
+      const originalBasePath = runtimeConfig.app.basePath;
+      try {
+        runtimeConfig.app.publicUrl = 'http://localhost:5173';
+        runtimeConfig.app.basePath = '/scrumooth';
+        expect(getPostLogoutRedirectUri()).toBe('http://localhost:5173/scrumooth/login');
+
+        runtimeConfig.app.publicUrl = 'http://localhost:5173';
+        runtimeConfig.app.basePath = '/';
+        expect(getPostLogoutRedirectUri()).toBe('http://localhost:5173/login');
+
+        runtimeConfig.app.publicUrl = '';
+        expect(getPostLogoutRedirectUri()).toBeNull();
+        await expect(buildSsoLogoutRedirect('SSO')).resolves.toBeNull();
+      } finally {
+        runtimeConfig.app.publicUrl = originalPublicUrl;
+        runtimeConfig.app.basePath = originalBasePath;
+      }
+    });
+
+    it('returns null for non-SSO logouts and disabled configurations', async () => {
+      await expect(buildSsoLogoutRedirect('LOCAL')).resolves.toBeNull();
+      await expect(buildSsoLogoutRedirect(null)).resolves.toBeNull();
+
+      runtimeConfig.sso.rpInitiatedLogout = false;
+      try {
+        await expect(buildSsoLogoutRedirect('SSO')).resolves.toBeNull();
+      } finally {
+        runtimeConfig.sso.rpInitiatedLogout = true;
+      }
+
+      runtimeConfig.sso.enabled = false;
+      try {
+        await expect(buildSsoLogoutRedirect('SSO')).resolves.toBeNull();
+      } finally {
+        runtimeConfig.sso.enabled = true;
+      }
+    });
+
+    it('swallows end-session discovery failures and maps non-SSO errors', async () => {
+      const originalIssuerUrl = runtimeConfig.sso.issuerUrl;
+      try {
+        runtimeConfig.sso.issuerUrl = 'not a url';
+        resetOidcCachesForTests();
+        await expect(buildSsoLogoutRedirect('SSO')).resolves.toBeNull();
+      } finally {
+        runtimeConfig.sso.issuerUrl = originalIssuerUrl;
+        resetOidcCachesForTests();
+      }
+
+      expect(getSsoCallbackErrorRedirect(new Error('boom'))).toContain('sso_error=SSO_IDP_ERROR');
     });
   });
 });
