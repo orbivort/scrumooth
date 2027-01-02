@@ -243,6 +243,25 @@ RUN mkdir -p /app/logs/emails && \
 # Copy app version extracted from package.json
 COPY --from=builder /tmp/app_version /tmp/app_version
 
+# Copy the pnpm lockfile and extract the EXACT resolved versions of the catalog
+# runtime dependencies that are re-installed with npm below. Pinning to the
+# lockfile (instead of floating semver ranges) keeps the production dependency
+# tree reproducible and covered by the same audit trail as the source install.
+COPY --from=builder /app/pnpm-lock.yaml /tmp/pnpm-lock.yaml
+RUN node -e "\
+const t = require('fs').readFileSync('/tmp/pnpm-lock.yaml', 'utf8');\
+function catalogVersion(name) {\
+  const re = new RegExp('    ' + name + ':\\\\n      specifier: [^\\\\n]*\\\\n      version: ([^\\\\n]+)');\
+  const m = t.match(re);\
+  if (!m || !m[1]) { console.error('ERROR: no exact catalog version for ' + name); process.exit(1); }\
+  return m[1];\
+}\
+require('fs').writeFileSync('/tmp/catalog_versions',\
+  catalogVersion('i18next') + '\\n' +\
+  catalogVersion('intl-pluralrules') + '\\n' +\
+  catalogVersion('date-fns') + '\\n');\
+"
+
 # Copy built artifacts from builder
 COPY --from=builder --chown=node:node /app/apps/api/dist ./dist
 COPY --from=builder --chown=node:node /app/apps/api/prisma ./prisma
@@ -280,9 +299,11 @@ RUN export npm_config_registry="$(cat /tmp/npm_registry)" && \
 #      for `migrate deploy`), so `npm prune` keeps them.
 #   3. `npm prune --omit=dev` removes the remaining dev-only top-level packages
 #      (eslint, supertest, @faker-js, @types/*, etc.).
-#   4. `npm install --no-save` re-adds the runtime deps stripped in step 1. This
-#      MUST come AFTER the prune, otherwise those packages are removed as
-#      extraneous.
+#   4. `npm install --no-save` re-adds the runtime deps stripped in step 1.
+#      This MUST come AFTER the prune, otherwise those packages are removed as
+#      extraneous. Versions are pinned to the exact versions resolved in
+#      pnpm-lock.yaml (extracted to /tmp/catalog_versions above) so the
+#      runtime tree is reproducible and matches what `pnpm audit` validated.
 #   5. `npm cache clean --force` removes the ~470MB npm cache from /root/.npm
 #      (created because this stage runs as root). This is the single largest
 #      size reduction for the image.
@@ -296,7 +317,10 @@ RUN set -eu; \
     mv package.json.tmp package.json && \
     npm install --omit=dev --registry="$(cat /tmp/npm_registry)" && \
     npm prune --omit=dev --registry="$(cat /tmp/npm_registry)" && \
-    npm install --no-save --registry="$(cat /tmp/npm_registry)" i18next@^26.0.0 intl-pluralrules@^2.0.1 date-fns@^4.4.0 && \
+    npm install --no-save --registry="$(cat /tmp/npm_registry)" \
+      "i18next@$(sed -n '1p' /tmp/catalog_versions)" \
+      "intl-pluralrules@$(sed -n '2p' /tmp/catalog_versions)" \
+      "date-fns@$(sed -n '3p' /tmp/catalog_versions)" && \
     npm cache clean --force && \
     # jq is only needed above to strip pnpm-specific entries from package.json.
     # Purge it now so the vulnerable build-time tool is not left in the runtime image.

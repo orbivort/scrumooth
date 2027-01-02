@@ -191,6 +191,11 @@ RUN set -eu; \
     if [ "$base" = "/" ]; then \
       sed -i '/# BEGIN_ROOT_REDIRECT/,/# END_ROOT_REDIRECT/d; /# BEGIN_GENERIC_FALLBACK/,/# END_GENERIC_FALLBACK/d' /etc/nginx/nginx.conf; \
     fi; \
+    # Persist the normalized base path for the HEALTHCHECK below, which must
+    # probe the real application path, not "/". Stored under /etc/nginx (not
+    # /tmp) so a tmpfs mount on /tmp cannot shadow it at runtime, and so nginx
+    # never serves the file.
+    printf '%s' "${base}" > /etc/nginx/base_path; \
     mkdir -p /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp /var/cache/nginx/scgi_temp && \
     chown -R nginx:nginx /usr/share/nginx/html && \
     chown -R nginx:nginx /var/cache/nginx && \
@@ -208,9 +213,11 @@ USER nginx
 EXPOSE 80
 
 # Health check with reasonable defaults
-# Uses wget spider mode to check if nginx is responding
+# Probes the application path baked into the image (the normalized Vite base
+# path). Probing "/" would only verify the redirect when the base path is not
+# "/", so it would stay green even if content delivery broke.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1/ || exit 1
+  CMD wget --no-verbose --tries=1 --spider "http://127.0.0.1$(cat /etc/nginx/base_path)" || exit 1
 
 # nginx runs as foreground process by default in official images
 # No need for dumb-init as nginx handles signals properly

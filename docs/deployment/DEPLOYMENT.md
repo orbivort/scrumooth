@@ -1001,30 +1001,18 @@ backup:
 
 > **Note**: The example above mounts the backup scripts from a source checkout. If you only pull images (no checkout), the scripts are already bundled inside the `scrumooth/backup` image and you can omit the `./scripts/maintenance/database` volume mount.
 
-#### Volume Backup Service (Weekly)
+#### Volume Backups (Host-side, Weekly)
 
-Creates file-level backups of the PostgreSQL data volume weekly on Sundays at 3:00 AM.
+File-level backups of the PostgreSQL data volume run **on the host**, not in a container. The former `volume-backup` Compose service mounted `/var/run/docker.sock`, which grants a container root-equivalent control of the host Docker daemon; that service was removed for security. Run the script from a host cron entry instead:
 
-```yaml
-volume-backup:
-  image: docker:cli
-  container_name: scrumooth-volume-backup
-  volumes:
-    - scrumooth_postgres_data:/data:ro
-    - ./backups/volumes:/backups
-    - ./scripts/maintenance/database:/scripts:ro
-    - /var/run/docker.sock:/var/run/docker.sock:ro
-  command: >
-    sh -c "
-      apk add --no-cache bash &&
-      echo '0 3 * * 0 cd /scripts && ./db-volume-backup.sh /backups >> /backups/volume-backup.log 2>&1' | crontab - &&
-      crond -f -l 2
-    "
-  depends_on:
-    postgres:
-      condition: service_healthy
-  restart: unless-stopped
+```bash
+# Add to the host crontab (crontab -e) — runs weekly on Sundays at 3:00 AM:
+0 3 * * 0 cd /path/to/scrumooth && \
+  ./scripts/maintenance/database/db-volume-backup.sh ./backups/volumes \
+  >> ./backups/volumes/volume-backup.log 2>&1
 ```
+
+Test restores into a scratch database regularly (`scripts/maintenance/database/db-validate.sh`, `db-restore.sh`). An untested backup is not a backup.
 
 ### Backup Verification
 
@@ -1519,7 +1507,6 @@ docker compose restart caddy
 ```bash
 # Check backup service logs
 docker compose logs backup
-docker compose logs volume-backup
 
 # Verify backup directory exists and is writable
 ls -la backups/

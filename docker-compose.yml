@@ -31,7 +31,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     networks:
-      - scrumooth-network
+      - frontend-net
     # Security options
     security_opt:
       - no-new-privileges:true
@@ -39,13 +39,10 @@ services:
     tmpfs:
       - /tmp
     healthcheck:
-      # Probe through Caddy with the configured Host header. HTTP sites return
-      # the backend /health response; HTTPS sites return the redirect (2xx/3xx).
-      test:
-        [
-          'CMD-SHELL',
-          'H="$${DOMAIN:-http://localhost}"; H="$${H#*://}"; H="$${H%%/*}"; curl -fsS -o /dev/null -H "Host: $$H" http://127.0.0.1/health',
-        ]
+      # Probe the locally rendered /healthz endpoint (defined in the Caddyfile).
+      # This verifies Caddy itself is serving without depending on backend health,
+      # so a backend restart does not flap the proxy's health status.
+      test: ['CMD-SHELL', 'wget --no-verbose --tries=1 --spider http://127.0.0.1/healthz || exit 1']
       interval: 30s
       timeout: 10s
       retries: 3
@@ -94,8 +91,14 @@ services:
       postgres:
         condition: service_healthy
     restart: unless-stopped
+    # Allow the entrypoint's graceful-shutdown window (SHUTDOWN_TIMEOUT, 30s) to
+    # finish before Compose escalates to SIGKILL (default grace period is 10s).
+    stop_grace_period: 35s
     networks:
-      - scrumooth-network
+      # frontend-net: reachable by the reverse proxy and the frontend's direct
+      # /api fallback proxy. db-net: the only path to PostgreSQL.
+      - frontend-net
+      - db-net
     # Security options
     security_opt:
       - no-new-privileges:true
@@ -165,7 +168,7 @@ services:
         condition: service_healthy
     restart: unless-stopped
     networks:
-      - scrumooth-network
+      - frontend-net
     # Security options
     security_opt:
       - no-new-privileges:true
@@ -176,7 +179,13 @@ services:
       - /var/cache/nginx:uid=101,gid=101
       - /var/run:uid=101,gid=101
     healthcheck:
-      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://127.0.0.1/']
+      # Probe the path baked into the image at build time (the Vite base path),
+      # not "/": with a non-root base path, "/" only verifies the redirect.
+      test:
+        [
+          'CMD-SHELL',
+          'wget --no-verbose --tries=1 --spider "http://127.0.0.1$$(cat /etc/nginx/base_path)"',
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -210,7 +219,7 @@ services:
       - scrumooth_postgres_data:/var/lib/postgresql
     restart: unless-stopped
     networks:
-      - scrumooth-network
+      - db-net
     # Security options
     security_opt:
       - no-new-privileges:true
@@ -294,71 +303,76 @@ services:
   # ===========================================================================
   # Automated SQL Backup Service
   # Creates SQL dumps of the database daily at 2 AM
+  #
+  # Built from scripts/maintenance/database/Dockerfile, which installs bash,
+  # curl, gzip and jq at BUILD time. The container entrypoint waits for the
+  # database, installs the cron schedule from BACKUP_SCHEDULE, and runs crond.
+  # Never install packages at runtime (`apk add` in `command`): it mutates the
+  # filesystem, needs network access on every start, and is non-reproducible.
   # ===========================================================================
   backup:
-    image: postgres:18-alpine
+    build:
+      context: ./scripts/maintenance/database
+      dockerfile: Dockerfile
+      args:
+        VERSION: '${VERSION:-}'
+        BUILD_DATE: '${BUILD_DATE:-}'
+        VCS_REF: '${VCS_REF:-}'
+    image: scrumooth-db-maintenance:${VERSION:-latest}
     container_name: scrumooth-backup
     volumes:
       - ./backups:/backups
-      - ./scripts/maintenance/database:/scripts:ro
     environment:
+      - BACKUP_SCHEDULE=0 2 * * *
       - POSTGRES_PASSWORD=${DB_PASSWORD:?DB_PASSWORD must be set in .env}
       - DB_NAME=${DB_NAME:?DB_NAME must be set in .env}
       - DB_USER=${DB_USER:?DB_USER must be set in .env}
       - PGHOST=postgres
-    command: >
-      sh -c "
-        apk add --no-cache bash &&
-        echo '0 2 * * * cd /scripts && ./db-backup.sh /backups >> /backups/backup.log 2>&1' | crontab - &&
-        crond -f -l 2
-      "
+      - PGUSER=${DB_USER:?DB_USER must be set in .env}
     depends_on:
       postgres:
         condition: service_healthy
     networks:
-      - scrumooth-network
+      - db-net
     restart: unless-stopped
     # Security options
     security_opt:
       - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/spool/cron
     logging:
       driver: 'json-file'
       options:
         max-size: '10m'
         max-file: '3'
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 256M
+        reservations:
+          cpus: '0.1'
+          memory: 64M
 
   # ===========================================================================
-  # Automated Volume Backup Service
-  # Creates file-level backups of the PostgreSQL data volume weekly on Sundays at 3 AM
+  # Volume-level backups (host-side)
   # ===========================================================================
-  volume-backup:
-    image: docker:cli
-    container_name: scrumooth-volume-backup
-    volumes:
-      - scrumooth_postgres_data:/data:ro
-      - ./backups/volumes:/backups
-      - ./scripts/maintenance/database:/scripts:ro
-      - /var/run/docker.sock:/var/run/docker.sock:ro
-    command: >
-      sh -c "
-        apk add --no-cache bash &&
-        echo '0 3 * * 0 cd /scripts && ./db-volume-backup.sh /backups >> /backups/volume-backup.log 2>&1' | crontab - &&
-        crond -f -l 2
-      "
-    depends_on:
-      postgres:
-        condition: service_healthy
-    networks:
-      - scrumooth-network
-    restart: unless-stopped
-    # Security options
-    security_opt:
-      - no-new-privileges:true
-    logging:
-      driver: 'json-file'
-      options:
-        max-size: '10m'
-        max-file: '3'
+  # The former `volume-backup` service ran db-volume-backup.sh from a
+  # `docker:cli` container with /var/run/docker.sock mounted in. A container
+  # holding the Docker socket has root-equivalent access to the host, so this
+  # service was removed as a security risk. Run the same script from the HOST
+  # instead (it needs the Docker CLI, which the host already has):
+  #
+  #   crontab entry:
+  #     0 3 * * 0 cd /path/to/scrumooth && \
+  #       ./scripts/maintenance/database/db-volume-backup.sh ./backups/volumes \
+  #       >> ./backups/volumes/volume-backup.log 2>&1
+  #
+  # Schedule the SQL dump backup above daily, and test restores into a scratch
+  # database regularly (scripts/maintenance/database/db-validate.sh,
+  # db-restore.sh). An untested backup is not a backup.
 
 # =============================================================================
 # Volumes
@@ -374,6 +388,13 @@ volumes:
 # =============================================================================
 # Networks
 # =============================================================================
+# Segmented so that only the backend bridges the edge network and the
+# database network: a compromised frontend or proxy container cannot reach
+# PostgreSQL directly.
 networks:
-  scrumooth-network:
+  # Caddy <-> frontend <-> backend (edge/API traffic)
+  frontend-net:
+    driver: bridge
+  # backend, backup <-> postgres (database traffic only)
+  db-net:
     driver: bridge
