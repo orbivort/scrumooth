@@ -24,7 +24,7 @@
   "homepage": "https://github.com/orbivort/scrumooth#readme",
   "author": "Orbivort",
   "type": "module",
-  "packageManager": "pnpm@11.21.0",
+  "packageManager": "pnpm@11.29.2",
   "scripts": {
     "preinstall": "npx only-allow pnpm",
     "dev": "pnpm --filter=@scrumooth/shared run build && concurrently \"pnpm --filter=@scrumooth/api run dev\" \"pnpm --filter=@scrumooth/web run dev\"",
@@ -116,6 +116,6 @@
   },
   "engines": {
     "node": ">=24.24.0 <25",
-    "pnpm": "^11.21.0"
+    "pnpm": "^11.29.2"
   }
 }

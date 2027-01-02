@@ -22,7 +22,7 @@
 # images and keeps image scanners clean.
 ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
-ARG PNPM_VERSION=11.21.0
+ARG PNPM_VERSION=11.29.2
 ARG NGINX_VERSION=1.31
 
 # =============================================================================

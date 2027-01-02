@@ -26,7 +26,7 @@
 #   same DEBIAN_VARIANT so runtime matches build-time behaviour.
 ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
-ARG PNPM_VERSION=11.21.0
+ARG PNPM_VERSION=11.29.2
 
 # =============================================================================
 # KNOWN UPSTREAM CVEs (do NOT "fix" these in this Dockerfile)

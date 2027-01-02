@@ -354,7 +354,7 @@ Questo avvia il reverse proxy Caddy, il backend, il frontend e PostgreSQL. Una v
 ## 📋 Prerequisiti
 
 - **Node.js** v24.24.0 o superiore
-- **pnpm** v11.21.0 o superiore
+- **pnpm** v11.29.2 o superiore
 - **PostgreSQL** v18 o superiore
 - **Docker** e **Docker Compose** (opzionale, per l'avvio rapido)
 
@@ -611,7 +611,7 @@ Questo viene normalmente gestito automaticamente da `pnpm install` e dagli scrip
 Il repository impone pnpm tramite uno script `preinstall`. Installa pnpm globalmente:
 
 ```bash
-npm install -g pnpm@11.21.0
+npm install -g pnpm@11.29.2
 ```
 
 ### Errori di connessione al database all'avvio

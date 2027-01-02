@@ -57,7 +57,7 @@ You can contribute in many ways:
 ### Prerequisites
 
 - **Node.js** `24.24.0` or higher (see the `engines` field in [`package.json`](./package.json))
-- **pnpm** `11.21.0` or higher — the project enforces pnpm via a `preinstall` script; `npm`/`yarn` will fail
+- **pnpm** `11.29.2` or higher — the project enforces pnpm via a `preinstall` script; `npm`/`yarn` will fail
 - **PostgreSQL** `18` or higher (required for backend integration and E2E tests)
 
 ### Local Development Setup
