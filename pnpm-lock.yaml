@@ -43,8 +43,8 @@ catalogs:
       specifier: ^17.15.1
       version: 17.15.1
     i18next:
-      specifier: ^26.7.2
-      version: 26.7.2
+      specifier: ^27.2.15
+      version: 27.2.16
     intl-pluralrules:
       specifier: ^2.0.1
       version: 2.0.1
@@ -209,7 +209,7 @@ importers:
         version: 9.0.0
       i18next:
         specifier: 'catalog:'
-        version: 26.7.2(typescript@6.0.3)
+        version: 27.2.16(typescript@6.0.3)
       intl-pluralrules:
         specifier: 'catalog:'
         version: 2.0.1
@@ -342,7 +342,7 @@ importers:
         version: 4.4.0
       i18next:
         specifier: 'catalog:'
-        version: 26.7.2(typescript@6.0.3)
+        version: 27.2.16(typescript@6.0.3)
       i18next-browser-languagedetector:
         specifier: ^8.3.2
         version: 8.3.2
@@ -363,7 +363,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-i18next:
         specifier: ^18.0.4
-        version: 18.0.4(@types/react@19.3.4)(i18next@26.7.2(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
+        version: 18.0.4(@types/react@19.3.4)(i18next@27.2.16(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3)
       react-markdown:
         specifier: ^10.1.0
         version: 10.1.0(@types/react@19.3.4)(react@19.3.1)(supports-color@11.0.0)
@@ -1054,6 +1054,9 @@ packages:
     peerDependenciesMeta:
       '@types/node':
         optional: true
+
+  '@isaacs/nonrecursive-glob-match@1.1.13':
+    resolution: {integrity: sha512-ap2HdFYRGVOtvlEWco4U6rroKG8eFIjVCZPggbCBzctGQ/b/U6AFpfYiQazEkpo7aHxf6e7rJjjuRttbcgCylQ==}
 
   '@isaacs/nonrecursive-glob-match@1.1.14':
     resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
@@ -3185,14 +3188,6 @@ packages:
     resolution: {integrity: sha512-1SwWSlbgpMx/AyWYJvPrg2ns1CzXsaM0olmqfDSm2fIzwbChdkxeaiAXw0xhdNPuo/v8nuwxVTLfpf8NxrdlNw==}
     hasBin: true
 
-  i18next@26.7.2:
-    resolution: {integrity: sha512-RsOY3BeaCDdkk52NeJSFAXELQ2rQXBO/tOub6L8ue2ICPfR/FRDWDOfEDg4xMPd1SqO5goVYQ6i72qWEUB/PPw==}
-    peerDependencies:
-      typescript: ^5 || ^6 || ^7
-    peerDependenciesMeta:
-      typescript:
-        optional: true
-
   i18next@27.2.16:
     resolution: {integrity: sha512-eSnnyDZknNWxoqasLCZxf6VsDFwIjLKgLExelNWn74t6rR/EgSE1IJB+KulmXCp2x9AGjGhCBEGUXVfg2HkJYw==}
     engines: {node: '>=22'}
@@ -3843,6 +3838,10 @@ packages:
   min-indent@1.0.1:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
+
+  minimatch@11.0.27:
+    resolution: {integrity: sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==}
+    engines: {node: 20 || >=22}
 
   minimatch@11.0.31:
     resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
@@ -5603,6 +5602,8 @@ snapshots:
     optionalDependencies:
       '@types/node': 24.19.5
 
+  '@isaacs/nonrecursive-glob-match@1.1.13': {}
+
   '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@jest/types@27.0.2':
@@ -6292,7 +6293,7 @@ snapshots:
       '@typescript-eslint/types': 8.79.0
       '@typescript-eslint/visitor-keys': 8.79.0
       debug: 4.4.3(supports-color@11.0.0)
-      minimatch: 11.0.31
+      minimatch: 11.0.27
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -7976,10 +7977,6 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  i18next@26.7.2(typescript@6.0.3):
-    optionalDependencies:
-      typescript: 6.0.3
-
   i18next@27.2.16(typescript@6.0.3):
     optionalDependencies:
       typescript: 6.0.3
@@ -8787,6 +8784,11 @@ snapshots:
 
   min-indent@1.0.1: {}
 
+  minimatch@11.0.27:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.13
+      brace-expansion: 5.1.6
+
   minimatch@11.0.31:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.14
@@ -9213,15 +9215,6 @@ snapshots:
     dependencies:
       react: 19.3.1
       scheduler: 0.28.0
-
-  react-i18next@18.0.4(@types/react@19.3.4)(i18next@26.7.2(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3):
-    dependencies:
-      html-parse-stringify: 4.0.1
-      i18next: 26.7.2(typescript@6.0.3)
-      react: 19.3.1
-    optionalDependencies:
-      '@types/react': 19.3.4
-      typescript: 6.0.3
 
   react-i18next@18.0.4(@types/react@19.3.4)(i18next@27.2.16(typescript@6.0.3))(react@19.3.1)(typescript@6.0.3):
     dependencies:
