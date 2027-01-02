@@ -182,8 +182,9 @@ COPY apps/api ./apps/api
 # written but the .d.ts itself is missing).
 RUN cd packages/shared && pnpm exec tsc --build tsconfig.build.json --force
 
-# Build backend
-RUN cd apps/api && pnpm exec tsc -p tsconfig.build.json
+# --force guarantees a full rebuild even if a stale tsbuildinfo file ever
+# reaches the build context (same rationale as the shared package above).
+RUN cd apps/api && pnpm exec tsc --build tsconfig.build.json --force
 
 # Compile scripts folder (validate-config.ts)
 RUN cd apps/api && pnpm exec tsc -p tsconfig.scripts.json
@@ -208,16 +209,16 @@ ARG APT_MIRROR=
 
 # OCI Image Labels (Open Container Initiative)
 LABEL org.opencontainers.image.title="Scrumooth Backend" \
-      org.opencontainers.image.description="Backend API for Scrumooth - Agile Scrum Lifecycle Management System" \
+      org.opencontainers.image.description="Backend API for Scrumooth - Self-hosted Scrum tool, faithful to the Scrum Guide" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.vendor="Scrumooth" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/orbivort/scrumooth" \
-      org.opencontainers.image.url="https://app.local" \
-      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/docs/README.md" \
-      org.opencontainers.image.authors="Scrumooth Team"
+      org.opencontainers.image.url="https://github.com/orbivort/scrumooth#readme" \
+      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/README.md" \
+      org.opencontainers.image.authors="Orbivort"
 
 # Install dumb-init for proper signal handling, and openssl so Prisma can
 # detect the correct libssl version at runtime (avoids the "openssl-1.1.x"

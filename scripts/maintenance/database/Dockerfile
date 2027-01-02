@@ -31,6 +31,10 @@ RUN apk add --no-cache \
 # Create backup directory
 RUN mkdir -p /backups && chmod 755 /backups
 
+# Create cron spool directory (missing in postgres:18-alpine; busybox crontab
+# fails with "can't change directory to '/var/spool/cron/crontabs'" otherwise)
+RUN mkdir -p /var/spool/cron/crontabs && chmod 0700 /var/spool/cron/crontabs
+
 # Copy backup scripts
 COPY db-backup.sh /scripts/db-backup.sh
 COPY db-restore.sh /scripts/db-restore.sh
@@ -72,6 +76,9 @@ done
 echo "Database is ready!"
 
 # Setup cron job
+# The compose service mounts a tmpfs over /var/spool/cron (read-only rootfs),
+# which hides the base image's crontabs directory, so create it first.
+mkdir -p /var/spool/cron/crontabs
 echo "${BACKUP_SCHEDULE} cd /scripts && ./db-backup.sh /backups >> /backups/backup.log 2>&1" | crontab -
 
 # Start cron daemon

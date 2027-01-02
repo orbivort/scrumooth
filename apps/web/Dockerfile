@@ -71,7 +71,7 @@ ARG DEBIAN_VARIANT
 
 # Build arguments for Vite environment variables (non-sensitive only)
 # These are passed from docker-compose.yml build.args
-ARG VITE_BASE_PATH=/scrumooth/
+ARG VITE_BASE_PATH=/
 # Use relative URL for API - nginx proxies /api to backend:5010
 ARG VITE_API_URL=/api/v1
 ARG VITE_USE_MOCK_API=false
@@ -158,16 +158,16 @@ ARG VITE_BASE_PATH=/scrumooth/
 
 # OCI Image Labels (Open Container Initiative)
 LABEL org.opencontainers.image.title="Scrumooth Frontend" \
-      org.opencontainers.image.description="Frontend for Scrumooth - Agile Scrum Lifecycle Management System" \
+      org.opencontainers.image.description="Frontend for Scrumooth - Self-hosted Scrum tool, faithful to the Scrum Guide" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.vendor="Scrumooth" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/orbivort/scrumooth" \
-      org.opencontainers.image.url="https://app.local" \
-      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/docs/README.md" \
-      org.opencontainers.image.authors="Scrumooth Team"
+      org.opencontainers.image.url="https://github.com/orbivort/scrumooth#readme" \
+      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/README.md" \
+      org.opencontainers.image.authors="Orbivort"
 
 WORKDIR /usr/share/nginx/html
 
