@@ -6,6 +6,11 @@
 
 FROM postgres:18-alpine
 
+# Remove gosu from the postgres base image: the backup entrypoint runs as
+# root and never steps down via gosu, and its Go runtime is flagged by
+# vulnerability scanners (CVE-2025-68121, fixed in Go 1.24.13+).
+RUN rm -f /usr/local/bin/gosu
+
 # Build arguments for labels
 ARG VERSION
 ARG BUILD_DATE
