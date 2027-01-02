@@ -311,7 +311,7 @@ curl http://localhost:5010/health
 
 | Attribute    | Value                          |
 | ------------ | ------------------------------ |
-| Base Image   | `nginx:1.30-alpine`            |
+| Base Image   | `nginx:1.31-alpine`            |
 | Architecture | `linux/amd64` (see note below) |
 | Exposed Port | `80`                           |
 | User         | `nginx` (non-root)             |

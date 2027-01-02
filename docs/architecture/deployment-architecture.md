@@ -84,7 +84,7 @@ The frontend is built using a two-stage Dockerfile at `apps/web/Dockerfile`:
                         ▼
 ┌──────────────────────────────────────────────────┐
 │                PRODUCTION STAGE                  │
-│  Base: nginx:1.30-alpine                         │
+│  Base: nginx:1.31-alpine                         │
 │                                                  │
 │  1. Copy built assets to /usr/share/nginx/html   │
 │  2. Copy nginx.conf                              │
