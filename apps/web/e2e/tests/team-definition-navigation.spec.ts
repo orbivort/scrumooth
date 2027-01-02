@@ -123,11 +123,6 @@ test.describe('Team Definition — in-page navigation', () => {
   test('TC-DEF-002: the strip pins below the shell bar rather than scrolling away', async ({
     page,
   }) => {
-    const nav = definitionNav(page);
-    const topbarHeight = await page
-      .locator('[data-app-topbar]')
-      .evaluate((element) => element.getBoundingClientRect().height);
-
     // Far enough down that the strip would be gone if it were not stuck, and not so far that its own
     // containing block has scrolled past it.
     //
@@ -141,9 +136,21 @@ test.describe('Team Definition — in-page navigation', () => {
       })
       .toBe(700);
 
-    const navY = await nav.evaluate((element) => element.getBoundingClientRect().top);
+    // The bar and the strip are measured in one read, inside the poll. The bar is content-driven and
+    // settles after the first paint, so a height captured before the scroll would be compared against
+    // a strip position from a later layout -- two moments, one assertion, and a failure that shows a
+    // gap nobody using the page can see.
+    await expect
+      .poll(async () => {
+        const { navY, topbarHeight } = await page.evaluate(() => ({
+          navY: document.getElementById('definition-section-nav')?.getBoundingClientRect().top ?? 0,
+          topbarHeight:
+            document.querySelector('[data-app-topbar]')?.getBoundingClientRect().height ?? 0,
+        }));
 
-    expect(Math.abs(navY - topbarHeight)).toBeLessThanOrEqual(2);
+        return Math.abs(navY - topbarHeight);
+      })
+      .toBeLessThanOrEqual(2);
   });
 
   test('TC-DEF-003: the strip follows the reader, and marks exactly one section', async ({
