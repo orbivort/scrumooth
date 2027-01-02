@@ -84,12 +84,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: var(--space-0-5);
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-400) 0%,
-    var(--color-primary-500) 50%,
-    var(--color-success-400) 100%
-  );
+  background: var(--gradient-accent-band-soft);
   opacity: 0;
   transition: opacity var(--transition-normal);
 }

@@ -6,6 +6,7 @@
 // removes themselves (leaving a team is a different act with a different consequence).
 import type React from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AxiosError } from 'axios';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -39,6 +40,14 @@ const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
 type InviteRole = 'developers' | 'scrum_master' | 'product_owner';
+
+/**
+ * The panel renders inside `.panel`, whose `z-index` creates a stacking context that would cap a
+ * fixed overlay below the app topbar's sticky layer. Portal the dialogs to the body so their
+ * `--z-modal` layer competes at the root and the backdrop blocks the topbar like every other modal.
+ */
+const BodyPortal: React.FC<{ children: React.ReactNode }> = ({ children }) =>
+  createPortal(children, document.body);
 
 const ROLE_LABEL_KEYS: Record<InviteRole, string> = {
   developers: 'memberCard.roleNames.developers',
@@ -556,179 +565,183 @@ export const MembersPanel: React.FC<MembersPanelProps> = ({ teamId, team, isUnin
       </section>
 
       {memberToDelete && (
-        <div className={styles['modal-overlay']} role="presentation">
-          <div
-            className={styles['modal']}
-            ref={deleteModalRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-modal-title"
-          >
-            <header className={styles['modal-header']}>
-              <span className={styles['modal-header-icon']} aria-hidden="true">
-                <UserXIcon size={24} />
-              </span>
-              <h3 id="delete-modal-title">{t('deleteModal.title')}</h3>
-            </header>
-            <div className={styles['modal-body']}>
-              {deleteError && (
-                <div className={styles['delete-error']} role="alert">
-                  <span className={styles['error-icon']} aria-hidden="true">
-                    <AlertCircleIcon size={20} />
-                  </span>
-                  <span>{deleteError}</span>
-                </div>
-              )}
-              {!deleteError && (
-                <>
-                  <p>
-                    {t('deleteModal.confirmation', {
-                      name: `${memberToDelete.user?.firstName} ${memberToDelete.user?.lastName}`,
-                    })}
-                  </p>
-                  <p className={styles['modal-warning']}>{t('deleteModal.warning')}</p>
-                </>
-              )}
-            </div>
-            <footer className={styles['modal-actions']}>
-              <button
-                ref={cancelButtonRef}
-                type="button"
-                className={`${styles.button} ${styles['button-secondary']}`}
-                onClick={handleCancelDelete}
-                disabled={removeTeamMemberMutation.isPending}
-              >
-                {deleteError ? t('deleteModal.close') : t('deleteModal.cancel')}
-              </button>
-              <button
-                type="button"
-                className={`${styles.button} ${styles['button-danger']}`}
-                onClick={handleConfirmDelete}
-                disabled={removeTeamMemberMutation.isPending || !!deleteError}
-              >
-                {removeTeamMemberMutation.isPending ? (
-                  t('deleteModal.removing')
-                ) : (
+        <BodyPortal>
+          <div className={styles['modal-overlay']} role="presentation">
+            <div
+              className={styles['modal']}
+              ref={deleteModalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="delete-modal-title"
+            >
+              <header className={styles['modal-header']}>
+                <span className={styles['modal-header-icon']} aria-hidden="true">
+                  <UserXIcon size={24} />
+                </span>
+                <h3 id="delete-modal-title">{t('deleteModal.title')}</h3>
+              </header>
+              <div className={styles['modal-body']}>
+                {deleteError && (
+                  <div className={styles['delete-error']} role="alert">
+                    <span className={styles['error-icon']} aria-hidden="true">
+                      <AlertCircleIcon size={20} />
+                    </span>
+                    <span>{deleteError}</span>
+                  </div>
+                )}
+                {!deleteError && (
                   <>
-                    <TrashIcon size={16} />
-                    {t('deleteModal.removeMember')}
+                    <p>
+                      {t('deleteModal.confirmation', {
+                        name: `${memberToDelete.user?.firstName} ${memberToDelete.user?.lastName}`,
+                      })}
+                    </p>
+                    <p className={styles['modal-warning']}>{t('deleteModal.warning')}</p>
                   </>
                 )}
-              </button>
-            </footer>
+              </div>
+              <footer className={styles['modal-actions']}>
+                <button
+                  ref={cancelButtonRef}
+                  type="button"
+                  className={`${styles.button} ${styles['button-secondary']}`}
+                  onClick={handleCancelDelete}
+                  disabled={removeTeamMemberMutation.isPending}
+                >
+                  {deleteError ? t('deleteModal.close') : t('deleteModal.cancel')}
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.button} ${styles['button-danger']}`}
+                  onClick={handleConfirmDelete}
+                  disabled={removeTeamMemberMutation.isPending || !!deleteError}
+                >
+                  {removeTeamMemberMutation.isPending ? (
+                    t('deleteModal.removing')
+                  ) : (
+                    <>
+                      <TrashIcon size={16} />
+                      {t('deleteModal.removeMember')}
+                    </>
+                  )}
+                </button>
+              </footer>
+            </div>
           </div>
-        </div>
+        </BodyPortal>
       )}
 
       {isInvitingMember && (
-        <div
-          className={styles['modal-overlay']}
-          role="presentation"
-          onClick={(e) => e.target === e.currentTarget && handleCancelInvite()}
-        >
+        <BodyPortal>
           <div
-            className={styles['modal']}
-            ref={inviteModalRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="invite-modal-title"
+            className={styles['modal-overlay']}
+            role="presentation"
+            onClick={(e) => e.target === e.currentTarget && handleCancelInvite()}
           >
-            <header className={styles['modal-header']}>
-              <span className={styles['modal-header-icon']} aria-hidden="true">
-                <UserPlusIcon size={24} />
-              </span>
-              <h3 id="invite-modal-title">{t('inviteModal.title')}</h3>
-            </header>
-            <div className={styles['modal-body']}>
-              {inviteError && (
-                <div className={styles['invite-error']} role="alert">
-                  <span className={styles['error-icon']} aria-hidden="true">
-                    <AlertCircleIcon size={20} />
-                  </span>
-                  <span>{inviteError}</span>
-                </div>
-              )}
-              {inviteSuccess && (
-                <div className={styles['invite-success']} role="status">
-                  <span className={styles['success-icon']} aria-hidden="true">
-                    <CheckCircleIcon size={20} />
-                  </span>
-                  <span>{inviteSuccess}</span>
-                </div>
-              )}
-              <form onSubmit={handleSubmitInvite} id="invite-form">
-                <div className={styles['form-row']}>
-                  <div className={styles['form-group']}>
-                    <label htmlFor="member-email" className={styles['form-label']}>
-                      {t('inviteModal.emailLabel')}
-                    </label>
-                    <input
-                      id="member-email"
-                      type="email"
-                      autoComplete="off"
-                      spellCheck={false}
-                      placeholder={t('inviteModal.emailPlaceholder')}
-                      value={newMemberEmail}
-                      onChange={(e) => {
-                        setNewMemberEmail(e.target.value);
-                        setInviteError(null);
-                      }}
-                      required
-                      aria-describedby={inviteError ? 'email-error' : undefined}
-                      className={`${styles['email-input']} ${inviteError ? styles['input-error'] : ''}`}
-                      disabled={addTeamMemberMutation.isPending}
-                    />
+            <div
+              className={styles['modal']}
+              ref={inviteModalRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="invite-modal-title"
+            >
+              <header className={styles['modal-header']}>
+                <span className={styles['modal-header-icon']} aria-hidden="true">
+                  <UserPlusIcon size={24} />
+                </span>
+                <h3 id="invite-modal-title">{t('inviteModal.title')}</h3>
+              </header>
+              <div className={styles['modal-body']}>
+                {inviteError && (
+                  <div className={styles['invite-error']} role="alert">
+                    <span className={styles['error-icon']} aria-hidden="true">
+                      <AlertCircleIcon size={20} />
+                    </span>
+                    <span>{inviteError}</span>
                   </div>
-                  <div className={styles['form-group']}>
-                    <label htmlFor="member-role" className={styles['form-label']}>
-                      {t('inviteModal.role')}
-                    </label>
-                    <select
-                      id="member-role"
-                      value={newMemberRole}
-                      onChange={(e) => setNewMemberRole(e.target.value as InviteRole)}
-                      className={styles['role-select']}
-                      disabled={addTeamMemberMutation.isPending}
-                    >
-                      <option value="developers">{t('members.filterOptions.developers')}</option>
-                      <option value="scrum_master" disabled={hasScrumMaster}>
-                        {t('members.filterOptions.scrumMaster')}
-                      </option>
-                      <option value="product_owner" disabled={hasProductOwner}>
-                        {t('members.filterOptions.productOwner')}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-              </form>
-            </div>
-            <footer className={styles['modal-actions']}>
-              <button
-                ref={inviteCancelButtonRef}
-                type="button"
-                className={`${styles.button} ${styles['button-secondary']}`}
-                onClick={handleCancelInvite}
-                disabled={addTeamMemberMutation.isPending}
-              >
-                {t('inviteModal.cancel')}
-              </button>
-              <button
-                type="submit"
-                form="invite-form"
-                className={`${styles.button} ${styles['button-primary']}`}
-                disabled={addTeamMemberMutation.isPending}
-              >
-                {addTeamMemberMutation.isPending ? (
-                  t('inviteModal.adding')
-                ) : (
-                  <>
-                    <SendIcon size={16} /> {t('inviteModal.sendInvite')}
-                  </>
                 )}
-              </button>
-            </footer>
+                {inviteSuccess && (
+                  <div className={styles['invite-success']} role="status">
+                    <span className={styles['success-icon']} aria-hidden="true">
+                      <CheckCircleIcon size={20} />
+                    </span>
+                    <span>{inviteSuccess}</span>
+                  </div>
+                )}
+                <form onSubmit={handleSubmitInvite} id="invite-form">
+                  <div className={styles['form-row']}>
+                    <div className={styles['form-group']}>
+                      <label htmlFor="member-email" className={styles['form-label']}>
+                        {t('inviteModal.emailLabel')}
+                      </label>
+                      <input
+                        id="member-email"
+                        type="email"
+                        autoComplete="off"
+                        spellCheck={false}
+                        placeholder={t('inviteModal.emailPlaceholder')}
+                        value={newMemberEmail}
+                        onChange={(e) => {
+                          setNewMemberEmail(e.target.value);
+                          setInviteError(null);
+                        }}
+                        required
+                        aria-describedby={inviteError ? 'email-error' : undefined}
+                        className={`${styles['email-input']} ${inviteError ? styles['input-error'] : ''}`}
+                        disabled={addTeamMemberMutation.isPending}
+                      />
+                    </div>
+                    <div className={styles['form-group']}>
+                      <label htmlFor="member-role" className={styles['form-label']}>
+                        {t('inviteModal.role')}
+                      </label>
+                      <select
+                        id="member-role"
+                        value={newMemberRole}
+                        onChange={(e) => setNewMemberRole(e.target.value as InviteRole)}
+                        className={styles['role-select']}
+                        disabled={addTeamMemberMutation.isPending}
+                      >
+                        <option value="developers">{t('members.filterOptions.developers')}</option>
+                        <option value="scrum_master" disabled={hasScrumMaster}>
+                          {t('members.filterOptions.scrumMaster')}
+                        </option>
+                        <option value="product_owner" disabled={hasProductOwner}>
+                          {t('members.filterOptions.productOwner')}
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+                </form>
+              </div>
+              <footer className={styles['modal-actions']}>
+                <button
+                  ref={inviteCancelButtonRef}
+                  type="button"
+                  className={`${styles.button} ${styles['button-secondary']}`}
+                  onClick={handleCancelInvite}
+                  disabled={addTeamMemberMutation.isPending}
+                >
+                  {t('inviteModal.cancel')}
+                </button>
+                <button
+                  type="submit"
+                  form="invite-form"
+                  className={`${styles.button} ${styles['button-primary']}`}
+                  disabled={addTeamMemberMutation.isPending}
+                >
+                  {addTeamMemberMutation.isPending ? (
+                    t('inviteModal.adding')
+                  ) : (
+                    <>
+                      <SendIcon size={16} /> {t('inviteModal.sendInvite')}
+                    </>
+                  )}
+                </button>
+              </footer>
+            </div>
           </div>
-        </div>
+        </BodyPortal>
       )}
 
       <UnsavedChangesModal

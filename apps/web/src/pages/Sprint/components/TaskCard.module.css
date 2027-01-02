@@ -24,12 +24,7 @@
   left: 0;
   right: 0;
   height: var(--border-width-4);
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-400) 0%,
-    var(--color-primary-500) 50%,
-    var(--color-success-400) 100%
-  );
+  background: var(--gradient-accent-band-soft);
   opacity: 0;
   transition: opacity var(--transition-normal);
 }

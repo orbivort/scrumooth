@@ -345,15 +345,15 @@
 }
 
 .role-badge-leadership {
-  background: linear-gradient(135deg, var(--color-warning-500) 0%, var(--color-warning-600) 100%);
-  color: var(--color-text-inverse);
+  background: linear-gradient(135deg, var(--color-warning-100) 0%, var(--color-warning-200) 100%);
+  color: var(--color-warning-800);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-wide);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-full);
-  box-shadow: var(--shadow-warning-button);
+  box-shadow: var(--shadow-warning-badge);
 }
 
 .role-title {
@@ -760,12 +760,7 @@
   left: 0;
   right: 0;
   height: var(--border-width-4);
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-500) 0%,
-    var(--color-primary-600) 50%,
-    var(--color-success-500) 100%
-  );
+  background: var(--gradient-accent-band);
   border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
 }
 
@@ -951,7 +946,14 @@
    ======================================== */
 
 .team-info-card {
-  background: linear-gradient(135deg, var(--color-brand-start) 0%, var(--color-brand-end) 100%);
+  /* The lighter brand gradient (#667eea) leaves white body text at 3.66:1;
+     this deep variant keeps the indigo–purple character and clears 4.5:1
+     across the whole band. */
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-indigo-600) 0%,
+    var(--color-accent-purple-700) 100%
+  );
   border-radius: var(--radius-xl);
   padding: var(--space-8);
   color: var(--color-text-inverse);
@@ -2166,12 +2168,7 @@
   }
 
   .team-header::before {
-    background: linear-gradient(
-      90deg,
-      var(--color-primary-400) 0%,
-      var(--color-primary-500) 50%,
-      var(--color-success-400) 100%
-    );
+    background: var(--gradient-accent-band-soft);
   }
 
   .team-info-card {

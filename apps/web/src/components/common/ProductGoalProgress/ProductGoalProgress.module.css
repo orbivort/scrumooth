@@ -27,12 +27,7 @@
   left: 0;
   right: 0;
   height: var(--border-width-4);
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-500) 0%,
-    var(--color-accent-indigo-500) 50%,
-    var(--color-success-500) 100%
-  );
+  background: var(--gradient-accent-band);
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   opacity: 0.85;
 }

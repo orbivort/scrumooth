@@ -74,12 +74,7 @@
   left: 0;
   right: 0;
   height: var(--border-width-4);
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-500) 0%,
-    var(--color-primary-600) 50%,
-    var(--color-success-500) 100%
-  );
+  background: var(--gradient-accent-band);
 }
 
 .header-left {
@@ -450,10 +445,13 @@
 }
 
 .quick-date-btn.today.active {
-  background: linear-gradient(135deg, var(--color-success-500) 0%, var(--color-success-600) 100%);
+  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-700) 100%);
   color: var(--color-text-inverse);
-  border-color: transparent;
-  box-shadow: var(--shadow-success-button);
+
+  /* The green outline marks "today"; selection itself stays primary, matching
+     the other selected filter states across the app. */
+  border-color: var(--color-success-500);
+  box-shadow: var(--shadow-primary-button);
 }
 
 /* ============================================================================
@@ -1129,12 +1127,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-400) 0%,
-    var(--color-primary-500) 50%,
-    var(--color-success-400) 100%
-  );
+  background: var(--gradient-accent-band-soft);
   opacity: 0;
   transition: opacity var(--transition-normal);
 }
