@@ -52,6 +52,10 @@ allowBuilds:
 
 strictPeerDependencies: false
 
+# cloudflare/wrangler-action@v4 runs `pnpm add wrangler@4` from the workspace root
+# at deploy time; without this, pnpm rejects it with ERR_PNPM_ADDING_TO_ROOT.
+ignoreWorkspaceRootCheck: true
+
 # Package overrides (migrated from package.json)
 overrides:
   brace-expansion: ^5.0.12 # Fixed: GHSA-3jxr-9vmj-r5cp and GHSA-rgw5-rvv9-x895 high severity DoS vulnerabilities, plus the quadratic-time {a},b} rewrite stall (CWE-407); dev tooling only (eslint, stylelint, rimraf, glob/minimatch), not in the app's runtime tree
