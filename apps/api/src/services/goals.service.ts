@@ -8,6 +8,7 @@ import { logger } from '../utils/logger.js';
 import type { Prisma, ProductGoal } from '../generated/prisma/client.js';
 import { withTransaction, TRANSACTION_CONFIG } from '../utils/dbTransaction.js';
 import { hasMeasuredValues } from '../utils/validation.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import { workflowService } from './workflow.service.js';
 
@@ -169,6 +170,15 @@ class ProductGoalService {
       },
     });
 
+    await recordUserEvent({
+      teamId,
+      type: 'goal_created',
+      resourceType: 'goal',
+      resourceId: goalId,
+      userId,
+      changedFields: ['created'],
+    });
+
     // Record status change in workflow history
     try {
       await workflowService.executeStatusChange({
@@ -313,6 +323,26 @@ class ProductGoalService {
       },
       { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'updateProductGoal' },
     );
+
+    await recordUserEvent({
+      teamId: existing.teamId,
+      type: 'goal_updated',
+      resourceType: 'goal',
+      resourceId: goal.id,
+      userId,
+      changedFields: Object.keys(data),
+    });
+
+    if (data.status && data.status !== existing.status) {
+      await recordUserEvent({
+        teamId: existing.teamId,
+        type: 'goal_status_changed',
+        resourceType: 'goal',
+        resourceId: goal.id,
+        userId,
+        changedFields: ['status'],
+      });
+    }
 
     // Record status change in workflow history if status changed
     if (data.status && data.status !== existing.status) {

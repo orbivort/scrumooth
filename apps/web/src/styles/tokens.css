@@ -115,6 +115,22 @@
   --color-brand-start: #667eea;
   --color-brand-end: #764ba2;
 
+  /* Decorative accent bands (card-top and page-header gradients). Decorative
+     uses stay inside the blue–indigo range so success/warning hues remain
+     reserved for status semantics. */
+  --gradient-accent-band: linear-gradient(
+    90deg,
+    var(--color-primary-500) 0%,
+    var(--color-primary-600) 50%,
+    var(--color-accent-indigo-600) 100%
+  );
+  --gradient-accent-band-soft: linear-gradient(
+    90deg,
+    var(--color-primary-400) 0%,
+    var(--color-primary-500) 50%,
+    var(--color-accent-indigo-500) 100%
+  );
+
   /* UI Surface Colors (non-standard, for legacy panel backgrounds) */
   --color-panel-dor-background: #fffbf5;
 
@@ -175,7 +191,7 @@
   --shadow-pulse-warning-mid: 0 0 0 8px var(--color-error-shadow-light);
 
   /* Focus Ring Tokens */
-  --shadow-focus-primary-4: 0 0 0 4px var(--color-primary-100);
+  --shadow-focus-primary-4: 0 0 0 2px var(--color-primary-500), 0 0 0 4px var(--color-primary-100);
   --shadow-focus-success-4: 0 0 0 4px var(--color-success-100);
   --shadow-focus-error-3: 0 0 0 3px var(--color-error-100);
   --shadow-focus-border-4: 0 0 0 4px var(--color-border-active);
@@ -198,7 +214,7 @@
 
   /* Text Colors */
   --color-text-primary: var(--color-gray-900);
-  --color-text-secondary: var(--color-gray-500);
+  --color-text-secondary: var(--color-gray-600);
   --color-text-tertiary: var(--color-gray-500);
   --color-text-disabled: var(--color-gray-400);
   --color-text-inverse: white;
@@ -215,6 +231,11 @@
   --color-background-hover: var(--color-gray-50);
   --color-background-active: var(--color-gray-100);
   --color-background-disabled: var(--color-gray-100);
+
+  /* Sticky app chrome (topbar). Translucent white, one step lighter than the
+     page surface, so the bar reads as elevated chrome and the backdrop blur
+     beneath it has something to show. */
+  --color-background-chrome: rgb(255 255 255 / 85%);
   --color-background-overlay: rgb(0 0 0 / 50%);
   --color-white-alpha-20: rgb(255 255 255 / 20%);
 
@@ -532,7 +553,7 @@
   --input-border-color-error: var(--color-border-error);
   --input-text-color: var(--color-text-primary);
   --input-text-color-disabled: var(--color-text-disabled);
-  --input-placeholder-color: var(--color-gray-400);
+  --input-placeholder-color: var(--color-gray-500);
   --input-padding-sm: var(--space-2) var(--space-3);
   --input-padding-md: var(--space-3) var(--space-4);
   --input-border-radius: var(--radius-md);

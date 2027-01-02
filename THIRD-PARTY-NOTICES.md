@@ -4,7 +4,7 @@ This document contains the license information for third-party packages used in 
 
 **Project:** Scrumooth — The self-hosted Scrum Guide enforcement layer
 **License:** Apache-2.0
-**Last Updated:** December 31, 2026
+**Last Updated:** January 2, 2027
 
 ---
 
@@ -26,30 +26,32 @@ This document contains the license information for third-party packages used in 
 
 ## Backend Production Dependencies
 
-| Dependency Name           | Version | License Type | Copyright Holder              | Source/Repository URL                                              |
-| ------------------------- | ------- | ------------ | ----------------------------- | ------------------------------------------------------------------ |
-| @prisma/adapter-pg        | 7.10.1  | Apache-2.0   | Prisma Data, Inc.             | https://github.com/prisma/prisma                                   |
-| @prisma/client            | 7.10.1  | Apache-2.0   | Prisma Data, Inc.             | https://github.com/prisma/prisma                                   |
-| bcrypt                    | 6.0.0   | MIT          | Nick Campbell                 | https://github.com/kelektiv/node.bcrypt.js                         |
-| compression               | 1.8.2   | MIT          | Jonathan Ong                  | https://github.com/expressjs/compression                           |
-| cookie-parser             | 1.4.7   | MIT          | TJ Holowaychuk                | https://github.com/expressjs/cookie-parser                         |
-| cors                      | 2.8.6   | MIT          | Troy Goode                    | https://github.com/expressjs/cors                                  |
-| dotenv                    | 18.0.10 | BSD-2-Clause | Scott Motte                   | https://github.com/motdotla/dotenv                                 |
-| express                   | 5.3.0   | MIT          | TJ Holowaychuk                | https://github.com/expressjs/express                               |
-| express-rate-limit        | 8.7.6   | MIT          | Nathan Friedly                | https://github.com/express-rate-limit/express-rate-limit           |
-| helmet                    | 9.0.0   | MIT          | Evan Hahn                     | https://github.com/helmetjs/helmet                                 |
-| i18next                   | 26.7.2  | MIT          | i18next                       | https://github.com/i18next/i18next                                 |
-| intl-pluralrules          | 2.0.1   | ISC          | Eemeli Aro                    | https://github.com/eemeli/intl-pluralrules                         |
-| jsonwebtoken              | 9.0.3   | MIT          | Auth0, Inc.                   | https://github.com/auth0/node-jsonwebtoken                         |
-| node-cron                 | 4.6.0   | ISC          | Lucas Merencia                | https://github.com/merencia/node-cron                              |
-| nodemailer                | 10.6.8  | MIT-0        | Andris Reinman                | https://github.com/nodemailer/nodemailer                           |
-| prisma                    | 7.10.1  | Apache-2.0   | Prisma Data, Inc.             | https://github.com/prisma/prisma                                   |
-| resolve-accept-language   | 3.2.2   | MIT          | Nicolas Bouvrette             | https://github.com/resolve-accept-language/resolve-accept-language |
-| sanitize-html             | 2.19.0  | MIT          | Apostrophe Technologies, Inc. | https://github.com/apostrophecms/sanitize-html                     |
-| uuid                      | 14.0.3  | MIT          | uuidjs                        | https://github.com/uuidjs/uuid                                     |
-| winston                   | 3.19.0  | MIT          | Charlie Robbins               | https://github.com/winstonjs/winston                               |
-| winston-daily-rotate-file | 5.0.0   | MIT          | Matt Hamann                   | https://github.com/winstonjs/winston-daily-rotate-file             |
-| zod                       | 4.6.7   | MIT          | Colin McDonnell               | https://github.com/colinhacks/zod                                  |
+| Dependency Name           | Version | License Type | Copyright Holder                       | Source/Repository URL                                              |
+| ------------------------- | ------- | ------------ | -------------------------------------- | ------------------------------------------------------------------ |
+| @prisma/adapter-pg        | 7.10.1  | Apache-2.0   | Prisma Data, Inc.                      | https://github.com/prisma/prisma                                   |
+| @prisma/client            | 7.10.1  | Apache-2.0   | Prisma Data, Inc.                      | https://github.com/prisma/prisma                                   |
+| bcrypt                    | 6.0.0   | MIT          | Nick Campbell                          | https://github.com/kelektiv/node.bcrypt.js                         |
+| compression               | 1.8.2   | MIT          | Jonathan Ong                           | https://github.com/expressjs/compression                           |
+| cookie-parser             | 1.4.7   | MIT          | TJ Holowaychuk                         | https://github.com/expressjs/cookie-parser                         |
+| cors                      | 2.8.6   | MIT          | Troy Goode                             | https://github.com/expressjs/cors                                  |
+| dotenv                    | 18.0.10 | BSD-2-Clause | Scott Motte                            | https://github.com/motdotla/dotenv                                 |
+| express                   | 5.3.0   | MIT          | TJ Holowaychuk                         | https://github.com/expressjs/express                               |
+| express-rate-limit        | 8.7.6   | MIT          | Nathan Friedly                         | https://github.com/express-rate-limit/express-rate-limit           |
+| helmet                    | 9.0.0   | MIT          | Evan Hahn                              | https://github.com/helmetjs/helmet                                 |
+| i18next                   | 26.7.2  | MIT          | i18next                                | https://github.com/i18next/i18next                                 |
+| intl-pluralrules          | 2.0.1   | ISC          | Eemeli Aro                             | https://github.com/eemeli/intl-pluralrules                         |
+| jose                      | 6.3.1   | MIT          | Filip Skokan                           | https://github.com/panva/jose                                      |
+| jsonwebtoken              | 9.0.3   | MIT          | Auth0, Inc.                            | https://github.com/auth0/node-jsonwebtoken                         |
+| node-cron                 | 4.6.0   | ISC          | Lucas Merencia                         | https://github.com/merencia/node-cron                              |
+| nodemailer                | 10.6.8  | MIT-0        | Andris Reinman                         | https://github.com/nodemailer/nodemailer                           |
+| prisma                    | 7.10.1  | Apache-2.0   | Prisma Data, Inc.                      | https://github.com/prisma/prisma                                   |
+| resolve-accept-language   | 3.2.2   | MIT          | Nicolas Bouvrette                      | https://github.com/resolve-accept-language/resolve-accept-language |
+| sanitize-html             | 2.19.0  | MIT          | Apostrophe Technologies, Inc.          | https://github.com/apostrophecms/sanitize-html                     |
+| undici                    | 7.30.1  | MIT          | Matteo Collina and Undici contributors | https://github.com/nodejs/undici                                   |
+| uuid                      | 14.0.3  | MIT          | uuidjs                                 | https://github.com/uuidjs/uuid                                     |
+| winston                   | 3.19.0  | MIT          | Charlie Robbins                        | https://github.com/winstonjs/winston                               |
+| winston-daily-rotate-file | 5.0.0   | MIT          | Matt Hamann                            | https://github.com/winstonjs/winston-daily-rotate-file             |
+| zod                       | 4.6.7   | MIT          | Colin McDonnell                        | https://github.com/colinhacks/zod                                  |
 
 ---
 
@@ -71,7 +73,7 @@ This document contains the license information for third-party packages used in 
 | @vitest/coverage-v8    | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest               |
 | cross-env              | 10.1.0  | MIT           | Kent C. Dodds         | https://github.com/kentcdodds/cross-env            |
 | eslint                 | 10.17.0 | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                   |
-| eslint-config-prettier | 10.2.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier |
+| eslint-config-prettier | 10.3.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier |
 | globals                | 17.15.1 | MIT           | Sindre Sorhus         | https://github.com/sindresorhus/globals            |
 | prettier               | 3.10.3  | MIT           | Prettier              | https://github.com/prettier/prettier               |
 | rimraf                 | 6.1.7   | BlueOak-1.0.0 | Isaac Z. Schlueter    | https://github.com/isaacs/rimraf                   |
@@ -125,7 +127,7 @@ This document contains the license information for third-party packages used in 
 | @vitest/ui                  | 5.1.2   | MIT           | Vladimir Sheremet     | https://github.com/vitest-dev/vitest                     |
 | cross-env                   | 10.1.0  | MIT           | Kent C. Dodds         | https://github.com/kentcdodds/cross-env                  |
 | eslint                      | 10.17.0 | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                         |
-| eslint-config-prettier      | 10.2.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier       |
+| eslint-config-prettier      | 10.3.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier       |
 | eslint-plugin-react         | 7.37.5  | MIT           | Yannick Croissant     | https://github.com/jsx-eslint/eslint-plugin-react        |
 | globals                     | 17.15.1 | MIT           | Sindre Sorhus         | https://github.com/sindresorhus/globals                  |
 | i18next-cli                 | 1.100.1 | MIT           | i18next               | https://github.com/i18next/i18next-cli                   |
@@ -153,7 +155,7 @@ This document contains the license information for third-party packages used in 
 | concurrently                              | 10.1.0  | MIT           | Kimmo Brunfeldt       | https://github.com/open-cli-tools/concurrently                        |
 | dotenv-cli                                | 11.1.0  | MIT           | Scott Donaldson       | https://github.com/entropitor/dotenv-cli                              |
 | eslint                                    | 10.17.0 | MIT           | OpenJS Foundation     | https://github.com/eslint/eslint                                      |
-| eslint-config-prettier                    | 10.2.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier                    |
+| eslint-config-prettier                    | 10.3.0  | MIT           | Simon Lydell          | https://github.com/prettier/eslint-config-prettier                    |
 | eslint-plugin-import-x                    | 4.20.5  | MIT           | un-ts                 | https://github.com/un-ts/eslint-plugin-import-x                       |
 | eslint-plugin-react                       | 7.37.5  | MIT           | Yannick Croissant     | https://github.com/jsx-eslint/eslint-plugin-react                     |
 | eslint-plugin-react-hooks                 | 7.1.1   | MIT           | Meta Platforms, Inc.  | https://github.com/facebook/react                                     |
@@ -180,7 +182,7 @@ This document contains the license information for third-party packages used in 
 | @vitest/coverage-v8    | 5.1.2   | MIT           | Vladimir Sheremet      | https://github.com/vitest-dev/vitest               |
 | date-fns               | 4.4.0   | MIT           | Sasha Koss, Lesha Koss | https://github.com/date-fns/date-fns               |
 | eslint                 | 10.17.0 | MIT           | OpenJS Foundation      | https://github.com/eslint/eslint                   |
-| eslint-config-prettier | 10.2.0  | MIT           | Simon Lydell           | https://github.com/prettier/eslint-config-prettier |
+| eslint-config-prettier | 10.3.0  | MIT           | Simon Lydell           | https://github.com/prettier/eslint-config-prettier |
 | globals                | 17.15.1 | MIT           | Sindre Sorhus          | https://github.com/sindresorhus/globals            |
 | prettier               | 3.10.3  | MIT           | Prettier               | https://github.com/prettier/prettier               |
 | rimraf                 | 6.1.7   | BlueOak-1.0.0 | Isaac Z. Schlueter     | https://github.com/isaacs/rimraf                   |
@@ -193,15 +195,15 @@ This document contains the license information for third-party packages used in 
 
 The following runtime engines, build tools, and infrastructure components are used to build, run, and deploy Scrumooth. They are not npm packages and are therefore not listed in the dependency tables above, but they are first-party-consumed third-party software whose licenses should be acknowledged. These versions are pinned in the package manifests (`engines` field), `pnpm-workspace.yaml`, the Dockerfiles, and `docker-compose.yml`.
 
-| Component  | Version       | License Type                    | Copyright Holder                    | Source/Repository URL                | Where It Is Pinned                                            |
-| ---------- | ------------- | ------------------------------- | ----------------------------------- | ------------------------------------ | ------------------------------------------------------------- |
-| Node.js    | 24.24.0       | MIT                             | OpenJS Foundation                   | https://github.com/nodejs/node       | `package.json` engines, Dockerfiles (`NODE_VERSION`)          |
-| pnpm       | 11.21.0       | MIT                             | pnpm Contributors                   | https://github.com/pnpm/pnpm         | `package.json` `packageManager`, Dockerfiles (`PNPM_VERSION`) |
-| nginx      | 1.30 (1.30.4) | BSD-2-Clause                    | Nginx, Inc. / Igor Sysoev           | https://nginx.org                    | Frontend Dockerfile (`NGINX_VERSION`)                         |
-| PostgreSQL | 18-alpine     | PostgreSQL License (PostgreSQL) | PostgreSQL Global Development Group | https://www.postgresql.org/          | `docker-compose.yml` `postgres` / `backup` services           |
-| Caddy      | 2-alpine      | Apache-2.0                      | Matthew Holt and Caddy contributors | https://github.com/caddyserver/caddy | `docker-compose.yml` `caddy` service                          |
+| Component  | Version         | License Type                    | Copyright Holder                    | Source/Repository URL                | Where It Is Pinned                                            |
+| ---------- | --------------- | ------------------------------- | ----------------------------------- | ------------------------------------ | ------------------------------------------------------------- |
+| Node.js    | 24.24.0         | MIT                             | OpenJS Foundation                   | https://github.com/nodejs/node       | `package.json` engines, Dockerfiles (`NODE_VERSION`)          |
+| pnpm       | 11.29.2         | MIT                             | pnpm Contributors                   | https://github.com/pnpm/pnpm         | `package.json` `packageManager`, Dockerfiles (`PNPM_VERSION`) |
+| nginx      | 1.31 (mainline) | BSD-2-Clause                    | Nginx, Inc. / Igor Sysoev           | https://nginx.org                    | Frontend Dockerfile (`NGINX_VERSION`)                         |
+| PostgreSQL | 18-alpine       | PostgreSQL License (PostgreSQL) | PostgreSQL Global Development Group | https://www.postgresql.org/          | `docker-compose.yml` `postgres` / `backup` services           |
+| Caddy      | 2-alpine        | Apache-2.0                      | Matthew Holt and Caddy contributors | https://github.com/caddyserver/caddy | `docker-compose.yml` `caddy` service                          |
 
-> **Note on npm dependency versions:** All npm packages are resolved from the `pnpm-lock.yaml` lockfile, which is the single source of truth for the exact installed versions. The `engines` field in `package.json` (Node.js `>=24.24.0 <25`, pnpm `^11.21.0`) and the `packageManager` field define the minimum required toolchain versions, while the Dockerfiles pin the exact build/runtime versions used in production images.
+> **Note on npm dependency versions:** All npm packages are resolved from the `pnpm-lock.yaml` lockfile, which is the single source of truth for the exact installed versions. The `engines` field in `package.json` (Node.js `>=24.24.0 <25`, pnpm `^11.29.2`) and the `packageManager` field define the minimum required toolchain versions, while the Dockerfiles pin the exact build/runtime versions used in production images.
 
 ---
 
@@ -893,17 +895,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 | License Type       | Package Count | Percentage |
 | ------------------ | ------------- | ---------- |
-| MIT                | 107           | 82.9%      |
-| Apache-2.0         | 9             | 7.0%       |
+| MIT                | 109           | 83.2%      |
+| Apache-2.0         | 9             | 6.9%       |
 | BlueOak-1.0.0      | 4             | 3.1%       |
 | ISC                | 3             | 2.3%       |
-| BSD-2-Clause       | 2             | 1.6%       |
+| BSD-2-Clause       | 2             | 1.5%       |
 | MPL-2.0            | 1             | 0.8%       |
 | MIT-0              | 1             | 0.8%       |
 | OFL-1.1            | 1             | 0.8%       |
 | PostgreSQL License | 1             | 0.8%       |
 
-**Counts:** The package counts above cover all direct npm dependencies listed in the dependency tables (123) plus the pinned runtime/toolchain engines (5) and the bundled font asset (1), for a total of 129 listed third-party components. Counts reflect the number of distinct entries in each table; duplicate package names across workspace tables are counted per occurrence. Percentage shares are rounded to one decimal place, so they may not sum to exactly 100%. `rimraf` is listed four times (backend, frontend, root, and shared workspaces) and accounts for all four `BlueOak-1.0.0` entries; `@axe-core/playwright` is the single `MPL-2.0` entry.
+**Counts:** The package counts above cover all direct npm dependencies listed in the dependency tables (125) plus the pinned runtime/toolchain engines (5) and the bundled font asset (1), for a total of 131 listed third-party components. Counts reflect the number of distinct entries in each table; duplicate package names across workspace tables are counted per occurrence. Percentage shares are rounded to one decimal place, so they may not sum to exactly 100%. `rimraf` is listed four times (backend, frontend, root, and shared workspaces) and accounts for all four `BlueOak-1.0.0` entries; `@axe-core/playwright` is the single `MPL-2.0` entry.
 
 ---
 
@@ -940,6 +942,6 @@ This document should be updated whenever:
 
 ---
 
-**Document Version:** 3.10
+**Document Version:** 3.11
 
-**Generated:** December 22, 2026
+**Generated:** January 2, 2027

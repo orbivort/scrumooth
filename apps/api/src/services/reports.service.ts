@@ -35,6 +35,9 @@ import {
 /** How many Sprints a report looks back over. */
 const REPORTS_SPRINT_WINDOW = 10;
 
+/** Internal capability used only by the integration read adapter after scope and team checks. */
+export const INTEGRATION_REPORT_ACCESS = Symbol('integration-report-access');
+
 /** The outcome of a sprint backlog change that the Product Owner must acknowledge. */
 const ENDANGERS_GOAL = 'ENDANGERS_GOAL';
 
@@ -269,8 +272,9 @@ class ReportsService {
   private async admitReport(
     report: 'velocity' | 'sprint-history' | 'metrics' | 'insights',
     teamId: string,
-    userId: string | undefined,
+    userId: string | undefined | typeof INTEGRATION_REPORT_ACCESS,
   ): Promise<void> {
+    if (userId === INTEGRATION_REPORT_ACCESS) return;
     await assertReportsTeamMember(userId, teamId);
 
     auditResourceEvent(
@@ -320,7 +324,10 @@ class ReportsService {
     };
   }
 
-  async getVelocityData(teamId: string, userId: string | undefined): Promise<VelocityData> {
+  async getVelocityData(
+    teamId: string,
+    userId: string | undefined | typeof INTEGRATION_REPORT_ACCESS,
+  ): Promise<VelocityData> {
     await this.admitReport('velocity', teamId, userId);
 
     const cacheKey = `velocity:${teamId}`;
@@ -340,7 +347,10 @@ class ReportsService {
     return result;
   }
 
-  async getSprintHistory(teamId: string, userId: string | undefined): Promise<SprintHistoryItem[]> {
+  async getSprintHistory(
+    teamId: string,
+    userId: string | undefined | typeof INTEGRATION_REPORT_ACCESS,
+  ): Promise<SprintHistoryItem[]> {
     await this.admitReport('sprint-history', teamId, userId);
 
     const cacheKey = `sprintHistory:${teamId}`;
@@ -388,7 +398,10 @@ class ReportsService {
     return result;
   }
 
-  async getTeamMetrics(teamId: string, userId: string | undefined): Promise<TeamMetrics> {
+  async getTeamMetrics(
+    teamId: string,
+    userId: string | undefined | typeof INTEGRATION_REPORT_ACCESS,
+  ): Promise<TeamMetrics> {
     await this.admitReport('metrics', teamId, userId);
 
     const cacheKey = `teamMetrics:${teamId}`;
@@ -454,7 +467,10 @@ class ReportsService {
     return result;
   }
 
-  async getInsights(teamId: string, userId: string | undefined): Promise<Insight[]> {
+  async getInsights(
+    teamId: string,
+    userId: string | undefined | typeof INTEGRATION_REPORT_ACCESS,
+  ): Promise<Insight[]> {
     await this.admitReport('insights', teamId, userId);
 
     const cacheKey = `insights:${teamId}`;

@@ -99,6 +99,15 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const hasScrollbar = useScrollbarDetection(sidebarNavRef, sidebarCollapsed);
   const accountDeletion = useAccountDeletion(userMenuOpen, () => setUserMenuOpen(false));
 
+  /**
+   * Whether the rail renders as an icon strip. Collapse is a desktop-rail concept: on mobile the
+   * sidebar is an off-canvas drawer, and a persisted collapse state turning the 280px drawer into a
+   * 64px icon strip with no labels was a state the drawer has no way to escape. The store value is
+   * left untouched, so collapsing on desktop and rotating to mobile (or back) keeps the desktop
+   * preference without the drawer ever wearing it.
+   */
+  const railCollapsed = sidebarCollapsed && !isMobile;
+
   // Modal state
   const [editProfileModalOpen, setEditProfileModalOpen] = useState(false);
   const [changePasswordModalOpen, setChangePasswordModalOpen] = useState(false);
@@ -185,13 +194,13 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
    */
   const showNavTooltip = useCallback(
     (event: React.SyntheticEvent<HTMLAnchorElement>, label: string, sectionLabel?: string) => {
-      if (!sidebarCollapsed) {
+      if (!railCollapsed) {
         return;
       }
       const { top, left, width, height } = event.currentTarget.getBoundingClientRect();
       setNavTooltip({ label, sectionLabel, top, left, width, height });
     },
-    [sidebarCollapsed],
+    [railCollapsed],
   );
 
   const hideNavTooltip = useCallback(() => setNavTooltip(null), []);
@@ -268,11 +277,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           <span className={styles['nav-icon']}>
             <IconComponent size={20} />
           </span>
-          {!sidebarCollapsed && <span className={styles['nav-label']}>{label}</span>}
+          {!railCollapsed && <span className={styles['nav-label']}>{label}</span>}
         </Link>
       );
     },
-    [handleNavItemClick, hideNavTooltip, location.pathname, showNavTooltip, sidebarCollapsed, t],
+    [handleNavItemClick, hideNavTooltip, location.pathname, railCollapsed, showNavTooltip, t],
   );
 
   /**
@@ -288,7 +297,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div
-      className={`${styles.layout} ${sidebarCollapsed ? styles['sidebar-collapsed'] : ''} ${isMobileSidebarOpen ? styles['sidebar-open'] : ''} ${hasScrollbar ? styles['sidebar-has-scrollbar'] : ''}`}
+      className={`${styles.layout} ${railCollapsed ? styles['sidebar-collapsed'] : ''} ${isMobileSidebarOpen ? styles['sidebar-open'] : ''} ${hasScrollbar ? styles['sidebar-has-scrollbar'] : ''}`}
     >
       {/* Sidebar */}
       <aside className={styles.sidebar} ref={sidebarRef}>
@@ -303,15 +312,21 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             {/* eslint-disable-next-line no-literal-jsx-string/no-literal-jsx-string -- App brand name should not be translated */}
             <span className={styles['logo-text']}>Scrumooth</span>
           </div>
-          <button
-            className={styles['sidebar-toggle']}
-            onClick={toggleSidebar}
-            aria-label={sidebarCollapsed ? t('aria.expandSidebar') : t('aria.collapseSidebar')}
-            aria-expanded={!sidebarCollapsed}
-          >
-            {sidebarCollapsed ? <ChevronRightIcon size={20} /> : <ChevronLeftIcon size={20} />}
-          </button>
         </div>
+
+        {/* The collapse control lives on the rail's edge, not in the header: a pill straddling the
+            boundary says "this splits the page" without an icon needing to be read, and the header
+            stays brand alone -- the wordmark no longer shares 224px with a 44px button, and the
+            collapsed rail keeps its mark. Mid-height, so the sticky topbar (whose `z-sticky`
+            outranks this rail's `z-dropdown`) never paints over the half that hangs past the edge. */}
+        <button
+          className={styles['sidebar-toggle']}
+          onClick={toggleSidebar}
+          aria-label={sidebarCollapsed ? t('aria.expandSidebar') : t('aria.collapseSidebar')}
+          aria-expanded={!sidebarCollapsed}
+        >
+          {sidebarCollapsed ? <ChevronRightIcon size={20} /> : <ChevronLeftIcon size={20} />}
+        </button>
 
         {/* Named, so the landmark can be told apart from the page-level `nav` surfaces other
             modules mount -- the shell's menu and a page's own section list are different places. */}
@@ -329,12 +344,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                 role={sectionLabel ? 'group' : undefined}
                 aria-label={sectionLabel}
               >
-                {sectionLabel && !sidebarCollapsed && (
+                {sectionLabel && !railCollapsed && (
                   <div className={styles['nav-group-label']} aria-hidden="true">
                     {sectionLabel}
                   </div>
                 )}
-                {opensWithRule(section, index, sidebarCollapsed) && (
+                {opensWithRule(section, index, railCollapsed) && (
                   <div className={styles['nav-group-divider']} aria-hidden="true" />
                 )}
                 {section.items.map((item) => renderNavRow(item, sectionLabel))}
@@ -342,13 +357,13 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             );
           })}
 
-          {!sidebarCollapsed && filteredSettingsGroups.length > 0 && (
+          {!railCollapsed && filteredSettingsGroups.length > 0 && (
             <div className={styles['nav-divider']}>{t('nav.settingsLabel')}</div>
           )}
           {/* Collapsed, the band has no room to draw its label, but its boundary still matters:
               without a rule the rail would run from My Team straight into the settings icons and the
               reader would have no signal that the subject changed. */}
-          {sidebarCollapsed && filteredSettingsGroups.length > 0 && (
+          {railCollapsed && filteredSettingsGroups.length > 0 && (
             <div className={styles['nav-group-divider']} aria-hidden="true" />
           )}
           {filteredSettingsGroups.map((group, index) => {
@@ -356,12 +371,12 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
 
             return (
               <div key={group.id} role={groupLabel ? 'group' : undefined} aria-label={groupLabel}>
-                {groupLabel && !sidebarCollapsed && (
+                {groupLabel && !railCollapsed && (
                   <div className={styles['nav-group-label']} aria-hidden="true">
                     {groupLabel}
                   </div>
                 )}
-                {opensWithRule(group, index, sidebarCollapsed) && (
+                {opensWithRule(group, index, railCollapsed) && (
                   <div className={styles['nav-group-divider']} aria-hidden="true" />
                 )}
                 {group.items.map((item) => renderNavRow(item, groupLabel))}
@@ -370,7 +385,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           })}
         </nav>
 
-        {sidebarCollapsed && navTooltip && (
+        {railCollapsed && navTooltip && (
           <NavTooltip
             label={navTooltip.label}
             sectionLabel={navTooltip.sectionLabel}

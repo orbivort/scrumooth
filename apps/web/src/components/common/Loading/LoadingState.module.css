@@ -33,7 +33,7 @@
 .page-loader.full-screen {
   position: fixed;
   inset: 0;
-  z-index: var(--z-index-modal, 1000);
+  z-index: var(--z-modal);
   background-color: var(--color-white, #fff);
   min-height: 100vh;
 }

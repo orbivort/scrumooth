@@ -6,6 +6,7 @@
 // code, so a stale page cannot record the same problem twice).
 import type React from 'react';
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import {
   BARRIER_PRIORITIES,
@@ -121,7 +122,9 @@ export const EscalateImpedimentDialog: React.FC<EscalateImpedimentDialogProps> =
     return null;
   }
 
-  return (
+  // Portal to the body: consumers mount this dialog inside panels whose `z-index` creates a
+  // stacking context, which would cap the fixed overlay below the app topbar's sticky layer.
+  return createPortal(
     <div
       className={styles.overlay}
       role="dialog"
@@ -228,7 +231,8 @@ export const EscalateImpedimentDialog: React.FC<EscalateImpedimentDialogProps> =
           </Button>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body,
   );
 };
 

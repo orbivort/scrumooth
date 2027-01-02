@@ -21,7 +21,7 @@
 # resolves to the aging bookworm (Debian 12) package set, which accumulates CVEs.
 ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
-ARG PNPM_VERSION=11.21.0
+ARG PNPM_VERSION=11.29.2
 
 # node:${NODE_VERSION}-${DEBIAN_VARIANT}-slim already bundles Node.js + corepack,
 # avoiding the slow apt-get install and manual Node download steps entirely. It

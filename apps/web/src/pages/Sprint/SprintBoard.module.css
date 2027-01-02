@@ -38,6 +38,8 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
   margin: var(--space-6);
   margin-bottom: var(--space-5);
   padding: var(--space-6);
@@ -56,17 +58,15 @@
   left: 0;
   right: 0;
   height: var(--border-width-4);
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-600) 0%,
-    var(--color-accent-purple-500) 50%,
-    var(--color-success-500) 100%
-  );
+  background: var(--gradient-accent-band);
 }
 
 .header-left {
   flex: 1;
-  min-width: 0;
+
+  /* Never let the action-button row squeeze the title below a readable
+     width — the header wraps instead. */
+  min-width: min(320px, 100%);
 }
 
 .page-title {
@@ -90,14 +90,20 @@
 .sprint-dates {
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+
+  /* Inline flow (not flex) so a narrow container wraps the date text at word
+     boundaries and drops the pill to its own line instead of forming a
+     one-word-per-line column. */
   line-height: var(--line-height-normal);
   font-weight: var(--font-weight-medium);
 }
 
 .days-remaining {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  margin-inline-start: var(--space-2);
+  vertical-align: baseline;
   font-weight: var(--font-weight-semibold);
   color: var(--color-success-700);
   padding: var(--space-1) var(--space-3);
@@ -131,6 +137,7 @@
   display: flex;
   gap: var(--space-3);
   align-items: center;
+  flex-wrap: wrap;
   position: relative;
   z-index: var(--z-base);
 }
@@ -690,19 +697,6 @@
 
   .kanban-column {
     min-width: auto;
-  }
-}
-
-/* Tablet: the header action buttons no longer fit on one row, so allow the
-   header to wrap instead of squeezing the title to zero width. */
-@media (width <= 1024px) {
-  .sprint-board-header {
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-
-  .header-right {
-    flex-wrap: wrap;
   }
 }
 

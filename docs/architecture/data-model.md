@@ -740,26 +740,29 @@ pnpm run db:migrate:prod
 ```
 prisma/
 ├── migrations/
-│   ├── 00000000000000_init/
+│   ├── 20261231000000_baseline_v4/
 │   │   └── migration.sql
-│   ├── 20260926000000_consolidate_incremental_migrations/
+│   ├── 20270101000000_add_sso_integration/
+│   │   └── migration.sql
+│   ├── 20270101000100_add_n8n_integration/
 │   │   └── migration.sql
 │   └── migration_lock.toml
 └── schema.prisma
 ```
 
-The history is kept deliberately short. `00000000000000_init` is the frozen baseline, and
-`20260926000000_consolidate_incremental_migrations` is the collapsed history of every migration that
-followed it. The consolidated file names the migration each block of statements came from, section by
-section, so the reasoning is preserved even though the file boundaries are not. New work is added as a
-new migration on top of it as usual.
+The history is kept deliberately short. `20261231000000_baseline_v4` is the baseline: the verbatim
+concatenation of the former `00000000000000_init` and
+`20260926000000_consolidate_incremental_migrations`, which together produced the schema v3 shipped
+with. The retired consolidated file's header and per-section provenance are preserved inside the
+baseline, so the reasoning each of the sixteen collapsed migrations contributed is still recorded
+section by section. New work is added as a new migration on top of the baseline as usual.
 
-A database that predates the consolidation already applied those migrations individually, so it must
-not execute the consolidated file. Record it as applied instead:
+A database that predates the v4 baseline already holds the same schema, so it must not execute the
+baseline file. Record it as applied instead:
 
 ```bash
 pnpm --filter=@scrumooth/api exec prisma migrate resolve \
-  --applied 20260926000000_consolidate_incremental_migrations
+  --applied 20261231000000_baseline_v4
 ```
 
 ### Migration Best Practices

@@ -17,7 +17,7 @@ We provide security updates for the following versions of Scrumooth:
 
 | Version | Supported | Notes                  |
 | ------- | --------- | ---------------------- |
-| 3.x     | ✅ Yes    | Current stable release |
+| 4.x     | ✅ Yes    | Current stable release |
 
 ### Version Support Policy
 
@@ -168,6 +168,18 @@ Scrumooth implements comprehensive security measures:
 - **Concurrent Session Limits**: Maximum 5 concurrent sessions per user
 - **Secure Cookie Storage**: HttpOnly, Secure, and SameSite flags
 - **Password Reset**: Secure token-based password reset with 1-hour expiration and email notification
+- **Optional Single Sign-On (OIDC)**: disabled-by-default OpenID Connect Authorization Code login
+  with PKCE (`S256`). The API acts as a confidential backend-for-frontend client — IdP tokens never
+  reach the browser, and SSO sessions issue the same hardened cookies as local login. Includes
+  single-use, AES-256-GCM-encrypted login state (constant-time comparison and atomic consumption to
+  prevent replay), strict redirect validation, JIT provisioning or verified-email account linking,
+  RP-initiated and back-channel logout with refresh-time session revocation, and fail-fast
+  production checks on weak client secrets, insecure endpoints, or unrestricted account linking
+- **SSO Provider Client Hardening**: the OIDC client enforces HTTPS/same-origin endpoints, blocks
+  private, link-local, and metadata IPs unless explicitly allowed, pins DNS-resolved addresses,
+  disables redirects, caps response sizes, and never disables TLS verification. SSO and back-channel
+  logout logging redacts `code`, `state`, `logout_token`, `id_token`, `nonce`, `stateHash`,
+  `sso_state`, and `client_secret`
 
 ### Input Validation & Sanitization
 
@@ -185,14 +197,41 @@ Scrumooth implements comprehensive security measures:
   - API endpoints: 100 requests per 15 minutes (configurable)
   - Password reset endpoints: 3 requests per 15 minutes
   - Forgot password endpoints: 3 requests per 15 minutes
-- **CORS Configuration**: Explicit origin allowlisting
+  - Back-channel logout and Integration API endpoints have dedicated rate limits
+- **CORS Configuration**: Explicit origin allowlisting; in production, `localhost`/`127.0.0.1`
+  origins are only permitted when `ALLOW_LOCALHOST_ORIGINS=true` is set explicitly
 - **HTTP Security Headers**: Helmet middleware with:
-  - Content Security Policy (CSP)
+  - Content Security Policy (CSP; drops `unsafe-eval` as of 4.0)
   - HTTP Strict Transport Security (HSTS)
   - X-Frame-Options
   - X-Content-Type-Options
   - Referrer-Policy
-  - X-XSS-Protection
+  - Permissions-Policy (reverse proxy layer; the obsolete `X-XSS-Protection` header was removed in 4.0)
+- **Network Segmentation**: The production Compose deployment splits the flat container network into
+  `frontend-net` and `db-net`, so PostgreSQL is reachable only by the backend and backup containers
+- **No Default Credentials**: Production Compose requires explicit `DB_USER`, `DB_PASSWORD`, and
+  `DB_NAME` in the root `.env` and fails fast when they are missing
+
+### Automation & Integration Security (new in 4.0)
+
+- **Optional Integration API** (`/api/v1/integration`): disabled by default
+  (`INTEGRATION_API_ENABLED=false`); when disabled, the route returns a terminal `404`. It is
+  mounted as an isolated pipeline with its own 1 MB strict JSON body limit and dedicated rate
+  limits, rejects requests carrying cookies or human JWTs, and requires fine-grained, team-scoped
+  bearer credentials
+- **Integration Credentials**: bearer tokens are displayed once, stored as strong hashes, expire,
+  and can be rotated or revoked; credentials disable automatically with their team, and operator
+  actions are audit-logged. Writes require an `Idempotency-Key` and `If-Match` ETag checks and run
+  through the same Scrum domain commands and gates as human UI writes
+- **Signed Webhooks**: webhook deliveries are HMAC-SHA256-signed (`X-Scrumooth-Signature`) with
+  timestamp validation, dual signatures during secret rotation, retries with backoff, and
+  dead-lettering. Signing secrets are encrypted at rest with AES-256-GCM
+- **Webhook Delivery SSRF Protection**: delivery requires an exact HTTPS host allowlist; every
+  resolved IP is validated against private, link-local, transition, and metadata ranges, the
+  validated address is pinned, and redirects are disabled. Subscriptions cannot be activated without
+  a 32-byte encryption key and a non-empty host allowlist
+- **Event Payload Minimization**: webhook events contain identifiers, versions, actor type, and
+  `changedFields` only — no descriptions, notes, vote identities, emails, or secrets
 
 ### Audit & Monitoring
 
@@ -266,7 +305,9 @@ We will notify users of security incidents via:
 
 ## Image Vulnerability Monitoring
 
-Container images are scanned as part of the release pipeline. The production
+Container images are scanned with Trivy as part of the release pipeline. A **CRITICAL** finding
+blocks image publication, **HIGH** findings are reported as warnings in the workflow summary, and
+scan reports are uploaded as workflow artifacts. The production
 base images are pinned for reproducibility:
 
 - **Backend (Node.js)**: `node:24.24.0-trixie-slim` — Node.js 24.x LTS on Debian 13
@@ -309,11 +350,12 @@ This security policy is reviewed and updated regularly
 
 ### Version History
 
-| Version | Date       | Changes                                                                               |
-| ------- | ---------- | ------------------------------------------------------------------------------------- |
-| 1.0     | 2026-05-04 | Initial security policy                                                               |
-| 2.0     | 2026-06-07 | Updated version                                                                       |
-| 2.1     | 2026-08-16 | Added Image Vulnerability Monitoring section (Debian 13 base + upstream CVE tracking) |
+| Version | Date       | Changes                                                                                                                                               |
+| ------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-05-04 | Initial security policy                                                                                                                               |
+| 2.0     | 2026-06-07 | Updated version                                                                                                                                       |
+| 2.1     | 2026-08-16 | Added Image Vulnerability Monitoring section (Debian 13 base + upstream CVE tracking)                                                                 |
+| 3.0     | 2027-01-02 | Updated for the 4.0 release: OIDC SSO, Integration API and webhook hardening, Trivy release gate, network segmentation, no-default-credentials policy |
 
 ## Additional Resources
 

@@ -26,7 +26,7 @@
 #   same DEBIAN_VARIANT so runtime matches build-time behaviour.
 ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
-ARG PNPM_VERSION=11.21.0
+ARG PNPM_VERSION=11.29.2
 
 # =============================================================================
 # KNOWN UPSTREAM CVEs (do NOT "fix" these in this Dockerfile)
@@ -182,8 +182,9 @@ COPY apps/api ./apps/api
 # written but the .d.ts itself is missing).
 RUN cd packages/shared && pnpm exec tsc --build tsconfig.build.json --force
 
-# Build backend
-RUN cd apps/api && pnpm exec tsc -p tsconfig.build.json
+# --force guarantees a full rebuild even if a stale tsbuildinfo file ever
+# reaches the build context (same rationale as the shared package above).
+RUN cd apps/api && pnpm exec tsc --build tsconfig.build.json --force
 
 # Compile scripts folder (validate-config.ts)
 RUN cd apps/api && pnpm exec tsc -p tsconfig.scripts.json
@@ -208,16 +209,16 @@ ARG APT_MIRROR=
 
 # OCI Image Labels (Open Container Initiative)
 LABEL org.opencontainers.image.title="Scrumooth Backend" \
-      org.opencontainers.image.description="Backend API for Scrumooth - Agile Scrum Lifecycle Management System" \
+      org.opencontainers.image.description="Backend API for Scrumooth - Self-hosted Scrum tool, faithful to the Scrum Guide" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.vendor="Scrumooth" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/orbivort/scrumooth" \
-      org.opencontainers.image.url="https://app.local" \
-      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/docs/README.md" \
-      org.opencontainers.image.authors="Scrumooth Team"
+      org.opencontainers.image.url="https://github.com/orbivort/scrumooth#readme" \
+      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/README.md" \
+      org.opencontainers.image.authors="Orbivort"
 
 # Install dumb-init for proper signal handling, and openssl so Prisma can
 # detect the correct libssl version at runtime (avoids the "openssl-1.1.x"
@@ -242,6 +243,25 @@ RUN mkdir -p /app/logs/emails && \
 
 # Copy app version extracted from package.json
 COPY --from=builder /tmp/app_version /tmp/app_version
+
+# Copy the pnpm lockfile and extract the EXACT resolved versions of the catalog
+# runtime dependencies that are re-installed with npm below. Pinning to the
+# lockfile (instead of floating semver ranges) keeps the production dependency
+# tree reproducible and covered by the same audit trail as the source install.
+COPY --from=builder /app/pnpm-lock.yaml /tmp/pnpm-lock.yaml
+RUN node -e "\
+const t = require('fs').readFileSync('/tmp/pnpm-lock.yaml', 'utf8');\
+function catalogVersion(name) {\
+  const re = new RegExp('    ' + name + ':\\\\n      specifier: [^\\\\n]*\\\\n      version: ([^\\\\n]+)');\
+  const m = t.match(re);\
+  if (!m || !m[1]) { console.error('ERROR: no exact catalog version for ' + name); process.exit(1); }\
+  return m[1];\
+}\
+require('fs').writeFileSync('/tmp/catalog_versions',\
+  catalogVersion('i18next') + '\\n' +\
+  catalogVersion('intl-pluralrules') + '\\n' +\
+  catalogVersion('date-fns') + '\\n');\
+"
 
 # Copy built artifacts from builder
 COPY --from=builder --chown=node:node /app/apps/api/dist ./dist
@@ -280,9 +300,11 @@ RUN export npm_config_registry="$(cat /tmp/npm_registry)" && \
 #      for `migrate deploy`), so `npm prune` keeps them.
 #   3. `npm prune --omit=dev` removes the remaining dev-only top-level packages
 #      (eslint, supertest, @faker-js, @types/*, etc.).
-#   4. `npm install --no-save` re-adds the runtime deps stripped in step 1. This
-#      MUST come AFTER the prune, otherwise those packages are removed as
-#      extraneous.
+#   4. `npm install --no-save` re-adds the runtime deps stripped in step 1.
+#      This MUST come AFTER the prune, otherwise those packages are removed as
+#      extraneous. Versions are pinned to the exact versions resolved in
+#      pnpm-lock.yaml (extracted to /tmp/catalog_versions above) so the
+#      runtime tree is reproducible and matches what `pnpm audit` validated.
 #   5. `npm cache clean --force` removes the ~470MB npm cache from /root/.npm
 #      (created because this stage runs as root). This is the single largest
 #      size reduction for the image.
@@ -296,7 +318,10 @@ RUN set -eu; \
     mv package.json.tmp package.json && \
     npm install --omit=dev --registry="$(cat /tmp/npm_registry)" && \
     npm prune --omit=dev --registry="$(cat /tmp/npm_registry)" && \
-    npm install --no-save --registry="$(cat /tmp/npm_registry)" i18next@^26.0.0 intl-pluralrules@^2.0.1 date-fns@^4.4.0 && \
+    npm install --no-save --registry="$(cat /tmp/npm_registry)" \
+      "i18next@$(sed -n '1p' /tmp/catalog_versions)" \
+      "intl-pluralrules@$(sed -n '2p' /tmp/catalog_versions)" \
+      "date-fns@$(sed -n '3p' /tmp/catalog_versions)" && \
     npm cache clean --force && \
     # jq is only needed above to strip pnpm-specific entries from package.json.
     # Purge it now so the vulnerable build-time tool is not left in the runtime image.

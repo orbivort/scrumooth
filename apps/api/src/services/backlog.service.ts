@@ -21,6 +21,7 @@ import type {
   Prisma,
   TeamMember,
 } from '../generated/prisma/client.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import { workflowService } from './workflow.service.js';
 import { incrementService } from './increment.service.js';
@@ -251,6 +252,16 @@ class ProductBacklogService {
       });
     });
 
+    await recordUserEvent({
+      teamId: data.teamId,
+      type: 'backlog_item_created',
+      resourceType: 'backlog_item',
+      resourceId: pbi.id,
+      resourceVersion: pbi.version,
+      userId,
+      changedFields: ['created'],
+    });
+
     // Record initial status in workflow history
     try {
       const teamMember =
@@ -389,6 +400,16 @@ class ProductBacklogService {
       },
     });
 
+    await recordUserEvent({
+      teamId: pbi.teamId,
+      type: 'backlog_item_updated',
+      resourceType: 'backlog_item',
+      resourceId: pbi.id,
+      resourceVersion: pbi.version,
+      userId,
+      changedFields: Object.keys(data),
+    });
+
     if (data.status && data.status !== existing.status) {
       try {
         await workflowService.executeStatusChange({
@@ -453,10 +474,22 @@ class ProductBacklogService {
 
     await this.assertProductOwnerBacklogOrder(existing.teamId, userId);
 
-    return prisma.productBacklogItem.update({
+    const updated = await prisma.productBacklogItem.update({
       where: { id: pbiId },
       data: { priority },
     });
+
+    await recordUserEvent({
+      teamId: updated.teamId,
+      type: 'backlog_item_updated',
+      resourceType: 'backlog_item',
+      resourceId: updated.id,
+      resourceVersion: updated.version,
+      userId,
+      changedFields: ['priority'],
+    });
+
+    return updated;
   }
 
   /**
@@ -491,6 +524,16 @@ class ProductBacklogService {
 
     await prisma.productBacklogItem.delete({
       where: { id: pbiId },
+    });
+
+    await recordUserEvent({
+      teamId: pbi.teamId,
+      type: 'backlog_item_deleted',
+      resourceType: 'backlog_item',
+      resourceId: pbi.id,
+      resourceVersion: pbi.version,
+      userId: _userId,
+      changedFields: ['deleted'],
     });
   }
 
@@ -599,6 +642,16 @@ class ProductBacklogService {
           });
 
           return created;
+        });
+
+        await recordUserEvent({
+          teamId: pbi.teamId,
+          type: 'backlog_item_created',
+          resourceType: 'backlog_item',
+          resourceId: pbi.id,
+          resourceVersion: pbi.version,
+          userId,
+          changedFields: ['created'],
         });
 
         // Record workflow history outside the transaction to avoid coupling

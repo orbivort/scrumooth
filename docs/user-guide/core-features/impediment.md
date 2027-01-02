@@ -123,6 +123,13 @@ Filter the list by status (Open, In Progress, Resolved, Closed) and read the tea
 by status. The list order is priority first, then age, so the top of the list is the most urgent
 blocker.
 
+### Impediments created by automation
+
+If the instance has the [integration API](../../api/integration.md) enabled, automation connected
+through it (for example n8n workflows) can raise Impediments as well. Records created this way are
+attributed to the integration credential that created them, and the credential's name is shown in
+the Impediments list in place of a team member.
+
 ### Delete an Impediment
 
 Erasing the record of what blocked the team destroys evidence, so deletion is limited to **the

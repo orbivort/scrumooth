@@ -15,6 +15,7 @@ This document provides a comprehensive guide for deploying Scrumooth using pre-b
   - [Method 3: Kubernetes Deployment](#method-3-kubernetes-deployment)
 - [Environment Configuration](#environment-configuration)
 - [Single Sign-On (SSO)](#single-sign-on-sso)
+- [n8n Integration API](#n8n-integration-api)
 - [Port Mapping](#port-mapping)
 - [Volume Mounting](#volume-mounting)
 - [PgBouncer and Backup Services](#pgbouncer-and-backup-services)
@@ -311,7 +312,7 @@ curl http://localhost:5010/health
 
 | Attribute    | Value                          |
 | ------------ | ------------------------------ |
-| Base Image   | `nginx:1.30-alpine`            |
+| Base Image   | `nginx:1.31-alpine`            |
 | Architecture | `linux/amd64` (see note below) |
 | Exposed Port | `80`                           |
 | User         | `nginx` (non-root)             |
@@ -350,7 +351,7 @@ The frontend's Vite environment variables are compiled into the JavaScript bundl
 
 | Variable                          | Value baked into published images |
 | --------------------------------- | --------------------------------- |
-| `VITE_BASE_PATH`                  | `/scrumooth/`                     |
+| `VITE_BASE_PATH`                  | `/`                               |
 | `VITE_API_URL`                    | `/api/v1`                         |
 | `VITE_USE_MOCK_API`               | unset (mock mode off)             |
 | `VITE_BACKLOG_ITEM_LIMIT`         | `100`                             |
@@ -362,7 +363,7 @@ build. It is an explicit opt-in (`VITE_USE_MOCK_API=true`) that a production-mod
 Vite build refuses, so a demo build is produced only through `--mode demo` — see the
 [deployment workflow](../architecture/frontend-mock-architecture.md#bootstrap-and-the-production-boundary).
 
-These defaults assume the standard nginx `/api` → backend proxy and a `/scrumooth/` base path. To use different values, you must **build the frontend image locally** from source (e.g. via the repo's `docker-compose.yml`) rather than pulling a pre-built image. See the [deployment script notes](../../scripts/deployment/README.md) for a worked example.
+These defaults assume the standard nginx `/api` → backend proxy and the root base path. To serve the application under a sub-path instead, build the frontend image locally from source (e.g. via the repo's `docker-compose.yml`, which passes `VITE_BASE_PATH`) rather than pulling a pre-built image; the rendered nginx configuration then redirects `/` to the configured base path. See the [deployment script notes](../../scripts/deployment/README.md) for a worked example.
 
 ---
 
@@ -784,20 +785,27 @@ spec:
 
 ### Optional Environment Variables
 
-| Variable                     | Default | Description                                      |
-| ---------------------------- | ------- | ------------------------------------------------ |
-| `PORT`                       | `5010`  | Backend server port                              |
-| `JWT_EXPIRES_IN`             | `15m`   | Access token expiration                          |
-| `JWT_REFRESH_EXPIRES_IN`     | `7d`    | Refresh token expiration                         |
-| `LOG_LEVEL`                  | `info`  | Logging level (`debug`, `info`, `warn`, `error`) |
-| `LOG_DIR`                    | `logs`  | Log output directory                             |
-| `BACKLOG_MAX_ITEMS_PER_GOAL` | `200`   | Max backlog items per product goal               |
+| Variable                     | Default | Description                                                                                                     |
+| ---------------------------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `PORT`                       | `5010`  | Backend server port                                                                                             |
+| `JWT_EXPIRES_IN`             | `15m`   | Access token expiration                                                                                         |
+| `JWT_REFRESH_EXPIRES_IN`     | `7d`    | Refresh token expiration                                                                                        |
+| `LOG_LEVEL`                  | `info`  | Logging level (`debug`, `info`, `warn`, `error`)                                                                |
+| `LOG_DIR`                    | `logs`  | Log output directory                                                                                            |
+| `BACKLOG_MAX_ITEMS_PER_GOAL` | `200`   | Max backlog items per product goal                                                                              |
+| `ALLOW_LOCALHOST_ORIGINS`    | `false` | Permit `localhost`/`127.0.0.1` entries in `CORS_ORIGIN` when `NODE_ENV=production` (for local HTTP deployments) |
 
 ---
 
 ## Single Sign-On (SSO)
 
 SSO through OpenID Connect is optional and disabled by default. To enable it, set `SSO_ENABLED=true` along with `APP_PUBLIC_URL`, `SSO_ISSUER_URL`, `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET`, and the exact `SSO_REDIRECT_URI`, then configure your IdP client accordingly. See the [Keycloak SSO Setup Guide](./KEYCLOAK_SSO.md) for the complete variable reference, Keycloak client settings, back-channel logout configuration, private CA handling (`NODE_EXTRA_CA_CERTS`), verification steps, and troubleshooting.
+
+---
+
+## n8n Integration API
+
+The integration API for n8n and other external automation is optional and disabled by default. To enable it, set `INTEGRATION_API_ENABLED=true` and provide `INTEGRATION_ENCRYPTION_KEY` (generate with `openssl rand -hex 32`). The remaining `INTEGRATION_*` variables (webhook delivery, rate limits, retention windows, credential lifetime) have safe defaults and are documented with examples in `apps/api/.env.example`. Operator credentials, webhook subscriptions, and delivery inspection/replay are managed with the operator CLI (`pnpm --filter @scrumooth/api integration:cli`, or `node dist/cli/integration.js` in production). See the [n8n Integration Guide](./N8N_INTEGRATION.md) for setup, the [Integration API reference](../api/integration.md) for endpoints, the [Integration Architecture](../architecture/integration.md) for design and SSRF controls, and the importable reference workflows in `docs/integration/n8n-workflows/`.
 
 ---
 
@@ -1001,30 +1009,18 @@ backup:
 
 > **Note**: The example above mounts the backup scripts from a source checkout. If you only pull images (no checkout), the scripts are already bundled inside the `scrumooth/backup` image and you can omit the `./scripts/maintenance/database` volume mount.
 
-#### Volume Backup Service (Weekly)
+#### Volume Backups (Host-side, Weekly)
 
-Creates file-level backups of the PostgreSQL data volume weekly on Sundays at 3:00 AM.
+File-level backups of the PostgreSQL data volume run **on the host**, not in a container. The former `volume-backup` Compose service mounted `/var/run/docker.sock`, which grants a container root-equivalent control of the host Docker daemon; that service was removed for security. Run the script from a host cron entry instead:
 
-```yaml
-volume-backup:
-  image: docker:cli
-  container_name: scrumooth-volume-backup
-  volumes:
-    - scrumooth_postgres_data:/data:ro
-    - ./backups/volumes:/backups
-    - ./scripts/maintenance/database:/scripts:ro
-    - /var/run/docker.sock:/var/run/docker.sock:ro
-  command: >
-    sh -c "
-      apk add --no-cache bash &&
-      echo '0 3 * * 0 cd /scripts && ./db-volume-backup.sh /backups >> /backups/volume-backup.log 2>&1' | crontab - &&
-      crond -f -l 2
-    "
-  depends_on:
-    postgres:
-      condition: service_healthy
-  restart: unless-stopped
+```bash
+# Add to the host crontab (crontab -e) — runs weekly on Sundays at 3:00 AM:
+0 3 * * 0 cd /path/to/scrumooth && \
+  ./scripts/maintenance/database/db-volume-backup.sh ./backups/volumes \
+  >> ./backups/volumes/volume-backup.log 2>&1
 ```
+
+Test restores into a scratch database regularly (`scripts/maintenance/database/db-validate.sh`, `db-restore.sh`). An untested backup is not a backup.
 
 ### Backup Verification
 
@@ -1085,21 +1081,21 @@ docker compose up -d
 docker compose exec backend ./node_modules/.bin/prisma migrate deploy
 ```
 
-> **One-time step: the consolidated migration.** The incremental migrations that followed
-> `00000000000000_init` were collapsed into `20260926000000_consolidate_incremental_migrations`. On an
-> installation that already ran the originals, record the consolidated file as applied **once, before**
-> running `migrate deploy`:
+> **One-time step: the v4 baseline.** The two baseline migrations that built the v3 schema
+> (`00000000000000_init` and `20260926000000_consolidate_incremental_migrations`) were merged into the
+> single `20261231000000_baseline_v4`. On an installation that already holds the v3 schema, record the
+> baseline as applied **once, before** running `migrate deploy`:
 >
 > ```bash
 > docker compose exec backend ./node_modules/.bin/prisma migrate resolve \
->   --applied 20260926000000_consolidate_incremental_migrations
+>   --applied 20261231000000_baseline_v4
 > ```
 >
-> Without it, `migrate deploy` tries to run the consolidated file and every `CREATE` collides with an
+> Without it, `migrate deploy` tries to run the baseline file and every `CREATE` collides with an
 > object that already exists. Fresh installations need nothing: `migrate deploy` applies
-> `00000000000000_init` and then the consolidated file. `prisma migrate status` reporting the sixteen
-> removed migrations as "applied to the database but missing from the local migrations directory" is
-> expected until the `resolve` above is recorded.
+> `20261231000000_baseline_v4` and then the migrations that follow it. The database keeps its rows
+> for the retired baseline names; they are inert afterwards — `migrate deploy` applies only the
+> migrations that follow the baseline, and `migrate status` reports the schema up to date.
 
 ---
 
@@ -1519,7 +1515,6 @@ docker compose restart caddy
 ```bash
 # Check backup service logs
 docker compose logs backup
-docker compose logs volume-backup
 
 # Verify backup directory exists and is writable
 ls -la backups/
@@ -1635,9 +1630,8 @@ docker compose run --rm backend ./node_modules/.bin/prisma migrate status
 docker compose run --rm backend ./node_modules/.bin/prisma migrate deploy
 ```
 
-> If this installation predates the consolidated migration
-> (`20260926000000_consolidate_incremental_migrations`) and still has not recorded it, run the
-> one-time `prisma migrate resolve --applied` step described under
+> If this installation predates the v4 baseline (`20261231000000_baseline_v4`) and still has not
+> recorded it, run the one-time `prisma migrate resolve --applied` step described under
 > [Database Migrations During Upgrades](#database-migrations-during-upgrades) first.
 
 #### 5. Start New Version
@@ -2037,6 +2031,16 @@ docker compose logs -f
    - Test critical user flows
    - Check error rates in logs
    - Monitor performance metrics
+
+### Upgrading from 3.x to 4.0.0
+
+Version 4.0.0 includes breaking changes. In addition to the standard major-update process above:
+
+- **Set database credentials explicitly**: Compose no longer falls back to hardcoded PostgreSQL credentials. `DB_USER`, `DB_PASSWORD`, and `DB_NAME` must be present in the root `.env`; Compose fails fast when they are missing. `DOMAIN` now defaults to `http://localhost`.
+- **Base path changed**: published frontend images are built with the root base path (`VITE_BASE_PATH=/`) instead of a sub-path. Update reverse-proxy rules, links, or bookmarks that pointed at the old sub-path.
+- **Node.js floor raised**: building from source now requires Node.js 24.24.0 or higher.
+- **Repository layout changed**: if you build from source, the backend now lives in `apps/api` and the frontend in `apps/web` (previously `packages/backend` and `packages/frontend`).
+- **New optional features**: Single Sign-On and the n8n integration API are disabled by default; enable them only when needed (see [Single Sign-On (SSO)](#single-sign-on-sso) and [n8n Integration API](#n8n-integration-api)).
 
 ### Database Migration Handling
 

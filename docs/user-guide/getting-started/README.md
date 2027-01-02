@@ -98,6 +98,15 @@ For subsequent visits:
 3. Click "Login"
 4. You'll be redirected to your dashboard or team page
 
+### Single Sign-On (Optional)
+
+If your instance has Single Sign-On enabled, the login page also shows a "Continue with {provider}"
+button. Select it and complete the sign-in at your organization's identity provider to log in with
+your organization account; your Scrumooth account is provisioned or linked automatically using the
+verified email from the provider. Password recovery does not apply to such accounts unless a local
+password has been set. Ask your administrator whether SSO is enabled, or see the
+[Keycloak SSO Setup Guide](../../deployment/KEYCLOAK_SSO.md) for how it works.
+
 ### Password Recovery
 
 If you forget your password:

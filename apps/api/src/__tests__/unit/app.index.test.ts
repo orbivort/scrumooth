@@ -1,3 +1,5 @@
+import type net from 'node:net';
+
 import { describe, it, expect, vi, afterEach } from 'vitest';
 
 // Mutable state shared with the hoisted vi.mock factories below.
@@ -8,7 +10,8 @@ const mockState = vi.hoisted(() => ({
   prismaConnectRejects: false,
 }));
 
-vi.mock('node:net', () => {
+vi.mock('node:net', async (importOriginal) => {
+  const actual = await importOriginal<typeof net>();
   const createServer = vi.fn(() => {
     const handlers: Record<string, (arg?: unknown) => void> = {};
     const server = {
@@ -30,7 +33,7 @@ vi.mock('node:net', () => {
     };
     return server;
   });
-  return { default: { createServer }, createServer };
+  return { ...actual, default: { ...actual.default, createServer }, createServer };
 });
 
 vi.mock('../../app', () => ({

@@ -43,8 +43,17 @@
 .sidebar-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--space-5);
+  justify-content: flex-start;
+
+  /* Horizontal padding reproduces the nav row's outer margin (--space-3), not
+     the band's former rhythm: the brand then shares the menu's left origin,
+     with `.logo` supplying the nav row's inner padding. Vertical padding aligns
+     this band's bottom border with the topbar's: the topbar is content-driven
+     at 83px (16px padding around a 50px pill), so the brand band pads 26px
+     around its 30px mark to land on the same height. Two misaligned rules
+     across the rail/main boundary would read as two unrelated headers instead
+     of one chrome line. */
+  padding: calc(var(--space-6) + var(--space-0-5)) var(--space-3);
   border-bottom: var(--border-width-1) solid var(--color-gray-700);
   background: linear-gradient(135deg, var(--color-gray-800) 0%, var(--color-gray-900) 100%);
   position: relative;
@@ -68,32 +77,42 @@
 
 .sidebar-collapsed .sidebar-header {
   justify-content: center;
-  padding: var(--space-5) var(--space-2);
+
+  /* Same vertical padding as the expanded band, so collapsing the rail does
+     not shift the brand band's height off the topbar's. */
+  padding: calc(var(--space-6) + var(--space-0-5)) var(--space-2);
 }
 
+/* The collapse control. A pill straddling the rail's right edge, anchored to
+   the rail itself (whose `position: fixed` is the containing block), so it
+   tracks the width transition between expanded and collapsed. It lifts over
+   the page with the whole rail's `z-dropdown` -- no z-index of its own: it is
+   the last positioned child, so DOM paint order already puts it on top. It
+   sits at mid-height precisely because the sticky topbar's `z-sticky` outranks
+   the rail and would paint over the half that hangs past the edge. */
 .sidebar-toggle {
-  background: transparent;
-  border: var(--border-width-1) solid transparent;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  width: var(--space-8);
+  height: var(--space-8);
+  background: var(--color-gray-700);
+  border: var(--border-width-1) solid var(--color-gray-600);
   color: var(--color-text-inverse);
   cursor: pointer;
-  padding: var(--space-2);
-  border-radius: var(--radius-md);
+  padding: 0;
+  border-radius: var(--radius-full);
   transition:
     background-color var(--transition-normal),
     transform var(--transition-fast),
     box-shadow var(--transition-normal);
-  min-width: 44px;
-  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   outline: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-}
-
-.sidebar-collapsed .sidebar-toggle {
-  margin: 0 auto;
 }
 
 .logo {
@@ -108,6 +127,11 @@
   min-width: 0;
   color: var(--color-primary-300);
   letter-spacing: var(--letter-spacing-tight);
+
+  /* The nav row's inner padding: the header carries the row's margin, this
+     carries its padding, so the mark sits in the same column as the nav
+     icons instead of floating on an axis of its own. */
+  padding-inline-start: var(--space-5);
 }
 
 /* Brand mark -----------------------------------------------------------------
@@ -183,7 +207,7 @@
 /* Wordmark — the gradient opens on the mark's cyan and lands on its blue so
    lockup and symbol read as one material. Shrinkable with an ellipsis: the
    header is a fixed 224px, and an unshrinkable wordmark would otherwise paint
-   over the collapse toggle on narrow viewports or high zoom levels. */
+   past the rail on narrow viewports or high zoom levels. */
 .logo-text {
   flex-shrink: 1;
   min-width: 0;
@@ -207,26 +231,31 @@
 
 .sidebar-collapsed .logo {
   font-size: var(--font-size-2xl);
+
+  /* The lockup is `flex: 1`, so it fills the header whatever the header's own
+     `justify-content` says -- centering must happen here, inside it, or the
+     mark hugs the left edge while the collapsed nav icons sit on the rail's
+     centerline. The axis padding must also go: it would offset that center. */
+  justify-content: center;
+  padding-inline-start: 0;
 }
 
+/* Collapsed, the rail is too narrow for the wordmark, but the mark stays: the
+   toggle no longer lives in the header, so nothing forces the brand out. */
 .sidebar-collapsed .logo-text {
   display: none;
 }
 
-/* Hide the whole lockup mark (bloom included) in collapsed state to prevent
-   overlap with the toggle button. */
-.sidebar-collapsed .logo-mark {
-  display: none;
-}
-
+/* Hover and active scale on top of the straddle translate: replacing the
+   transform wholesale would drop the pill back inside the rail edge. */
 .sidebar-toggle:hover {
-  background-color: var(--color-gray-700);
-  transform: scale(1.05);
+  background-color: var(--color-gray-600);
+  transform: translate(50%, -50%) scale(1.1);
   box-shadow: var(--shadow-md);
 }
 
 .sidebar-toggle:active {
-  transform: scale(0.95);
+  transform: translate(50%, -50%) scale(0.95);
   background-color: var(--color-gray-600);
 }
 
@@ -266,7 +295,6 @@
   transition:
     background-color var(--transition-normal),
     color var(--transition-normal),
-    transform var(--transition-fast),
     box-shadow var(--transition-normal);
   white-space: nowrap;
   overflow: hidden;
@@ -281,13 +309,11 @@
 .nav-item:hover {
   background: linear-gradient(135deg, var(--color-gray-700) 0%, var(--color-gray-800) 100%);
   color: var(--color-text-inverse);
-  transform: translateX(var(--space-1));
   box-shadow: var(--shadow-md);
 }
 
 .nav-item:active {
   background-color: var(--color-gray-600);
-  transform: translateX(var(--space-2)) scale(0.98);
 }
 
 .nav-item.active {
@@ -340,13 +366,21 @@
 }
 
 .nav-item:hover .nav-icon {
-  transform: scale(1.1);
+  color: var(--color-text-inverse);
 }
 
 .nav-label {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-normal);
+
+  /* Safety net for every width the rail can be: a label the row cannot fit
+     ellipsizes instead of being cut mid-glyph by the row's own `overflow:
+     hidden`. `min-width: 0` is what lets a flex child shrink at all -- without
+     it the ellipsis never engages and the row clips the text anyway. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .sidebar-collapsed .nav-label {
@@ -380,7 +414,7 @@
   padding: var(--space-4) var(--space-5) var(--space-2);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-gray-500);
+  color: var(--color-gray-400);
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-wider);
   margin-top: var(--space-2);
@@ -430,7 +464,7 @@
 .version-badge {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
-  color: var(--color-gray-500);
+  color: var(--color-gray-400);
   letter-spacing: var(--letter-spacing-wide);
   text-transform: uppercase;
   transition: opacity var(--transition-normal);
@@ -510,7 +544,11 @@
 .main-wrapper {
   flex: 1;
   margin-inline-start: calc(var(--space-32) + var(--space-24));
-  transition: margin-left var(--transition-slow);
+
+  /* Same logical property the block sets: transitioning the physical
+     `margin-left` against a logical `margin-inline-start` animates nothing in
+     RTL, where the two resolve to different sides. */
+  transition: margin-inline-start var(--transition-slow);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -520,10 +558,23 @@
   margin-inline-start: calc(var(--space-12) + var(--space-4));
 }
 
-/* Top Bar - Enhanced with modern styling */
+/* Top Bar - Enhanced with modern styling.
+   The surface is translucent white (`--color-background-chrome`), not the page
+   background: an opaque gray-50 made the bar and the scrolling content share
+   one tone, so the border and a hairline shadow carried the whole hierarchy,
+   and the blur below was invisible dead weight. Over a lighter, semi-transparent
+   surface the bar reads as elevated chrome and the blur shows content passing
+   beneath it. */
 .topbar {
   border-bottom: var(--border-width-1) solid var(--color-border-default);
   padding: var(--space-4) var(--space-6);
+
+  /* Pages carry their own `--space-6` container padding inside `.main-content`'s
+     `--space-6`, so their cards start one full gutter further in than this bar's
+     default padding would place the breadcrumb. Doubling the inline start puts
+     the pill's border on the cards' border -- one left edge for the whole page.
+     The later `<= 768px` block's `padding` shorthand resets this for mobile. */
+  padding-inline-start: calc(var(--space-6) * 2);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -532,7 +583,7 @@
   z-index: var(--z-sticky);
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(10px);
-  background-color: var(--color-background-hover);
+  background-color: var(--color-background-chrome);
 }
 
 .topbar-left {
@@ -575,6 +626,17 @@
   outline: var(--focus-ring-width) solid var(--color-primary-500);
   outline-offset: var(--focus-ring-offset);
   box-shadow: var(--shadow-focus-primary-4);
+}
+
+/* Desktop, the rail's boundary pill owns collapse and the drawer does not
+   exist, so the hamburger has no job here -- and its `aria-label` ("Open
+   menu") is false on this side of the breakpoint. It is the mobile drawer's
+   only opener, so it stays in the DOM and only steps aside past the same
+   768px boundary the mobile block below uses. */
+@media (width >= 769px) {
+  .menu-toggle {
+    display: none;
+  }
 }
 
 .breadcrumb {
@@ -1104,6 +1166,12 @@
     margin-inline-start: 0;
   }
 
+  /* The drawer is opened and closed by the topbar's menu toggle; a boundary
+     pill on an off-canvas rail would only hang in empty space. */
+  .sidebar-toggle {
+    display: none;
+  }
+
   .layout.sidebar-open::before {
     content: '';
     position: fixed;
@@ -1132,7 +1200,7 @@
     right: 0;
     z-index: var(--z-dropdown);
     backdrop-filter: blur(10px);
-    background-color: var(--color-background-hover);
+    background-color: var(--color-background-chrome);
   }
 
   .main-content {
@@ -1179,7 +1247,6 @@
 
   .nav-item:active {
     background-color: var(--color-gray-700);
-    transform: translateX(var(--space-1));
   }
 
   .nav-icon {
@@ -1255,10 +1322,18 @@
   }
 }
 
-/* Tablet responsive adjustments */
+/* Tablet responsive adjustments.
+   The expanded rail keeps its labels on tablets, so it needs room for the
+   longest one ("Sprint Retrospective") plus the row's own chrome: at the
+   former 128px every label was clipped mid-word by the row's `overflow:
+   hidden` and the wordmark truncated to "Scr...". 224px covers the row budget
+   at this density (8px margins + 12px padding + 26px icon + 8px gap + label +
+   12px padding + 8px margins) with a few pixels to spare; the tablet rail
+   differentiates itself through the denser row chrome below, not through a
+   width that cannot hold its own labels. */
 @media (width >= 769px) and (width <= 1024px) {
   .sidebar {
-    width: calc(var(--space-12) * 2 + var(--space-8));
+    width: calc(var(--space-12) * 4 + var(--space-8));
   }
 
   .sidebar-collapsed .sidebar {
@@ -1266,7 +1341,7 @@
   }
 
   .main-wrapper {
-    margin-inline-start: calc(var(--space-12) * 2 + var(--space-8));
+    margin-inline-start: calc(var(--space-12) * 4 + var(--space-8));
   }
 
   .layout.sidebar-collapsed .main-wrapper {
@@ -1274,13 +1349,14 @@
   }
 
   .nav-item {
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-3);
     margin: var(--space-1) var(--space-2);
   }
 
   .nav-icon {
     width: calc(var(--space-6) + var(--space-1));
     height: calc(var(--space-6) + var(--space-1));
+    margin-inline-end: var(--space-2);
   }
 
   .sidebar-collapsed .nav-item {

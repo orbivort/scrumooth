@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import { AlertTriangleIcon, CloseIcon, FileTextIcon, ArrowLeftIcon, TrashIcon } from '../Icons';
@@ -91,7 +92,11 @@ export const UnsavedChangesModal: React.FC<UnsavedChangesModalProps> = ({
 
   if (!isOpen) return null;
 
-  return (
+  // Render through the document body: several consumers mount this dialog inside page panels
+  // whose `z-index` creates a stacking context, which would cap the fixed overlay below the app
+  // topbar's sticky layer. At the root, `--z-popover` outranks `--z-modal`, so this still layers
+  // above the modal it was opened from.
+  return createPortal(
     <div
       className={styles.overlay}
       role="dialog"
@@ -190,6 +195,7 @@ export const UnsavedChangesModal: React.FC<UnsavedChangesModalProps> = ({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };

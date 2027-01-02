@@ -172,12 +172,7 @@
   left: 0;
   right: 0;
   height: var(--border-width-4);
-  background: linear-gradient(
-    90deg,
-    var(--color-warning-500) 0%,
-    var(--color-warning-600) 50%,
-    var(--color-error-500) 100%
-  );
+  background: var(--gradient-accent-band);
 }
 
 .header-content {
@@ -539,12 +534,7 @@
 }
 
 .impediment-card-selected::before {
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-400) 0%,
-    var(--color-primary-600) 50%,
-    var(--color-success-400) 100%
-  );
+  background: var(--gradient-accent-band-soft);
   opacity: 1;
 }
 
@@ -558,12 +548,7 @@
 }
 
 .impediment-card-from-daily::before {
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-400) 0%,
-    var(--color-primary-500) 50%,
-    var(--color-success-400) 100%
-  );
+  background: var(--gradient-accent-band-soft);
 }
 
 /* Card Header */
@@ -859,12 +844,7 @@
   left: 0;
   right: 0;
   height: var(--space-0-5);
-  background: linear-gradient(
-    90deg,
-    var(--color-success-400) 0%,
-    var(--color-success-500) 50%,
-    var(--color-primary-400) 100%
-  );
+  background: var(--gradient-accent-band-soft);
 }
 
 /* ========================================

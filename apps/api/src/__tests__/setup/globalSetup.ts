@@ -1,13 +1,20 @@
 // Global test setup - runs before all test files
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import dotenv from 'dotenv';
 
 import { ensureTestDatabase } from './testDatabase.js';
 
+const SETUP_DIR = path.dirname(fileURLToPath(import.meta.url));
+
 // Load environment variables from .env.test file first for test environment
 // This ensures test database is used instead of dev database
 dotenv.config({ path: path.resolve(process.cwd(), '.env.test') });
+// Also load the repository root .env (without overriding anything already set)
+// so DB_USER/DB_PASSWORD admin credentials are available for the test database
+// bootstrap when an existing PostgreSQL server occupies the default port.
+dotenv.config({ path: path.resolve(SETUP_DIR, '../../../../../.env') });
 
 export default async function setup() {
   // Set environment variables for testing

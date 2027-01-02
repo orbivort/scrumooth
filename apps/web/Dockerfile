@@ -22,7 +22,7 @@
 # images and keeps image scanners clean.
 ARG NODE_VERSION=24.24.0
 ARG DEBIAN_VARIANT=trixie
-ARG PNPM_VERSION=11.21.0
+ARG PNPM_VERSION=11.29.2
 ARG NGINX_VERSION=1.31
 
 # =============================================================================
@@ -71,7 +71,7 @@ ARG DEBIAN_VARIANT
 
 # Build arguments for Vite environment variables (non-sensitive only)
 # These are passed from docker-compose.yml build.args
-ARG VITE_BASE_PATH=/scrumooth/
+ARG VITE_BASE_PATH=/
 # Use relative URL for API - nginx proxies /api to backend:5010
 ARG VITE_API_URL=/api/v1
 ARG VITE_USE_MOCK_API=false
@@ -158,16 +158,16 @@ ARG VITE_BASE_PATH=/scrumooth/
 
 # OCI Image Labels (Open Container Initiative)
 LABEL org.opencontainers.image.title="Scrumooth Frontend" \
-      org.opencontainers.image.description="Frontend for Scrumooth - Agile Scrum Lifecycle Management System" \
+      org.opencontainers.image.description="Frontend for Scrumooth - Self-hosted Scrum tool, faithful to the Scrum Guide" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \
       org.opencontainers.image.vendor="Scrumooth" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/orbivort/scrumooth" \
-      org.opencontainers.image.url="https://app.local" \
-      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/docs/README.md" \
-      org.opencontainers.image.authors="Scrumooth Team"
+      org.opencontainers.image.url="https://github.com/orbivort/scrumooth#readme" \
+      org.opencontainers.image.documentation="https://github.com/orbivort/scrumooth/blob/main/README.md" \
+      org.opencontainers.image.authors="Orbivort"
 
 WORKDIR /usr/share/nginx/html
 
@@ -191,6 +191,11 @@ RUN set -eu; \
     if [ "$base" = "/" ]; then \
       sed -i '/# BEGIN_ROOT_REDIRECT/,/# END_ROOT_REDIRECT/d; /# BEGIN_GENERIC_FALLBACK/,/# END_GENERIC_FALLBACK/d' /etc/nginx/nginx.conf; \
     fi; \
+    # Persist the normalized base path for the HEALTHCHECK below, which must
+    # probe the real application path, not "/". Stored under /etc/nginx (not
+    # /tmp) so a tmpfs mount on /tmp cannot shadow it at runtime, and so nginx
+    # never serves the file.
+    printf '%s' "${base}" > /etc/nginx/base_path; \
     mkdir -p /var/cache/nginx/client_temp /var/cache/nginx/proxy_temp /var/cache/nginx/fastcgi_temp /var/cache/nginx/uwsgi_temp /var/cache/nginx/scgi_temp && \
     chown -R nginx:nginx /usr/share/nginx/html && \
     chown -R nginx:nginx /var/cache/nginx && \
@@ -208,9 +213,11 @@ USER nginx
 EXPOSE 80
 
 # Health check with reasonable defaults
-# Uses wget spider mode to check if nginx is responding
+# Probes the application path baked into the image (the normalized Vite base
+# path). Probing "/" would only verify the redirect when the base path is not
+# "/", so it would stay green even if content delivery broke.
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1/ || exit 1
+  CMD wget --no-verbose --tries=1 --spider "http://127.0.0.1$(cat /etc/nginx/base_path)" || exit 1
 
 # nginx runs as foreground process by default in official images
 # No need for dumb-init as nginx handles signals properly

@@ -46,6 +46,7 @@ import { processBatch } from '../utils/batch.js';
 import { config } from '../config/index.js';
 import { PRODUCT_BACKLOG_ORDER } from '../config/backlogOrder.js';
 import { t as requestT } from '../i18n/requestT.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import { captureSprintCompletion } from './sprintCompletion.js';
 import { reportsService } from './reports.service.js';
@@ -285,6 +286,7 @@ class SprintService {
         endDate: true,
         sprintGoal: true,
         status: true,
+        version: true,
         cancellationReason: true,
         smNotes: true,
         createdAt: true,
@@ -318,6 +320,7 @@ class SprintService {
         endDate: true,
         sprintGoal: true,
         status: true,
+        version: true,
         cancellationReason: true,
         smNotes: true,
         createdAt: true,
@@ -343,6 +346,7 @@ class SprintService {
                 businessValue: true,
                 storyPoints: true,
                 status: true,
+                version: true,
                 labels: true,
                 acceptanceCriteria: true,
                 createdAt: true,
@@ -362,6 +366,7 @@ class SprintService {
             status: true,
             estimatedHours: true,
             remainingHours: true,
+            version: true,
             createdAt: true,
             updatedAt: true,
             assignee: {
@@ -410,6 +415,7 @@ class SprintService {
         endDate: true,
         sprintGoal: true,
         status: true,
+        version: true,
         cancellationReason: true,
         smNotes: true,
         createdAt: true,
@@ -433,6 +439,7 @@ class SprintService {
                 businessValue: true,
                 storyPoints: true,
                 status: true,
+                version: true,
                 labels: true,
                 acceptanceCriteria: true,
                 createdAt: true,
@@ -452,6 +459,7 @@ class SprintService {
             status: true,
             estimatedHours: true,
             remainingHours: true,
+            version: true,
             createdAt: true,
             updatedAt: true,
             assignee: {
@@ -532,6 +540,16 @@ class SprintService {
     // Create burndown data points
     await this.initializeBurndownData(sprint.id, startDate, endDate, userId);
 
+    await recordUserEvent({
+      teamId: sprint.teamId,
+      type: 'sprint_created',
+      resourceType: 'sprint',
+      resourceId: sprint.id,
+      resourceVersion: sprint.version,
+      userId,
+      changedFields: ['created'],
+    });
+
     return sprint;
   }
 
@@ -604,6 +622,19 @@ class SprintService {
             data: { startDate, endDate },
           });
         }
+
+        await recordUserEvent(
+          {
+            teamId: updated.teamId,
+            type: 'sprint_updated',
+            resourceType: 'sprint',
+            resourceId: updated.id,
+            resourceVersion: updated.version,
+            userId,
+            changedFields: Object.keys(data),
+          },
+          tx,
+        );
 
         return updated;
       },
@@ -738,6 +769,25 @@ class SprintService {
 
       if (tasksData.length > 0) {
         await tx.task.createMany({ data: tasksData });
+      }
+
+      if (config.integration.enabled) {
+        const updatedSprint = await tx.sprint.findUniqueOrThrow({
+          where: { id: resolvedSprintId },
+          select: { version: true, teamId: true },
+        });
+        await recordUserEvent(
+          {
+            teamId: updatedSprint.teamId,
+            type: 'sprint_backlog_updated',
+            resourceType: 'sprint',
+            resourceId: resolvedSprintId,
+            resourceVersion: updatedSprint.version,
+            userId,
+            changedFields: ['items', 'tasks'],
+          },
+          tx,
+        );
       }
 
       return {
@@ -1669,6 +1719,16 @@ class SprintService {
       return updated;
     }, transactionOptions);
 
+    await recordUserEvent({
+      teamId: updatedSprint.teamId,
+      type: 'sprint_started',
+      resourceType: 'sprint',
+      resourceId: updatedSprint.id,
+      resourceVersion: updatedSprint.version,
+      userId,
+      changedFields: ['status'],
+    });
+
     return updatedSprint;
   }
 
@@ -1931,6 +1991,26 @@ class SprintService {
     // The reports are cached per team, and closing a Sprint changes every one of them.
     reportsService.invalidateCache(updatedSprint.teamId);
 
+    const completionActor =
+      userId ??
+      (
+        await prisma.sprint.findUnique({
+          where: { id: sprintId },
+          select: { createdBy: true },
+        })
+      )?.createdBy;
+    if (completionActor) {
+      await recordUserEvent({
+        teamId: updatedSprint.teamId,
+        type: 'sprint_completed',
+        resourceType: 'sprint',
+        resourceId: updatedSprint.id,
+        resourceVersion: updatedSprint.version,
+        userId: completionActor,
+        changedFields: ['status'],
+      });
+    }
+
     return updatedSprint;
   }
 
@@ -2004,6 +2084,26 @@ class SprintService {
       { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'cancelSprint' },
     );
 
+    const cancellationActor =
+      userId ??
+      (
+        await prisma.sprint.findUnique({
+          where: { id: sprintId },
+          select: { createdBy: true },
+        })
+      )?.createdBy;
+    if (cancellationActor) {
+      await recordUserEvent({
+        teamId: updatedSprint.teamId,
+        type: 'sprint_cancelled',
+        resourceType: 'sprint',
+        resourceId: updatedSprint.id,
+        resourceVersion: updatedSprint.version,
+        userId: cancellationActor,
+        changedFields: ['status', 'cancellationReason'],
+      });
+    }
+
     return updatedSprint;
   }
 
@@ -2045,6 +2145,7 @@ class SprintService {
         status: true,
         estimatedHours: true,
         remainingHours: true,
+        version: true,
         createdAt: true,
         updatedAt: true,
         assignee: {
@@ -2597,6 +2698,16 @@ class SprintService {
       },
     });
 
+    await recordUserEvent({
+      teamId: sprint.teamId,
+      type: 'task_created',
+      resourceType: 'task',
+      resourceId: task.id,
+      resourceVersion: task.version,
+      userId,
+      changedFields: ['created'],
+    });
+
     // Record initial status in workflow history
     try {
       const teamMember = await prisma.teamMember.findFirst({
@@ -2742,6 +2853,19 @@ class SprintService {
       data,
     });
 
+    const taskActor = userId ?? task.createdBy;
+    if (taskActor) {
+      await recordUserEvent({
+        teamId: task.sprint.teamId,
+        type: 'task_updated',
+        resourceType: 'task',
+        resourceId: updatedTask.id,
+        resourceVersion: updatedTask.version,
+        userId: taskActor,
+        changedFields: Object.keys(data),
+      });
+    }
+
     if (data.status && data.status !== task.status && userId) {
       try {
         const teamMember = await prisma.teamMember.findFirst({
@@ -2816,6 +2940,8 @@ class SprintService {
       where: { id: taskId, sprintId },
       select: {
         id: true,
+        version: true,
+        createdBy: true,
         sprint: { select: { teamId: true } },
       },
     });
@@ -2831,6 +2957,19 @@ class SprintService {
     await prisma.task.delete({
       where: { id: taskId },
     });
+
+    const deleteActor = userId ?? task.createdBy;
+    if (deleteActor) {
+      await recordUserEvent({
+        teamId: task.sprint.teamId,
+        type: 'task_deleted',
+        resourceType: 'task',
+        resourceId: task.id,
+        resourceVersion: task.version,
+        userId: deleteActor,
+        changedFields: ['deleted'],
+      });
+    }
 
     await this.updateBurndownData(sprintId);
   }
@@ -3336,6 +3475,20 @@ class SprintBacklogManagerService {
       userId,
     });
 
+    const changedSprint = await prisma.sprint.findUnique({
+      where: { id: sprintId },
+      select: { version: true },
+    });
+    await recordUserEvent({
+      teamId: sprint.teamId,
+      type: 'sprint_backlog_updated',
+      resourceType: 'sprint',
+      resourceId: sprintId,
+      resourceVersion: changedSprint?.version ?? null,
+      userId,
+      changedFields: ['items'],
+    });
+
     await this.updateBurndownData(sprintId);
 
     return result;
@@ -3520,6 +3673,20 @@ class SprintBacklogManagerService {
       },
       { ...TRANSACTION_CONFIG.DEFAULT, operationName: 'removePBIFromActiveSprint' },
     );
+
+    const changedSprintAfterRemoval = await prisma.sprint.findUnique({
+      where: { id: sprintId },
+      select: { version: true },
+    });
+    await recordUserEvent({
+      teamId: sprint.teamId,
+      type: 'sprint_backlog_updated',
+      resourceType: 'sprint',
+      resourceId: sprintId,
+      resourceVersion: changedSprintAfterRemoval?.version ?? null,
+      userId,
+      changedFields: ['items'],
+    });
 
     await this.updateBurndownData(sprintId);
 

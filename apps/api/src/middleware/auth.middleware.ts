@@ -39,6 +39,11 @@ export const authenticate = async (
       throw new UnauthorizedError(t('errors:unauthorized'));
     }
 
+    // Integration credentials are opaque and are accepted only by /api/v1/integration.
+    if (token.startsWith('scrum_int_')) {
+      throw new UnauthorizedError(t('errors:unauthorized'));
+    }
+
     // Verify token
     const payload = authService.verifyAccessToken(token);
 

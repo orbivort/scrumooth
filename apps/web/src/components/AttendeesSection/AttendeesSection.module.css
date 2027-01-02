@@ -83,9 +83,6 @@
   --transition-base: 200ms ease;
   --transition-slow: 300ms ease;
 
-  /* Z-index */
-  --z-index-modal: 1000;
-
   /* Border */
   --border-width-thin: 1px;
 
@@ -860,7 +857,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: var(--z-index-modal);
+  z-index: var(--z-modal);
   padding: var(--space-4);
   animation: overlay-fade-in var(--transition-slow) var(--ease-out);
 }

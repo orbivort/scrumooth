@@ -28,6 +28,7 @@ import healthCheckRoutes from './routes/healthCheck.routes.js';
 import smDashboardRoutes from './routes/smDashboard.routes.js';
 import reportsRoutes from './routes/reports.routes.js';
 import notificationRoutes from './routes/notification.routes.js';
+import integrationRouter from './integration/routes.js';
 import configRoutes from './routes/config.routes.js';
 import dataExportRoutes from './routes/dataExport.routes.js';
 import consentRoutes from './routes/consent.routes.js';
@@ -60,9 +61,6 @@ app.use(
     credentials: true,
   }),
 );
-
-// Cookie parser for httpOnly cookies
-app.use(cookieParser());
 
 app.use(compression());
 
@@ -100,6 +98,13 @@ if (process.env.NODE_ENV !== 'test') {
 
 // Request logging
 app.use(requestLogger);
+
+// The integration boundary has its own token authentication, JSON reader, validation,
+// rate limits and terminal 404. It runs before cookies, CSRF and the human body parsers.
+app.use('/api/v1/integration', integrationRouter);
+
+// Cookie parser for human browser sessions. Integration requests never reach this.
+app.use(cookieParser());
 
 // OIDC back-channel logout has a strict 64 KB body cap and must be parsed
 // before the global 10 MB JSON/form parsers run, while still passing through

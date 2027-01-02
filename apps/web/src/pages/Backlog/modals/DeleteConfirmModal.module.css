@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: var(--z-index-modal, 1000);
+  z-index: var(--z-modal);
   padding: var(--spacing-4, 1rem);
   animation: fade-in 0.2s ease-out;
 }
@@ -103,7 +103,7 @@
   padding: var(--spacing-6, 1.5rem) var(--spacing-6, 1.5rem) var(--spacing-4, 1rem);
   border-bottom: 1px solid var(--color-border-default, #e5e7eb);
   position: relative;
-  z-index: var(--z-index-dropdown, 100);
+  z-index: var(--z-base);
 }
 
 .header-content {
@@ -189,7 +189,7 @@
   padding: var(--spacing-6, 1.5rem);
   overflow-y: auto;
   position: relative;
-  z-index: var(--z-index-dropdown, 100);
+  z-index: var(--z-base);
 }
 
 /* Error Banner */
@@ -439,7 +439,7 @@
   border-top: var(--border-width-thin, 1px) solid var(--color-border-default, #e5e7eb);
   background: var(--color-background-subtle, #f9fafb);
   position: relative;
-  z-index: var(--z-index-dropdown, 100);
+  z-index: var(--z-base);
 }
 
 /* ================================

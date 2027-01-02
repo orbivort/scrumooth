@@ -6,6 +6,7 @@
 // so the register's queries never compete with the list's on first paint.
 import type React from 'react';
 import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -53,6 +54,15 @@ import { useI18nStore } from '@/i18n/useI18nStore';
 
 const QUERY_STALE_TIME = 5 * 60 * 1000;
 const QUERY_CACHE_TIME = 10 * 60 * 1000;
+
+/**
+ * The panel body creates its own stacking context (`z-index: var(--z-base)`), which would cap a
+ * fixed overlay rendered inside it below the app topbar's sticky layer. Rendering the dialogs
+ * through the document body lets their `--z-modal` layer compete at the root, so the backdrop
+ * covers and blocks the topbar like every other modal.
+ */
+const BodyPortal: React.FC<{ children: React.ReactNode }> = ({ children }) =>
+  createPortal(children, document.body);
 
 /**
  * States reached by dealing with an impediment. Both require written resolution text: reaching
@@ -748,9 +758,10 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
                 <div className={styles['footer-item']}>
                   <span className={styles['footer-label']}>{t('card.reportedBy')}</span>
                   <span className={styles['footer-value']}>
-                    {impediment.reportedBy?.firstName && impediment.reportedBy.lastName
-                      ? `${impediment.reportedBy.firstName} ${impediment.reportedBy.lastName}`
-                      : (impediment.reportedBy?.email ?? t('card.unknown'))}
+                    {impediment.reportedByIntegration?.name ??
+                      (impediment.reportedBy?.firstName && impediment.reportedBy.lastName
+                        ? `${impediment.reportedBy.firstName} ${impediment.reportedBy.lastName}`
+                        : (impediment.reportedBy?.email ?? t('card.unknown')))}
                   </span>
                 </div>
                 {impediment.owner && (
@@ -824,462 +835,473 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
 
       {/* Create Modal */}
       {showCreateModal && (
-        <div
-          className={styles['modal-overlay']}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="create-modal-title"
-          onClick={() => handleCloseCreateModal()}
-        >
+        <BodyPortal>
           <div
-            ref={createModalFocus.modalRef}
-            className={`${styles.modal} ${styles['modal-create']}`}
-            onClick={(e) => e.stopPropagation()}
+            className={styles['modal-overlay']}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create-modal-title"
+            onClick={() => handleCloseCreateModal()}
           >
-            <div className={styles['modal-header']}>
-              <div className={styles['modal-header-content']}>
-                <div className={styles['modal-icon-wrapper']} aria-hidden="true">
-                  <AlertTriangleIcon className={styles['modal-icon']} />
+            <div
+              ref={createModalFocus.modalRef}
+              className={`${styles.modal} ${styles['modal-create']}`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles['modal-header']}>
+                <div className={styles['modal-header-content']}>
+                  <div className={styles['modal-icon-wrapper']} aria-hidden="true">
+                    <AlertTriangleIcon className={styles['modal-icon']} />
+                  </div>
+                  <h2 id="create-modal-title" className={styles['modal-title']}>
+                    {t('createModal.title')}
+                  </h2>
+                  <p className={styles['modal-subtitle']}>{t('createModal.subtitle')}</p>
                 </div>
-                <h2 id="create-modal-title" className={styles['modal-title']}>
-                  {t('createModal.title')}
-                </h2>
-                <p className={styles['modal-subtitle']}>{t('createModal.subtitle')}</p>
+                <button
+                  className={styles['modal-close']}
+                  onClick={() => handleCloseCreateModal()}
+                  aria-label={t('common:aria.closeModal')}
+                >
+                  <XIcon className={styles['modal-close-icon']} />
+                </button>
               </div>
-              <button
-                className={styles['modal-close']}
-                onClick={() => handleCloseCreateModal()}
-                aria-label={t('common:aria.closeModal')}
-              >
-                <XIcon className={styles['modal-close-icon']} />
-              </button>
-            </div>
-            <div className={styles['modal-body']}>
-              <form className={styles.form} onSubmit={handleCreateSubmit}>
-                <div className={styles['form-group']}>
-                  <label
-                    htmlFor="impediment-sprint"
-                    className={`${styles['form-label']} ${styles['form-label-required']}`}
-                  >
-                    {t('createModal.sprintLabel')}
-                  </label>
-                  <div
-                    id="impediment-sprint"
-                    className={`${styles['team-display']} ${formErrors.sprintId ? styles['team-display-error'] : ''}`}
-                    aria-invalid={!!formErrors.sprintId}
-                    aria-describedby={formErrors.sprintId ? 'sprint-error' : undefined}
-                  >
-                    <span className={styles['team-name']}>
-                      {activeSprint.name} {t('createModal.activeSprint')}
-                    </span>
-                  </div>
-                  {formErrors.sprintId && (
-                    <span id="sprint-error" className={styles['form-error-message']} role="alert">
-                      {formErrors.sprintId}
-                    </span>
-                  )}
-                </div>
-                <div className={styles['form-group']}>
-                  <label
-                    htmlFor="impediment-title"
-                    className={`${styles['form-label']} ${styles['form-label-required']}`}
-                  >
-                    {t('createModal.titleLabel')}
-                  </label>
-                  <input
-                    id="impediment-title"
-                    type="text"
-                    className={`${styles['form-input']} ${formErrors.title ? styles['form-input-error'] : ''}`}
-                    placeholder={t('createModal.titlePlaceholder')}
-                    value={formData.title}
-                    onChange={(e) => handleInputChange('title', e.target.value)}
-                    aria-required="true"
-                    aria-invalid={!!formErrors.title}
-                    aria-describedby={formErrors.title ? 'title-error' : undefined}
-                  />
-                  {formErrors.title && (
-                    <span id="title-error" className={styles['form-error-message']} role="alert">
-                      {formErrors.title}
-                    </span>
-                  )}
-                </div>
-                <div className={styles['form-group']}>
-                  <label
-                    htmlFor="impediment-description"
-                    className={`${styles['form-label']} ${styles['form-label-required']}`}
-                  >
-                    {t('createModal.descriptionLabel')}
-                  </label>
-                  <textarea
-                    id="impediment-description"
-                    className={`${styles['form-textarea']} ${formErrors.description ? styles['form-textarea-error'] : ''}`}
-                    rows={4}
-                    placeholder={t('createModal.descriptionPlaceholder')}
-                    value={formData.description}
-                    onChange={(e) => handleInputChange('description', e.target.value)}
-                    aria-required="true"
-                    aria-invalid={!!formErrors.description}
-                    aria-describedby={formErrors.description ? 'description-error' : undefined}
-                  />
-                  {formErrors.description && (
-                    <span
-                      id="description-error"
-                      className={styles['form-error-message']}
-                      role="alert"
-                    >
-                      {formErrors.description}
-                    </span>
-                  )}
-                </div>
-                <div className={styles['form-row']}>
+              <div className={styles['modal-body']}>
+                <form className={styles.form} onSubmit={handleCreateSubmit}>
                   <div className={styles['form-group']}>
-                    <label htmlFor="impediment-priority" className={styles['form-label']}>
-                      {t('createModal.priorityLabel')}
+                    <label
+                      htmlFor="impediment-sprint"
+                      className={`${styles['form-label']} ${styles['form-label-required']}`}
+                    >
+                      {t('createModal.sprintLabel')}
                     </label>
-                    <select
-                      id="impediment-priority"
-                      className={styles['form-select']}
-                      value={formData.priority}
-                      onChange={(e) => handlePriorityChange(e.target.value)}
-                      disabled={createMutation.isPending}
+                    <div
+                      id="impediment-sprint"
+                      className={`${styles['team-display']} ${formErrors.sprintId ? styles['team-display-error'] : ''}`}
+                      aria-invalid={!!formErrors.sprintId}
+                      aria-describedby={formErrors.sprintId ? 'sprint-error' : undefined}
                     >
-                      {IMPEDIMENT_PRIORITIES.map((priority) => (
-                        <option key={priority} value={priority}>
-                          {t(PRIORITY_LABEL_KEY[priority])}
-                        </option>
-                      ))}
-                    </select>
+                      <span className={styles['team-name']}>
+                        {activeSprint.name} {t('createModal.activeSprint')}
+                      </span>
+                    </div>
+                    {formErrors.sprintId && (
+                      <span id="sprint-error" className={styles['form-error-message']} role="alert">
+                        {formErrors.sprintId}
+                      </span>
+                    )}
                   </div>
                   <div className={styles['form-group']}>
-                    <label htmlFor="impediment-target-date" className={styles['form-label']}>
-                      {t('createModal.targetDateLabel')}
-                      <span className={styles['optional-badge']}>{t('createModal.optional')}</span>
+                    <label
+                      htmlFor="impediment-title"
+                      className={`${styles['form-label']} ${styles['form-label-required']}`}
+                    >
+                      {t('createModal.titleLabel')}
                     </label>
                     <input
-                      id="impediment-target-date"
-                      type="date"
-                      className={styles['form-input']}
-                      value={formData.targetDate}
-                      onChange={(e) => handleInputChange('targetDate', e.target.value)}
+                      id="impediment-title"
+                      type="text"
+                      className={`${styles['form-input']} ${formErrors.title ? styles['form-input-error'] : ''}`}
+                      placeholder={t('createModal.titlePlaceholder')}
+                      value={formData.title}
+                      onChange={(e) => handleInputChange('title', e.target.value)}
+                      aria-required="true"
+                      aria-invalid={!!formErrors.title}
+                      aria-describedby={formErrors.title ? 'title-error' : undefined}
+                    />
+                    {formErrors.title && (
+                      <span id="title-error" className={styles['form-error-message']} role="alert">
+                        {formErrors.title}
+                      </span>
+                    )}
+                  </div>
+                  <div className={styles['form-group']}>
+                    <label
+                      htmlFor="impediment-description"
+                      className={`${styles['form-label']} ${styles['form-label-required']}`}
+                    >
+                      {t('createModal.descriptionLabel')}
+                    </label>
+                    <textarea
+                      id="impediment-description"
+                      className={`${styles['form-textarea']} ${formErrors.description ? styles['form-textarea-error'] : ''}`}
+                      rows={4}
+                      placeholder={t('createModal.descriptionPlaceholder')}
+                      value={formData.description}
+                      onChange={(e) => handleInputChange('description', e.target.value)}
+                      aria-required="true"
+                      aria-invalid={!!formErrors.description}
+                      aria-describedby={formErrors.description ? 'description-error' : undefined}
+                    />
+                    {formErrors.description && (
+                      <span
+                        id="description-error"
+                        className={styles['form-error-message']}
+                        role="alert"
+                      >
+                        {formErrors.description}
+                      </span>
+                    )}
+                  </div>
+                  <div className={styles['form-row']}>
+                    <div className={styles['form-group']}>
+                      <label htmlFor="impediment-priority" className={styles['form-label']}>
+                        {t('createModal.priorityLabel')}
+                      </label>
+                      <select
+                        id="impediment-priority"
+                        className={styles['form-select']}
+                        value={formData.priority}
+                        onChange={(e) => handlePriorityChange(e.target.value)}
+                        disabled={createMutation.isPending}
+                      >
+                        {IMPEDIMENT_PRIORITIES.map((priority) => (
+                          <option key={priority} value={priority}>
+                            {t(PRIORITY_LABEL_KEY[priority])}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className={styles['form-group']}>
+                      <label htmlFor="impediment-target-date" className={styles['form-label']}>
+                        {t('createModal.targetDateLabel')}
+                        <span className={styles['optional-badge']}>
+                          {t('createModal.optional')}
+                        </span>
+                      </label>
+                      <input
+                        id="impediment-target-date"
+                        type="date"
+                        className={styles['form-input']}
+                        value={formData.targetDate}
+                        onChange={(e) => handleInputChange('targetDate', e.target.value)}
+                        disabled={createMutation.isPending}
+                      />
+                    </div>
+                  </div>
+                  <div className={styles['form-row']}>
+                    <TeamMemberSelect
+                      value={formData.ownerId}
+                      onChange={(value) => handleInputChange('ownerId', value)}
+                      teamMembers={teamMembers}
                       disabled={createMutation.isPending}
                     />
                   </div>
-                </div>
-                <div className={styles['form-row']}>
-                  <TeamMemberSelect
-                    value={formData.ownerId}
-                    onChange={(value) => handleInputChange('ownerId', value)}
-                    teamMembers={teamMembers}
-                    disabled={createMutation.isPending}
-                  />
-                </div>
-              </form>
-            </div>
-            <div className={styles['modal-footer']}>
-              <button
-                className={`${styles.btn} ${styles['btn-secondary']}`}
-                onClick={() => handleCloseCreateModal()}
-              >
-                {t('detailModal.cancel')}
-              </button>
-              <button
-                className={`${styles.btn} ${styles['btn-primary']}`}
-                onClick={handleCreateSubmit}
-                disabled={createMutation.isPending}
-                aria-busy={createMutation.isPending}
-              >
-                {createMutation.isPending ? (
-                  <>
-                    <span className={styles['btn-spinner']} aria-hidden="true" />
-                    {t('createModal.creating')}
-                  </>
-                ) : (
-                  <>
-                    <SaveIcon style={{ width: '12px', height: '12px', flexShrink: 0 }} />
-                    {t('createModal.createImpediment')}
-                  </>
-                )}
-              </button>
+                </form>
+              </div>
+              <div className={styles['modal-footer']}>
+                <button
+                  className={`${styles.btn} ${styles['btn-secondary']}`}
+                  onClick={() => handleCloseCreateModal()}
+                >
+                  {t('detailModal.cancel')}
+                </button>
+                <button
+                  className={`${styles.btn} ${styles['btn-primary']}`}
+                  onClick={handleCreateSubmit}
+                  disabled={createMutation.isPending}
+                  aria-busy={createMutation.isPending}
+                >
+                  {createMutation.isPending ? (
+                    <>
+                      <span className={styles['btn-spinner']} aria-hidden="true" />
+                      {t('createModal.creating')}
+                    </>
+                  ) : (
+                    <>
+                      <SaveIcon style={{ width: '12px', height: '12px', flexShrink: 0 }} />
+                      {t('createModal.createImpediment')}
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </BodyPortal>
       )}
 
       {/* Detail Modal */}
       {effectiveSelectedImpediment && (
-        <div
-          className={styles['modal-overlay']}
-          onClick={handleCloseDetail}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="detail-modal-title"
-        >
+        <BodyPortal>
           <div
-            ref={detailModalFocus.modalRef}
-            className={`${styles.modal} ${styles['modal-detail']}`}
-            onClick={(e) => e.stopPropagation()}
+            className={styles['modal-overlay']}
+            onClick={handleCloseDetail}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="detail-modal-title"
           >
-            <div className={styles['modal-header']}>
-              <div className={styles['modal-header-content']}>
-                <div className={styles['modal-icon-wrapper']} aria-hidden="true">
-                  <FileTextIcon className={styles['modal-icon']} />
+            <div
+              ref={detailModalFocus.modalRef}
+              className={`${styles.modal} ${styles['modal-detail']}`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles['modal-header']}>
+                <div className={styles['modal-header-content']}>
+                  <div className={styles['modal-icon-wrapper']} aria-hidden="true">
+                    <FileTextIcon className={styles['modal-icon']} />
+                  </div>
+                  <h2 id="detail-modal-title" className={styles['modal-title']}>
+                    {t('detailModal.title')}
+                  </h2>
+                  <p className={styles['modal-subtitle']}>{t('detailModal.subtitle')}</p>
                 </div>
-                <h2 id="detail-modal-title" className={styles['modal-title']}>
-                  {t('detailModal.title')}
-                </h2>
-                <p className={styles['modal-subtitle']}>{t('detailModal.subtitle')}</p>
+                <button
+                  className={styles['modal-close']}
+                  onClick={handleCloseDetail}
+                  aria-label={t('common:aria.closeModal')}
+                >
+                  <XIcon className={styles['modal-close-icon']} />
+                </button>
               </div>
-              <button
-                className={styles['modal-close']}
-                onClick={handleCloseDetail}
-                aria-label={t('common:aria.closeModal')}
-              >
-                <XIcon className={styles['modal-close-icon']} />
-              </button>
-            </div>
-            <div className={styles['modal-body']}>
-              <div className={styles['detail-section']}>
-                <label className={styles['detail-label']}>
-                  <FileTextIcon className={styles['detail-label-icon']} />
-                  {t('detailModal.titleLabel')}
-                </label>
-                <p className={styles['detail-value']}>{effectiveSelectedImpediment.title}</p>
-              </div>
-              <div className={styles['detail-section']}>
-                <label className={styles['detail-label']}>
-                  <FileTextIcon className={styles['detail-label-icon']} />
-                  {t('detailModal.descriptionLabel')}
-                </label>
-                <p className={styles['detail-value']}>{effectiveSelectedImpediment.description}</p>
-              </div>
-              {effectiveSelectedImpediment.sprint && (
+              <div className={styles['modal-body']}>
                 <div className={styles['detail-section']}>
                   <label className={styles['detail-label']}>
-                    <SprintIcon className={styles['detail-label-icon']} />
-                    {t('detailModal.sprintLabel')}
+                    <FileTextIcon className={styles['detail-label-icon']} />
+                    {t('detailModal.titleLabel')}
+                  </label>
+                  <p className={styles['detail-value']}>{effectiveSelectedImpediment.title}</p>
+                </div>
+                <div className={styles['detail-section']}>
+                  <label className={styles['detail-label']}>
+                    <FileTextIcon className={styles['detail-label-icon']} />
+                    {t('detailModal.descriptionLabel')}
                   </label>
                   <p className={styles['detail-value']}>
-                    {effectiveSelectedImpediment.sprint.name}
+                    {effectiveSelectedImpediment.description}
                   </p>
                 </div>
-              )}
-              <div className={styles['detail-section']}>
-                <label htmlFor="impediment-status" className={styles['detail-label']}>
-                  <AlertCircleIcon className={styles['detail-label-icon']} />
-                  {t('detailModal.statusLabel')}
-                </label>
-                <select
-                  id="impediment-status"
-                  className={styles['status-select']}
-                  value={effectiveSelectedImpediment.status}
-                  onChange={(e) => {
-                    handleStatusSelect(e.target.value as ImpedimentStatus);
-                  }}
-                >
-                  <option value="OPEN">{t('status.open')}</option>
-                  <option value="IN_PROGRESS">{t('status.inProgress')}</option>
-                  <option value="RESOLVED">{t('status.resolved')}</option>
-                  <option value="CLOSED">{t('status.closed')}</option>
-                </select>
-              </div>
-              <div className={styles['detail-section']}>
-                <label htmlFor="impediment-detail-priority" className={styles['detail-label']}>
-                  <AlertTriangleIcon className={styles['detail-label-icon']} />
-                  {t('detailModal.priorityLabel')}
-                </label>
-                <select
-                  id="impediment-detail-priority"
-                  className={styles['status-select']}
-                  value={normalizePriority(effectiveSelectedImpediment.priority)}
-                  onChange={(e) => handlePrioritySelect(e.target.value as ImpedimentPriority)}
-                  disabled={updateMutation.isPending}
-                >
-                  {IMPEDIMENT_PRIORITIES.map((priority) => (
-                    <option key={priority} value={priority}>
-                      {t(PRIORITY_LABEL_KEY[priority])}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className={styles['detail-section']}>
-                <label htmlFor="impediment-detail-target-date" className={styles['detail-label']}>
-                  <CalendarIcon className={styles['detail-label-icon']} />
-                  {t('detailModal.targetDateLabel')}
-                </label>
-                <input
-                  id="impediment-detail-target-date"
-                  type="date"
-                  className={styles['form-input']}
-                  value={effectiveSelectedImpediment.targetDate?.slice(0, 10) ?? ''}
-                  onChange={(e) => handleTargetDateSelect(e.target.value)}
-                  disabled={updateMutation.isPending}
-                />
-              </div>
-              {effectiveSelectedImpediment.escalatedAt && (
-                <div className={styles['detail-section']}>
-                  <div className={styles['escalation-notice']}>
-                    <AlertCircleIcon className={styles['escalation-notice-icon']} />
-                    <span>{t('detailModal.escalated')}</span>
-                  </div>
-                </div>
-              )}
-              {showResolutionInput && !effectiveSelectedImpediment.resolution && (
-                <div className={styles['detail-section']}>
-                  <label
-                    htmlFor="impediment-resolution"
-                    className={`${styles['detail-label']} ${styles['form-label-required']}`}
-                  >
-                    <CheckCircleIcon className={styles['detail-label-icon']} />
-                    {t('detailModal.resolutionLabel')}
-                  </label>
-                  <p className={styles['resolution-hint']}>
-                    {t('detailModal.resolutionRequiredFor', {
-                      status: getStatusLabel(resolutionTargetStatus),
-                    })}
-                  </p>
-                  <textarea
-                    id="impediment-resolution"
-                    className={styles['resolution-input']}
-                    rows={3}
-                    placeholder={t('detailModal.resolutionPlaceholder')}
-                    value={resolutionInput}
-                    onChange={(e) => setResolutionInput(e.target.value)}
-                    aria-required="true"
-                  />
-                  <div className={styles['resolution-actions']}>
-                    <button
-                      className={`${styles.btn} ${styles['btn-secondary']}`}
-                      onClick={() => {
-                        setResolutionTargetStatus(null);
-                        setResolutionInput('');
-                      }}
-                    >
-                      {t('detailModal.cancel')}
-                    </button>
-                    <button
-                      className={`${styles.btn} ${styles['btn-primary']}`}
-                      onClick={() =>
-                        handleStatusChange(effectiveSelectedImpediment.id, resolutionTargetStatus)
-                      }
-                      disabled={updateMutation.isPending || !resolutionInput.trim()}
-                    >
-                      {updateMutation.isPending ? (
-                        <>
-                          <span className={styles['btn-spinner']} aria-hidden="true" />
-                          {t('detailModal.saving')}
-                        </>
-                      ) : (
-                        <>
-                          <SaveIcon style={{ width: '12px', height: '12px', flexShrink: 0 }} />
-                          {t('detailModal.saveResolution')}
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              )}
-              {effectiveSelectedImpediment.resolution && (
-                <div className={styles['detail-section']}>
-                  <label className={styles['detail-label']}>
-                    <CheckCircleIcon className={styles['detail-label-icon']} />
-                    {t('detailModal.resolutionLabel')}
-                  </label>
-                  <div className={styles['detail-card']}>
-                    <p className={styles['detail-card-text']}>
-                      {effectiveSelectedImpediment.resolution}
+                {effectiveSelectedImpediment.sprint && (
+                  <div className={styles['detail-section']}>
+                    <label className={styles['detail-label']}>
+                      <SprintIcon className={styles['detail-label-icon']} />
+                      {t('detailModal.sprintLabel')}
+                    </label>
+                    <p className={styles['detail-value']}>
+                      {effectiveSelectedImpediment.sprint.name}
                     </p>
                   </div>
+                )}
+                <div className={styles['detail-section']}>
+                  <label htmlFor="impediment-status" className={styles['detail-label']}>
+                    <AlertCircleIcon className={styles['detail-label-icon']} />
+                    {t('detailModal.statusLabel')}
+                  </label>
+                  <select
+                    id="impediment-status"
+                    className={styles['status-select']}
+                    value={effectiveSelectedImpediment.status}
+                    onChange={(e) => {
+                      handleStatusSelect(e.target.value as ImpedimentStatus);
+                    }}
+                  >
+                    <option value="OPEN">{t('status.open')}</option>
+                    <option value="IN_PROGRESS">{t('status.inProgress')}</option>
+                    <option value="RESOLVED">{t('status.resolved')}</option>
+                    <option value="CLOSED">{t('status.closed')}</option>
+                  </select>
                 </div>
-              )}
-              <div className={styles['detail-section']}>
-                <label className={styles['detail-label']}>
-                  <AlertCircleIcon className={styles['detail-label-icon']} />
-                  {t('detailModal.reportedByLabel')}
-                </label>
-                <p className={styles['detail-value']}>
-                  {effectiveSelectedImpediment.reportedBy?.firstName &&
-                  effectiveSelectedImpediment.reportedBy.lastName
-                    ? `${effectiveSelectedImpediment.reportedBy.firstName} ${effectiveSelectedImpediment.reportedBy.lastName}`
-                    : (effectiveSelectedImpediment.reportedBy?.email ?? t('card.unknown'))}
-                </p>
-              </div>
-              {effectiveSelectedImpediment.owner && (
+                <div className={styles['detail-section']}>
+                  <label htmlFor="impediment-detail-priority" className={styles['detail-label']}>
+                    <AlertTriangleIcon className={styles['detail-label-icon']} />
+                    {t('detailModal.priorityLabel')}
+                  </label>
+                  <select
+                    id="impediment-detail-priority"
+                    className={styles['status-select']}
+                    value={normalizePriority(effectiveSelectedImpediment.priority)}
+                    onChange={(e) => handlePrioritySelect(e.target.value as ImpedimentPriority)}
+                    disabled={updateMutation.isPending}
+                  >
+                    {IMPEDIMENT_PRIORITIES.map((priority) => (
+                      <option key={priority} value={priority}>
+                        {t(PRIORITY_LABEL_KEY[priority])}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className={styles['detail-section']}>
+                  <label htmlFor="impediment-detail-target-date" className={styles['detail-label']}>
+                    <CalendarIcon className={styles['detail-label-icon']} />
+                    {t('detailModal.targetDateLabel')}
+                  </label>
+                  <input
+                    id="impediment-detail-target-date"
+                    type="date"
+                    className={styles['form-input']}
+                    value={effectiveSelectedImpediment.targetDate?.slice(0, 10) ?? ''}
+                    onChange={(e) => handleTargetDateSelect(e.target.value)}
+                    disabled={updateMutation.isPending}
+                  />
+                </div>
+                {effectiveSelectedImpediment.escalatedAt && (
+                  <div className={styles['detail-section']}>
+                    <div className={styles['escalation-notice']}>
+                      <AlertCircleIcon className={styles['escalation-notice-icon']} />
+                      <span>{t('detailModal.escalated')}</span>
+                    </div>
+                  </div>
+                )}
+                {showResolutionInput && !effectiveSelectedImpediment.resolution && (
+                  <div className={styles['detail-section']}>
+                    <label
+                      htmlFor="impediment-resolution"
+                      className={`${styles['detail-label']} ${styles['form-label-required']}`}
+                    >
+                      <CheckCircleIcon className={styles['detail-label-icon']} />
+                      {t('detailModal.resolutionLabel')}
+                    </label>
+                    <p className={styles['resolution-hint']}>
+                      {t('detailModal.resolutionRequiredFor', {
+                        status: getStatusLabel(resolutionTargetStatus),
+                      })}
+                    </p>
+                    <textarea
+                      id="impediment-resolution"
+                      className={styles['resolution-input']}
+                      rows={3}
+                      placeholder={t('detailModal.resolutionPlaceholder')}
+                      value={resolutionInput}
+                      onChange={(e) => setResolutionInput(e.target.value)}
+                      aria-required="true"
+                    />
+                    <div className={styles['resolution-actions']}>
+                      <button
+                        className={`${styles.btn} ${styles['btn-secondary']}`}
+                        onClick={() => {
+                          setResolutionTargetStatus(null);
+                          setResolutionInput('');
+                        }}
+                      >
+                        {t('detailModal.cancel')}
+                      </button>
+                      <button
+                        className={`${styles.btn} ${styles['btn-primary']}`}
+                        onClick={() =>
+                          handleStatusChange(effectiveSelectedImpediment.id, resolutionTargetStatus)
+                        }
+                        disabled={updateMutation.isPending || !resolutionInput.trim()}
+                      >
+                        {updateMutation.isPending ? (
+                          <>
+                            <span className={styles['btn-spinner']} aria-hidden="true" />
+                            {t('detailModal.saving')}
+                          </>
+                        ) : (
+                          <>
+                            <SaveIcon style={{ width: '12px', height: '12px', flexShrink: 0 }} />
+                            {t('detailModal.saveResolution')}
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {effectiveSelectedImpediment.resolution && (
+                  <div className={styles['detail-section']}>
+                    <label className={styles['detail-label']}>
+                      <CheckCircleIcon className={styles['detail-label-icon']} />
+                      {t('detailModal.resolutionLabel')}
+                    </label>
+                    <div className={styles['detail-card']}>
+                      <p className={styles['detail-card-text']}>
+                        {effectiveSelectedImpediment.resolution}
+                      </p>
+                    </div>
+                  </div>
+                )}
                 <div className={styles['detail-section']}>
                   <label className={styles['detail-label']}>
                     <AlertCircleIcon className={styles['detail-label-icon']} />
-                    {t('detailModal.ownerLabel')}
+                    {t('detailModal.reportedByLabel')}
                   </label>
                   <p className={styles['detail-value']}>
-                    {effectiveSelectedImpediment.owner.firstName &&
-                    effectiveSelectedImpediment.owner.lastName
-                      ? `${effectiveSelectedImpediment.owner.firstName} ${effectiveSelectedImpediment.owner.lastName}`
-                      : effectiveSelectedImpediment.owner.email || t('card.unknown')}
+                    {effectiveSelectedImpediment.reportedByIntegration?.name ??
+                      (effectiveSelectedImpediment.reportedBy?.firstName &&
+                      effectiveSelectedImpediment.reportedBy.lastName
+                        ? `${effectiveSelectedImpediment.reportedBy.firstName} ${effectiveSelectedImpediment.reportedBy.lastName}`
+                        : (effectiveSelectedImpediment.reportedBy?.email ?? t('card.unknown')))}
                   </p>
                 </div>
-              )}
-              <div className={styles['detail-section']}>
-                <label className={styles['detail-label']}>
-                  <CalendarIcon className={styles['detail-label-icon']} />
-                  {t('detailModal.createdLabel')}
-                </label>
-                <p className={styles['detail-value']}>
-                  {formatLocaleDate(effectiveSelectedImpediment.createdAt, locale, 'PPp')}
-                </p>
-              </div>
-              {!canDeleteImpediment(effectiveSelectedImpediment) && (
+                {effectiveSelectedImpediment.owner && (
+                  <div className={styles['detail-section']}>
+                    <label className={styles['detail-label']}>
+                      <AlertCircleIcon className={styles['detail-label-icon']} />
+                      {t('detailModal.ownerLabel')}
+                    </label>
+                    <p className={styles['detail-value']}>
+                      {effectiveSelectedImpediment.owner.firstName &&
+                      effectiveSelectedImpediment.owner.lastName
+                        ? `${effectiveSelectedImpediment.owner.firstName} ${effectiveSelectedImpediment.owner.lastName}`
+                        : effectiveSelectedImpediment.owner.email || t('card.unknown')}
+                    </p>
+                  </div>
+                )}
                 <div className={styles['detail-section']}>
-                  <p className={styles['permission-hint']}>{t('detailModal.deleteNotPermitted')}</p>
+                  <label className={styles['detail-label']}>
+                    <CalendarIcon className={styles['detail-label-icon']} />
+                    {t('detailModal.createdLabel')}
+                  </label>
+                  <p className={styles['detail-value']}>
+                    {formatLocaleDate(effectiveSelectedImpediment.createdAt, locale, 'PPp')}
+                  </p>
                 </div>
-              )}
-            </div>
-            <div className={styles['modal-footer']}>
-              {/* The Scrum Master's service to the organization: a problem the team cannot remove
+                {!canDeleteImpediment(effectiveSelectedImpediment) && (
+                  <div className={styles['detail-section']}>
+                    <p className={styles['permission-hint']}>
+                      {t('detailModal.deleteNotPermitted')}
+                    </p>
+                  </div>
+                )}
+              </div>
+              <div className={styles['modal-footer']}>
+                {/* The Scrum Master's service to the organization: a problem the team cannot remove
                   alone is carried into the barrier register, where the actions with stakeholders
                   against it are recorded. */}
-              {isScrumMaster && (
+                {isScrumMaster && (
+                  <button
+                    className={`${styles.btn} ${styles['btn-secondary']}`}
+                    onClick={() =>
+                      setEscalationSource({
+                        id: effectiveSelectedImpediment.id,
+                        title: effectiveSelectedImpediment.title,
+                        description: effectiveSelectedImpediment.description,
+                        priority: effectiveSelectedImpediment.priority,
+                      })
+                    }
+                  >
+                    <FlagIcon style={{ width: '16px', height: '16px' }} />
+                    {t('barriers:escalate.action')}
+                  </button>
+                )}
                 <button
-                  className={`${styles.btn} ${styles['btn-secondary']}`}
-                  onClick={() =>
-                    setEscalationSource({
-                      id: effectiveSelectedImpediment.id,
-                      title: effectiveSelectedImpediment.title,
-                      description: effectiveSelectedImpediment.description,
-                      priority: effectiveSelectedImpediment.priority,
-                    })
+                  className={`${styles.btn} ${styles['btn-danger']}`}
+                  onClick={() => setShowDeleteConfirm(true)}
+                  disabled={
+                    deleteMutation.isPending || !canDeleteImpediment(effectiveSelectedImpediment)
                   }
                 >
-                  <FlagIcon style={{ width: '16px', height: '16px' }} />
-                  {t('barriers:escalate.action')}
+                  {deleteMutation.isPending ? (
+                    <>
+                      <LoadingState variant="spinner" size="sm" label={t('detailModal.deleting')} />
+                      {t('detailModal.deleting')}
+                    </>
+                  ) : (
+                    <>
+                      <TrashIcon style={{ width: '16px', height: '16px' }} />
+                      {t('detailModal.deleteLabel')}
+                    </>
+                  )}
                 </button>
-              )}
-              <button
-                className={`${styles.btn} ${styles['btn-danger']}`}
-                onClick={() => setShowDeleteConfirm(true)}
-                disabled={
-                  deleteMutation.isPending || !canDeleteImpediment(effectiveSelectedImpediment)
-                }
-              >
-                {deleteMutation.isPending ? (
-                  <>
-                    <LoadingState variant="spinner" size="sm" label={t('detailModal.deleting')} />
-                    {t('detailModal.deleting')}
-                  </>
-                ) : (
-                  <>
-                    <TrashIcon style={{ width: '16px', height: '16px' }} />
-                    {t('detailModal.deleteLabel')}
-                  </>
-                )}
-              </button>
-              <button
-                className={`${styles.btn} ${styles['btn-secondary']}`}
-                onClick={handleCloseDetail}
-              >
-                {t('detailModal.close')}
-              </button>
+                <button
+                  className={`${styles.btn} ${styles['btn-secondary']}`}
+                  onClick={handleCloseDetail}
+                >
+                  {t('detailModal.close')}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </BodyPortal>
       )}
 
       {/* Escalation into the organizational barrier register */}
@@ -1297,118 +1319,120 @@ export const ImpedimentsPanel: React.FC<ImpedimentsPanelProps> = ({ onShowBarrie
 
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && effectiveSelectedImpediment && (
-        <div
-          className={styles['modal-overlay']}
-          role="alertdialog"
-          aria-modal="true"
-          aria-labelledby="delete-title"
-          aria-describedby="delete-desc"
-        >
+        <BodyPortal>
           <div
-            ref={deleteModalFocus.modalRef}
-            className={`${styles.modal} ${styles['modal-delete']}`}
-            onClick={(e) => e.stopPropagation()}
+            className={styles['modal-overlay']}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-title"
+            aria-describedby="delete-desc"
           >
-            {/* Decorative gradient orb - danger theme */}
-            <div className={styles['gradient-orb-danger']} aria-hidden="true" />
+            <div
+              ref={deleteModalFocus.modalRef}
+              className={`${styles.modal} ${styles['modal-delete']}`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Decorative gradient orb - danger theme */}
+              <div className={styles['gradient-orb-danger']} aria-hidden="true" />
 
-            {/* Modal Header */}
-            <header className={styles['modal-header']}>
-              <div className={styles['modal-header-content']}>
-                <div className={styles['icon-wrapper-danger']} aria-hidden="true">
-                  <AlertTriangleIcon className={styles['modal-icon']} />
+              {/* Modal Header */}
+              <header className={styles['modal-header']}>
+                <div className={styles['modal-header-content']}>
+                  <div className={styles['icon-wrapper-danger']} aria-hidden="true">
+                    <AlertTriangleIcon className={styles['modal-icon']} />
+                  </div>
+                  <h2 id="delete-title" className={styles['modal-title']}>
+                    {t('deleteModal.title')}
+                  </h2>
+                  <p className={styles['modal-subtitle']}>{t('deleteModal.subtitle')}</p>
                 </div>
-                <h2 id="delete-title" className={styles['modal-title']}>
-                  {t('deleteModal.title')}
-                </h2>
-                <p className={styles['modal-subtitle']}>{t('deleteModal.subtitle')}</p>
+                <button
+                  className={styles['modal-close']}
+                  onClick={() => setShowDeleteConfirm(false)}
+                  aria-label={t('common:aria.closeModal')}
+                  type="button"
+                >
+                  <XIcon className={styles['modal-close-icon']} />
+                </button>
+              </header>
+
+              {/* Modal Body */}
+              <div className={styles['modal-body']}>
+                {/* Warning Card */}
+                <div className={styles['warning-card']}>
+                  <div className={styles['warning-header']}>
+                    <div className={styles['warning-icon-large']} aria-hidden="true">
+                      <AlertTriangleIcon />
+                    </div>
+                    <div className={styles['warning-title-group']}>
+                      <h3 className={styles['warning-title']}>{t('deleteModal.actionWarning')}</h3>
+                      <p className={styles['warning-subtitle']}>
+                        {t('deleteModal.item')}{' '}
+                        <strong>
+                          &ldquo;{effectiveSelectedImpediment.title || t('deleteModal.unknownItem')}
+                          &rdquo;
+                        </strong>
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className={styles['warning-content']}>
+                    <p className={styles['delete-warning-text']}>{t('deleteModal.warningText')}</p>
+
+                    {/* Impact Alert */}
+                    <div className={styles['impact-alert']}>
+                      <span className={styles['impact-icon']} aria-hidden="true">
+                        <AlertCircleIcon />
+                      </span>
+                      <span className={styles['impact-text']}>
+                        {t('deleteModal.statusLabel')}{' '}
+                        <strong
+                          className={`${styles['status-badge-inline']} ${styles[`status-badge-${effectiveSelectedImpediment.status.toLowerCase().replace('_', '-')}`] ?? styles['status-badge-open']}`}
+                        >
+                          {effectiveSelectedImpediment.status.replace('_', ' ') || 'OPEN'}
+                        </strong>
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <button
-                className={styles['modal-close']}
-                onClick={() => setShowDeleteConfirm(false)}
-                aria-label={t('common:aria.closeModal')}
-                type="button"
-              >
-                <XIcon className={styles['modal-close-icon']} />
-              </button>
-            </header>
 
-            {/* Modal Body */}
-            <div className={styles['modal-body']}>
-              {/* Warning Card */}
-              <div className={styles['warning-card']}>
-                <div className={styles['warning-header']}>
-                  <div className={styles['warning-icon-large']} aria-hidden="true">
-                    <AlertTriangleIcon />
-                  </div>
-                  <div className={styles['warning-title-group']}>
-                    <h3 className={styles['warning-title']}>{t('deleteModal.actionWarning')}</h3>
-                    <p className={styles['warning-subtitle']}>
-                      {t('deleteModal.item')}{' '}
-                      <strong>
-                        &ldquo;{effectiveSelectedImpediment.title || t('deleteModal.unknownItem')}
-                        &rdquo;
-                      </strong>
-                    </p>
-                  </div>
-                </div>
-
-                <div className={styles['warning-content']}>
-                  <p className={styles['delete-warning-text']}>{t('deleteModal.warningText')}</p>
-
-                  {/* Impact Alert */}
-                  <div className={styles['impact-alert']}>
-                    <span className={styles['impact-icon']} aria-hidden="true">
-                      <AlertCircleIcon />
-                    </span>
-                    <span className={styles['impact-text']}>
-                      {t('deleteModal.statusLabel')}{' '}
-                      <strong
-                        className={`${styles['status-badge-inline']} ${styles[`status-badge-${effectiveSelectedImpediment.status.toLowerCase().replace('_', '-')}`] ?? styles['status-badge-open']}`}
-                      >
-                        {effectiveSelectedImpediment.status.replace('_', ' ') || 'OPEN'}
-                      </strong>
-                    </span>
-                  </div>
-                </div>
-              </div>
+              {/* Footer */}
+              <footer className={styles['modal-footer']}>
+                <button
+                  type="button"
+                  className={`${styles.btn} ${styles['btn-secondary']}`}
+                  onClick={() => setShowDeleteConfirm(false)}
+                  disabled={deleteMutation.isPending}
+                >
+                  {t('detailModal.cancel')}
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.btn} ${styles['btn-danger']}`}
+                  onClick={() => {
+                    deleteMutation.mutate(effectiveSelectedImpediment.id);
+                    setShowDeleteConfirm(false);
+                  }}
+                  disabled={deleteMutation.isPending}
+                  aria-busy={deleteMutation.isPending}
+                >
+                  {deleteMutation.isPending ? (
+                    <>
+                      <span className={styles['btn-spinner']} aria-hidden="true" />
+                      {t('deleteModal.deleting')}
+                    </>
+                  ) : (
+                    <>
+                      <TrashIcon style={{ width: '14px', height: '14px' }} />
+                      {t('deleteModal.deleteImpediment')}
+                    </>
+                  )}
+                </button>
+              </footer>
             </div>
-
-            {/* Footer */}
-            <footer className={styles['modal-footer']}>
-              <button
-                type="button"
-                className={`${styles.btn} ${styles['btn-secondary']}`}
-                onClick={() => setShowDeleteConfirm(false)}
-                disabled={deleteMutation.isPending}
-              >
-                {t('detailModal.cancel')}
-              </button>
-              <button
-                type="button"
-                className={`${styles.btn} ${styles['btn-danger']}`}
-                onClick={() => {
-                  deleteMutation.mutate(effectiveSelectedImpediment.id);
-                  setShowDeleteConfirm(false);
-                }}
-                disabled={deleteMutation.isPending}
-                aria-busy={deleteMutation.isPending}
-              >
-                {deleteMutation.isPending ? (
-                  <>
-                    <span className={styles['btn-spinner']} aria-hidden="true" />
-                    {t('deleteModal.deleting')}
-                  </>
-                ) : (
-                  <>
-                    <TrashIcon style={{ width: '14px', height: '14px' }} />
-                    {t('deleteModal.deleteImpediment')}
-                  </>
-                )}
-              </button>
-            </footer>
           </div>
-        </div>
+        </BodyPortal>
       )}
 
       {/* Unsaved Changes Modal */}

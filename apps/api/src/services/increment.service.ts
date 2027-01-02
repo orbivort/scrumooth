@@ -6,6 +6,7 @@ import { NotFoundError, localizedError } from '../utils/errors.js';
 import { generateUUIDv7 } from '../utils/uuid.js';
 import { logger } from '../utils/logger.js';
 import type { IncrementStatus, DeliveryMethod } from '../generated/prisma/client.js';
+import { recordUserEvent } from '../integration/outbox.js';
 
 import { incrementIntegrationService } from './incrementIntegration.service.js';
 import {
@@ -177,6 +178,15 @@ export const incrementService = {
     // instead of a bare flag that looks identical to a real verification.
     await incrementIntegrationService.verifyIntegration(userId, incrementId);
 
+    await recordUserEvent({
+      teamId: data.teamId,
+      type: 'increment_created',
+      resourceType: 'increment',
+      resourceId: incrementId,
+      userId,
+      changedFields: ['created'],
+    });
+
     return this.loadIncrementDetail(incrementId);
   },
 
@@ -337,6 +347,15 @@ export const incrementService = {
       await this.recomputeStoryPoints(id);
     }
 
+    await recordUserEvent({
+      teamId: existing.teamId,
+      type: 'increment_updated',
+      resourceType: 'increment',
+      resourceId: id,
+      userId,
+      changedFields: Object.keys(data),
+    });
+
     return this.loadIncrementDetail(id);
   },
 
@@ -378,6 +397,15 @@ export const incrementService = {
         usabilityVerifiedBy: userId,
         updatedBy: userId,
       },
+    });
+
+    await recordUserEvent({
+      teamId: existing.teamId,
+      type: 'increment_updated',
+      resourceType: 'increment',
+      resourceId: id,
+      userId,
+      changedFields: ['usabilityVerified'],
     });
 
     return this.loadIncrementDetail(id);
@@ -613,6 +641,15 @@ export const incrementService = {
         notes,
         updatedBy: userId,
       },
+    });
+
+    await recordUserEvent({
+      teamId: existing.teamId,
+      type: 'increment_delivered',
+      resourceType: 'increment',
+      resourceId: id,
+      userId,
+      changedFields: ['status', 'deliveredAt', 'deliveryMethod'],
     });
 
     return this.loadIncrementDetail(id);

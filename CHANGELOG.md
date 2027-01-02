@@ -32,6 +32,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Optional Single Sign-On (OIDC)**: disabled-by-default OpenID Connect Authorization Code login
+  with PKCE (`S256`). The API acts as a confidential backend-for-frontend client: it exchanges
+  authorization codes server-side, validates ID tokens, and issues the same Scrumooth cookies as
+  local login so IdP tokens never reach the browser. Includes provider discovery and a
+  "Continue with {provider}" login button, JIT account provisioning or verified-email account
+  linking (with optional local-password and local-session revocation on link), passwordless-account
+  guards, RP-initiated logout, back-channel logout with refresh-time session revocation, and
+  optional IdP-group to team-role mapping behind `SSO_TEAM_ROLE_MAPPING_ENABLED`. New SSO error
+  codes are localized in all five locales and documented alongside a Keycloak setup guide
+  (`docs/deployment/KEYCLOAK_SSO.md`)
+- **Auth API additions for SSO**: `GET /auth/providers` exposes the configured provider when SSO is
+  enabled, `GET /auth/me` now includes `hasPassword` and `authMethods`, active sessions include
+  `authMethod`, and SSO logouts return a `redirectUrl` for the IdP end-session endpoint. Local
+  password login, registration, and existing sessions remain unchanged; passwordless SSO accounts
+  receive localized `SSO_PASSWORD_NOT_SET` errors and enumeration-safe password-reset responses
+- **Optional n8n Integration API (`/api/v1/integration`)**: disabled by default
+  (`INTEGRATION_API_ENABLED=false`), this team-scoped, credential-authenticated API lets operators
+  connect n8n and other automation without sharing human logins or database access. Includes 16
+  fine-grained scopes with Product Owner (`backlog:priority:write`) and Developer
+  (`backlog:sizing:write`, `sprint_backlog:write`, `tasks:write`) scope classes mutually exclusive,
+  cursor-paginated reads for backlog items, sprints, sprint plans, tasks, impediments, increments,
+  goals, outcomes, team members, and reports, and writes for backlog items, sprints, sprint plans,
+  tasks, and impediments. All writes require `Idempotency-Key` and `If-Match` ETag checks and run
+  through shared Scrum domain commands and gates, so sprint lifecycle transitions, DoR/DoD, goal
+  changes, Increment verification/delivery, and deletions stay inside Scrumooth. An operator CLI
+  (`pnpm --filter @scrumooth/api integration:cli`, or `node dist/cli/integration.js` in production)
+  manages credentials, webhook subscriptions, and delivery inspection/replay. Five importable n8n
+  reference workflows plus a polling fallback are provided in
+  `docs/integration/n8n-workflows/`, alongside `docs/deployment/N8N_INTEGRATION.md`,
+  `docs/api/integration.md`, and `docs/architecture/integration.md`
+- **Signed webhooks and transactional event outbox**: domain writes append outbox events for 30
+  event types across backlog items, sprints, tasks, impediments, increments, goals, and outcomes,
+  including human-triggered writes. Operator-created subscriptions deliver HMAC-SHA256-signed
+  notifications (`X-Scrumooth-Signature`) with timestamp validation, dual signatures during secret
+  rotation, retries with backoff, dead-lettering, and CLI replay. Events contain identifiers,
+  versions, actor type, and `changedFields` only — no descriptions, SM notes, vote identities,
+  emails, or secrets — so consumers fetch current resource details
 - **Image vulnerability gate in releases**: the release workflow scans the built backend, frontend,
   and backup images with Trivy before pushing. A CRITICAL finding blocks publication, HIGH findings
   are reported as warnings with a table in the workflow summary, and scan reports are uploaded as
@@ -47,16 +84,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   examples and run `docker compose -f docker-compose.dev.yml up` to start PostgreSQL, the API (with
   Prisma migrations on startup), and the Vite dev server together; or start only `postgres` and run
   the backend/frontend on the host
-- **Optional Single Sign-On (OIDC)**: disabled-by-default OpenID Connect Authorization Code login
-  with PKCE (`S256`). The API acts as a confidential backend-for-frontend client: it exchanges
-  authorization codes server-side, validates ID tokens, and issues the same Scrumooth cookies as
-  local login so IdP tokens never reach the browser. Includes provider discovery and a
-  "Continue with {provider}" login button, JIT account provisioning or verified-email account
-  linking (with optional local-password and local-session revocation on link), passwordless-account
-  guards, RP-initiated logout, back-channel logout with refresh-time session revocation, and
-  optional IdP-group to team-role mapping behind `SSO_TEAM_ROLE_MAPPING_ENABLED`. New SSO error
-  codes are localized in all five locales and documented alongside a Keycloak setup guide
-  (`docs/deployment/KEYCLOAK_SSO.md`)
 
 ### Changed
 
@@ -80,14 +107,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CI change detection and test env simplified**: path filters now track `apps/api`, `apps/web`,
   `packages/config-typescript`, and Docker/deployment files; backend CI jobs set `NODE_ENV: test` at
   the job level, and test scripts no longer wrap each run in `cross-env`
-- **Auth API additions for SSO**: `GET /auth/providers` exposes the configured provider when SSO is
-  enabled, `GET /auth/me` now includes `hasPassword` and `authMethods`, active sessions include
-  `authMethod`, and SSO logouts return a `redirectUrl` for the IdP end-session endpoint. Local
-  password login, registration, and existing sessions remain unchanged; passwordless SSO accounts
-  receive localized `SSO_PASSWORD_NOT_SET` errors and enumeration-safe password-reset responses
 - **SSO client dependencies**: added `jose` for JWT/JWK validation and `undici` for the hardened
   OIDC HTTP client; environment examples document every `SSO_*` variable with safe placeholders
   and no real secrets
+- **Resource versioning and integration attribution**: PBIs, Sprints, Tasks, and Impediments now
+  carry database-maintained versions incremented on every update (including human UI and background
+  writes), and Sprint Backlog item/task changes bump the owning Sprint's version, so integration
+  ETags detect concurrent human edits. Impediments created by automation are attributed to the
+  integration credential and display its name in the Impediments panel. New `INTEGRATION_*` settings
+  are documented in `apps/api/.env.example`; migration
+  `20270101000100_add_n8n_integration` adds the integration tables and version triggers
+- **Refreshed user interface styling**: a visual polish pass across the app — layout shell and
+  sidebar, Dashboard, Sprint board and backlog, Daily Scrum, Impediments, Increment, Product
+  Goals, Reports, Retrospective, and Settings pages. Impediments dialogs now render through the
+  document body, so their backdrop correctly covers and blocks the sticky topbar like every other
+  modal
+- **Browser tab title**: the tab now reads "Scrumooth — The Scrum Guide, enforced." instead of a
+  version-suffixed title
+- **Toolchain dependency bumps**: pnpm 11.21.0 → 11.29.2 (CI, Dockerfiles, docs), nginx 1.30 →
+  1.31 mainline in frontend images, and `eslint-config-prettier` 10.2.0 → 10.3.0
 
 ### Removed
 
@@ -121,6 +159,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   exact-path CSRF exemption, a 64 KB body/16 KB token cap before global parsers, dedicated rate
   limits, and structured logging that redacts `code`, `state`, `logout_token`, `id_token`, `nonce`,
   `stateHash`, `sso_state`, and `client_secret`; raw IdP errors and tokens are never logged
+- **Integration API and webhook boundary hardening**: `/api/v1/integration` is an isolated pipeline
+  mounted before cookie, CSRF, and human parsers with its own 1 MB strict JSON body limit, dedicated
+  read/write rate limits, rejection of requests carrying cookies or human JWTs, and a terminal `404`
+  when disabled. Bearer tokens are printed once, stored as strong hashes, expire and can be rotated
+  or revoked, and disable automatically with their team; operator actions are audit-logged. Webhook
+  delivery requires an exact HTTPS host allowlist, validates every resolved IP against private,
+  link-local, transition, and metadata ranges, pins the validated address, disables redirects, and
+  encrypts signing secrets with AES-256-GCM. Subscriptions require a 32-byte encryption key and a
+  non-empty host allowlist before they can be activated
+- **Container, proxy, and health check hardening**: Caddy serves a local `/healthz` liveness
+  endpoint answered directly by the proxy, so backend restarts no longer flap the proxy's health
+  status. The production CSP drops `unsafe-eval` and the obsolete `X-XSS-Protection` header is
+  removed. The frontend health check probes the real application base path baked into the image
+  instead of `/` (which only verified the redirect on sub-path deployments). The API gets a
+  `stop_grace_period` (35s) matching its 30s shutdown window, the backup service ships as a
+  pre-built, read-only image with no runtime package installs, and Compose splits the flat
+  network into `frontend-net` and `db-net` so PostgreSQL is reachable only by the backend and
+  backup containers. The backend image pins its re-installed runtime dependencies to the exact
+  versions resolved in `pnpm-lock.yaml`, keeping the production tree reproducible
 
 ## [3.1.7] - 2026-12-31
 

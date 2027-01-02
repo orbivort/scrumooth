@@ -1,0 +1,144 @@
+{
+  "name": "W3 - Sprint calendar projection",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "scrumooth-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "w3-webhook",
+      "name": "Scrumooth Event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-520, 0],
+      "webhookId": "scrumooth-events",
+      "notes": "Verify X-Scrumooth-Signature and deduplicate X-Scrumooth-Event-Id before processing."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "w3-created",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "sprint.created",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "w3-updated",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "sprint.updated",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "w3-filter",
+      "name": "Sprint Events Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-280, 0]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'https://scrumooth.example.com/api/v1/integration/sprints/' + $json.body.resource.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "w3-fetch",
+      "name": "Fetch Sprint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [-40, 0],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_SCRUMOOTH_CREDENTIAL_ID",
+          "name": "Scrumooth Sprint Read Credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "calendar": {
+          "__rl": true,
+          "value": "REPLACE_WITH_CALENDAR_ID",
+          "mode": "id"
+        },
+        "eventId": "={{ 'scrumooth-sprint-' + $json.data.id }}",
+        "start": "={{ $json.data.startDate }}",
+        "end": "={{ $json.data.endDate }}",
+        "additionalFields": {
+          "summary": "={{ 'Sprint: ' + $json.data.name }}"
+        }
+      },
+      "id": "w3-calendar",
+      "name": "Upsert Calendar Event",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [200, 0],
+      "notes": "Keep the external calendar event ID in n8n. Calendar edits never write back to Sprint dates."
+    }
+  ],
+  "connections": {
+    "Scrumooth Event": {
+      "main": [
+        [
+          {
+            "node": "Sprint Events Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sprint Events Only": {
+      "main": [
+        [
+          {
+            "node": "Fetch Sprint",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Fetch Sprint": {
+      "main": [
+        [
+          {
+            "node": "Upsert Calendar Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

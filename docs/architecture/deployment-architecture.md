@@ -84,7 +84,7 @@ The frontend is built using a two-stage Dockerfile at `apps/web/Dockerfile`:
                         ▼
 ┌──────────────────────────────────────────────────┐
 │                PRODUCTION STAGE                  │
-│  Base: nginx:1.30-alpine                         │
+│  Base: nginx:1.31-alpine                         │
 │                                                  │
 │  1. Copy built assets to /usr/share/nginx/html   │
 │  2. Copy nginx.conf                              │
@@ -210,19 +210,23 @@ re-enabled; the default stack connects the backend directly to PostgreSQL.
 
 **SQL Backup (`backup`)**:
 
-- Uses `postgres:18-alpine` image with `cron` to run `db-backup.sh` daily at 2 AM.
+- Uses the pre-built `scrumooth-db-maintenance` image (built from `scripts/maintenance/database/Dockerfile`) whose cron schedule runs `db-backup.sh` daily at 2 AM.
 - Creates SQL dumps in `./backups/` directory.
 - Outputs to `./backups/backup.log`.
 
-**Volume Backup (`volume-backup`)**:
+**Volume Backups (host-side)**:
 
-- Uses `docker:cli` image with `cron` to run `db-volume-backup.sh` weekly on Sundays at 3 AM.
-- Creates file-level backups of the PostgreSQL data volume.
-- Requires read-only access to the Docker socket for volume inspection.
+- The former `volume-backup` container (a `docker:cli` image with `/var/run/docker.sock` mounted) was removed: a container holding the Docker socket has root-equivalent host access, which violates least privilege.
+- File-level volume backups instead run `db-volume-backup.sh` from a host cron entry (weekly on Sundays at 3 AM, documented in DEPLOYMENT.md).
 
 ### Network Architecture
 
-All services communicate over a single Docker bridge network (`scrumooth-network`). The backend port (5010) and frontend port (80) are only exposed internally; only Caddy's ports (80/443) are published to the host, ensuring that all external traffic passes through the reverse proxy.
+Services are segmented across two Docker bridge networks, and only the backend bridges both:
+
+- `frontend-net`: Caddy, frontend, backend — edge/API traffic.
+- `db-net`: backend, backup, postgres — database traffic only.
+
+Only Caddy's ports (80/443) are published to the host, ensuring that all external traffic passes through the reverse proxy. A compromised frontend or proxy container has no direct route to PostgreSQL.
 
 ## CI/CD Pipeline
 
@@ -301,7 +305,7 @@ Scrumooth uses GitHub Actions for continuous integration and delivery. Two prima
 | `bundle-size`              | ubuntu  | After build, on frontend/shared changes                            |
 | `performance`              | ubuntu  | After build, on backend/shared changes                             |
 
-**Environment**: Node.js 24.24.0, pnpm 11.21.0. E2E tests use Playwright across Chromium, Firefox, and WebKit (full suite) or Chromium-only (smoke tests).
+**Environment**: Node.js 24.24.0, pnpm 11.29.2. E2E tests use Playwright across Chromium, Firefox, and WebKit (full suite) or Chromium-only (smoke tests).
 
 ### Release Workflow (`release.yml`)
 
@@ -778,13 +782,13 @@ Logging:  ./backups/backup.log
 
 ### Volume Backups
 
-The `volume-backup` service handles file-level volume backups:
+Volume backups run on the HOST (not in a container):
 
 ```
-Schedule: Weekly on Sunday at 3:00 AM
-Location: ./backups/volumes/ (host-mounted volume)
+Schedule: Weekly on Sunday at 3:00 AM (host crontab)
+Location: ./backups/volumes/ (host-mounted directory)
 Script:   scripts/maintenance/database/db-volume-backup.sh
-Source:   scrumooth_postgres_data volume (read-only mount)
+Source:   scrumooth_postgres_data volume
 Logging:  ./backups/volumes/volume-backup.log
 ```
 

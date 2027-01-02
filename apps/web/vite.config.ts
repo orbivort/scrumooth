@@ -19,17 +19,6 @@ export const webResolve = {
   },
 };
 
-// Simple plugin to replace version placeholder in HTML
-const htmlVersionPlugin = (): Plugin => ({
-  name: 'html-version',
-  transformIndexHtml: {
-    order: 'pre',
-    handler(html) {
-      return html.replace(/%__APP_VERSION__%/g, rootPackageJson.version);
-    },
-  },
-});
-
 /**
  * Drops the mock service worker from builds that cannot use it.
  *
@@ -170,7 +159,6 @@ export default defineConfig(({ mode }) => {
       };
 
   const plugins: PluginOption[] = [
-    htmlVersionPlugin(),
     // Only a build that can actually serve mock traffic keeps the worker script.
     stripMockWorkerPlugin(env.VITE_USE_MOCK_API === 'true'),
     ...(isMockMode ? [mockApiGuardPlugin(escapedMockResponseBody)] : []),

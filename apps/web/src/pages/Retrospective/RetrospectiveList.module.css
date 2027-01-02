@@ -65,12 +65,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-500) 0%,
-    var(--color-primary-600) 50%,
-    var(--color-success-500) 100%
-  );
+  background: var(--gradient-accent-band);
 }
 
 .header-content {
@@ -223,12 +218,7 @@
   left: 0;
   right: 0;
   height: var(--space-1);
-  background: linear-gradient(
-    90deg,
-    var(--color-primary-400) 0%,
-    var(--color-primary-500) 50%,
-    var(--color-success-400) 100%
-  );
+  background: var(--gradient-accent-band-soft);
   opacity: 0;
   transition: opacity 0.2s cubic-bezier(0, 0, 0.2, 1);
 }
@@ -396,6 +386,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   padding-top: var(--space-4);
   border-top: var(--border-width-1) solid var(--color-border-default);
   margin-top: auto;
@@ -410,6 +402,7 @@
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+  white-space: nowrap;
 }
 
 .retro-icon {
@@ -456,7 +449,11 @@
 /* Card Actions */
 .card-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: var(--space-2);
+  margin-inline-start: auto;
+  flex: 1 1 auto;
 }
 
 /* View Button */
@@ -466,6 +463,8 @@
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
+  white-space: nowrap;
+  flex: 1 1 auto;
   background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-700) 100%);
   color: var(--color-text-inverse);
   border: var(--border-width-1) solid transparent;
