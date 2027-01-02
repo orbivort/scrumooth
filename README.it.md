@@ -2,11 +2,11 @@
 
 **Giudica uno strumento Scrum dalle regole che rispetta, non dalle board che disegna.**
 
-**Scrumooth** è un'applicazione web self-hosted e open source per i team che fanno Scrum. È pensata per Scrum Master, Product Owner e team guidati dall'ingegneria che vogliono che il processo si conformi alla Guida. Trasforma le regole della **Scrum Guide 2020** in barriere che il backend applica ovunque uno strumento possa farlo — e dichiara i punti in cui deliberatamente non lo fa.
+**Scrumooth** è un'applicazione web self-hosted e open source per i team che fanno Scrum. Trasforma le regole della **Scrum Guide 2020** in barriere che il backend applica ovunque uno strumento possa farlo — e dichiara i punti in cui deliberatamente non lo fa.
 
-**Non** è un sostituto del tuo strumento di tracciamento delle issue. Come livello di applicazione della Scrum Guide che il tuo strumento non ha, è proprietario del ciclo di vita dello Sprint, dei ruoli e delle barriere, e rifiuta che una violazione del processo passi in silenzio. Il tuo strumento conserva il tuo registro; questo conserva le tue regole. Ogni regola che applica è riassunta in [Cosa applica Scrumooth](#what-scrumooth-enforces) e catalogata codice per codice nel [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections) — e nessuna regola al di fuori di quel catalogo viene rivendicata.
+**Non** è un sostituto del tuo strumento di tracciamento delle issue. Come livello di applicazione della Scrum Guide che il tuo strumento non ha, è proprietario del ciclo di vita dello Sprint, dei ruoli e delle barriere, e rifiuta che una violazione del processo passi in silenzio; il tuo strumento conserva il tuo registro, questo conserva le tue regole. Ogni regola che applica è riassunta in [Cosa applica Scrumooth](#what-scrumooth-enforces) e catalogata codice per codice nel [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections) — e nessuna regola al di fuori di quel catalogo viene rivendicata.
 
-Gestire un secondo strumento ha un costo reale — qualcos'altro da distribuire, proteggere, sottoporre a backup e mantenere. Scrumooth è deliberatamente il sistema più piccolo in grado di sostenerlo: un unico stack Compose —reverse proxy, backend, frontend, PostgreSQL e backup pianificati— e un solo database di cui occuparsi.
+Gestire un secondo strumento ha un costo reale — qualcos'altro da distribuire, proteggere, sottoporre a backup e mantenere. Scrumooth è deliberatamente il sistema più piccolo in grado di sostenerlo: un unico stack Compose — reverse proxy, backend, frontend, PostgreSQL e backup pianificati — e un solo database di cui occuparsi.
 
 > **Lingue:** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md) | [Italiano](README.it.md)
 
@@ -28,7 +28,7 @@ Gestire un secondo strumento ha un costo reale — qualcos'altro da distribuire,
 
 ## 🖥️ Demo dal vivo
 
-Prova subito Scrumooth nel tuo browser, senza alcuna installazione. La demo viene eseguita con dati simulati (nessun backend necessario), così puoi esplorare immediatamente l'intero ciclo di vita di Scrum.
+Prova subito Scrumooth nel tuo browser — senza alcuna installazione. La demo viene eseguita con dati simulati (nessun backend necessario), così puoi esplorare immediatamente l'intero ciclo di vita di Scrum.
 
 <p align="center">
   <a href="https://demo.scrumooth.orbivort.com/" target="_blank" rel="noopener noreferrer">
@@ -36,7 +36,7 @@ Prova subito Scrumooth nel tuo browser, senza alcuna installazione. La demo vien
   </a>
 </p>
 
-> **Nota:** La demo viene eseguita interamente nel tuo browser, su un universo immaginario di persone, team e prodotti inventati — nessun nome reale, datore di lavoro o dato vi compare. Accedi con un solo clic dalle schede dei personaggi nella pagina di accesso, e scegli un ruolo per vedere cosa quel ruolo può fare (una persona ricopre deliberatamente un ruolo diverso in ciascun team). Le richieste sono servite da un backend simulato, quindi qualsiasi modifica apporti dura per la tua sessione e viene azzerata al refresh. Per dati persistenti e collaborazione multi-utente, segui la guida all'[Installazione](#installation) per ospitare autonomamente la tua istanza.
+> **Nota:** La demo viene eseguita interamente nel tuo browser, su un universo immaginario di persone, team e prodotti inventati, con richieste servite da un backend simulato — qualsiasi modifica apporti dura per la tua sessione e viene azzerata al refresh. Per dati persistenti e collaborazione multi-utente, segui la guida all'[Installazione](#installation) per ospitare autonomamente la tua istanza.
 
 ---
 
@@ -78,17 +78,11 @@ Prova subito Scrumooth nel tuo browser, senza alcuna installazione. La demo vien
 
 <a id="the-manifesto"></a>
 
-## 📜 Il manifesto — Perché Scrumooth esiste
+## 📜 Il manifesto — Perché esiste Scrumooth
 
-> La maggior parte degli strumenti di gestione dei progetti è costruita per **registrare** ciò che è accaduto. Ti danno board, registrano i tuoi clic, disegnano grafici accurati —dopo che lo Sprint è finito. Registrare è davvero utile, e quegli strumenti lo fanno bene.
+> La maggior parte degli strumenti di gestione dei progetti è costruita per **registrare** ciò che è accaduto — board, log, grafici, disegnati con precisione dopo la fine dello Sprint. Registrare è davvero utile. Ma un registro è una descrizione, non una decisione. La Scrum Guide 2020 è piena di regole a cui uno strumento potrebbe tenerti — uno Sprint si chiude solo dopo il suo Sprint Review e la sua Sprint Retrospective, solo i Developers stimano il lavoro, un solo Product Owner possiede il Product Backlog, «Done» significa che la Definition of Done è stata soddisfatta. Nella maggior parte degli strumenti queste regole sono indicative: una comprensione condivisa di cui ci si fida che il team ricordi, e la violazione di solito resta invisibile fino alla fine dello Sprint.
 >
-> Ma un registro è una descrizione, non una decisione. La Scrum Guide 2020 è piena di regole a cui uno strumento potrebbe tenerti: uno Sprint si chiude solo dopo il suo Sprint Review e la sua Sprint Retrospective, solo i Developers stimano il lavoro, un solo Product Owner possiede il Product Backlog, e «Done» significa che la Definition of Done è stata soddisfatta. Quando una di queste scivola —uno Sprint chiuso prima che si sia tenuta la sua Sprint Retrospective, un Product Owner che stima il lavoro per conto dei Developers, un elemento contrassegnato come Done senza che i suoi criteri siano stati verificati—, di solito quella violazione resta invisibile fino alla fine dello Sprint. Nella maggior parte degli strumenti queste regole sono indicative: una comprensione condivisa di cui ci si fida che il team ricordi.
->
-> **Scrumooth le tratta come regole.**
->
-> La disciplina non è l'ingrediente mancante —se bastasse da sola, nessun team avrebbe mai chiuso uno Sprint senza la sua Sprint Retrospective. La Guida dice a un team cosa fare; non può accorgersi quando il team smette di farlo. Per questo integriamo la **Scrum Guide 2020** come codice eseguibile e la **facciamo rispettare** lato server, dove né l'interfaccia né una chiamata diretta all'API possono aggirarla. Siamo un **guardiano, non un annotatore**.
->
-> Meno dibattiti sui processi. Più tempo per consegnare software funzionante.
+> **Scrumooth le tratta come regole.** La disciplina non è l'ingrediente mancante — se bastasse da sola, nessun team avrebbe mai chiuso uno Sprint senza la sua Sprint Retrospective. Per questo integriamo la **Scrum Guide 2020** come codice eseguibile e la **facciamo rispettare** lato server, dove né l'interfaccia né una chiamata diretta all'API possono aggirarla. Siamo un **guardiano, non un annotatore**. Meno dibattiti sui processi. Più tempo per consegnare software funzionante.
 
 <a id="what-scrumooth-enforces"></a>
 
@@ -96,9 +90,7 @@ Prova subito Scrumooth nel tuo browser, senza alcuna installazione. La demo vien
 
 Queste sono barriere, non avvisi o suggerimenti. In tutti i casi seguenti la risposta è no — e ogni risposta vale nel livello di servizio del backend, così che una scorciatoia nel frontend non possa aggirarla.
 
-Ciascuna è un rifiuto distinto che il backend può restituire, e il contratto ne contiene **68**: 39 barriere della Guida, 5 barriere di pratiche complementari e 24 barriere di integrità del processo — contate da quel singolo contratto e verificate in CI, così che i totali qui non possano discostarsi da ciò che il codice applica.
-
-Le tabelle seguenti raggruppano le barriere in base a ciò che proteggono e indicano la regola principale che ciascuna applica. Il **catalogo completo, codice per codice** — ogni codice di rifiuto `GATE_*` con lo stato HTTP con cui viene restituito — è il [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections), che è l'unica fonte di verità. Questa sezione è una visita guidata di quel catalogo, non un suo sostituto.
+Ciascuna è un rifiuto distinto che il backend può restituire, e il contratto ne contiene **68**: 39 barriere della Guida, 5 barriere di pratiche complementari e 24 barriere di integrità del processo — contate da quel singolo contratto e verificate in CI, così che i totali qui non possano discostarsi da ciò che il codice applica. Il **catalogo completo, codice per codice** — ogni codice di rifiuto `GATE_*` con lo stato HTTP con cui viene restituito — è il [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections), l'unica fonte di verità. Le tabelle seguenti sono una visita guidata di quel catalogo, non un suo sostituto.
 
 | Una regola della Scrum Guide 2020, posta come domanda                                                               | La risposta di Scrumooth                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -140,11 +132,11 @@ Queste **non sono regole della Scrum Guide 2020** — i tre artefatti della Guid
 | Chi mantiene l'accordo sulla prontezza?                                                             | Solo lo Scrum Master del team. L'accordo sulla prontezza è la pratica dichiarata di un singolo ruolo anziché l'impegno condiviso dello Scrum Team, quindi spetta allo Scrum Master definirlo o ritirarlo ([API Definition of Ready](docs/api/definition-of-ready.md)).                                                                                                                                 |
 | Qualcuno esterno al team può leggere l'accordo sulla prontezza o registrare un verdetto su di esso? | No: leggerlo o registrare una verifica della prontezza richiede l'appartenenza al team che lo possiede ([API Definition of Ready](docs/api/definition-of-ready.md)).                                                                                                                                                                                                                                   |
 
-Vale la pena enunciare chiaramente due conseguenze. Poiché è una regola del prodotto anziché una regola della Guida, un team che non vuole una Definition of Ready la soddisfa comunque: Scrumooth crea sei criteri predefiniti ragionevoli la prima volta che l'accordo viene letto, e lo Scrum Master del team può definirli o ritirarli. E poiché rifiutare uno Sprint per un artefatto estraneo alla Guida è un vero compromesso, la checklist dichiara ciò che è con parole proprie — una pratica complementare, non un artefatto della Guida — invece di prendere in prestito l'autorità della Guida.
+Vale la pena enunciare chiaramente due conseguenze. Un team che non vuole una Definition of Ready la soddisfa comunque: Scrumooth crea sei criteri predefiniti ragionevoli la prima volta che l'accordo viene letto, e lo Scrum Master del team può definirli o ritirarli. E poiché rifiutare uno Sprint per un artefatto estraneo alla Guida è un vero compromesso, la checklist dichiara ciò che è con parole proprie — una pratica complementare, non un artefatto della Guida — invece di prendere in prestito l'autorità della Guida.
 
 ### Barriere di integrità del processo e trasparenza
 
-Una terza classe non è né una barriera della Guida né una pratica complementare, ma la lettura che il prodotto dà della trasparenza e dell'autogestione della Guida: il lavoro di uno Scrum Team appartiene a quel team, e il materiale franco appartiene al ruolo che ne è responsabile. Sono elencate separatamente per lo stesso motivo delle pratiche sopra.
+Una terza classe non è né una barriera della Guida né una pratica complementare, ma la lettura che il prodotto dà della trasparenza e dell'autogestione della Guida: il lavoro di uno Scrum Team appartiene a quel team, e il materiale franco appartiene al ruolo che ne è responsabile.
 
 | Un confine che Scrumooth applica, posta come domanda                                            | La risposta di Scrumooth                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -155,11 +147,7 @@ Una terza classe non è né una barriera della Guida né una pratica complementa
 
 **Dove Scrumooth deliberatamente non applica nulla:** la Prime Directive della Sprint Retrospective resta a chi facilita, e le timebox degli eventi vengono mostrate tramite un timer condiviso del team invece di terminare un evento con la forza. La Guida chiede l'autogestione esattamente in quei punti, quindi Scrumooth non decide al posto del team.
 
-**Come si presenta una barriera nella pratica.** È venerdì, lo Sprint deve concludersi, l'Increment è distribuito — e la Sprint Retrospective non è mai stata pianificata. Uno strumento di registrazione chiude lo Sprint e la Sprint Retrospective slitta alla settimana successiva, che è il fallimento che l'ultimo evento della Guida esiste per prevenire; Scrumooth rifiuta la chiusura finché entrambi gli eventi non sono registrati. Il team tiene allora la Sprint Retrospective, oppure si ferma e discute perché no —la versione di quella decisione che la Guida si aspetta che un team prenda consapevolmente.
-
-Perché gli strumenti che già usi non aggiungono semplicemente tutto questo? A nostro avviso, perché una barriera che si può disattivare è un'impostazione, non una regola, e la configurabilità è il loro argomento di vendita e non una loro dimenticanza. Né un servizio ospitato può promettere facilmente che i tuoi dati di processo non lasceranno mai la tua infrastruttura. Scrumooth non è una funzionalità che manca loro; è un compromesso che hanno già preso nella direzione opposta.
-
-Le tabelle sopra sono la rivendicazione relativa alla Scrum Guide 2020, raggruppate per ciò che proteggono, e il [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections) è il catalogo completo, codice per codice, di ogni rifiuto che Scrumooth può restituire. Se una regola non è applicata in quel catalogo, Scrumooth non la applica — e poiché una configurazione che infrange la Guida non viene mai offerta, **il rifiuto è il prodotto.** Le pratiche complementari e le barriere di integrità del processo sono aggiunte del prodotto stesso, tenute in tabelle separate ed etichettate perché le tre non possano mai essere confuse tra loro — la classe di ciascuna barriera è dichiarata accanto al contratto, così che la separazione è verificata in CI anziché affermata qui.
+**Come si presenta una barriera nella pratica.** È venerdì, lo Sprint deve concludersi, l'Increment è distribuito — e la Sprint Retrospective non è mai stata pianificata. Uno strumento di registrazione chiude lo Sprint e la Sprint Retrospective slitta alla settimana successiva; Scrumooth rifiuta la chiusura finché entrambi gli eventi non sono registrati. Il team tiene allora la Sprint Retrospective, oppure si ferma e discute perché no — la versione di quella decisione che la Guida si aspetta che un team prenda consapevolmente. Una barriera che si può disattivare è un'impostazione, non una regola — la configurabilità è l'argomento di vendita degli altri strumenti, non la loro supervisione. Se una regola non è applicata nel [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections), Scrumooth non la applica — e poiché una configurazione che infrange la Guida non viene mai offerta, **il rifiuto è il prodotto.**
 
 <a id="who-its-for"></a>
 
@@ -200,42 +188,44 @@ Le tabelle sopra sono la rivendicazione relativa alla Scrum Guide 2020, raggrupp
 - **Rigido per costruzione.** Modalità strict di TypeScript su backend, frontend e pacchetti condivisi.
 - **Localizzato dove conta.** L'interfaccia è disponibile in inglese, tedesco, spagnolo, francese e italiano, con terminologia Scrum presa dalla Scrum Guide ufficiale.
 
-**Per chi deve approvarlo internamente.** La guida alla distribuzione, l'architettura di sicurezza e il processo di segnalazione delle vulnerabilità sono documentati nel repository: [Distribuzione](#deployment), [`docs/architecture/security-architecture.md`](docs/architecture/security-architecture.md) e [`SECURITY.md`](SECURITY.md).
+Per chi deve approvarlo internamente: [Distribuzione](#deployment), [`docs/architecture/security-architecture.md`](docs/architecture/security-architecture.md) e [`SECURITY.md`](SECURITY.md).
 
 <a id="features"></a>
 
 ## ✨ Funzionalità
 
+La barriera associata a ogni parte del flusso di lavoro è elencata in [Cosa applica Scrumooth](#what-scrumooth-enforces); il catalogo completo è il [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections).
+
 ### Il flusso di lavoro Scrum
 
-Tutto ciò che serve per condurre lo Sprint — i cinque eventi, tre artefatti e tre impegni della Guida — con la regola che ciascuno sostiene. Le clausole in grassetto evidenziano le barriere di [Cosa applica Scrumooth](#what-scrumooth-enforces); il catalogo completo è il [catalogo delle barriere rifiutate](docs/api/README.md#gate-rejections).
+Tutto ciò che serve per condurre lo Sprint — i cinque eventi, i tre artefatti e i tre impegni della Guida:
 
-- **Product Goal** - Allineamento strategico e monitoraggio degli obiettivi; l'impegno a cui serve il backlog; **solo il Product Owner ne crea o modifica uno, solo uno può essere `ACTIVE` alla volta, e non può completarsi senza prove registrate**
-- **Product Backlog** - Prioritizzazione MoSCoW (Must, Should, Could, Won't); **solo i Developers stimano il lavoro, e solo il Product Owner lo ordina e ne fissa la fascia**
-- **Sprint Planning** - Durate dello Sprint configurabili e pianificazione della capacità; **solo i Developers salvano lo Sprint Backlog**, uno Sprint non può iniziare finché la partecipazione alla pianificazione non è registrata con il Product Owner e un Developer, e nessun elemento entra nello Sprint prima di essere raffinato a `READY`
-- **Sprint Execution** - Board Kanban interattiva con drag-and-drop; **solo il Product Owner può annullare, e solo mentre lo Sprint è `ACTIVE`**; lo Sprint Goal è bloccato una volta in corso, e una modifica che mette a rischio lo Sprint Goal attende che il Product Owner ne prenda atto
-- **Daily Scrum** - Registro giornaliero condiviso, con emersione degli Impediments; **solo i Developers lo redigono — il Product Owner e lo Scrum Master osservano**; un registro deve dichiarare ciò che ha adattato, oppure che nulla doveva essere adattato
-- **Impediment** - Identificazione dei blocchi e monitoraggio della risoluzione con prioritizzazione dell'impatto (Critical/High/Medium/Low) e date obiettivo; **uno Sprint non può chiudersi prima che i suoi Impediments siano risolti**, entrambi gli stati terminali richiedono una risoluzione scritta, ogni scrittura è circoscritta al team che ha sollevato l'impedimento, e un impedimento senza proprietario ricade sullo Scrum Master — che viene notificato quando uno invecchia oltre la soglia di escalation
-- **Increment** - Gestione dell'Increment di prodotto; **nel momento in cui un elemento del Product Backlog soddisfa la Definition of Done, nasce un Increment**; un Increment viene verificato solo dopo essersi integrato con ogni Increment precedente, attestato utilizzabile per iscritto prima di poter essere verificato o consegnato, e consegnato solo con un metodo di consegna registrato
-- **Sprint Review** - Gestione della revisione, feedback degli stakeholder e adeguamento del backlog; **uno Sprint non può chiudersi prima che la sua Sprint Review sia registrata**; la Sprint Review non può completarsi prima della data di fine dello Sprint, uno Sprint con uno Sprint Goal non può completarsi senza il verdetto del team stesso su di esso, e uno Sprint privo di Sprint Goal non può portare alcun verdetto
-- **Sprint Retrospective** - Riflessione del team e miglioramento monitorato; **uno Sprint non può chiudersi prima che la sua Sprint Retrospective sia registrata**; non può completarsi prima della sua Sprint Review, applicare modifiche alla Definition of Done richiede una riflessione registrata, e un miglioramento già collegato a un elemento del Product Backlog non può essere scollegato
+- **Product Goal** - Allineamento strategico e monitoraggio degli obiettivi; l'impegno a cui serve il backlog
+- **Product Backlog** - Prioritizzazione MoSCoW (Must, Should, Could, Won't)
+- **Sprint Planning** - Durate dello Sprint configurabili e pianificazione della capacità
+- **Sprint Execution** - Board Kanban interattiva con drag-and-drop
+- **Daily Scrum** - Registro giornaliero condiviso, con emersione degli impedimenti
+- **Impediment** - Identificazione dei blocchi e monitoraggio della risoluzione con prioritizzazione dell'impatto (Critical/High/Medium/Low) e date obiettivo
+- **Increment** - Gestione dell'Increment di prodotto; **nel momento in cui un elemento del Product Backlog soddisfa la Definition of Done, nasce un Increment**
+- **Sprint Review** - Gestione della revisione, feedback degli stakeholder e adeguamento del backlog
+- **Sprint Retrospective** - Riflessione del team e miglioramento monitorato
 
 ### Governance e operatività
 
 - **Motore di workflow** - Permessi basati sui ruoli e transizioni di stato controllate, **applicate lato server**
-- **Definition of Done/Ready** - Checklist personalizzabili; **nulla è Done finché la sua checklist non è superata**, l'accordo sulla prontezza è dello Scrum Master del team, e un team in un gruppo è governato dall'unica Definition of Done del gruppo
+- **Definition of Done/Ready** - Checklist personalizzabili; **nulla è Done finché la sua checklist non è superata**
 - **Integrità degli Increments** - **Il lavoro consegnato non può essere riscritto in silenzio**
 
 ### Team e organizzazione
 
 - **Composizione del team** - Un Product Owner e uno Scrum Master; **dimensione del team limitata** (`TEAM_MAX_SIZE`, predefinito `10`)
-- **Gruppi di team** - Più Scrum Team su un unico prodotto condividono un'unica Definition of Done; **un team raggruppato non può modificare la propria, l'adesione registra la versione adottata, e solo la leadership di un team può aderire a un gruppo o lasciarlo**
+- **Gruppi di team** - Più Scrum Team su un unico prodotto condividono un'unica Definition of Done
 - **Registrazione di audit** - Registro dedicato e separato per la conformità; **ogni cambio di ruolo e ogni transizione di stato registrati**
 - **Dashboard e reportistica** - Metriche e visualizzazioni in tempo reale; **ogni report è circoscritto al team di cui descrive la cronologia**
 - **Comunicazione del team** - Notifiche e messaggistica integrate
 - **Team Health Check** - Verifica periodica rispetto ai cinque valori Scrum; **i risultati sono leggibili solo dallo Scrum Master del team**
-- **Barriere organizzative** - Il registro di ciò che blocca un team dall'esterno e delle azioni intraprese per rimuoverlo; **solo lo Scrum Master del team può sollevare, modificare, risolvere o chiudere una barriera, e la chiusura richiede una risoluzione scritta**
-- **Facilitazione** - Il registro di coaching dello Scrum Master, gli accordi di lavoro del team e la valutazione della cross-funzionalità; **il materiale franco appartiene allo Scrum Master e gli accordi del team al team**
+- **Barriere organizzative** - Il registro di ciò che blocca un team dall'esterno e delle azioni intraprese per rimuoverlo
+- **Facilitazione** - Il registro di coaching dello Scrum Master, gli accordi di lavoro del team e la valutazione della cross-funzionalità
 - **Timebox degli eventi condivise** - Un unico orologio per tutti i partecipanti; **le timebox vengono mostrate, mai chiuse con la forza**
 - **Controlli sulla privacy** - Diritti di esportazione e cancellazione dei dati, più tracciamento del consenso
 
@@ -245,39 +235,24 @@ Tutto ciò che serve per condurre lo Sprint — i cinque eventi, tre artefatti e
 
 ### Backend
 
-- **Runtime:** Node.js 24+
-- **Framework:** Express.js 5
-- **Linguaggio:** TypeScript (modalità strict)
-- **Database:** PostgreSQL 18+ con Prisma ORM 7
-- **Autenticazione:** JWT con bcrypt
-- **Validazione:** Zod
-- **Job pianificati:** node-cron
-- **Email:** Nodemailer (provider SMTP, SendGrid, AWS SES)
-- **Logging:** Winston con transport di file rotanti
+- **Runtime:** Node.js 24+ · **Framework:** Express.js 5 · **Linguaggio:** TypeScript (modalità strict)
+- **Database:** PostgreSQL 18+ con Prisma ORM 7 · **Autenticazione:** JWT con bcrypt · **Validazione:** Zod
+- **Job pianificati:** node-cron · **Email:** Nodemailer (SMTP, SendGrid, AWS SES) · **Logging:** Winston con transport di file rotanti
 
 ### Frontend
 
-- **Framework:** React 19 con Vite
-- **Linguaggio:** TypeScript (modalità strict)
-- **Routing:** React Router 8
-- **Gestione dello stato:** TanStack Query (React Query) + Zustand
-- **Visualizzazione:** Chart.js
-- **Stili:** CSS Modules con Design Token
-- **Monitoraggio errori:** Sentry (opzionale, via `VITE_SENTRY_DSN`)
+- **Framework:** React 19 con Vite · **Linguaggio:** TypeScript (modalità strict) · **Routing:** React Router 8
+- **Gestione dello stato:** TanStack Query (React Query) + Zustand · **Visualizzazione:** Chart.js
+- **Stili:** CSS Modules con Design Tokens · **Monitoraggio errori:** Sentry (opzionale, via `VITE_SENTRY_DSN`)
 
 ### Condiviso
 
-- Tipi e interfacce TypeScript
-- Costanti ed enumerazioni
-- Funzioni di utilità
+- Tipi, interfacce, costanti, enumerazioni e funzioni di utilità TypeScript
 
 ### Test e qualità
 
-- **Unitari / Integrazione:** Vitest
-- **End-to-End:** Playwright (frontend) + Vitest (backend)
-- **Test di carico:** k6 (10 scenari predefiniti)
-- **Linting:** ESLint + Stylelint
-- **Formattazione:** Prettier
+- **Unitari / Integrazione:** Vitest · **End-to-End:** Playwright (frontend) + Vitest (backend) · **Test di carico:** k6 (10 scenari predefiniti)
+- **Linting:** ESLint + Stylelint · **Formattazione:** Prettier
 
 <a id="project-structure"></a>
 
@@ -333,21 +308,21 @@ scrumooth/
 
 ## ⚡ Avvio rapido
 
-Il modo più rapido per eseguire un'istanza locale è usare Docker Compose:
+Il modo più rapido per eseguire un'istanza locale è usare Docker Compose. Per una configurazione manuale completa (senza Docker), consulta [Installazione](#installation).
 
 ```bash
 git clone https://github.com/orbivort/scrumooth.git
 cd scrumooth
 cp .env.example .env
-# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (strong URL-safe DB_PASSWORD)
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (use a strong URL-safe DB_PASSWORD)
 cp apps/api/.env.production.example apps/api/.env.production
 # Edit apps/api/.env.production with your production settings
 docker compose up -d
 ```
 
-Questo avvia il reverse proxy Caddy, il backend, il frontend e PostgreSQL. Una volta in esecuzione, apri <http://localhost> (HTTPS è abilitato per impostazione predefinita sulla porta 443). Per una configurazione manuale completa (senza Docker), consulta [Installazione](#installation).
+Questo avvia il reverse proxy Caddy, il backend, il frontend e PostgreSQL. Una volta in esecuzione, apri <http://localhost>. Per una distribuzione pubblica, imposta `DOMAIN` in `.env` sul tuo hostname (ad esempio `DOMAIN=scrumooth.example.com`); Caddy fornisce e rinnova automaticamente i certificati HTTPS.
 
-> **Nota:** Lo stack Compose di produzione richiede un `.env` nella radice (da `.env.example`, per i valori del database interpolati) e `apps/api/.env.production`. Per lo sviluppo Docker con hot reload, copia prima `.env.example` in `.env`, `apps/api/.env.example` in `apps/api/.env` e `apps/web/.env.example` in `apps/web/.env`, quindi esegui `docker compose -f docker-compose.dev.yml up`.
+> **Nota:** Lo stack Compose di produzione richiede un `.env` nella radice (da `.env.example`, contenente le credenziali del database interpolate in Compose) e `apps/api/.env.production`. Per lo sviluppo Docker con hot reload, vedi [Supporto Docker](#docker-support).
 
 <a id="prerequisites"></a>
 
@@ -355,8 +330,8 @@ Questo avvia il reverse proxy Caddy, il backend, il frontend e PostgreSQL. Una v
 
 - **Node.js** v24.24.0 o superiore
 - **pnpm** v11.29.2 o superiore
-- **PostgreSQL** v18 o superiore
-- **Docker** e **Docker Compose** (opzionale, per l'avvio rapido)
+- **PostgreSQL** v18 o superiore (opzionale se esegui il database in Docker)
+- **Docker** e **Docker Compose** (richiesti per il database Dockerizzato e lo stack containerizzato)
 
 <a id="installation"></a>
 
@@ -377,6 +352,8 @@ Questo progetto utilizza pnpm come gestore di pacchetti. Il progetto impone pnpm
 pnpm install
 ```
 
+<a id="3-environment-configuration"></a>
+
 ### 3. Configurazione dell'ambiente
 
 Copia i file di ambiente di esempio e configura le tue impostazioni:
@@ -384,44 +361,78 @@ Copia i file di ambiente di esempio e configura le tue impostazioni:
 ```bash
 # Backend configuration
 cp apps/api/.env.example apps/api/.env
+# Edit apps/api/.env and replace the placeholder DATABASE_URL password
+# (postgres:your_password) with your local or Dockerized PostgreSQL credentials
 
 # Frontend configuration
 cp apps/web/.env.example apps/web/.env
+
+# Compose interpolation values (required for the Dockerized database / stack)
+cp .env.example .env
+# Edit .env: set DB_USER, DB_PASSWORD, DB_NAME (and DB_PORT if 5432 is taken)
 ```
+
+Questi file sono tenuti deliberatamente separati: `apps/web/.env*` contiene solo valori pubblici di build `VITE_*`, mentre `apps/api/.env*` contiene segreti di runtime come `DATABASE_URL` e `JWT_SECRET`. Il `.env` nella radice è usato solo per l'interpolazione di Compose (`DB_*`, `DB_PORT`, `DOMAIN`) e non deve sostituire i file di proprietà delle app. Vedi l'[architettura di distribuzione](./docs/architecture/deployment-architecture.md#environment-configuration) per i dettagli.
 
 Entrambi i file di esempio sono documentati per intero dai loro stessi commenti. Un'esecuzione locale del backend necessita solo di tre valori:
 
-| Variabile      | Scopo                                                         |
-| -------------- | ------------------------------------------------------------- |
-| `DATABASE_URL` | Stringa di connessione a PostgreSQL                           |
-| `JWT_SECRET`   | Chiave di firma, almeno 64 caratteri (`openssl rand -hex 64`) |
-| `CORS_ORIGIN`  | L'origine del frontend, ad es. `http://localhost:5173`        |
+| Variabile      | Scopo                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL` | Stringa di connessione a PostgreSQL; deve usare il tuo utente, password, host, porta e nome del database PostgreSQL locali |
+| `JWT_SECRET`   | Chiave di firma, almeno 64 caratteri (`openssl rand -hex 64`)                                                              |
+| `CORS_ORIGIN`  | L'origine del frontend, ad es. `http://localhost:5173`                                                                     |
 
-Il frontend non richiede alcuna configurazione per lo sviluppo locale: `VITE_API_URL` viene risolto dal proxy di sviluppo.
-Per sviluppare senza alcun backend, imposta `VITE_USE_MOCK_API=true` ed esegui `pnpm run dev:web` —
-vedi [Sviluppare senza un backend](./CONTRIBUTING.md#developing-without-a-backend) e
-l'[architettura mock](./docs/architecture/frontend-mock-architecture.md). Ogni variabile rimanente è elencata in
-[`apps/api/.env.example`](apps/api/.env.example) e
-[`apps/web/.env.example`](apps/web/.env.example).
+Il frontend non richiede alcuna configurazione per lo sviluppo locale: `VITE_API_URL` viene risolto dal proxy di sviluppo. Per sviluppare senza alcun backend, imposta `VITE_USE_MOCK_API=true` ed esegui `pnpm run dev:web` — vedi [Sviluppare senza un backend](./CONTRIBUTING.md#developing-without-a-backend) e l'[architettura mock](./docs/architecture/frontend-mock-architecture.md). Ogni variabile rimanente è elencata in [`apps/api/.env.example`](apps/api/.env.example) e [`apps/web/.env.example`](apps/web/.env.example).
 
 ### 4. Configurazione del database
 
-Genera il client Prisma, poi crea lo schema del database. Per lo sviluppo locale puoi utilizzare uno qualsiasi dei due approcci:
+#### Opzione A: eseguire PostgreSQL in Docker (consigliato)
+
+Avvia il container del database di sviluppo e punta il backend eseguito sull'host alla sua porta pubblicata. Usa gli stessi valori di `DB_USER`, `DB_PASSWORD` e `DB_NAME` nel `.env` della radice e in `DATABASE_URL` di `apps/api/.env`:
+
+```bash
+# Start only the PostgreSQL service from the development Compose stack
+docker compose -f docker-compose.dev.yml up -d postgres
+
+# Verify it is healthy (uses DB_USER/DB_NAME from root .env)
+docker compose -f docker-compose.dev.yml ps postgres
+
+# Example apps/api/.env value for the container started above
+# DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@localhost:${DB_PORT:-5432}/<DB_NAME>
+```
+
+Quindi genera il client Prisma e crea lo schema:
 
 ```bash
 # Generate Prisma client (always required)
 pnpm run db:generate
 
-# Option A: Push schema directly (fast iteration, no migration files)
+# Option A1: Push schema directly (fast iteration, no migration files)
 pnpm run db:push
 
-# Option B: Create and apply a migration (recommended for tracked changes)
+# Option A2: Create and apply a migration (recommended for tracked changes)
 pnpm run db:migrate
 ```
+
+#### Opzione B: usare un PostgreSQL esistente sull'host
+
+Imposta `DATABASE_URL` in `apps/api/.env` con le credenziali del tuo PostgreSQL sull'host, quindi esegui `pnpm run db:generate` seguito da `pnpm run db:push` oppure `pnpm run db:migrate`.
+
+#### Opzione C: eseguire l'intero stack (app + database) in Docker
+
+Per mantenere l'API, la web app e PostgreSQL costantemente containerizzati e avviarli insieme, usa lo stack Compose di sviluppo dopo aver preparato i file di ambiente come al Passo 3:
+
+```bash
+docker compose -f docker-compose.dev.yml up
+```
+
+Questo avvia insieme PostgreSQL, l'API (che esegue le migrazioni Prisma all'avvio) e il dev server Vite. I container ricompilano `packages/shared` al cambiamento; apri <http://localhost:5173>. Ferma lo stack con `docker compose -f docker-compose.dev.yml down` (aggiungi `-v` per rimuovere anche il volume del database di sviluppo).
 
 Per i deployment di produzione, utilizza `pnpm run db:migrate:prod` per applicare le migrazioni esistenti senza prompt interattivi.
 
 ### 5. Avviare il server di sviluppo
+
+Se hai usato l'Opzione A o B, avvia i server di sviluppo sull'host:
 
 ```bash
 pnpm run dev
@@ -434,20 +445,21 @@ pnpm run dev:api    # Backend only (http://localhost:5001)
 pnpm run dev:web   # Frontend only (http://localhost:5173)
 ```
 
+Se hai usato l'Opzione C, lo stack è già in esecuzione; non è necessario un `pnpm run dev` separato.
+
 <a id="development-commands"></a>
 
 ## 🛠 Comandi di sviluppo più comuni
 
 Per chi sviluppa, l'analogia più vicina è un linter per il tuo processo Scrum — con la differenza che conta: un linter segnala una violazione, una barriera la rifiuta.
 
-I comandi più comuni per lo sviluppo quotidiano:
-
-| Attività                    | Comando            |
-| --------------------------- | ------------------ |
-| Avviare backend + frontend  | `pnpm run dev`     |
-| Avviare solo il backend     | `pnpm run dev:api` |
-| Avviare solo il frontend    | `pnpm run dev:web` |
-| Compilare tutti i pacchetti | `pnpm run build`   |
+| Attività                              | Comando              |
+| ------------------------------------- | -------------------- |
+| Avviare backend + frontend            | `pnpm run dev`       |
+| Osservare shared + backend + frontend | `pnpm run dev:watch` |
+| Avviare solo il backend               | `pnpm run dev:api`   |
+| Avviare solo il frontend              | `pnpm run dev:web`   |
+| Compilare tutti i pacchetti           | `pnpm run build`     |
 
 <a id="testing"></a>
 
@@ -510,21 +522,12 @@ Ulteriori comandi per il database (`db:push`, `db:reset`, `db:validate`, `db:mig
 
 ## 🐳 Supporto Docker
 
-Il progetto include la configurazione Docker sia per lo sviluppo sia per il deployment in produzione.
-
 ### Utilizzare Docker Compose
 
-Prepare the env files first (runtime `.env` files are gitignored):
+Prepara prima i file di ambiente, come descritto nel [Passo 3 dell'Installazione](#3-environment-configuration) (i file `.env` di runtime sono gitignored e non presenti in un checkout pulito). Quindi avvia lo stack:
 
 ```bash
-cp .env.example .env
-cp apps/api/.env.production.example apps/api/.env.production
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env
-```
-
-```bash
-# Development environment (with hot reload; rebuilds packages/shared on change)
+# Development environment (with hot reload)
 docker compose -f docker-compose.dev.yml up
 
 # Production environment (detached)
@@ -534,9 +537,11 @@ docker compose up -d
 docker compose down
 ```
 
+I container di sviluppo ricompilano `packages/shared` al cambiamento, insieme ai dev server dell'API e di Vite.
+
 ### Costruire le immagini Docker manualmente
 
-> **Nota:** Tutti i Dockerfile fanno riferimento a percorsi relativi alla radice del repository (file del workspace monorepo come `package.json`, `pnpm-lock.yaml` e `packages/shared/`). Devi costruirli dalla **radice del repository** e usare `-f` per puntare al Dockerfile — passare la directory del pacchetto come contesto di build non funzionerà.
+> **Nota:** Tutti i Dockerfile fanno riferimento a percorsi relativi alla radice del repository (file del workspace monorepo come `package.json`, `pnpm-lock.yaml`, `packages/shared/` e `packages/config-typescript/`). Ogni app conserva i propri Dockerfile (`apps/api/Dockerfile*`, `apps/web/Dockerfile*`); non esiste una directory `docker/` centrale. Devi costruirli dalla **radice del repository** e usare `-f` per puntare al Dockerfile — passare la directory del pacchetto come contesto di build non funzionerà.
 
 ```bash
 # Development images (with dev dependencies and watch mode)
@@ -641,7 +646,7 @@ Scrumooth è in fase di sviluppo attivo. Le priorità seguenti approfondiscono c
 
 - [ ] **Report di conformità alla Scrum Guide** — una dichiarazione per Sprint su quali regole si applicavano e come ciascuna è stata soddisfatta
 - [ ] **Pacchetto di evidenze dello Sprint esportabile** — un registro condivisibile per audit e revisioni di conformità
-- [ ] **Più regole applicabili** — le barriere del ciclo di vita dello Sprint, del Product Goal, dei gruppi di team, del health check e delle barriere organizzative consentono ora a uno Scrum Team di eseguire dall'inizio alla fine gli eventi, gli artefatti e gli impegni della Guida; l'ampliamento della superficie coperta continua
+- [ ] **Più regole applicabili** — ampliamento della superficie coperta dalle barriere del ciclo di vita dello Sprint, del Product Goal, dei gruppi di team, del health check e delle barriere organizzative
 - [ ] **Automazione più profonda di Definition of Done / Definition of Ready**
 - [ ] **Report che fanno emergere la deriva di processo**, non solo le metriche di consegna
 - [ ] **Integrazioni e webhook**, così che Scrumooth possa affiancarsi agli strumenti che già usi

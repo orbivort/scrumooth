@@ -499,10 +499,11 @@ export async function ensureTestDatabase(
         `PostgreSQL is reachable at ${target.host}:${target.port} but rejected the test ` +
           `credentials for user "${target.user}". Either stop the conflicting server on port ` +
           `${target.port} so the test container can be started, or provide admin credentials ` +
-          `via DB_USER/DB_PASSWORD (or TEST_DB_ADMIN_URL) so the test role can be bootstrapped.${ 
-          bootstrapFailure
-            ? ` Bootstrapping attempt failed: ${bootstrapFailure}`
-            : ' No admin credentials were available.'}`,
+          `via DB_USER/DB_PASSWORD (or TEST_DB_ADMIN_URL) so the test role can be bootstrapped.${
+            bootstrapFailure
+              ? ` Bootstrapping attempt failed: ${bootstrapFailure}`
+              : ' No admin credentials were available.'
+          }`,
       );
     }
   }
